@@ -1,0 +1,51 @@
+# Benchmark prompts Shape Rotator should be able to handle.
+#
+# One entry per prompt. Fields:
+#   id         stable slug, used in eval result files
+#   prompt     inline prompt text, OR
+#   prompt_file  path to a longer prompt under prompts/
+#   reference  optional hand-written scene to compare against (scenes/)
+#   rubric     what a good video must show; used by the human / VLM judge
+#   notes      anything else (math caveats, provenance)
+#
+# Render success is checked automatically; the rubric is for visual/pedagogical
+# quality, which render success does not capture.
+
+prompts:
+  - id: cholesky_psd
+    prompt: >-
+      Why can a positive definite matrix be uniquely factored as A = R^T R,
+      where R is an upper triangular matrix with positive diagonal
+      (Cholesky decomposition)?
+    rubric:
+      - Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters
+      - Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears
+      - Makes the uniqueness argument visible (positive diagonal fixes the sign choice)
+      - Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness
+    notes: >-
+      Added by Tim 2026-12-06. Original wording: "why can pos semidef matrix only be
+      It can be uniquely factored as A = R^T R, where R is an upper triangular matrix
+      (Cholesky decomposition)". Uniqueness holds for positive *definite* A with
+      R_ii > 0; a PSD (singular) matrix still has a factorization A = R^T R but it
+      is not unique in general, so the prompt above is stated for the PD case.
+
+  - id: gradient_sharpness
+    prompt_file: prompts/gradient_sharpness.txt
+    reference: scenes/gradient_sharpness.py
+
+  - id: hilbert_projection_theorem
+    prompt_file: prompts/hilbert_projection_theorem.txt
+    reference: scenes/hilbert_projection_theorem.py
+
+  - id: diagonalizable
+    prompt_file: prompts/diagonizable.txt
+
+  - id: mse_vs_mae
+    prompt_file: prompts/mse_vs_mae.txt
+
+  - id: learning_rate_warmup
+    prompt_file: prompts/learning_rate_warmup.txt
+    reference: scenes/learning_rate_warmup.py
+    notes: >-
+      The prompt file only says a PDF was pasted into context; the paper text is not
+      in the repo, so this entry is not runnable until that context is added.
