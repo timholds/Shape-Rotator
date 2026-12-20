@@ -1,0 +1,86 @@
+"""End-to-end tests for evals/render_check.py. These render real scenes (about a minute in total).
+
+Run from the repo root:  python -m pytest evals/tests -q
+"""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).parent
+TOOL = HERE.parent / "render_check.py"
+
+
+def run_tool(scene_file: Path, out: Path, *extra: str) -> tuple[int, str, dict[str, dict]]:
+    proc = subprocess.run([sys.executable, str(TOOL), str(scene_file), "--out", str(out), *extra],
+                          capture_output=True, text=True, timeout=600)
+    reports = {p.parent.name: json.loads(p.read_text()) for p in out.glob("*/report.json")}
+    return proc.returncode, proc.stdout, reports
+
+
+@pytest.fixture(scope="module")
+def layout(tmp_path_factory):
+    out = tmp_path_factory.mktemp("layout")
+    code, stdout, reports = run_tool(HERE / "fixtures" / "layout_cases.py", out)
+    assert code == 0, stdout
+    return out, stdout, reports
+
+
+def test_every_scene_renders_in_source_order(layout):
+    _, _, reports = layout
+    assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
+        "Clean", "Overlap", "OffFrame", "Tiny", "ZoomedOut", "ThreeD"]
+    for r in reports.values():
+        assert r["status"] == "ok" and r["video"] and r["n_keyframes"] >= 1
+
+
+def test_clean_layout_has_no_findings(layout):
+    out, _, reports = layout
+    clean = reports["Clean"]
+    assert clean["defects"] == [] and clean["warnings"] == []
+    assert clean["max_visible_text"] > 10  # axis numbers, matrix entries, title, equation were all seen
+    assert (out / "Clean" / "contact_sheet.png").exists()
+
+
+@pytest.mark.parametrize("scene,kind", [("Overlap", "text_overlap"), ("OffFrame", "text_offframe"),
+                                        ("Tiny", "tiny_text"), ("ThreeD", "text_offframe")])
+def test_planted_defect_is_found(layout, scene, kind):
+    counts = layout[2][scene]["counts"]
+    assert counts[kind] == 1
+    assert sum(counts[k] for k in ("text_offframe", "text_overlap", "tiny_text")) == 1
+
+
+def test_frame_bounds_follow_a_moving_camera(layout):
+    assert layout[2]["ZoomedOut"]["counts"]["text_offframe"] == 0
+
+
+def test_small_change_in_a_sparse_frame_is_a_new_keyframe(layout):
+    # after zooming out 2.5x the label covers ~0.5% of the frame; it must not be dropped as a repeat
+    assert layout[2]["ZoomedOut"]["n_keyframes"] == 2
+
+
+def test_findings_name_the_text_as_written(layout):
+    assert "Text('first label')" in layout[2]["Overlap"]["defects"][0]["detail"]
+
+
+def test_text_in_3d_space_is_reported_unchecked(layout):
+    assert layout[2]["ThreeD"]["counts"]["unchecked_3d_text"] == 1
+
+
+def test_render_error_is_reported_with_scene_traceback(tmp_path):
+    code, stdout, reports = run_tool(HERE / "fixtures" / "broken.py", tmp_path)
+    assert code == 1
+    report = reports["Broken"]
+    assert report["status"] == "error" and report["error"]["type"] == "NameError"
+    assert report["error"]["traceback"].lstrip().startswith(f'File "{(HERE / "fixtures" / "broken.py").resolve()}"')
+    assert report["n_keyframes"] == 1  # the frame rendered before the failure is kept
+    assert "NameError" in stdout
+
+
+def test_timeout_is_reported(tmp_path):
+    code, _, _ = run_tool(HERE / "fixtures" / "layout_cases.py", tmp_path, "--timeout", "0.5")
+    assert code == 1
+    assert json.loads((tmp_path / "run.json").read_text())["status"] == "timeout"

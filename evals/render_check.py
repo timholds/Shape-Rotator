@@ -1,0 +1,491 @@
+"""Render a ManimCE scene file and check what the render looks like.
+
+A scene that renders is not a scene that looks right. After every `play` (and
+every `wait`, which ManimCE implements as a `play`) this records a keyframe and
+the bounding box of every visible text mobject, then reports defects that a
+successful render does not rule out:
+
+  text_offframe   a text mobject extends past the camera frame (clipped)
+  text_overlap    two text mobjects' boxes overlap by >= OVERLAP_FRACTION of the smaller box
+  tiny_text       a text mobject's font size is below MIN_FONT_SIZE (warning, not a defect)
+
+Text in a ThreeDScene that is not fixed in frame is counted as `unchecked_3d_text`
+instead of being checked: where it lands on screen depends on the camera projection.
+
+Output, per scene, under OUT/<SceneName>/:
+  report.json        status, timings, defects, warnings, per-keyframe stats
+  keyframes/*.png    the frame after each play / wait (consecutive duplicates dropped)
+  contact_sheet.png  keyframes in a grid, timestamped, defect boxes drawn in red
+  <SceneName>.mp4    the rendered video
+and OUT/run.json summarising the whole file.
+
+The scene file is untrusted code. It runs in a child process with a timeout, which
+isolates crashes and hangs but is NOT a sandbox: run this inside one (no network,
+CPU / memory limits).
+
+Usage:
+  python evals/render_check.py SCENE_FILE --out DIR [--scene NAME ...]
+                                [--quality low|medium|high] [--timeout SECONDS]
+
+Exit status is 0 if every scene rendered and 1 otherwise; layout defects do not
+change it, so callers decide how to weigh them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import inspect
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+from dataclasses import dataclass, field
+from pathlib import Path
+
+OVERLAP_FRACTION = 0.10
+MIN_FONT_SIZE = 18
+# A keyframe repeats the previous one if fewer than this fraction of pixels changed visibly.
+# Counted rather than averaged: a small label appearing in a mostly empty frame barely moves the mean.
+DUPLICATE_FRAME_CHANGED = 1e-4
+CHANGED_PIXEL_DELTA = 16
+QUALITIES = {"low": "low_quality", "medium": "medium_quality", "high": "high_quality"}
+THUMB_WIDTH = 384
+SHEET_COLUMNS = 4
+
+
+# --------------------------------------------------------------------------- parent
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("scene_file", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--scene", action="append", default=[], help="render only this scene (repeatable)")
+    parser.add_argument("--quality", choices=sorted(QUALITIES), default="low")
+    parser.add_argument("--timeout", type=float, default=900.0, help="seconds for the whole file")
+    parser.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+
+    if args.child:
+        return _child_main(args.scene_file, args.out, args.scene, args.quality)
+
+    scene_file = args.scene_file.resolve()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    for stale in [p.parent for p in out.glob("*/report.json")] + [out / "run.json"]:
+        # only remove what this tool wrote on an earlier run, never anything else in OUT
+        shutil.rmtree(stale) if stale.is_dir() else stale.unlink(missing_ok=True)
+    cmd = [sys.executable, "-I", str(Path(__file__).resolve()), str(scene_file),
+           "--out", str(out), "--quality", args.quality, "--child"]
+    for name in args.scene:
+        cmd += ["--scene", name]
+
+    start = time.monotonic()
+    run = {"file": str(scene_file), "quality": args.quality, "status": None, "scenes": [], "error": None}
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout)
+    except subprocess.TimeoutExpired:
+        run["status"] = "timeout"
+        run["error"] = f"no result after {args.timeout:.0f}s"
+    else:
+        reports = _read_reports(out)
+        run["scenes"] = [{k: r[k] for k in ("scene", "status", "counts")} for r in reports]
+        if proc.returncode == 0 and reports and all(r["status"] == "ok" for r in reports):
+            run["status"] = "ok"
+        else:
+            run["status"] = "error"
+            if not reports:  # the child died before it could report on any scene
+                run["error"] = _tail(proc.stderr, 40) or f"child exited with {proc.returncode}"
+    run["wall_s"] = round(time.monotonic() - start, 2)
+    (out / "run.json").write_text(json.dumps(run, indent=2))
+    print(_summarise(run, _read_reports(out)))
+    return 0 if run["status"] == "ok" else 1
+
+
+def _read_reports(out: Path) -> list[dict]:
+    reports = [json.loads(p.read_text()) for p in out.glob("*/report.json")]
+    return sorted(reports, key=lambda r: r["order"])
+
+
+def _summarise(run: dict, reports: list[dict]) -> str:
+    """Compact plain-text summary: what a person or a coding agent reads after a render."""
+    lines = [f"{Path(run['file']).name}: {run['status']} ({run['wall_s']}s wall)"]
+    if run["error"]:
+        lines.append(f"  error: {run['error']}")
+    for r in reports:
+        head = f"  {r['scene']}: {r['status']}"
+        if r["status"] == "ok":
+            head += f", {r['duration_s']}s of video, {r['n_plays']} plays, {r['n_keyframes']} keyframes"
+        lines.append(head)
+        if r["error"]:
+            lines.append("    " + r["error"]["summary"])
+        for d in r["defects"] + r["warnings"]:
+            lines.append(f"    [{d['kind']}] t={d['first_t']}s: {d['detail']}")
+        if r["counts"]["unchecked_3d_text"]:
+            lines.append(f"    ({r['counts']['unchecked_3d_text']} text mobjects in 3D space were not checked)")
+    return "\n".join(lines)
+
+
+def _tail(text: str, n: int) -> str:
+    return "\n".join(text.strip().splitlines()[-n:])
+
+
+# --------------------------------------------------------------------------- child
+
+
+@dataclass
+class TextBox:
+    desc: str
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    font_size: float | None
+
+    @property
+    def area(self) -> float:
+        return max(self.x1 - self.x0, 0.0) * max(self.y1 - self.y0, 0.0)
+
+
+@dataclass
+class Finding:
+    kind: str
+    key: tuple
+    detail: str
+    boxes: list[TextBox]
+
+
+@dataclass
+class Recorder:
+    """Collects keyframes and layout findings for one scene while it renders."""
+
+    out_dir: Path
+    keyframes: list[dict] = field(default_factory=list)
+    findings: dict[tuple, dict] = field(default_factory=dict)
+    n_plays: int = 0
+    last_t: float = 0.0
+    unchecked_3d: set[int] = field(default_factory=set)
+    overhead_s: float = 0.0
+    _last_frame: object = None
+
+    def snapshot(self, scene) -> None:
+        start = time.monotonic()
+        self.n_plays += 1
+        t = round(float(scene.renderer.time), 2)
+        self.last_t = t
+        bounds = _frame_bounds(scene)
+        boxes = self._text_boxes(scene)
+        found = _check_layout(boxes, bounds)
+        for f in found:
+            entry = self.findings.setdefault(f.key, {
+                "kind": f.kind, "detail": f.detail, "first_t": t, "last_t": t, "n_keyframes": 0})
+            entry["last_t"] = t
+            entry["n_keyframes"] += 1
+
+        frame = _current_frame(scene)
+        if self._last_frame is not None and _changed_fraction(frame, self._last_frame) < DUPLICATE_FRAME_CHANGED:
+            self.keyframes[-1]["findings"].extend(f.kind for f in found)
+            self.keyframes[-1]["boxes"].extend(_box_json(b) for f in found for b in f.boxes)
+        else:
+            from PIL import Image
+
+            name = f"{len(self.keyframes) + 1:03d}_t{t:07.2f}.png"
+            (self.out_dir / "keyframes").mkdir(exist_ok=True)
+            Image.fromarray(frame).convert("RGB").save(self.out_dir / "keyframes" / name)
+            self.keyframes.append({
+                "file": f"keyframes/{name}", "t": t, "play": self.n_plays, "n_text": len(boxes),
+                "bounds": bounds, "findings": [f.kind for f in found],
+                "boxes": [_box_json(b) for f in found for b in f.boxes]})
+            self._last_frame = frame
+        self.overhead_s += time.monotonic() - start
+
+    def _text_boxes(self, scene) -> list[TextBox]:
+        from manim import ThreeDScene
+
+        fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
+        is_3d = isinstance(scene, ThreeDScene)
+        boxes = []
+        for mob in _text_mobjects(scene):
+            if is_3d and mob not in fixed:
+                self.unchecked_3d.add(id(mob))
+                continue
+            x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
+            x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
+            boxes.append(TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), _font_size(mob)))
+        return boxes
+
+
+_RECORDER: Recorder | None = None
+
+
+def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> int:
+    global _RECORDER
+    import logging
+
+    import numpy as np
+    from manim import Scene, config, tempconfig
+
+    original_play = Scene.play
+
+    def play(self, *args, **kwargs):
+        original_play(self, *args, **kwargs)
+        if _RECORDER is not None:
+            _RECORDER.snapshot(self)
+
+    Scene.play = play
+    logging.getLogger("manim").setLevel(logging.WARNING)
+
+    module = _load_module(scene_file)
+    scene_classes = _scene_classes(module, Scene)
+    if only:
+        missing = set(only) - {c.__name__ for c in scene_classes}
+        if missing:
+            raise SystemExit(f"no scene named {sorted(missing)} in {scene_file}")
+        scene_classes = [c for c in scene_classes if c.__name__ in only]
+    if not scene_classes:
+        raise SystemExit(f"no Scene subclass defined in {scene_file}")
+
+    all_ok = True
+    tex_cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shape-rotator" / "tex"
+    tex_cache.mkdir(parents=True, exist_ok=True)
+    for order, cls in enumerate(scene_classes):
+        scene_out = out / cls.__name__
+        if scene_out.exists():
+            shutil.rmtree(scene_out)
+        scene_out.mkdir(parents=True)
+        media = Path(tempfile.mkdtemp(prefix="render_check_"))
+        _RECORDER = Recorder(scene_out)
+        report = {"scene": cls.__name__, "order": order, "file": str(scene_file), "quality": quality,
+                  "status": "ok", "error": None, "video": None}
+        start = time.monotonic()
+        try:
+            with tempconfig({}):
+                config.renderer = "cairo"
+                config.quality = QUALITIES[quality]
+                config.media_dir = str(media)
+                config.tex_dir = str(tex_cache)
+                config.disable_caching = True
+                config.write_to_movie = True
+                config.preview = False
+                config.progress_bar = "none"
+                random.seed(0)
+                np.random.seed(0)
+                scene = cls()
+                scene.render()
+                movie = Path(scene.renderer.file_writer.movie_file_path)
+                shutil.copy(movie, scene_out / f"{cls.__name__}.mp4")
+                report["video"] = f"{cls.__name__}.mp4"
+                report["resolution"] = [config.pixel_width, config.pixel_height]
+                report["fps"] = config.frame_rate
+        except Exception as exc:  # the scene is untrusted code; any failure is a result to report
+            all_ok = False
+            report["status"] = "error"
+            report["error"] = {"type": type(exc).__name__, "summary": f"{type(exc).__name__}: {exc}"[:500],
+                               "traceback": _scene_traceback(exc, scene_file)}
+        finally:
+            shutil.rmtree(media, ignore_errors=True)
+        rec = _RECORDER
+        _RECORDER = None
+        report["render_wall_s"] = round(time.monotonic() - start, 2)
+        report["check_overhead_s"] = round(rec.overhead_s, 2)
+        report["duration_s"] = rec.last_t
+        report["n_plays"] = rec.n_plays
+        report["n_keyframes"] = len(rec.keyframes)
+        report["max_visible_text"] = max((k["n_text"] for k in rec.keyframes), default=0)
+        report["defects"] = [f for f in rec.findings.values() if f["kind"] != "tiny_text"]
+        report["warnings"] = [f for f in rec.findings.values() if f["kind"] == "tiny_text"]
+        report["counts"] = {
+            "text_offframe": sum(f["kind"] == "text_offframe" for f in rec.findings.values()),
+            "text_overlap": sum(f["kind"] == "text_overlap" for f in rec.findings.values()),
+            "tiny_text": len(report["warnings"]),
+            "unchecked_3d_text": len(rec.unchecked_3d),
+        }
+        report["keyframes"] = rec.keyframes
+        if rec.keyframes:
+            _contact_sheet(rec.keyframes, scene_out)
+        (scene_out / "report.json").write_text(json.dumps(report, indent=2))
+    return 0 if all_ok else 1
+
+
+def _load_module(path: Path):
+    name = "scene_" + "".join(c if c.isalnum() else "_" for c in path.stem)
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _scene_classes(module, scene_base) -> list[type]:
+    classes = [obj for obj in vars(module).values()
+               if inspect.isclass(obj) and issubclass(obj, scene_base) and obj.__module__ == module.__name__]
+    return sorted(classes, key=lambda c: inspect.getsourcelines(c)[1])
+
+
+def _scene_traceback(exc: BaseException, scene_file: Path) -> str:
+    """The traceback, trimmed to start at the first frame inside the scene file."""
+    frames = traceback.extract_tb(exc.__traceback__)
+    first = next((i for i, f in enumerate(frames) if Path(f.filename).resolve() == scene_file), 0)
+    lines = traceback.format_list(frames[first:]) + traceback.format_exception_only(type(exc), exc)
+    return "".join(lines)[-6000:]
+
+
+# --------------------------------------------------------------------------- layout
+
+
+def _text_mobjects(scene):
+    """Visible text-like mobjects, outermost first; never descends into a text mobject."""
+    from manim import DecimalNumber, Matrix, MarkupText, SingleStringMathTex, Text
+
+    text_types = (Text, MarkupText, SingleStringMathTex, DecimalNumber)
+    seen, skip = set(), set()
+    stack = list(reversed(list(dict.fromkeys(scene.mobjects + scene.foreground_mobjects))))
+    while stack:
+        mob = stack.pop()
+        if id(mob) in seen or id(mob) in skip:
+            continue
+        seen.add(id(mob))
+        if isinstance(mob, Matrix):  # brackets are MathTex that frame the entries by design
+            skip.update(id(m) for m in mob.get_brackets().get_family())
+        if isinstance(mob, text_types):
+            if _is_visible(mob):
+                yield mob
+            continue
+        stack.extend(reversed(mob.submobjects))
+
+
+def _is_visible(mob) -> bool:
+    if mob.width < 1e-3 and mob.height < 1e-3:
+        return False
+    for m in mob.family_members_with_points():
+        if not hasattr(m, "get_fill_opacity"):
+            return True
+        if m.get_fill_opacity() > 0.01 or (m.get_stroke_opacity() > 0.01 and m.get_stroke_width() > 0):
+            return True
+    return False
+
+
+def _describe(mob) -> str:
+    for attr in ("original_text", "tex_string"):  # Text.text has its whitespace stripped
+        value = getattr(mob, attr, None)
+        if isinstance(value, str):
+            value = " ".join(value.split())
+            return f"{type(mob).__name__}({value[:40]!r})"
+    if hasattr(mob, "get_value"):
+        return f"{type(mob).__name__}({mob.get_value():g})"
+    return type(mob).__name__
+
+
+def _font_size(mob) -> float | None:
+    if getattr(mob, "initial_height", 1) == 0:
+        return None
+    try:
+        return round(float(mob.font_size), 1)
+    except (AttributeError, ZeroDivisionError):
+        return None
+
+
+def _frame_bounds(scene) -> list[float]:
+    """[x0, y0, x1, y1] of what the camera sees, in scene units."""
+    from manim import config
+
+    camera = scene.renderer.camera
+    frame = getattr(camera, "frame", None)
+    if frame is not None:  # MovingCamera: the frame is a mobject that can pan and zoom
+        cx, cy = frame.get_center()[:2]
+        w, h = frame.width, frame.height
+    else:
+        cx = cy = 0.0
+        w, h = config.frame_width, config.frame_height
+    return [float(cx - w / 2), float(cy - h / 2), float(cx + w / 2), float(cy + h / 2)]
+
+
+def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
+    fx0, fy0, fx1, fy1 = bounds
+    tol = 0.02
+    found = []
+    for b in boxes:
+        if b.x0 < fx0 - tol or b.y0 < fy0 - tol or b.x1 > fx1 + tol or b.y1 > fy1 + tol:
+            found.append(Finding("text_offframe", ("text_offframe", b.desc),
+                                 f"{b.desc} extends past the frame", [b]))
+        if b.font_size is not None and b.font_size < MIN_FONT_SIZE:
+            found.append(Finding("tiny_text", ("tiny_text", b.desc),
+                                 f"{b.desc} has font size {b.font_size} (< {MIN_FONT_SIZE})", [b]))
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            iw = min(a.x1, b.x1) - max(a.x0, b.x0)
+            ih = min(a.y1, b.y1) - max(a.y0, b.y0)
+            if iw <= 0 or ih <= 0:
+                continue
+            frac = iw * ih / max(min(a.area, b.area), 1e-9)
+            if frac >= OVERLAP_FRACTION:
+                pair = tuple(sorted((a.desc, b.desc)))
+                found.append(Finding("text_overlap", ("text_overlap",) + pair,
+                                     f"{pair[0]} overlaps {pair[1]} ({frac:.0%} of the smaller box)", [a, b]))
+    return found
+
+
+def _box_json(b: TextBox) -> dict:
+    return {"desc": b.desc, "box": [round(v, 3) for v in (b.x0, b.y0, b.x1, b.y1)]}
+
+
+# --------------------------------------------------------------------------- images
+
+
+def _current_frame(scene):
+    """The fully drawn current frame, without writing anything to the movie."""
+    renderer = scene.renderer
+    static = renderer.static_image
+    renderer.static_image = None
+    renderer.update_frame(scene)
+    renderer.static_image = static
+    return renderer.get_frame()
+
+
+def _changed_fraction(a, b) -> float:
+    import numpy as np
+
+    if a.shape != b.shape:
+        return 1.0
+    changed = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(axis=-1) > CHANGED_PIXEL_DELTA
+    return float(changed.mean())
+
+
+def _contact_sheet(keyframes: list[dict], scene_out: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFont
+
+    first = Image.open(scene_out / keyframes[0]["file"])
+    scale = THUMB_WIDTH / first.width
+    tw, th = THUMB_WIDTH, round(first.height * scale)
+    label_h = 22
+    rows = -(-len(keyframes) // SHEET_COLUMNS)
+    sheet = Image.new("RGB", (SHEET_COLUMNS * (tw + 6) + 6, rows * (th + label_h + 6) + 6), (40, 40, 40))
+    font = ImageFont.load_default(size=15)
+    for i, kf in enumerate(keyframes):
+        thumb = Image.open(scene_out / kf["file"]).convert("RGB").resize((tw, th))
+        draw = ImageDraw.Draw(thumb)
+        fx0, fy0, fx1, fy1 = kf["bounds"]
+        sx, sy = tw / (fx1 - fx0), th / (fy1 - fy0)  # scene units -> thumbnail pixels
+        for item in kf["boxes"]:
+            bx0, by0, bx1, by1 = item["box"]
+            draw.rectangle([(bx0 - fx0) * sx, (fy1 - by1) * sy, (bx1 - fx0) * sx, (fy1 - by0) * sy],
+                           outline=(255, 40, 40), width=2)
+        col, row = i % SHEET_COLUMNS, i // SHEET_COLUMNS
+        ox, oy = 6 + col * (tw + 6), 6 + row * (th + label_h + 6)
+        sheet.paste(thumb, (ox, oy))
+        label = f"#{i + 1}  t={kf['t']:.1f}s"
+        if kf["findings"]:
+            label += "  " + ", ".join(sorted(set(kf["findings"])))
+        ImageDraw.Draw(sheet).text((ox + 2, oy + th + 3), label,
+                                   fill=(255, 90, 90) if kf["findings"] else (220, 220, 220), font=font)
+    sheet.save(scene_out / "contact_sheet.png")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
