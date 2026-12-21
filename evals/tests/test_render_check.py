@@ -67,6 +67,16 @@ def test_findings_name_the_text_as_written(layout):
     assert "Text('first label')" in layout[2]["Overlap"]["defects"][0]["detail"]
 
 
+def test_findings_point_to_the_play_and_the_edge(layout):
+    # the report is what a model revises from: it must say where in the code, and which way to move
+    src = (HERE / "fixtures" / "layout_cases.py").read_text().splitlines()
+    line = next(i for i, s in enumerate(src, 1) if "falls off the right edge" in s)
+    finding = layout[2]["OffFrame"]["defects"][0]
+    assert finding["first_at"] == f"construct:{line}"
+    assert "past the right edge by" in finding["detail"]
+    assert f"after the play at construct:{line}" in layout[1]
+
+
 def test_text_in_3d_space_is_reported_unchecked(layout):
     assert layout[2]["ThreeD"]["counts"]["unchecked_3d_text"] == 1
 

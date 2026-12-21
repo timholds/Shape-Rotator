@@ -34,6 +34,7 @@ change it, so callers decide how to weigh them.
 from __future__ import annotations
 
 import argparse
+import functools
 import importlib.util
 import inspect
 import json
@@ -132,7 +133,8 @@ def _summarise(run: dict, reports: list[dict]) -> str:
         if r["error"]:
             lines.append("    " + r["error"]["summary"])
         for d in r["defects"] + r["warnings"]:
-            lines.append(f"    [{d['kind']}] t={d['first_t']}s: {d['detail']}")
+            at = f", after the play at {d['first_at']}" if d.get("first_at") else ""
+            lines.append(f"    [{d['kind']}] t={d['first_t']}s{at}: {d['detail']}")
         if r["counts"]["unchecked_3d_text"]:
             lines.append(f"    ({r['counts']['unchecked_3d_text']} text mobjects in 3D space were not checked)")
     return "\n".join(lines)
@@ -180,7 +182,8 @@ class Recorder:
     overhead_s: float = 0.0
     _last_frame: object = None
 
-    def snapshot(self, scene) -> None:
+    def snapshot(self, scene, at: str) -> None:
+        """Record the state after a play; `at` is where the scene file called it (see _call_site)."""
         start = time.monotonic()
         self.n_plays += 1
         t = round(float(scene.renderer.time), 2)
@@ -190,7 +193,7 @@ class Recorder:
         found = _check_layout(boxes, bounds)
         for f in found:
             entry = self.findings.setdefault(f.key, {
-                "kind": f.kind, "detail": f.detail, "first_t": t, "last_t": t, "n_keyframes": 0})
+                "kind": f.kind, "detail": f.detail, "first_t": t, "first_at": at, "last_t": t, "n_keyframes": 0})
             entry["last_t"] = t
             entry["n_keyframes"] += 1
 
@@ -205,7 +208,7 @@ class Recorder:
             (self.out_dir / "keyframes").mkdir(exist_ok=True)
             Image.fromarray(frame).convert("RGB").save(self.out_dir / "keyframes" / name)
             self.keyframes.append({
-                "file": f"keyframes/{name}", "t": t, "play": self.n_plays, "n_text": len(boxes),
+                "file": f"keyframes/{name}", "t": t, "play": self.n_plays, "at": at, "n_text": len(boxes),
                 "bounds": bounds, "findings": [f.kind for f in found],
                 "boxes": [_box_json(b) for f in found for b in f.boxes]})
             self._last_frame = frame
@@ -242,7 +245,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
     def play(self, *args, **kwargs):
         original_play(self, *args, **kwargs)
         if _RECORDER is not None:
-            _RECORDER.snapshot(self)
+            _RECORDER.snapshot(self, _call_site(sys._getframe(1), scene_file))
 
     Scene.play = play
     logging.getLogger("manim").setLevel(logging.WARNING)
@@ -334,6 +337,25 @@ def _scene_classes(module, scene_base) -> list[type]:
     return sorted(classes, key=lambda c: inspect.getsourcelines(c)[1])
 
 
+def _call_site(frame, scene_file: Path) -> str:
+    """Scene-file frames on the stack, outermost first: 'construct:212 > fade_caption:88'.
+
+    Points a reader (or a coding agent) at the play or wait that produced a keyframe, including
+    when it is called through a helper method.
+    """
+    sites = []
+    while frame is not None:
+        if _is_file(frame.f_code.co_filename, scene_file):
+            sites.append(f"{frame.f_code.co_name}:{frame.f_lineno}")
+        frame = frame.f_back
+    return " > ".join(reversed(sites))
+
+
+@functools.lru_cache(maxsize=None)
+def _is_file(filename: str, path: Path) -> bool:
+    return Path(filename).resolve() == path
+
+
 def _scene_traceback(exc: BaseException, scene_file: Path) -> str:
     """The traceback, trimmed to start at the first frame inside the scene file."""
     frames = traceback.extract_tb(exc.__traceback__)
@@ -417,9 +439,12 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
     tol = 0.02
     found = []
     for b in boxes:
-        if b.x0 < fx0 - tol or b.y0 < fy0 - tol or b.x1 > fx1 + tol or b.y1 > fy1 + tol:
+        over = {"left": fx0 - b.x0, "bottom": fy0 - b.y0, "right": b.x1 - fx1, "top": b.y1 - fy1}
+        past = [f"the {edge} edge by {d:.2f}" for edge, d in over.items() if d > tol]
+        if past:
             found.append(Finding("text_offframe", ("text_offframe", b.desc),
-                                 f"{b.desc} extends past the frame", [b]))
+                                 f"{b.desc} extends past {' and '.join(past)} (frame is "
+                                 f"{fx1 - fx0:.1f} x {fy1 - fy0:.1f} units)", [b]))
         if b.font_size is not None and b.font_size < MIN_FONT_SIZE:
             found.append(Finding("tiny_text", ("tiny_text", b.desc),
                                  f"{b.desc} has font size {b.font_size} (< {MIN_FONT_SIZE})", [b]))
@@ -432,8 +457,11 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
             frac = iw * ih / max(min(a.area, b.area), 1e-9)
             if frac >= OVERLAP_FRACTION:
                 pair = tuple(sorted((a.desc, b.desc)))
+                cx = (max(a.x0, b.x0) + min(a.x1, b.x1)) / 2
+                cy = (max(a.y0, b.y0) + min(a.y1, b.y1)) / 2
                 found.append(Finding("text_overlap", ("text_overlap",) + pair,
-                                     f"{pair[0]} overlaps {pair[1]} ({frac:.0%} of the smaller box)", [a, b]))
+                                     f"{pair[0]} overlaps {pair[1]} ({frac:.0%} of the smaller box, "
+                                     f"around x={cx:.1f}, y={cy:.1f})", [a, b]))
     return found
 
 

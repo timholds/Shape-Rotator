@@ -1,0 +1,3 @@
+scene.py: ok (28.02s wall)
+  CholeskyUniqueness: ok, 67.87s of video, 47 plays, 33 keyframes
+    [text_overlap] t=64.87s, after the play at construct:17 > singular_contrast:161: MathTex("R^\\top R = A' \\text{ for every one}") overlaps Tex('Positive definite $\\Rightarrow$ every pi') (39% of the smaller box, around x=3.9, y=-3.6)
