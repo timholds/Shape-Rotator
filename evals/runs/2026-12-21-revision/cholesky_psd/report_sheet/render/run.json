@@ -1,0 +1,19 @@
+{
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-21-revision/cholesky_psd/report_sheet/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "scenes": [
+    {
+      "scene": "CholeskyUniqueness",
+      "status": "ok",
+      "counts": {
+        "text_offframe": 0,
+        "text_overlap": 0,
+        "tiny_text": 0,
+        "unchecked_3d_text": 0
+      }
+    }
+  ],
+  "error": null,
+  "wall_s": 31.07
+}

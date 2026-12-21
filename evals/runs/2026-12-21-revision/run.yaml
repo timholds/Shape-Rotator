@@ -1,0 +1,154 @@
+# Revision run: one layout pass on each baseline scene, from (A) render_check's text report or
+# (B) the report plus the contact sheet. Protocol, edit plans and predictions: PLAN.md (committed
+# before any revision was rendered, 94f7a3f).
+#
+# Grading: Claude, the same model that revised the scenes; not blind. Each arm was inspected with its
+#   contact sheet plus a 1 fps film strip (evals/film_strip.py). Frames that are identical across
+#   arms carry identical defects, so after a full read of each baseline strip the A and B videos
+#   were compared frame-by-frame with the baseline wherever they differ, and in full for the arms
+#   that differ throughout (diagonalizable and mse_vs_mae B).
+# unflagged_defects: problems present in that arm that render_check does not flag. "found today"
+#   marks a baseline defect missed in the 2026-12-20 grading; it is counted in every arm that has it.
+# Render noise: two renders of the same scene differ in ~0.5-1% of pixels in busy mid-transform
+#   frames (same frame index, |diff| p99 <= 15/255). Not content; ignored.
+
+run: 2026-12-21-revision
+quality: low  # 854x480 @ 15 fps
+baseline_run: 2026-12-20-baseline
+
+prompts:
+  cholesky_psd:
+    arms:
+      baseline:
+        render: cholesky_psd/baseline/render
+        rubric: &chol_rubric
+          - [met, "ellipse x^T A x = 1; positive definiteness makes it an ellipse"]
+          - [met, "a, b, c solved in turn; c^2 = det A / a11 is the second pivot"]
+          - [met, "a > 0, c > 0 pick the roots; triangular + positive diagonal pins the rotation Q"]
+          - [met, "A' = diag(0, 1): b free, (b, c) sweeps the unit circle"]
+        unflagged_defects:
+          - "transformed grid and axis drawn over the title, matrix and captions (10-24 s)"
+      report:
+        render: cholesky_psd/report/render
+        attempts: [ok]
+        harness_notes: "first render died in the harness (tex-cache race with the concurrent B render, not the scene); fixed in render_check and re-rendered unchanged"
+        rubric: *chol_rubric
+        unflagged_defects:
+          - "transformed grid and axis drawn over the title, matrix and captions (10-24 s)"
+      report_sheet:
+        render: cholesky_psd/report_sheet/render
+        attempts: [ok]
+        rubric: *chol_rubric
+        unflagged_defects:
+          - "PARTIAL: text is now drawn above the grid, but the white axis still shows through the 85%-opaque backing across the title and the identity"
+
+  gradient_sharpness:
+    arms:
+      baseline:
+        render: gradient_sharpness/baseline/render
+        rubric: &sharp_rubric
+          - [met, "contour ellipses of L; H = grad^2 L named"]
+          - [met, "lambda_max / lambda_min eigenvector arrows; sharpness = lambda_max(H)"]
+          - [met, "1D sharp (L'' = 8) and flat (L'' = 1) minima side by side"]
+          - [met, "GD paths for eta*lambda_max = 0.5, 1.8, 2.1: converge, zig-zag, diverge"]
+          - [met, "opens by saying sharpness belongs to the loss surface, not the gradient"]
+        unflagged_defects:
+          - "lambda_min label sits on the green arrow's tip and the outer contour"
+      report:
+        render: gradient_sharpness/report/render
+        attempts: [ok]
+        rubric: *sharp_rubric
+        unflagged_defects:
+          - "lambda_min label sits on the green arrow's tip and the outer contour"
+      report_sheet:
+        render: gradient_sharpness/report_sheet/render
+        attempts: [ok]
+        rubric: *sharp_rubric
+        unflagged_defects: []
+
+  hilbert_projection_theorem:
+    arms:
+      baseline:
+        render: hilbert_projection_theorem/baseline/render
+        rubric: &hilbert_rubric
+          - [met, "convex pentagon C with x outside"]
+          - [met, "ball inflated around x first touches C at a single point p"]
+          - [met, "supporting line at p; angle(x - p, c - p) read out as c moves around C"]
+          - [met, "annulus with x at its centre: every inner-circle point is closest"]
+          - [met, "p lands inside an edge, away from vertices and the origin"]
+        unflagged_defects:
+          - "inflating ball and supporting line drawn across the title and statement"
+          - "x teleports from its first position when its updaters attach (24 -> 25 s)"
+          - "x leaves the frame mid-animation and its segment crosses the caption (31-32 s)"
+      report:
+        render: hilbert_projection_theorem/report/render
+        attempts: [ok]
+        rubric: *hilbert_rubric
+        unflagged_defects:
+          - "inflating ball and supporting line drawn across the title and statement"
+          - "x teleports from its first position when its updaters attach (24 -> 25 s)"
+          - "x leaves the frame mid-animation and its segment crosses the caption (31-32 s)"
+          - "REGRESSION: right-aligned 'never less than 90 deg' now sits flush on the condition below it (boxes share an edge, gap 0.000, for ~3.5 units; was a corner touch of ~1.3 units): the two lines read as one block"
+      report_sheet:
+        render: hilbert_projection_theorem/report_sheet/render
+        attempts: [ok]
+        rubric: *hilbert_rubric
+        unflagged_defects:
+          - "x teleports from its first position when its updaters attach (24 -> 25 s)"
+          - "x leaves the frame mid-animation and its segment crosses the caption (31-32 s)"
+          - "REGRESSION (inherited from A): 'never less than 90 deg' sits flush on the condition below it"
+
+  diagonalizable:
+    arms:
+      baseline:
+        render: diagonalizable/baseline/render
+        rubric:
+          - [met, "grid transformed by A = [[1, 1], [0.5, 1.5]]"]
+          - [met, "v1, v2 and their parallelogram; A v1 = 2 v1, A v2 = v2 / 2"]
+          - [partial, "eigen-grid and the B convention shown, but D = B A B^-1 = diag(2, 1/2) is clipped off the frame"]
+          - [met, "shear with its single invariant line"]
+          - [met, "flag {0} in L in R^2 and the upper-triangular basis; quarter turn as the contrast"]
+        unflagged_defects:
+          - "grid is frame-sized: black wedges after A and the shear, black bands after the quarter turn"
+      report:
+        render: diagonalizable/report/render
+        attempts: [ok]
+        rubric: &diag_rubric
+          - [met, "grid transformed by A = [[1, 1], [0.5, 1.5]]"]
+          - [met, "v1, v2 and their parallelogram; A v1 = 2 v1, A v2 = v2 / 2"]
+          - [met, "D = B A B^-1 = diag(2, 1/2) now fully in frame"]
+          - [met, "shear with its single invariant line"]
+          - [met, "flag {0} in L in R^2 and the upper-triangular basis; quarter turn as the contrast"]
+        unflagged_defects:
+          - "grid is frame-sized: black wedges after A and the shear, black bands after the quarter turn"
+      report_sheet:
+        render: diagonalizable/report_sheet/render
+        attempts: [ok]
+        rubric: *diag_rubric
+        unflagged_defects: []
+
+  mse_vs_mae:
+    arms:
+      baseline:
+        render: mse_vs_mae/baseline/render
+        rubric: &mse_rubric
+          - [met, "six houses, least-squares line, residuals as dashed segments"]
+          - [met, "MAE, MSE and max error written as norms of r; L1 / L2 / L-inf fits compared on the outlier"]
+          - [met, "unit ball morphs p = 1 -> 2 -> 40"]
+          - [met, "bars of |r_i|^p shares; ||r||_30 = 0.808 against max |r_i| = 0.807"]
+          - [met, "two-house picture: circle touches the prediction line where the residual is perpendicular; X^T r = 0"]
+        unflagged_defects: &mse_unflagged
+          - "the shape's name lags the morph ('diamond' under the circle, 'circle' under the square)"
+          - "the p = 40 square has a gap in its right edge"
+          - "the L1 diamond and L2 circle run off the bottom of the frame"
+          - "found today: the final caption sits on the x-axis and its label"
+      report:
+        render: mse_vs_mae/report/render
+        attempts: [ok]
+        rubric: *mse_rubric
+        unflagged_defects: *mse_unflagged
+      report_sheet:
+        render: mse_vs_mae/report_sheet/render
+        attempts: [ok]
+        rubric: *mse_rubric
+        unflagged_defects: []

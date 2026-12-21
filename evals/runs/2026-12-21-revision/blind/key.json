@@ -1,0 +1,27 @@
+{
+  "cholesky_psd": {
+    "X": "report_sheet",
+    "Y": "report",
+    "Z": "baseline"
+  },
+  "diagonalizable": {
+    "X": "report",
+    "Y": "baseline",
+    "Z": "report_sheet"
+  },
+  "gradient_sharpness": {
+    "X": "report",
+    "Y": "baseline",
+    "Z": "report_sheet"
+  },
+  "hilbert_projection_theorem": {
+    "X": "report_sheet",
+    "Y": "baseline",
+    "Z": "report"
+  },
+  "mse_vs_mae": {
+    "X": "report_sheet",
+    "Y": "baseline",
+    "Z": "report"
+  }
+}

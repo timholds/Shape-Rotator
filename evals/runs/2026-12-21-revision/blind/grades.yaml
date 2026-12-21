@@ -1,0 +1,61 @@
+# rubric: met | partial | missed, one per item in order.  layout: 1 (in the way) to 5 (clean).
+# ranking: labels, best first.
+cholesky_psd:
+  rubric_items:
+    - "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters"
+    - "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears"
+    - "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)"
+    - "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  videos:
+    X: {rubric: [null, null, null, null], layout: null, notes: ""}
+    Y: {rubric: [null, null, null, null], layout: null, notes: ""}
+    Z: {rubric: [null, null, null, null], layout: null, notes: ""}
+  ranking: []
+diagonalizable:
+  rubric_items:
+    - "Shows a 2D linear transformation acting on a grid, with a non-trivial matrix A"
+    - "Shows the eigenvectors as the directions that are only scaled, with the eigenvalues as scale factors"
+    - "Shows change of basis - in the eigenbasis the same map is diagonal - with one consistent convention for which way B maps (the prompt writes D = B A B^-1)"
+    - "Contrasts with a non-diagonalisable map (a shear) that has only one eigendirection"
+    - "Optionally shows triangularisability as an invariant flag (in 2D, one invariant line)"
+  videos:
+    X: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Y: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Z: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+  ranking: []
+gradient_sharpness:
+  rubric_items:
+    - "Shows a loss surface (contours or 3D) and identifies curvature with the Hessian"
+    - "Identifies sharpness as the curvature along the top eigenvector, contrasted with a flat direction"
+    - "Contrasts a sharp minimum with a flat one"
+    - "Shows why it matters for gradient descent, e.g. oscillation / divergence once lr > 2 / lambda_max"
+    - "Gently corrects the premise - sharpness belongs to the loss landscape (Hessian), not to the gradient"
+  videos:
+    X: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Y: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Z: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+  ranking: []
+hilbert_projection_theorem:
+  rubric_items:
+    - "Shows a closed convex set C (ideally a 2D region, not only a segment) and a point x outside it"
+    - "Shows the unique closest point p and that other points of C are farther away"
+    - "Shows the characterisation - the angle between x - p and c - p is >= 90 degrees for every c in C, reducing to x - p orthogonal to C when C is a subspace"
+    - "Shows why convexity matters (a non-convex set can have several closest points)"
+    - "Numbers chosen so p is not at a degenerate or ambiguous spot (e.g. the axes' origin or an endpoint)"
+  videos:
+    X: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Y: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Z: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+  ranking: []
+mse_vs_mae:
+  rubric_items:
+    - "Shows a 2D regression (price against square footage) with residuals drawn"
+    - "Ties MAE / MSE / max error to the L1 / L2 / L-infinity norm of the residual vector"
+    - "Shows the unit ball morphing as p goes 1 -> 2 -> infinity (diamond -> circle -> square)"
+    - "Shows ||r||_p approaching max_i |r_i| numerically as p grows"
+    - "Makes \"L2 is perpendicular\" precise (the least-squares residual is orthogonal to the model's column space) or flags that the phrase is ambiguous"
+  videos:
+    X: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Y: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+    Z: {rubric: [null, null, null, null, null], layout: null, notes: ""}
+  ranking: []

@@ -105,6 +105,11 @@ defects fall into four gaps:
    over the contact sheet, told the beat's intent, would catch this kind of thing, along with
    anything semantic.
 
+*Erratum, 2026-12-21* ([revision run](../2026-12-21-revision/REPORT.md)): "the shape's name lags
+the morph" shows in an end-of-play keyframe, so it is a stale label, not a mid-animation defect.
+Mid-animation defects are 2, not 3. Also missed here: the mse final caption sits on the x-axis,
+which makes 10 unflagged defects, not 9.
+
 ## Harness notes
 
 - **ManimCE 0.19 hangs on errors raised inside a `play`.** Its frame-writer thread is left waiting,
