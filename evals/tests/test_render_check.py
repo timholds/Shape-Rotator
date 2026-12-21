@@ -6,6 +6,7 @@ Run from the repo root:  python -m pytest evals/tests -q
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -78,6 +79,16 @@ def test_render_error_is_reported_with_scene_traceback(tmp_path):
     assert report["error"]["traceback"].lstrip().startswith(f'File "{(HERE / "fixtures" / "broken.py").resolve()}"')
     assert report["n_keyframes"] == 1  # the frame rendered before the failure is kept
     assert "NameError" in stdout
+
+
+def test_error_inside_a_play_does_not_hang_until_the_timeout(tmp_path):
+    # manim's writer thread is left waiting when a play raises; the child must still exit promptly
+    start = time.monotonic()
+    code, _, reports = run_tool(HERE / "fixtures" / "broken_midplay.py", tmp_path, "--timeout", "120")
+    assert time.monotonic() - start < 60
+    assert code == 1
+    assert reports["BrokenMidPlay"]["error"]["type"] == "ZeroDivisionError"
+    assert json.loads((tmp_path / "run.json").read_text())["status"] == "error"
 
 
 def test_timeout_is_reported(tmp_path):

@@ -73,7 +73,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.child:
-        return _child_main(args.scene_file, args.out, args.scene, args.quality)
+        code = _child_main(args.scene_file, args.out, args.scene, args.quality)
+        # An exception inside a play leaves manim's frame-writer thread blocked on its queue, and
+        # that non-daemon thread would keep this process alive until the parent's timeout. Every
+        # report is on disk by now, so end the process without waiting for threads.
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(code)
 
     scene_file = args.scene_file.resolve()
     out = args.out.resolve()
