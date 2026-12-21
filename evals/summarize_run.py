@@ -1,7 +1,9 @@
 """Summarise an eval run as a markdown table.
 
 Combines the automatic numbers in each scene's report.json (written by render_check.py) with
-the attempts, rubric grades and unflagged defects recorded by hand in the run's run.yaml.
+the attempts, rubric grades and unflagged defects recorded by hand in the run's run.yaml. A prompt
+entry is either one version (render, attempts, rubric, unflagged_defects) or `arms:`, a mapping of
+arm name to such an entry.
 
 Usage:  python evals/summarize_run.py evals/runs/<run>
 """
@@ -74,8 +76,19 @@ def main(argv: list[str] | None = None) -> None:
     for section in ("prompts", "references"):
         if section in spec:
             print(f"### {section}\n")
-            print(table([row(name, entry, args.run_dir) for name, entry in spec[section].items()]))
+            print(table([row(name, entry, args.run_dir) for name, entry in _entries(spec[section])]))
             print()
+
+
+def _entries(section: dict) -> list[tuple[str, dict]]:
+    """(row name, entry) pairs; a prompt with `arms:` gives one row per arm, named 'prompt · arm'."""
+    out = []
+    for name, entry in section.items():
+        if "arms" in entry:
+            out += [(f"{name} · {arm}", sub) for arm, sub in entry["arms"].items()]
+        else:
+            out.append((name, entry))
+    return out
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ Run from the repo root:  python -m pytest evals/tests -q
 """
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -99,6 +100,21 @@ def test_error_inside_a_play_does_not_hang_until_the_timeout(tmp_path):
     assert code == 1
     assert reports["BrokenMidPlay"]["error"]["type"] == "ZeroDivisionError"
     assert json.loads((tmp_path / "run.json").read_text())["status"] == "error"
+
+
+def test_concurrent_renders_can_share_the_tex_cache(tmp_path):
+    # ManimCE's tex dir is not process-safe; before each render got a private one, two renders
+    # starting on a cold cache crashed about one time in three (FileNotFoundError / ParseError)
+    env = {**os.environ, "XDG_CACHE_HOME": str(tmp_path / "cache")}
+    procs = [subprocess.Popen([sys.executable, str(TOOL), str(HERE / "fixtures" / "layout_cases.py"),
+                               "--out", str(tmp_path / f"out{i}"), "--scene", "Clean"],
+                              env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+             for i in range(4)]
+    outputs = [p.communicate(timeout=300)[0] for p in procs]
+    assert [p.returncode for p in procs] == [0] * 4, "\n".join(outputs)
+    cached = list((tmp_path / "cache" / "shape-rotator" / "tex").iterdir())
+    assert any(f.suffix == ".svg" for f in cached)  # new TeX was published for later renders
+    assert {f.suffix for f in cached} <= {".svg", ".tex"}
 
 
 def test_timeout_is_reported(tmp_path):

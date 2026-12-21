@@ -261,8 +261,10 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         raise SystemExit(f"no Scene subclass defined in {scene_file}")
 
     all_ok = True
-    tex_cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shape-rotator" / "tex"
-    tex_cache.mkdir(parents=True, exist_ok=True)
+    shared_tex = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "shape-rotator" / "tex"
+    shared_tex.mkdir(parents=True, exist_ok=True)
+    tex_dir = Path(tempfile.mkdtemp(prefix="render_check_tex_"))
+    _seed_tex_cache(shared_tex, tex_dir)
     for order, cls in enumerate(scene_classes):
         scene_out = out / cls.__name__
         if scene_out.exists():
@@ -278,7 +280,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
                 config.renderer = "cairo"
                 config.quality = QUALITIES[quality]
                 config.media_dir = str(media)
-                config.tex_dir = str(tex_cache)
+                config.tex_dir = str(tex_dir)
                 config.disable_caching = True
                 config.write_to_movie = True
                 config.preview = False
@@ -319,7 +321,40 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         if rec.keyframes:
             _contact_sheet(rec.keyframes, scene_out)
         (scene_out / "report.json").write_text(json.dumps(report, indent=2))
+    _publish_tex_cache(tex_dir, shared_tex)
+    shutil.rmtree(tex_dir, ignore_errors=True)
     return 0 if all_ok else 1
+
+
+def _seed_tex_cache(shared: Path, private: Path) -> None:
+    """Fill this process's tex dir from the shared cache, by hard link where possible.
+
+    ManimCE's tex dir cannot be shared between concurrent renders. Loading a cached SVG writes and
+    then deletes a scratch copy `<hash>_.svg` beside it, so two processes loading the same TeX
+    collide (FileNotFoundError, or a ParseError on a half-written file). Compiling new TeX also
+    deletes every non-SVG file in the dir, including another process's in-flight .dvi. Each render
+    therefore works in a private dir and shares only finished SVGs.
+    """
+    for f in shared.iterdir():
+        if f.suffix in (".svg", ".tex") and not f.stem.endswith("_"):
+            try:
+                os.link(f, private / f.name)
+            except OSError:  # another filesystem, or no hard links
+                shutil.copy2(f, private / f.name)
+
+
+def _publish_tex_cache(private: Path, shared: Path) -> None:
+    """Add this render's new SVGs (and their .tex) to the shared cache, each atomically."""
+    for f in private.iterdir():
+        target = shared / f.name
+        if f.suffix not in (".svg", ".tex") or f.stem.endswith("_") or target.exists():
+            continue
+        tmp = shared / f".{f.name}.{os.getpid()}.tmp"
+        try:
+            shutil.copy2(f, tmp)
+            os.replace(tmp, target)  # readers see the whole file or none of it
+        except OSError:  # the cache is an optimisation: never fail a render over it
+            tmp.unlink(missing_ok=True)
 
 
 def _load_module(path: Path):
