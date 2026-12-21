@@ -10,3 +10,5 @@ node_modules/
 .env.development
 ssl-certificate.key
 ssl-certificate.crt
+# eval runs: keep scenes, reports and contact sheets; keyframes and videos are regenerable
+evals/runs/**/keyframes/

@@ -1,0 +1,114 @@
+{
+  "scene": "LossLandscapeSharpness",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/scenes/gradient_sharpness.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "LossLandscapeSharpness.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 2.43,
+  "check_overhead_s": 0.34,
+  "duration_s": 13.0,
+  "n_plays": 10,
+  "n_keyframes": 6,
+  "max_visible_text": 3,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 2,
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.00.png",
+      "t": 4.0,
+      "play": 3,
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0006.00.png",
+      "t": 6.0,
+      "play": 5,
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0008.00.png",
+      "t": 8.0,
+      "play": 7,
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0011.00.png",
+      "t": 11.0,
+      "play": 9,
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+# Baseline run: can a frontier model plus a render-retry loop make these videos, with no
+# retrieval, no planner and no fine-tuning?
+#
+# Generator: Claude, in the Claude Code session that also wrote the harness, standing in for
+#   the pipeline's model. One pass per prompt from the prompt text alone; no reading of the
+#   manim source or docs.
+# Loop: render with evals/render_check.py (480p15); on a render error, fix from the traceback
+#   only, at most 3 attempts. No fixes from keyframes or layout reports.
+# Grading: Claude graded the first successful render's keyframes (and the video where a keyframe
+#   was ambiguous) against the rubrics in evals/benchmark.yaml. met = 1, partial = 0.5,
+#   missed = 0. Biases: the grader wrote both the scenes and the four "proposed" rubrics, so the
+#   rubric scores are optimistic; treat them as an upper bound until a person grades the videos.
+# unflagged_defects: visual problems seen in the keyframes or video that render_check did not
+#   flag (it only checks text against the frame and against other text, at the end of each play).
+
+run: 2026-12-20-baseline
+quality: low  # 854x480 @ 15 fps
+
+prompts:
+  cholesky_psd:
+    render: cholesky_psd/render
+    attempts: [ok]
+    rubric:
+      - [met, "ellipse x^T A x = 1 drawn; positive definiteness is what makes it an ellipse"]
+      - [met, "solves a, b, c in turn; c^2 = det A / a11 shown as the second pivot"]
+      - [met, "a > 0 and c > 0 pick the roots; rotation freedom Q pinned by triangular + positive diagonal"]
+      - [met, "A' = diag(0, 1): b is free, the column (b, c) sweeps the unit circle"]
+    unflagged_defects:
+      - "after ApplyMatrix the transformed axes and grid draw over the title and captions (~8 s): manim moves animated mobjects to the front"
+
+  gradient_sharpness:
+    render: gradient_sharpness/render
+    attempts: [ok]
+    rubric:
+      - [met, "contour ellipses of L, H = grad^2 L named"]
+      - [met, "lambda_max / lambda_min eigenvector arrows; sharpness = lambda_max(H)"]
+      - [met, "1D sharp (L'' = 8) and flat (L'' = 1) minima side by side"]
+      - [met, "GD paths for eta*lambda_max = 0.5, 1.8, 2.1: converge, zig-zag, diverge"]
+      - [met, "opens by saying sharpness belongs to the loss surface, not the gradient"]
+    unflagged_defects:
+      - "lambda_min label sits on the green arrow and a contour"
+
+  hilbert_projection_theorem:
+    render: hilbert_projection_theorem/render
+    attempts: [ok]
+    rubric:
+      - [met, "convex pentagon C with x outside"]
+      - [met, "ball inflated around x first touches C at a single point p"]
+      - [met, "supporting line at p; angle(x - p, c - p) read out as c moves around C"]
+      - [met, "annulus with x at its centre: every inner-circle point is closest"]
+      - [met, "p lands inside an edge (t = 0.26 along it), away from vertices and the origin"]
+    unflagged_defects:
+      - "inflating ball and supporting line are drawn across the title and statement"
+      - "x teleports from its first position when its updaters are attached"
+      - "x leaves the frame mid-animation (lowest point y = -4.4) and its segment crosses the caption"
+
+  diagonalizable:
+    render: diagonalizable/render
+    attempts:
+      - "ValueError: operands could not be broadcast (108,3) vs (72,3) in LinearTransformationScene.apply_inverse"
+      - "same ValueError (100,3) vs (108,3), now on the first apply_matrix, after removing foreground handling"
+      - ok  # rewritten on a plain Scene that transforms only the grid and vectors
+    rubric:
+      - [met, "grid transformed by A = [[1, 1], [0.5, 1.5]]"]
+      - [met, "v1, v2 and their parallelogram; A v1 = 2 v1, A v2 = v2 / 2"]
+      - [partial, "eigen-grid and the B convention are shown, but the D = B A B^-1 = diag(2, 1/2) equation is clipped off the frame"]
+      - [met, "shear with its single invariant line"]
+      - [met, "flag {0} in L in R^2 and the upper-triangular basis; quarter turn as the contrast"]
+    unflagged_defects:
+      - "the grid is only frame-sized, so after the shear and the quarter turn it leaves black wedges in the frame"
+
+  mse_vs_mae:
+    render: mse_vs_mae/render
+    attempts: [ok]
+    rubric:
+      - [met, "six houses, least-squares line, residuals as dashed segments"]
+      - [met, "MAE, MSE and max error written as norms of r; L1 / L2 / L-inf fits compared on the outlier"]
+      - [met, "unit ball morphs p = 1 -> 2 -> 40"]
+      - [met, "bars of |r_i|^p shares; ||r||_30 = 0.808 against max |r_i| = 0.807"]
+      - [met, "two-house picture: the circle touches the prediction line where the residual is perpendicular; X^T r = 0"]
+    unflagged_defects:
+      - "the shape's name lags the morph ('diamond' under the circle, 'circle' under the square)"
+      - "the p = 40 square is drawn with a gap in its right edge"
+      - "the L1 diamond and L2 circle spill off the bottom of the frame"
+
+references:  # hand-picked scenes from early 2025, rendered through the same harness
+  hilbert_projection_theorem:
+    render: reference_2025/hilbert_projection_theorem
+    rubric:
+      - [partial, "C is a line segment, not a 2D region"]
+      - [met, "distances to two other points of C compared (1.41 < 1.58, 2.55)"]
+      - [missed, "no obtuse-angle condition; the dashed line labelled 'Projection is orthogonal to C' runs along the x-axis, 45 degrees to C"]
+      - [missed, "no non-convex contrast"]
+      - [missed, "x = (1, -1) projects to p = (0, 0): the origin and the segment's endpoint"]
+    unflagged_defects:
+      - "the illustration of orthogonality is wrong (see rubric item 3)"
+  gradient_sharpness:
+    render: reference_2025/gradient_sharpness
+    rubric:
+      - [partial, "1D parabolas labelled 'large / small eigenvalue'; no Hessian or surface"]
+      - [missed, "no eigen-directions"]
+      - [met, "sharp and flat minima side by side"]
+      - [missed, "nothing on step size or stability"]
+      - [missed, "premise not addressed"]
+    unflagged_defects:
+      - "'Sharp Minimum' label sits on the red parabola; the parabola runs off the top of the frame"
+  learning_rate_warmup:
+    render: reference_2025/learning_rate_warmup
+    rubric: []  # the prompt needs a paper that is not in the repo
+    unflagged_defects:
+      - "the 3D surface covers the title"

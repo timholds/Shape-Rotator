@@ -1,0 +1,19 @@
+{
+  "file": "/home/user/Shape-Rotator/scenes/learning_rate_warmup.py",
+  "quality": "low",
+  "status": "ok",
+  "scenes": [
+    {
+      "scene": "WarmupVisualization",
+      "status": "ok",
+      "counts": {
+        "text_offframe": 0,
+        "text_overlap": 1,
+        "tiny_text": 0,
+        "unchecked_3d_text": 0
+      }
+    }
+  ],
+  "error": null,
+  "wall_s": 46.99
+}

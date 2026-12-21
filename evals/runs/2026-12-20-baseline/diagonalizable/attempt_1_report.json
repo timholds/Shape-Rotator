@@ -1,0 +1,25 @@
+{
+  "status": "error",
+  "error": {
+    "type": "ValueError",
+    "summary": "ValueError: operands could not be broadcast together with shapes (108,3) (72,3) ",
+    "traceback": "  File \"/home/user/Shape-Rotator/evals/runs/2026-12-20-baseline/diagonalizable/scene.py\", line 43, in construct\n    self.apply_inverse(A)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/vector_space_scene.py\", line 1110, in apply_inverse\n    self.apply_matrix(np.linalg.inv(matrix), **kwargs)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/vector_space_scene.py\", line 1095, in apply_matrix\n    self.apply_transposed_matrix(np.array(matrix).T, **kwargs)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/vector_space_scene.py\", line 1133, in apply_transposed_matrix\n    self.apply_function(func, **kwargs)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/vector_space_scene.py\", line 1208, in apply_function\n    self.play(*anims, **kwargs)\n  File \"/home/user/Shape-Rotator/evals/render_check.py\", line 237, in play\n    original_play(self, *args, **kwargs)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/scene.py\", line 1125, in play\n    self.renderer.play(self, *args, **kwargs)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/renderer/cairo_renderer.py\", line 104, in play\n    scene.begin_animations()\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/scene/scene.py\", line 1260, in begin_animations\n    animation.begin()\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/animation/transform.py\", line 205, in begin\n    super().begin()\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/animation/animation.py\", line 219, in begin\n    self.interpolate(0)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/animation/animation.py\", line 339, in interpolate\n    self.interpolate_mobject(alpha)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/animation/animation.py\", line 354, in interpolate_mobject\n    self.interpolate_submobject(*mobs, sub_alpha)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/animation/transform.py\", line 242, in interpolate_submobject\n    submobject.interpolate(starting_submobject, target_copy, alpha, self.path_func)\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/mobject/mobject.py\", line 2810, in interpolate\n    self.points = path_func(mobject1.points, mobject2.points, alpha)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim/utils/paths.py\", line 214, in path\n    vects = end_points - start_points\n            ~~~~~~~~~~~^~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (108,3) (72,3) \n"
+  },
+  "n_plays": 6,
+  "defects": [
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('A matrix is a linear map: watch where th') extends past the frame",
+      "first_t": 4.0,
+      "last_t": 5.0,
+      "n_keyframes": 2
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('A = \\\\begin{bmatrix} 1 & 1 \\\\\\\\ 0.5 & 1.5 \\\\') extends past the frame",
+      "first_t": 4.0,
+      "last_t": 8.47,
+      "n_keyframes": 5
+    }
+  ]
+}
