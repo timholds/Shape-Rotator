@@ -12,4 +12,5 @@ ssl-certificate.key
 ssl-certificate.crt
 # eval runs: keep scenes, reports and contact sheets; keyframes, film strips and videos are regenerable
 evals/runs/**/keyframes/
-evals/runs/**/film_strip.png
+evals/runs/**/*film_strip.png
+evals/runs/**/blind/*/compare/
