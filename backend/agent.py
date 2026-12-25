@@ -13,6 +13,7 @@ from pathlib import Path
 import anthropic
 
 MODEL = os.getenv("SHAPE_MODEL", "claude-opus-5-5")
+LOCAL_URL = os.getenv("SHAPE_BASE_URL")  # e.g. http://localhost:11434 for Ollama's Anthropic-compatible API
 
 SYSTEM = """You write Manim Community v0.19 code (`from manim import *`), not manimgl / 3b1b manimlib.
 Exactly one Scene subclass per file. Return the complete file in a single ```python block.
@@ -23,7 +24,14 @@ the idea cleanly, reply LGTM with no code."""
 REVIEW = ("Above are evenly spaced frames from your render, ending on the last frame. "
           "Return the full revised file, or reply LGTM if it is good as is.")
 
-client = anthropic.Anthropic()
+client = anthropic.Anthropic(base_url=LOCAL_URL, api_key="ollama") if LOCAL_URL else anthropic.Anthropic()
+CLAUDE_ONLY = {} if LOCAL_URL else dict(
+    thinking={"type": "adaptive"},
+    output_config={"effort": "high"},
+    betas=["server-side-fallback-2026-07-01"],
+    fallbacks="default",
+)
+USAGE: list[dict] = []  # token counts of each llm() call, read by evals/run.py
 
 
 @dataclass
@@ -40,13 +48,11 @@ def llm(msgs: list[dict]):
         model=MODEL,
         max_tokens=64000,
         system=SYSTEM,
-        thinking={"type": "adaptive"},
-        output_config={"effort": "high"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
         messages=msgs,
+        **CLAUDE_ONLY,
     ) as stream:
         resp = stream.get_final_message()
+    USAGE.append({"input": resp.usage.input_tokens, "output": resp.usage.output_tokens})
     if resp.stop_reason == "refusal":
         raise RuntimeError(f"Model declined the request: {resp.stop_details}")
     return resp

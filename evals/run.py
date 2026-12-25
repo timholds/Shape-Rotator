@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from agent import MODEL, make_video, to_jsonable  # noqa: E402
+from agent import MODEL, USAGE, make_video, to_jsonable  # noqa: E402
 
 
 def main(ids: list[str]) -> None:
@@ -26,6 +26,7 @@ def main(ids: list[str]) -> None:
             continue
         prompt = item.get("prompt") or (ROOT / item["prompt_file"]).read_text()
         start, error, best, msgs = time.time(), None, None, []
+        USAGE.clear()
         try:
             best, msgs = make_video(prompt, out / item["id"])
         except Exception as e:  # one failing prompt shouldn't stop the run
@@ -37,6 +38,8 @@ def main(ids: list[str]) -> None:
                                  for m in msgs),
             "video": str(best.video.relative_to(ROOT)) if best else None,
             "seconds": round(time.time() - start, 1), "error": error,
+            "tokens": {"input": sum(u["input"] for u in USAGE), "output": sum(u["output"] for u in USAGE),
+                       "per_turn": list(USAGE)},
         }
         (out / item["id"]).mkdir(parents=True, exist_ok=True)
         (out / item["id"] / "conversation.json").write_text(json.dumps(to_jsonable(msgs), indent=1))
