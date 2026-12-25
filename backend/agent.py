@@ -136,8 +136,10 @@ def render(code: str, workdir: Path, quality: str = "l", timeout: int = 300) -> 
     except subprocess.TimeoutExpired:
         return Render(False, f"Render timed out after {timeout}s.", code)
     videos = sorted((workdir / "media").rglob("out.mp4"))
-    if p.returncode or not videos:
-        return Render(False, (p.stdout + p.stderr)[-6000:], code)
+    if p.returncode or not videos:  # LaTeX's own error lines are in its log, often cut from the tail below
+        tex = [l for log in workdir.rglob("*.log") for l in log.read_text(errors="replace").splitlines()
+               if re.match(r"!|l\.\d", l)]
+        return Render(False, "\n".join(tex + [(p.stdout + p.stderr)[-6000:]]), code)
     warnings = workdir / "offscreen.txt"
     lines = warnings.read_text().splitlines() if warnings.exists() else []
     first = {}
