@@ -24,6 +24,49 @@ the idea cleanly, reply LGTM with no code."""
 REVIEW = ("Above are evenly spaced frames from your render, ending on the last frame. "
           "Return the full revised file, or reply LGTM if it is good as is.")
 
+# Appended to scene.py at render time. After each play/wait it notes objects cut off by the frame edge,
+# and at the end objects that were never on screen. Objects parked off-screen that later come into view
+# (slide-ins, camera pans) are not flagged.
+OFFSCREEN_CHECK = '''
+
+def _check_frame(self):
+    frame = getattr(self.camera, "frame", None)
+    cx, cy = (frame.get_x(), frame.get_y()) if frame else (0, 0)
+    w, h = (frame.width, frame.height) if frame else (config.frame_width, config.frame_height)
+    seen = self.__dict__.setdefault("_seen", {})
+    for m in self.mobjects:
+        if m is frame or m.has_no_points() and not m.submobjects:
+            continue
+        l, r, b, t = m.get_left()[0] - cx, m.get_right()[0] - cx, m.get_bottom()[1] - cy, m.get_top()[1] - cy
+        name = getattr(m, "original_text", None) or getattr(m, "tex_string", None) or type(m).__name__
+        visible = l < w / 2 and r > -w / 2 and b < h / 2 and t > -h / 2
+        entry = seen.setdefault(id(m), [name[:60], self.renderer.time, False])
+        entry[2] |= visible
+        if visible and (l < -w / 2 - .05 or r > w / 2 + .05 or b < -h / 2 - .05 or t > h / 2 + .05):
+            _note(f"t={self.renderer.time:.1f}s: {entry[0]!r} is cut off by the frame edge")
+
+def _note(line):
+    with open("offscreen.txt", "a") as f:
+        f.write(line + "\\n")
+
+def _wrap(orig, after):
+    def run(self, *a, **k):
+        out = orig(self, *a, **k)
+        if not isinstance(self, ThreeDScene):
+            after(self)
+        return out
+    return run
+
+def _report_unseen(self):
+    for name, t, visible in self.__dict__.get("_seen", {}).values():
+        if not visible:
+            _note(f"t={t:.1f}s: {name!r} is entirely off-screen and never comes into view")
+
+Scene.play = _wrap(Scene.play, _check_frame)
+Scene.wait = _wrap(Scene.wait, _check_frame)
+Scene.tear_down = _wrap(Scene.tear_down, _report_unseen)
+'''
+
 client = anthropic.Anthropic(base_url=LOCAL_URL, api_key="ollama") if LOCAL_URL else anthropic.Anthropic()
 CLAUDE_ONLY = {} if LOCAL_URL else dict(
     thinking={"type": "adaptive"},
@@ -41,6 +84,7 @@ class Render:
     code: str
     video: Path | None = None
     frames: list[bytes] = field(default_factory=list)
+    offscreen: str = ""
 
 
 def llm(msgs: list[dict]):
@@ -91,7 +135,7 @@ def render_local(code: str, workdir: Path, quality: str = "l", timeout: int = 30
     """Run manim on code in workdir as a plain subprocess. Not isolated: generated code can read
     this machine's files. Fine for local dev and evals; production goes through sandbox.py."""
     workdir.mkdir(parents=True, exist_ok=True)
-    (workdir / "scene.py").write_text(code)
+    (workdir / "scene.py").write_text(code + OFFSCREEN_CHECK)
     try:
         p = subprocess.run(
             ["manim", f"-q{quality}", "--media_dir", "media", "-o", "out", "scene.py"],
@@ -103,7 +147,12 @@ def render_local(code: str, workdir: Path, quality: str = "l", timeout: int = 30
     videos = sorted((workdir / "media").rglob("out.mp4"))
     if p.returncode or not videos:
         return Render(False, (p.stdout + p.stderr)[-6000:], code)
-    return Render(True, p.stderr[-2000:], code, videos[0], grab_frames(videos[0]))
+    warnings = workdir / "offscreen.txt"
+    lines = warnings.read_text().splitlines() if warnings.exists() else []
+    first = {}
+    for line in lines:  # report each object once, at the first time it was cut off
+        first.setdefault(line.split(": ", 1)[1], line)
+    return Render(True, p.stderr[-2000:], code, videos[0], grab_frames(videos[0]), "\n".join(first.values()))
 
 
 def image_block(png: bytes) -> dict:
@@ -124,7 +173,8 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
         r = render(code, workdir / f"turn{turn}")
         if r.ok:
             best = r
-            msgs.append({"role": "user", "content": [*map(image_block, r.frames), {"type": "text", "text": REVIEW}]})
+            review = f"Layout check found:\n{r.offscreen}\n\n{REVIEW}" if r.offscreen else REVIEW
+            msgs.append({"role": "user", "content": [*map(image_block, r.frames), {"type": "text", "text": review}]})
         else:
             msgs.append({"role": "user", "content": f"Render failed:\n{r.log}"})
     return best, msgs
