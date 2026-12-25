@@ -74,3 +74,21 @@ def test_memory_cap_and_timeout(sandbox, tmp_path):
     assert not r.ok and "MemoryError" in r.log
     r = render(agent, tmp_path, "        while True: pass", timeout=5)
     assert not r.ok and "timed out" in r.log
+
+
+def test_lgtm_rejected_while_layout_problems_remain(sandbox, tmp_path, monkeypatch):
+    """make_video() must see the sandbox's off-frame report, or it would accept a cut-off video."""
+    agent, _ = sandbox
+    from types import SimpleNamespace
+    offscreen = SCENE.format(body="        self.play(FadeIn(Square().shift(RIGHT * 7)))")
+    fixed = SCENE.format(body="        self.play(FadeIn(Square()))")
+    replies = iter([f"```python\n{offscreen}```", "LGTM", f"```python\n{fixed}```", "LGTM"])
+    monkeypatch.setattr(agent, "llm", lambda msgs: SimpleNamespace(
+        content=[SimpleNamespace(type="text", text=next(replies))]))
+
+    best, msgs = agent.make_video("a square", tmp_path)
+
+    texts = [m["content"] for m in msgs if m["role"] == "user" and isinstance(m["content"], str)]
+    assert any(t.startswith("Not accepted") and "'Square' is cut off" in t for t in texts)
+    assert best.ok and best.code == fixed and best.offscreen == ""
+    assert next(replies, None) is None  # stopped at the second LGTM
