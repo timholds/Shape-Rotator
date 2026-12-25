@@ -12,14 +12,17 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from PIL import Image
 
 
-def film_strip(video: Path, out: Path, fps: float = 1.0, width: int = 192, columns: int = 10) -> int:
-    """Write the strip to `out` and return the number of frames in it."""
+def sample_frames(video: Path, fps: float = 1.0) -> list[tuple[float, Image.Image]]:
+    """The first frame at or after each multiple of 1/fps seconds, with its time, full size."""
     import av
-    from PIL import Image, ImageDraw, ImageFont
 
-    thumbs: list[tuple[float, Image.Image]] = []
+    frames = []
     with av.open(str(video)) as container:
         stream = container.streams.video[0]
         next_t = 0.0
@@ -27,11 +30,18 @@ def film_strip(video: Path, out: Path, fps: float = 1.0, width: int = 192, colum
             t = float(frame.pts * stream.time_base)
             if t + 1e-6 < next_t:
                 continue
-            img = frame.to_image()
-            thumbs.append((t, img.resize((width, round(img.height * width / img.width)))))
+            frames.append((t, frame.to_image()))
             next_t += 1.0 / fps
-    if not thumbs:
+    if not frames:
         raise ValueError(f"no frames decoded from {video}")
+    return frames
+
+
+def film_strip(video: Path, out: Path, fps: float = 1.0, width: int = 192, columns: int = 10) -> int:
+    """Write the strip to `out` and return the number of frames in it."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    thumbs = [(t, img.resize((width, round(img.height * width / img.width)))) for t, img in sample_frames(video, fps)]
 
     tw, th = thumbs[0][1].size
     label_h, gap = 14, 3
