@@ -171,11 +171,16 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
         msgs.append({"role": "assistant", "content": resp.content})  # keep thinking blocks intact
         code = extract_code("".join(b.text for b in resp.content if b.type == "text"))
         if code is None:  # LGTM (or no code at all on the first turn -> best stays None)
-            break
+            if not (best and best.offscreen):
+                break
+            msgs.append({"role": "user", "content": f"Not accepted, the layout check still finds:\n{best.offscreen}\n"
+                                                    "Return the full revised file."})
+            continue
         r = render(code, workdir / f"turn{turn}")
         if r.ok:
             best = r
-            review = f"Layout check found:\n{r.offscreen}\n\n{REVIEW}" if r.offscreen else REVIEW
+            review = (f"Layout check found:\n{r.offscreen}\nIf content runs off-screen, clear or replace earlier "
+                      f"content before adding more, rather than nudging positions.\n\n{REVIEW}") if r.offscreen else REVIEW
             msgs.append({"role": "user", "content": [*map(image_block, r.frames), {"type": "text", "text": review}]})
         else:
             msgs.append({"role": "user", "content": f"Render failed:\n{r.log}"})
