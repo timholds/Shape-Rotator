@@ -125,6 +125,21 @@ half-worked.
 - The Hilbert regression is counted once, though arguably it started as a corner touch in the
   baseline.
 
+*Erratum and replication, 2026-12-25* ([fresh-reviser run](../2026-12-25-fresh-revisers/REPORT.md)):
+
+- **Two defects were missed.** Two more baseline defects are visible in the sheet and are present
+  in the baseline, in A and in B (frames at 49 s and 71 s):
+  - the sharpness closing caption over the contours;
+  - the mse L∞ square's edge through the `ŷ₁` label.
+- **Corrected counts.** A fixed 0 of 12 unflagged defects. B fixed 7 + 1 partial of 12, and of
+  the 10 visible in the sheet.
+- **The replication.** Fresh-context revisers replicated B: 11 of 12. They did not replicate A:
+  8 of 12, including both mid-animation defects, found by reading the code. Finding 2 above ("a
+  text report cannot fix what it does not name") describes this run's discipline, not text
+  feedback as such.
+- **Cholesky grading.** The Cholesky "partial" in B looks identical to both fresh revisions, which
+  the blind grading there called fixed.
+
 ## Blind grading (Tim)
 
 `blind/` holds each prompt's three versions as X, Y, Z, in an order shuffled per prompt, with

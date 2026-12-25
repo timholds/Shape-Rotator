@@ -38,12 +38,12 @@ class NormsOfResiduals(Scene):
     # ------------------------------------------------------------------ data and residuals
     def regression(self):
         title = Text("MAE, MSE and max error are norms of one vector", font_size=36).to_edge(UP, buff=0.3)
-        axes = Axes(x_range=[0, 3, 0.5], y_range=[0, 7, 1], x_length=6.5, y_length=5,
+        axes = Axes(x_range=[0, 3, 0.5], y_range=[0, 7, 1], x_length=5.5, y_length=5,
                     axis_config={"include_tip": False}).add_coordinates()
-        axes.to_edge(LEFT, buff=0.6).to_edge(DOWN, buff=0.5)
-        x_lab = Text("square feet (1000s)", font_size=24).next_to(axes.x_axis, DOWN, buff=0.4)
-        y_lab = Text("price ($100k)", font_size=24).rotate(PI / 2).next_to(axes.y_axis, LEFT, buff=0.4)
-        dots = VGroup(*[Dot(axes.c2p(x, y), color=YELLOW) for x, y in zip(SQFT, PRICE)])
+        axes.to_edge(LEFT, buff=1.0).to_edge(DOWN, buff=0.9)
+        x_lab = Text("square feet (1000s)", font_size=24).next_to(axes.x_axis, DOWN, buff=0.3)
+        y_lab = Text("price ($100k)", font_size=24).rotate(PI / 2).next_to(axes.y_axis, LEFT, buff=0.3)
+        dots = VGroup(*[Dot(axes.c2p(x, y), color=YELLOW) for x, y in zip(SQFT, PRICE)]).set_z_index(1)
         self.play(Write(title), Create(axes), FadeIn(x_lab), FadeIn(y_lab))
         self.play(LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.15))
 
@@ -55,13 +55,17 @@ class NormsOfResiduals(Scene):
         self.play(LaggedStart(*[Create(r) for r in residuals], lag_ratio=0.15))
 
         r = PRICE - (m * SQFT + c)
-        vec = MathTex(r"r = (" + ",\\ ".join(f"{v:+.2f}" for v in r) + ")", font_size=30)
+        vec = MathTex(r"r = (" + ",\\ ".join(f"{v:+.2f}" for v in r) + ")", font_size=27)
         losses = VGroup(
             MathTex(r"\text{MAE} = \tfrac1n \|r\|_1 = \tfrac1n \textstyle\sum |r_i|", font_size=32),
             MathTex(r"\text{MSE} = \tfrac1n \|r\|_2^2 = \tfrac1n \textstyle\sum r_i^2", font_size=32),
             MathTex(r"\text{max error} = \|r\|_\infty = \max_i |r_i|", font_size=32),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        side = VGroup(vec, losses).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(axes, RIGHT, buff=0.6)
+        side = VGroup(vec, losses).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
+        side.next_to(axes, RIGHT, buff=0.5).align_to(axes, UP)
+        room = config.frame_x_radius - 0.35 - side.get_left()[0]
+        if side.width > room:
+            side.scale(room / side.width, about_edge=UL)
         self.play(Write(vec))
         for loss in losses:
             self.play(Write(loss))
@@ -75,7 +79,10 @@ class NormsOfResiduals(Scene):
                           for col, n in ((GREEN, "L_1"), (BLUE, "L_2"), (ORANGE, r"L_\infty"))])
         legend.arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(side, DOWN, buff=0.4).align_to(side, LEFT)
         note = Tex(r"The outlier barely moves $L_1$, pulls $L_2$,\\and dictates $L_\infty$.", font_size=28)
-        note.next_to(legend, RIGHT, buff=0.4)
+        note.next_to(legend, DOWN, buff=0.35).align_to(legend, LEFT)
+        room = config.frame_x_radius - 0.35 - note.get_left()[0]
+        if note.width > room:
+            note.scale(room / note.width, about_edge=UL)
         self.play(FadeOut(residuals), Create(fits), FadeIn(legend))
         self.play(FadeIn(note))
         self.wait(2.5)
@@ -127,7 +134,7 @@ class NormsOfResiduals(Scene):
     def unit_balls(self):
         heading = MathTex(r"\text{The unit ball } \{x : \|x\|_p = 1\}", font_size=40).to_edge(UP, buff=0.4)
         plane = NumberPlane(x_range=[-2, 2, 1], y_range=[-2, 2, 1], x_length=5, y_length=5,
-                            background_line_style={"stroke_opacity": 0.4})
+                            background_line_style={"stroke_opacity": 0.4}).shift(LEFT * 1.5)
         p = ValueTracker(1.0)
         ball = always_redraw(lambda: ParametricFunction(
             lambda t: plane.c2p(*superellipse(p.get_value(), t)[:2]), t_range=[0, TAU, 0.01], color=YELLOW, stroke_width=5))
@@ -137,11 +144,11 @@ class NormsOfResiduals(Scene):
         names = {1: "diamond", 2: "circle", 40: "nearly a square"}
         self.play(Write(heading), Create(plane))
         self.play(Create(ball), FadeIn(label))
-        tag = Text("diamond", font_size=30).next_to(label, DOWN, buff=0.4)
+        tag = Text("diamond", font_size=30).next_to(label, DOWN, buff=0.4, aligned_edge=LEFT)
         self.play(FadeIn(tag))
         for target in (2, 40):
             self.play(p.animate.set_value(target), run_time=3)
-            new_tag = Text(names[target], font_size=30).move_to(tag)
+            new_tag = Text(names[target], font_size=30).move_to(tag, aligned_edge=LEFT)
             self.play(Transform(tag, new_tag))
             self.wait(0.8)
         label[1].clear_updaters()
@@ -151,8 +158,8 @@ class NormsOfResiduals(Scene):
     def perpendicular(self):
         heading = Tex(r"Two houses: fitting $\hat y = w\,x$ means finding the closest point to $y$\\"
                       r"on the line of possible predictions", font_size=32).to_edge(UP, buff=0.3)
-        axes = Axes(x_range=[-0.5, 4.5, 1], y_range=[-0.5, 4.5, 1], x_length=5.5, y_length=5.5,
-                    axis_config={"include_tip": False}).to_edge(LEFT, buff=0.8).to_edge(DOWN, buff=0.3)
+        axes = Axes(x_range=[-0.5, 4.5, 1], y_range=[-0.5, 4.5, 1], x_length=4.75, y_length=4.75,
+                    axis_config={"include_tip": False}).to_edge(LEFT, buff=0.8).to_edge(DOWN, buff=1.2)
         ax_labels = axes.get_axis_labels(MathTex(r"\hat y_1", font_size=30), MathTex(r"\hat y_2", font_size=30))
         y_pt = np.array([3.0, 1.0])
         x_dir = np.array([1.0, 2.0])
@@ -190,6 +197,6 @@ class NormsOfResiduals(Scene):
 
         final = Tex(r"$L_2$ is the only one whose residual is orthogonal to every possible prediction:\\"
                     r"$r \perp x$ \;and\; $r \perp \mathbf{1}$ --- the normal equations $X^\top r = 0$.", font_size=28)
-        final.to_edge(DOWN, buff=0.2).add_background_rectangle(opacity=0.9)
+        final.to_edge(DOWN, buff=0.3).add_background_rectangle(opacity=0.9)
         self.play(FadeIn(final))
         self.wait(3)

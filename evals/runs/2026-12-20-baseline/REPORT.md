@@ -110,6 +110,11 @@ the morph" shows in an end-of-play keyframe, so it is a stale label, not a mid-a
 Mid-animation defects are 2, not 3. Also missed here: the mse final caption sits on the x-axis,
 which makes 10 unflagged defects, not 9.
 
+*Erratum, 2026-12-25* ([fresh-reviser run](../2026-12-25-fresh-revisers/REPORT.md)): two more
+unflagged defects were missed here. The sharpness closing caption is drawn over the outer contours
+and the y-axis (47–50 s). The mse L∞ square's right edge runs through the `ŷ₁` axis label
+(69–72 s). Both are text crossed by a stroke, which raises the unflagged count from 10 to 12.
+
 ## Harness notes
 
 - **ManimCE 0.19 hangs on errors raised inside a `play`.** Its frame-writer thread is left waiting,

@@ -52,7 +52,10 @@ class CholeskyUniqueness(Scene):
         maps = Tex(r"So $R$ maps this ellipse onto the unit circle.", font_size=34)
         maps.next_to(identity, UP, buff=0.3).add_background_rectangle(opacity=0.85)
         self.play(FadeIn(maps))
-        self.play(ApplyMatrix(R, VGroup(plane, ellipse), about_point=origin), run_time=3)
+        # Animate plane and ellipse separately: a fresh VGroup would be re-added on top of the
+        # scene and the grid would then be drawn over the title and the captions.
+        self.play(ApplyMatrix(R, plane, about_point=origin),
+                  ApplyMatrix(R, ellipse, about_point=origin), run_time=3)
         circle = DashedVMobject(Circle(radius=UNIT, color=WHITE).move_to(origin), num_dashes=40)
         self.play(Create(circle))
         self.wait(1)
@@ -61,8 +64,10 @@ class CholeskyUniqueness(Scene):
                   r"$(QR)^\top (QR) = R^\top Q^\top Q R = A$", font_size=32)
         rot.move_to(maps).add_background_rectangle(opacity=0.85)
         self.play(FadeOut(maps), FadeIn(rot))
-        self.play(Rotate(VGroup(plane, ellipse), angle=PI / 5, about_point=origin), run_time=2)
-        self.play(Rotate(VGroup(plane, ellipse), angle=-PI / 5, about_point=origin), run_time=1.5)
+        self.play(Rotate(plane, angle=PI / 5, about_point=origin),
+                  Rotate(ellipse, angle=PI / 5, about_point=origin), run_time=2)
+        self.play(Rotate(plane, angle=-PI / 5, about_point=origin),
+                  Rotate(ellipse, angle=-PI / 5, about_point=origin), run_time=1.5)
 
         pin = Tex(r"So $A$ has many ``square roots''. Requiring $R$ upper triangular\\"
                   r"with a positive diagonal pins down exactly one.", font_size=34)
@@ -136,8 +141,8 @@ class CholeskyUniqueness(Scene):
         self.play(FadeIn(zero))
 
         b = ValueTracker(0.8)
-        center = np.array([4.2, -1.2, 0])
-        radius = 1.5
+        center = np.array([4.2, -0.5, 0])
+        radius = 1.3
         unit_circle = Circle(radius=radius, color=GREY_B).move_to(center)
         column = always_redraw(lambda: Arrow(
             center, center + radius * np.array([b.get_value(), np.sqrt(1 - b.get_value() ** 2), 0]),

@@ -24,7 +24,7 @@ def fit(norm):
 
 
 def superellipse(p, t):
-    c, s = np.cos(t), np.sin(t)
+    c, s = np.round(np.cos(t), 12), np.round(np.sin(t), 12)   # exact 0 at t = TAU, so the curve closes
     return np.array([np.sign(c) * abs(c) ** (2 / p), np.sign(s) * abs(s) ** (2 / p), 0.0])
 
 
@@ -38,12 +38,12 @@ class NormsOfResiduals(Scene):
     # ------------------------------------------------------------------ data and residuals
     def regression(self):
         title = Text("MAE, MSE and max error are norms of one vector", font_size=36).to_edge(UP, buff=0.3)
-        axes = Axes(x_range=[0, 3, 0.5], y_range=[0, 7, 1], x_length=6.5, y_length=5,
+        axes = Axes(x_range=[0, 3, 0.5], y_range=[0, 7, 1], x_length=5.5, y_length=5,
                     axis_config={"include_tip": False}).add_coordinates()
-        axes.to_edge(LEFT, buff=0.6).to_edge(DOWN, buff=0.5)
-        x_lab = Text("square feet (1000s)", font_size=24).next_to(axes.x_axis, DOWN, buff=0.4)
-        y_lab = Text("price ($100k)", font_size=24).rotate(PI / 2).next_to(axes.y_axis, LEFT, buff=0.4)
-        dots = VGroup(*[Dot(axes.c2p(x, y), color=YELLOW) for x, y in zip(SQFT, PRICE)])
+        axes.to_edge(LEFT, buff=1.0).to_edge(DOWN, buff=0.9)
+        x_lab = Text("square feet (1000s)", font_size=24).next_to(axes.x_axis, DOWN, buff=0.2)
+        y_lab = Text("price ($100k)", font_size=24).rotate(PI / 2).next_to(axes.y_axis, LEFT, buff=0.2)
+        dots = VGroup(*[Dot(axes.c2p(x, y), color=YELLOW) for x, y in zip(SQFT, PRICE)]).set_z_index(1)
         self.play(Write(title), Create(axes), FadeIn(x_lab), FadeIn(y_lab))
         self.play(LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.15))
 
@@ -55,13 +55,14 @@ class NormsOfResiduals(Scene):
         self.play(LaggedStart(*[Create(r) for r in residuals], lag_ratio=0.15))
 
         r = PRICE - (m * SQFT + c)
-        vec = MathTex(r"r = (" + ",\\ ".join(f"{v:+.2f}" for v in r) + ")", font_size=30)
+        vec = MathTex(r"r = (" + ",\\ ".join(f"{v:+.2f}" for v in r) + ")", font_size=26)
         losses = VGroup(
             MathTex(r"\text{MAE} = \tfrac1n \|r\|_1 = \tfrac1n \textstyle\sum |r_i|", font_size=32),
             MathTex(r"\text{MSE} = \tfrac1n \|r\|_2^2 = \tfrac1n \textstyle\sum r_i^2", font_size=32),
             MathTex(r"\text{max error} = \|r\|_\infty = \max_i |r_i|", font_size=32),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        side = VGroup(vec, losses).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(axes, RIGHT, buff=0.6)
+        side = VGroup(vec, losses).arrange(DOWN, aligned_edge=LEFT, buff=0.45)
+        side.next_to(axes, RIGHT, buff=0.5).align_to(axes, UP)
         self.play(Write(vec))
         for loss in losses:
             self.play(Write(loss))
@@ -73,9 +74,9 @@ class NormsOfResiduals(Scene):
             fits.add(axes.plot(lambda x, mm=mm, cc=cc: mm * x + cc, x_range=[0.5, 2.9], color=color))
         legend = VGroup(*[VGroup(Line(ORIGIN, RIGHT * 0.5, color=col), MathTex(rf"\text{{best }}{n}", font_size=28)).arrange(RIGHT)
                           for col, n in ((GREEN, "L_1"), (BLUE, "L_2"), (ORANGE, r"L_\infty"))])
-        legend.arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(side, DOWN, buff=0.4).align_to(side, LEFT)
+        legend.arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(side, DOWN, buff=0.4, aligned_edge=LEFT)
         note = Tex(r"The outlier barely moves $L_1$, pulls $L_2$,\\and dictates $L_\infty$.", font_size=28)
-        note.next_to(legend, RIGHT, buff=0.4)
+        note.next_to(legend, DOWN, buff=0.35, aligned_edge=LEFT)
         self.play(FadeOut(residuals), Create(fits), FadeIn(legend))
         self.play(FadeIn(note))
         self.wait(2.5)
@@ -90,7 +91,7 @@ class NormsOfResiduals(Scene):
         self.play(Write(heading), FadeIn(sub))
 
         p = ValueTracker(1.0)
-        base = DOWN * 2.5 + LEFT * 4
+        base = DOWN * 2.5 + LEFT * 4.6
         width, gap, height = 0.8, 0.4, 4.0
 
         def bars():
@@ -107,7 +108,7 @@ class NormsOfResiduals(Scene):
         p_read = VGroup(MathTex("p =", font_size=36), DecimalNumber(1, num_decimal_places=1, font_size=36)).arrange(RIGHT)
         norm_read = VGroup(MathTex(r"\|r\|_p =", font_size=36), DecimalNumber(np.sum(r), num_decimal_places=3, font_size=36)).arrange(RIGHT)
         max_read = MathTex(rf"\max_i |r_i| = {r.max():.3f}", font_size=36, color=RED)
-        readouts = VGroup(p_read, norm_read, max_read).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.8)
+        readouts = VGroup(p_read, norm_read, max_read).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=1.4)
         p_read[1].add_updater(lambda d: d.set_value(p.get_value()))
         norm_read[1].add_updater(lambda d: d.set_value(np.sum(r ** p.get_value()) ** (1 / p.get_value())))
         self.play(FadeIn(bar_group), FadeIn(readouts))
@@ -127,7 +128,7 @@ class NormsOfResiduals(Scene):
     def unit_balls(self):
         heading = MathTex(r"\text{The unit ball } \{x : \|x\|_p = 1\}", font_size=40).to_edge(UP, buff=0.4)
         plane = NumberPlane(x_range=[-2, 2, 1], y_range=[-2, 2, 1], x_length=5, y_length=5,
-                            background_line_style={"stroke_opacity": 0.4})
+                            background_line_style={"stroke_opacity": 0.4}).shift(LEFT * 0.8)
         p = ValueTracker(1.0)
         ball = always_redraw(lambda: ParametricFunction(
             lambda t: plane.c2p(*superellipse(p.get_value(), t)[:2]), t_range=[0, TAU, 0.01], color=YELLOW, stroke_width=5))
@@ -151,8 +152,8 @@ class NormsOfResiduals(Scene):
     def perpendicular(self):
         heading = Tex(r"Two houses: fitting $\hat y = w\,x$ means finding the closest point to $y$\\"
                       r"on the line of possible predictions", font_size=32).to_edge(UP, buff=0.3)
-        axes = Axes(x_range=[-0.5, 4.5, 1], y_range=[-0.5, 4.5, 1], x_length=5.5, y_length=5.5,
-                    axis_config={"include_tip": False}).to_edge(LEFT, buff=0.8).to_edge(DOWN, buff=0.3)
+        axes = Axes(x_range=[-0.5, 5.5, 1], y_range=[-0.5, 4.5, 1], x_length=6, y_length=5,
+                    axis_config={"include_tip": False}).to_edge(LEFT, buff=0.8).to_edge(DOWN, buff=1.25)
         ax_labels = axes.get_axis_labels(MathTex(r"\hat y_1", font_size=30), MathTex(r"\hat y_2", font_size=30))
         y_pt = np.array([3.0, 1.0])
         x_dir = np.array([1.0, 2.0])
@@ -179,7 +180,7 @@ class NormsOfResiduals(Scene):
             self.add(ball)
             self.play(s.animate.set_value(radius), run_time=2.5, rate_func=linear)
             hit = Dot(axes.c2p(*contact), color=color)
-            resid = Arrow(axes.c2p(*contact), axes.c2p(*y_pt), buff=0, color=color)
+            resid = Arrow(axes.c2p(*contact), axes.c2p(*y_pt), buff=0.08, color=color)
             extras = [hit, resid]
             if name == "L_2":
                 extras.append(RightAngle(Line(axes.c2p(*contact), axes.c2p(0, 0)), Line(axes.c2p(*contact), axes.c2p(*y_pt)),

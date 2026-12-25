@@ -38,14 +38,16 @@ class Diagonalizable(Scene):
 
     def construct(self):
         ghost = NumberPlane(background_line_style={"stroke_opacity": 0.25}, axis_config={"stroke_opacity": 0.3})
-        plane = NumberPlane(background_line_style={"stroke_color": BLUE_D, "stroke_width": 2})
+        # Oversized so the transformed grid (A, shear, quarter turn, and mid-animation) still fills the frame.
+        plane = NumberPlane(x_range=(-18, 18, 1), y_range=(-12, 12, 1),
+                            background_line_style={"stroke_color": BLUE_D, "stroke_width": 2})
         i_hat = Arrow(ORIGIN, RIGHT, buff=0, color=GREEN)
         j_hat = Arrow(ORIGIN, UP, buff=0, color=RED)
         self.add(ghost, plane, i_hat, j_hat)
         self.moving = [plane]
         self.vectors = [i_hat, j_hat]
 
-        a_label = MathTex(r"A = \begin{bmatrix} 1 & 1 \\ 0.5 & 1.5 \end{bmatrix}", font_size=36)
+        a_label = MathTex(r"A = \begin{bmatrix} 1 & 1 \\ 0.5 & 1.5 \end{bmatrix}", font_size=32)
         a_label.to_corner(UR, buff=0.3).add_background_rectangle(opacity=0.85, buff=0.1)
         intro = self.caption(r"A matrix is a linear map: watch where the grid goes")
         self.show(intro, a_label)
@@ -69,6 +71,8 @@ class Diagonalizable(Scene):
         para = Polygon(ORIGIN, p3(V1), p3(V1 + V2), p3(V2), color=WHITE, fill_opacity=0.15, stroke_width=2)
         eig = self.caption(r"Eigenvectors: directions that $A$ only stretches")
         self.show(eig)
+        self.add(para)                    # layer the parallelogram under every arrow
+        self.bring_to_front(i_hat, j_hat)
         self.play(GrowArrow(v1), GrowArrow(v2), FadeIn(para))
         self.show(v1_label, v2_label)
         self.moving.append(para)
@@ -84,17 +88,25 @@ class Diagonalizable(Scene):
 
         # Change of basis: a grid built from v1, v2.
         eig_grid = VGroup()
+        # Teal lines are long enough, and the extra yellow lines (off-screen until A halves
+        # their spacing) are there, so the grid still fills the frame after A.
         for k in range(-5, 6):
             eig_grid.add(Line(p3(k * V2 - 8 * V1), p3(k * V2 + 8 * V1), color=YELLOW, stroke_width=1.5, stroke_opacity=0.6))
-            eig_grid.add(Line(p3(k * V1 - 5 * V2), p3(k * V1 + 5 * V2), color=TEAL, stroke_width=1.5, stroke_opacity=0.6))
+            eig_grid.add(Line(p3(k * V1 - 10 * V2), p3(k * V1 + 10 * V2), color=TEAL, stroke_width=1.5, stroke_opacity=0.6))
+        for k in (-8, -7, -6, 6, 7, 8):
+            eig_grid.add(Line(p3(k * V2 - 8 * V1), p3(k * V2 + 8 * V1), color=YELLOW, stroke_width=1.5, stroke_opacity=0.6))
         cob = self.caption(r"Use $v_1, v_2$ as the basis instead.\\"
                            r"$B$ turns standard coordinates into $v$-coordinates")
         self.show(cob)
+        self.add(eig_grid)                # layer the v-grid above the plane, under the parallelogram and arrows
+        self.bring_to_front(para, *self.vectors)
         self.play(Create(eig_grid), run_time=2)
         self.moving.append(eig_grid)
         self.transform(A)
-        diag = MathTex(r"D = B A B^{-1} = \begin{bmatrix} 2 & 0 \\ 0 & \tfrac12 \end{bmatrix}", font_size=36)
-        diag.next_to(a_label, DOWN, buff=0.3).add_background_rectangle(opacity=0.85, buff=0.1)
+        diag = MathTex(r"D = B A B^{-1} = \begin{bmatrix} 2 & 0 \\ 0 & \tfrac12 \end{bmatrix}", font_size=32)
+        diag.add_background_rectangle(opacity=0.85, buff=0.1)
+        # Right-align under A so it stays inside the frame and clear of the stretched parallelogram.
+        diag.next_to(a_label, DOWN, buff=0.15, aligned_edge=RIGHT)
         same = self.caption(r"Same map, new coordinates: in the $v$-grid it is\\"
                             r"``stretch by 2, squash by $\tfrac12$'' --- diagonal")
         self.hide(cob)
@@ -107,12 +119,14 @@ class Diagonalizable(Scene):
         self.vectors = [i_hat, j_hat]
 
         # A shear: one eigenline only.
-        s_label = MathTex(r"S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}", font_size=36)
+        s_label = MathTex(r"S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}", font_size=32)
         s_label.move_to(a_label).add_background_rectangle(opacity=0.85, buff=0.1)
         self.hide(a_label)
         line = Line(LEFT * 8, RIGHT * 8, color=YELLOW, stroke_width=4)
         shear = self.caption(r"A shear: only one line of eigenvectors")
         self.show(shear, s_label)
+        self.add(line)                    # layer the eigenline under i-hat and j-hat
+        self.bring_to_front(*self.vectors)
         self.play(Create(line))
         self.moving.append(line)
         self.transform(SHEAR)
