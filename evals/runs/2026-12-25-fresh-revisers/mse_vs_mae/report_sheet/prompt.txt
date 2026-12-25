@@ -1,0 +1,36 @@
+You are revising a ManimCE 0.19 scene to fix its layout. Everything you need is in this folder:
+
+  /home/user/Shape-Rotator/evals/runs/2026-12-25-fresh-revisers/mse_vs_mae/report_sheet
+
+- `scene.py`: the scene. It renders without errors at 854x480, 15 fps. Its content (the
+  mathematics, the numbers, the on-screen wording, the order of beats) is correct and must stay.
+- `feedback.txt`: the report from an automated layout checker run on that render. It checks text
+  only, at the end of each `play` or `wait`: text that extends past the frame, and text boxes that
+  overlap. Each finding names the call site in scene.py (`construct:22 > helper:94` means line 94,
+  in `helper`, called from line 22 of `construct`) and the edge crossed and by how much. The frame
+  is about 14.2 x 8 units, centred on the origin.
+- `contact_sheet.png`: the frame after each play / wait (consecutive duplicates dropped), in order,
+  each labelled with its index and time. Text the checker flagged is boxed in red. Look at it
+  closely: it shows the problems the checker cannot detect.
+
+Task: make one revision pass that fixes the layout problems you can identify, editing
+`scene.py` in place. You get no second look: after you finish, the scene is rendered and judged
+as it is.
+
+Rules:
+- Layout only: position, size, spacing, draw order, what is on screen together, and whether
+  what is drawn looks right. Do not change the mathematics, the numbers, the on-screen wording or
+  the order of beats, and add no new beats.
+- Do not render. Do not run manim, render_check, or any code that imports manim. You may run
+  `python -m py_compile scene.py` to check syntax, and read ManimCE's installed source under
+  /home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim to check an API.
+- Open nothing else: no other file in the repository, nothing outside this folder except that
+  manim source.
+- When you are done, write two files in this folder:
+  - `edits.md`: one line per edit: what you changed (with line numbers), the problem it fixes,
+    and the evidence (a feedback line, a contact-sheet cell, or your reading of the code).
+  - `audit.md`: every file you opened and every command you ran.
+- Reply with the single word `done` (or `failed: <reason>`). Everything else goes in the files.
+
+If you later receive a render traceback, fix only what it requires, edit `scene.py` in place,
+append the change to `edits.md` and the commands to `audit.md`, and reply `done`.
