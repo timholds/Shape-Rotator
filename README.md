@@ -134,10 +134,31 @@ From Wikipedia: "The special tantric vows vary depending on the specific mandala
 Thinking of this thread on Twitter about visualizing higher dimensions: https://x.com/spikedoanz/status/1877944710284668955 when the data is Tensors (easy mode, this kinda only makes sense for stacking boxes of numbers more than visualizing 4d spac)
 and this one for the process of developing a deeper sense of the symmetries of a higher dim space https://x.com/Morphenius/status/1639439602841944066 
 
-# Deployment
-Need to run both simultaneously:
-`python backend.py` 
-cd `frontend` and run `npm run dev` to get the frontend at http://localhost:3000
+# Running it
+Copy `.env.example` to `.env` and set the model (an Anthropic key, or `SHAPE_BASE_URL`/`SHAPE_MODEL`
+for a local Ollama). Storage is optional: without `STORAGE_BUCKET`, videos stay on local disk.
+
+- **Local, everything in Docker:** `docker compose up --build`, then open http://localhost:3000.
+  Renders go through the sandboxed `renderer` container, as in production.
+- **Local, no Docker** (quick iteration, evals): `cd backend && uvicorn backend:app --port 8000` and
+  `cd frontend && npm run dev`. Without `RENDER_JOBS_DIR`, manim runs as a plain subprocess with no
+  isolation, so only use this with code you are willing to run on your machine.
+
+# Deploying to one server
+Any small x86 Linux server with Docker (2–4 vCPU, 4–8 GB RAM, ~20 GB free disk):
+
+1. Point the domain's DNS at the server and open ports 80 and 443.
+2. `git clone` the repo, `cp .env.example .env`, fill in `DOMAIN`, the model settings and
+   (optionally) the bucket settings. Set `RENDER_CPUS` to the server's core count.
+3. `docker compose -f docker-compose.prod.yml up -d --build`
+
+Caddy fetches HTTPS certificates automatically; the API is served at `https://$DOMAIN/api`.
+To update: `git pull && docker compose -f docker-compose.prod.yml up -d --build`.
+
+Generated code only ever runs in the `renderer` container: no network, no secrets, read-only
+filesystem, CPU/memory/process caps, and each render as an unprivileged user in a private temp dir
+(`backend/sandbox.py`). Cost control: set a monthly spend limit with the model provider;
+`MAX_ACTIVE_TASKS` only caps how many generations run at once.
 
 # Workflow
 Current Setup:

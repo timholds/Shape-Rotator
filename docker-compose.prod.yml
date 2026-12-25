@@ -1,57 +1,62 @@
+# Production on a single server. On the server:
+#   cp .env.example .env   # then fill it in, including DOMAIN
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Caddy gets HTTPS certificates for $DOMAIN automatically (ports 80 and 443 must be open and the
+# domain's DNS must point at the server). The API is served under https://$DOMAIN/api.
 services:
-  # nginx:
-  #   image: nginx:alpine
-  #   ports:
-  #     - "8080:80"   # Changed from 80:80
-  #     - "8443:443"  # Changed from 443:443
-  #   volumes:
-  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
-  #     - /etc/ssl/shape-rotator.crt:/etc/ssl/shape-rotator.crt:ro
-  #     - /etc/ssl/shape-rotator.key:/etc/ssl/shape-rotator.key:ro
-  #   depends_on:
-  #     - frontend
-  #     - backend
-  #   networks:
-  #     - app-network
-  #   restart: always
+  caddy:
+    image: caddy:2.10
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [frontend, backend]
+    restart: always
 
   frontend:
-    image: ${DOCKER_USERNAME}/shape-frontend:${BUILD_ID:-latest}
-    expose:
-      - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=https://${DOMAIN}/api
-      - NODE_ENV=production
-    depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - app-network
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: https://${DOMAIN}/api
     restart: always
 
   backend:
-    image: ${DOCKER_USERNAME}/shape-backend:${BUILD_ID:-latest}
-    expose:
-      - "8000:8000"
-    volumes:
-      - ${PROJECT_DIR:-/root}/media:/app/media
-      - ${PROJECT_DIR:-/root}/training_data:/app/training_data
+    build: ./backend
+    env_file: .env
     environment:
-      - DOMAIN=${DOMAIN}
-      - ENVIRONMENT=${ENVIRONMENT:-production}
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
-      - DO_BUCKET_ID=${DO_BUCKET_ID}
-      - DO_BUCKET_SECRET=${DO_BUCKET_SECRET}
-      - DO_BUCKET_NAME=${DO_BUCKET_NAME}
-    networks:
-      - app-network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
+      - RENDER_JOBS_DIR=/jobs
+      - CORS_ORIGINS=https://${DOMAIN}
+    volumes:
+      - ./data/media:/app/media
+      - ./data/training_data:/app/training_data
+      - render_jobs:/jobs
+    depends_on: [renderer]
     restart: always
 
-networks:
-  app-network:
-    driver: bridge
+  renderer:
+    build: ./backend
+    command: ["python", "sandbox.py"]
+    environment:
+      - RENDER_JOBS_DIR=/jobs
+      - RENDER_WORKERS=${RENDER_CPUS:-2}
+    volumes:
+      - render_jobs:/jobs
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,exec
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE, FOWNER, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    cpus: ${RENDER_CPUS:-2}
+    mem_limit: ${RENDER_MEM_LIMIT:-4g}
+    restart: always
+
+volumes:
+  render_jobs:
+  caddy_data:

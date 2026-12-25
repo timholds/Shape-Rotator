@@ -1,41 +1,33 @@
+# One image, two roles: the API server (default CMD) and the sandboxed renderer
+# (`python sandbox.py`, see docker-compose.yml for its isolation settings).
 FROM python:3.10-slim
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
+# Cairo/Pango for manim, ffmpeg for video and frames, a minimal LaTeX for MathTex/Tex.
+RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
+    pkg-config \
     libcairo2-dev \
     libpango1.0-dev \
-    libpangocairo-1.0-0 \
-    libffi-dev \
-    libgirepository1.0-dev \
-    pkg-config \
-    curl \
     ffmpeg \
+    curl \
+    texlive-latex-base \
+    texlive-latex-extra \
+    texlive-fonts-recommended \
+    texlive-science \
+    dvisvgm \
     && rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-
-# Copy requirements first for better caching
 COPY requirements_backend.txt .
-RUN pip install --no-cache-dir -r requirements_backend.txt 
+RUN pip install --no-cache-dir -r requirements_backend.txt
 
-# Install Manim
-RUN pip install manim
+COPY agent.py backend.py collect_data.py storage.py sandbox.py ./
 
-# Copy backend code
-COPY agent.py backend.py collect_data.py spaces_storage.py ./
-
-# Create necessary directories
 RUN mkdir -p media training_data
 
 EXPOSE 8000
-
-RUN apt-get update && apt-get install -y curl
-RUN apt-get update && apt-get install -y iputils-ping dnsutils
-
-# Add a healthcheck that tests Ollama connectivity
-# HEALTHCHECK --interval=10s --timeout=5s --retries=3 \
-#     CMD curl -f http://ollama:11434/api/version || exit 1
 
 CMD ["uvicorn", "backend:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -79,8 +79,17 @@ def grab_frames(video: Path, n: int = 6) -> list[bytes]:
 
 
 def render(code: str, workdir: Path, quality: str = "l", timeout: int = 300) -> Render:
-    """Render code in workdir. This is the sandbox seam: swap the subprocess for an isolated
-    container (no network, no secrets) without changing any caller."""
+    """Render code in workdir. With RENDER_JOBS_DIR set (production), the render runs in the
+    isolated renderer container (see sandbox.py); otherwise it runs here as a subprocess."""
+    if os.getenv("RENDER_JOBS_DIR"):
+        from sandbox import render_in_sandbox
+        return render_in_sandbox(code, workdir, quality, timeout)
+    return render_local(code, workdir, quality, timeout)
+
+
+def render_local(code: str, workdir: Path, quality: str = "l", timeout: int = 300) -> Render:
+    """Run manim on code in workdir as a plain subprocess. Not isolated: generated code can read
+    this machine's files. Fine for local dev and evals; production goes through sandbox.py."""
     workdir.mkdir(parents=True, exist_ok=True)
     (workdir / "scene.py").write_text(code)
     try:

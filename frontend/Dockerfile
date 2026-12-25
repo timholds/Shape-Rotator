@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
@@ -11,9 +11,10 @@ RUN npm ci
 # Copy frontend source
 COPY . .
 
-# Set environment variables
-# ENV NEXT_PUBLIC_API_URL=http://localhost:8000
-# ENV NODE_ENV=production
+# NEXT_PUBLIC_* values are baked into the client bundle at build time, so pass them as build args.
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NODE_ENV=production
 
 # Build the app
 RUN npm run build
