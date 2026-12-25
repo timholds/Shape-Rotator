@@ -60,7 +60,7 @@ def render_in_sandbox(code: str, workdir: Path, quality: str = "l", timeout: int
         video = workdir / "out.mp4"
         shutil.copyfile(job / "out.mp4", video)
         frames = [p.read_bytes() for p in sorted(job.glob("frame_*.png"))]
-        return Render(True, result["log"], code, video, frames)
+        return Render(True, result["log"], code, video, frames, result.get("offscreen", ""))
     finally:
         shutil.rmtree(job, ignore_errors=True)
 
@@ -79,7 +79,8 @@ def _child(code: str, quality: str, timeout: int, private: str, conn) -> None:
         os.chdir(private)
         from agent import render_local
         r = render_local(code, Path(private) / "w", quality, timeout)
-        conn.send({"ok": r.ok, "log": r.log, "video": str(r.video) if r.video else None, "frames": r.frames})
+        conn.send({"ok": r.ok, "log": r.log, "video": str(r.video) if r.video else None, "frames": r.frames,
+                   "offscreen": r.offscreen})
     except BaseException as e:  # report anything, including MemoryError, as a failed render
         conn.send({"ok": False, "log": f"Renderer error: {type(e).__name__}: {e}", "video": None, "frames": []})
     finally:
@@ -109,7 +110,8 @@ def _run_job(job: Path) -> None:
             shutil.copyfile(result["video"], job / "out.mp4")
             for i, png in enumerate(result["frames"]):
                 (job / f"frame_{i:02d}.png").write_bytes(png)
-        _write_atomic(job / "result.json", json.dumps({"ok": result["ok"], "log": result["log"]}))
+        _write_atomic(job / "result.json", json.dumps(
+            {"ok": result["ok"], "log": result["log"], "offscreen": result.get("offscreen", "")}))
     except Exception as e:
         logger.exception(f"Job {job.name} failed")
         if job.exists():
