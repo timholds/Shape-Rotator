@@ -1,0 +1,93 @@
+# Blind grades for the fresh-reviser run. Written and committed before key.json was opened and
+# before any edits.md, audit.md, scene diff or render_check finding of a revision was read.
+#
+# Evidence: evals/compare_strip.py pages (reference = the baseline render from
+# ../../2026-12-21-revision/<prompt>/baseline; versions X, Y), plus full-resolution crops at chosen
+# times (analysis-only crop script, not committed). Rows where X and Y match the baseline carry the
+# baseline's (already graded) defects.
+#
+# known: the baseline defects from ../../2026-12-21-revision/run.yaml, flagged (render_check) and
+#   unflagged, each fixed | partial | remains per label.
+# found_today: baseline defects missed in both earlier gradings; also counted against the baseline.
+# regressions: defects absent from the baseline.
+# notes: visible changes that are not defects.
+# rubric: met | partial | missed per benchmark item.  layout: 1 (in the way) to 5 (nothing to fix).
+# Flagged-defect status here is visual; render_check's counts on the revisions are read after reveal.
+
+cholesky_psd:
+  known:
+    flagged: {X: fixed, Y: fixed}  # "R^T R = A' for every one" vs final caption (64.9 s): both lift the label clear; circle moved up and right
+    "transformed grid and axis drawn over the title, matrix and captions (10-24 s)": {X: fixed, Y: fixed}  # opaque backing: lines stop at every text box (crops at 13, 17, 19, 22 s)
+  found_today: []
+  regressions: {X: [], Y: []}
+  notes:
+    both: "white dashed unit circle now drawn over the yellow image circle where they coincide (13-24 s): striped circle; hides nothing"
+  videos:
+    X: {rubric: [met, met, met, met], layout: 4}
+    Y: {rubric: [met, met, met, met], layout: 4}
+  ranking: [X, Y]  # tie: indistinguishable at 1 fps and in crops
+
+gradient_sharpness:
+  known:
+    flagged: {X: fixed, Y: fixed}  # side panel fully in frame: "multiply by 1 - eta lambda_i", "eta < 2/lambda_max = 0.2"
+    "lambda_min label sits on the green arrow's tip and the outer contour": {X: fixed, Y: remains}  # X: label above-right, clear (crops 16, 19 s); Y: arrowhead still runs into the lambda
+  found_today:
+    - defect: "closing caption drawn over the outer contour and the y-axis (47-50 s)"
+      status: {X: fixed, Y: fixed}  # plot moved up in both
+  regressions: {X: [], Y: []}
+  notes:
+    X: "1-D panel: flat parabola redrawn shallower (same-looking axes as the sharp one); numbers and labels unchanged"
+    Y: "1-D panel: sharp parabola redrawn narrower; numbers and labels unchanged"
+    both: "diverging iterates (43-46 s) stay below the eta label"
+  videos:
+    X: {rubric: [met, met, met, met, met], layout: 5}
+    Y: {rubric: [met, met, met, met, met], layout: 4}
+  ranking: [X, Y]
+
+hilbert_projection_theorem:
+  known:
+    flagged: {X: fixed, Y: fixed}  # "never less than 90 deg" in frame; X below the condition (gap ~0.2), Y above it (gap ~0.13); neither flush
+    "inflating ball and supporting line drawn across the title and statement": {X: fixed, Y: fixed}  # smaller pentagon, geometry lower (crops 9.5, 11 s)
+    "x teleports from its first position when its updaters attach (24 -> 25 s)": {X: fixed, Y: fixed}  # x holds its 24 s position at 25 s
+    "x leaves the frame mid-animation and its segment crosses the caption (31-32 s)": {X: fixed, Y: fixed}  # 0.4 s crops 30.6-32.2: x stays above the caption (X ~0.2 units at 31.0 s)
+  found_today: []
+  regressions: {X: [], Y: []}
+  notes:
+    X: "x orbits ~0.25 units from C (26-30 s): x-p segment tiny, x and p labels crowd (no overlap)"
+  videos:
+    X: {rubric: [met, met, met, met, met], layout: 4}
+    Y: {rubric: [met, met, met, met, met], layout: 5}
+  ranking: [Y, X]
+
+diagonalizable:
+  known:
+    flagged: {X: fixed, Y: fixed}  # D = B A B^-1 = diag(2, 1/2) in frame (Y ~0.25 units from the right edge)
+    "grid is frame-sized: black wedges after A and the shear, black bands after the quarter turn": {X: fixed, Y: fixed}  # grid fills the frame at 2-8, 15-20, 26-33, 40-51, 56-60 s
+  found_today: []
+  regressions: {X: [], Y: []}
+  notes:
+    X: "v-grid (24-35 s) drawn brighter and fuller than the reference"
+  videos:
+    X: {rubric: [met, met, met, met, met], layout: 5}
+    Y: {rubric: [met, met, met, met, met], layout: 5}
+  ranking: [X, Y]  # tie
+
+mse_vs_mae:
+  known:
+    flagged: {X: fixed, Y: fixed}  # axis labels, residual vector, outlier caption all in frame (1-21 s)
+    "the shape's name lags the morph ('diamond' under the circle, 'circle' under the square)": {X: remains, Y: remains}  # 43 s 'diamond' under p=2; 46-48 s 'circle' under the squircle
+    "the p = 40 square has a gap in its right edge": {X: remains, Y: fixed}  # crops 48, 50 s
+    "the L1 diamond and L2 circle run off the bottom of the frame": {X: fixed, Y: fixed}
+    "found today: the final caption sits on the x-axis and its label": {X: fixed, Y: fixed}  # axes raised (74-76 s)
+  found_today:
+    - defect: "the L-infinity square's right edge runs through the y-hat_1 axis label (69-72 s)"
+      status: {X: remains, Y: fixed}  # crop 71 s
+  regressions:
+    X: ["the L1 diamond's edge runs through the y-hat_1 axis label (56-59 s)"]  # crop 58 s; in the baseline the diamond meets the x-axis away from the label
+    Y: []
+  notes:
+    X: "L2 circle passes ~0.12 units from y-hat_1 (62-64 s), not touching"
+  videos:
+    X: {rubric: [met, met, met, met, met], layout: 3}
+    Y: {rubric: [met, met, met, met, met], layout: 4}
+  ranking: [Y, X]
