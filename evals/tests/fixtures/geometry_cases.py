@@ -5,7 +5,7 @@ Each defect scene plants exactly one defect; its twin differs only in what the c
 
 from manim import (
     DOWN, LEFT, ORIGIN, PI, RIGHT, UP, UR, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, FadeOut, Line,
-    MathTex, NumberPlane, Scene, Square, Tex, Text, ValueTracker, Write, always_redraw, np,
+    MathTex, NumberPlane, Scene, Square, Tex, Text, ValueTracker, VMobject, Write, always_redraw, np,
 )
 
 
@@ -167,3 +167,37 @@ class PlaneShearedBig(Scene):
         small = NumberPlane(x_range=(-2, 2, 1), y_range=(-2, 2, 1), x_length=3, y_length=3).to_corner(DOWN + RIGHT)
         self.play(Create(big), Create(small))
         self.play(ApplyMatrix([[1, 0.5], [0, 1]], big), ApplyMatrix([[1, 0.5], [0, 1]], small))
+
+
+class BackedStack(Scene):
+    """Two lines whose background boxes touch while their glyphs are 0.2 apart: not one block."""
+
+    def construct(self):
+        title = Text("A backed title").shift(UP).add_background_rectangle(buff=0.1)
+        statement = Text("a backed statement", font_size=32).add_background_rectangle(buff=0.1)
+        statement.next_to(title, DOWN, buff=0)
+        self.play(FadeIn(title), FadeIn(statement))
+
+
+class LongLineThroughLabel(Scene):
+    """A line across the whole frame under a bare label, and under a backed caption.
+
+    Through the bare label it is a crossing. Under the caption's background box it is the usual layering.
+    """
+
+    def construct(self):
+        line = Line(8 * LEFT, 8 * RIGHT)
+        label = MathTex("L").move_to(3 * LEFT)
+        caption = Tex("a caption on the line").move_to(2.5 * RIGHT).add_background_rectangle(opacity=0.85)
+        self.play(Create(line))
+        self.play(FadeIn(label), FadeIn(caption))
+
+
+class UThroughLabel(Scene):
+    """One path crosses a wide label at both ends: the finding points at a crossing, not between them."""
+
+    def construct(self):
+        u = VMobject().set_points_as_corners([[-3, 1.5, 0], [-3, -1, 0], [3, -1, 0], [3, 1.5, 0]])
+        label = Text("a label as wide as the u").set(width=6.6).move_to(0.75 * UP)
+        self.play(Create(u))
+        self.play(FadeIn(label))

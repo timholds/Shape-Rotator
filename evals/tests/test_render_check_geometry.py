@@ -55,6 +55,9 @@ def line_of(text: str) -> int:
     ("FlushText", {"text_gap": 1}),
     ("PlaneSheared", {"plane_gap": 1}),
     ("PlaneShearedBig", {}),
+    ("BackedStack", {}),
+    ("LongLineThroughLabel", {"stroke_text": 1}),
+    ("UThroughLabel", {"stroke_text": 1}),
 ])
 def test_each_planted_defect_is_found_and_nothing_else(geometry, scene, expected):
     assert counts(geometry[1], scene) == expected
@@ -129,3 +132,14 @@ def test_plane_gap_reports_the_worst_moment(geometry):
     assert d["n_keyframes"] == 1 and d.get("n_samples", 0) >= 1  # seen mid-shear and after it
     share = int(d["detail"].split("leaves ")[1].split("%")[0])
     assert 5 <= share <= 10  # about 7% for this shear (see test_layout_checks)
+
+
+def test_a_long_line_runs_through_a_bare_label_but_may_pass_under_a_backing(geometry):
+    d = only(geometry[1], "LongLineThroughLabel", "stroke_text")
+    assert d["detail"].startswith("Line (made at construct:") and "runs through MathTex('L')" in d["detail"]
+
+
+def test_a_crossing_is_located_where_it_is_not_between_two(geometry):
+    d = only(geometry[1], "UThroughLabel", "stroke_text")
+    x = float(d["detail"].split("around x=")[1].split(",")[0])
+    assert abs(abs(x) - 3) < 0.15, d["detail"]  # an arm of the u, not the centroid at x = 0

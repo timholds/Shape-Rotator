@@ -9,7 +9,9 @@ successful render does not rule out:
   text_overlap    two text mobjects' boxes overlap by >= OVERLAP_FRACTION of the smaller box
   text_gap        two text boxes face each other closer than MIN_TEXT_GAP: they read as one block
   stroke_text     a line or shape edge crosses a text's glyphs (drawn over it, or running through
-                  text that has no background box), or a text's background box hides content
+                  text that has no background box), or a text's background box hides content.
+                  A NumberPlane grid may run under any text; a straight line that runs off the
+                  frame may run under a background box, but not through bare glyphs
   shape_offframe  a shape extends past the frame; background grids and straight lines that run
                   off-screen on purpose are exempt
   plane_gap       a NumberPlane that filled the frame no longer does (a transform left it empty
@@ -344,8 +346,8 @@ class Recorder:
         for plane in geo.planes:
             if plane.uncovered <= PLANE_FILLS:
                 self._filling_planes.add(plane.id)
-        return (_text_gaps(boxes) + _stroke_text(geo.texts, geo.edges) + _shape_offframe(geo.shapes, bounds)
-                + _plane_gaps(geo.planes, self._filling_planes))
+        return (_text_gaps([_ink_box(t) for t in geo.texts]) + _stroke_text(geo.texts, geo.edges)
+                + _shape_offframe(geo.shapes, bounds) + _plane_gaps(geo.planes, self._filling_planes))
 
     def _sample(self, scene, t: float) -> list[Finding]:
         """A sample between keyframes: plane gaps now, and candidates for _confirm_excursions."""
@@ -738,7 +740,8 @@ class EdgeGeom:
     points: object
     box: tuple
     order: int
-    background: bool           # a NumberPlane's grid, or a straight line that runs off-frame on purpose
+    grid: bool                 # part of a NumberPlane
+    long_line: bool            # a straight line that runs off the frame, as an infinite line does
     _segs: object = None
 
     @property
@@ -851,11 +854,12 @@ def _geometry(scene, bounds: list[float], keyframe: bool) -> Geometry:
         if plane is not None:
             planes[id(plane)][1].append(mob.points)
         runs_off = max(lc.overflow(box, bounds).values()) > SHAPE_FRAME_TOL
-        background = plane is not None or (runs_off and lc.is_straight(mob.points))
+        long_line = runs_off and lc.is_straight(mob.points)
+        background = plane is not None or long_line
         named = owner if owner is not None else mob
         desc = _with_site(type(named).__name__, getattr(named, "_rc_site", None) or getattr(mob, "_rc_site", None))
         if keyframe:
-            edges.append(EdgeGeom(desc, mob.points, box, order.get(id(mob), last), background))
+            edges.append(EdgeGeom(desc, mob.points, box, order.get(id(mob), last), plane is not None, long_line))
         if not background:
             prev = shapes.get(desc)
             shapes[desc] = ShapeGeom(desc, box if prev is None else _union(prev.box, box))
@@ -876,7 +880,9 @@ def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
     An edge drawn after a text is visible over its glyphs, whatever is behind them: that includes a
     background grid drawn over a caption. An edge drawn before a text is covered by the text's
     background box if it has one, and that is only a defect if the edge is content rather than a
-    background grid. Without a box, content under the glyphs shows through them.
+    background grid or a long line. Without a box, content under the glyphs shows through them;
+    of the background, only a NumberPlane's grid is let through, since its lines are faint by
+    convention.
     """
     import numpy as np
 
@@ -887,7 +893,8 @@ def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
             if not lc.boxes_overlap(e.box, region):
                 continue
             above = e.order > t.order
-            if not above and e.background:
+            hides = not above and t.backing is not None and t.backing_order > e.order
+            if (hides and (e.grid or e.long_line)) or (not above and not hides and e.grid):
                 continue
             segs = e.segs
             lo, hi = segs.min(axis=1), segs.max(axis=1)
@@ -895,22 +902,24 @@ def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
             segs = segs[near]
             if not len(segs):
                 continue
-            if above or t.backing is None or t.backing_order < e.order:
-                inside = lc.clipped_lengths(segs, t.glyphs).max(axis=1)
-                mode, need = ("over" if above else "through"), MIN_CROSSING
-            else:
+            if hides:
                 inside = lc.clipped_lengths(segs, np.array([t.backing]))[:, 0]
                 mode, need = "hides", MIN_HIDDEN
+            else:
+                inside = lc.clipped_lengths(segs, t.glyphs).max(axis=1)
+                mode, need = ("over" if above else "through"), MIN_CROSSING
             a = acc.setdefault(("stroke_text", t.box.desc, e.desc, mode),
-                               {"t": t, "e": e, "mode": mode, "need": need, "len": 0.0, "mid": np.zeros(2)})
+                               {"t": t, "e": e, "mode": mode, "need": need, "len": 0.0, "best": (0.0, None)})
             a["len"] += float(inside.sum())
-            a["mid"] += (segs.mean(axis=1) * inside[:, None]).sum(axis=0)
+            i = int(inside.argmax())
+            if inside[i] > a["best"][0]:  # where to look: the longest single crossing, not a centroid of several
+                a["best"] = (float(inside[i]), segs[i].mean(axis=0))
     found = []
     for key, a in acc.items():
         length = a["len"]
         if length < a["need"]:
             continue
-        x, y = a["mid"] / length
+        x, y = a["best"][1]
         t, e, where = a["t"], a["e"], f"around x={x:.1f}, y={y:.1f}"
         if a["mode"] == "over":
             detail = (f"{e.desc} is drawn over {t.name}, crossing its glyphs for {length:.2f} units {where}: "
@@ -921,6 +930,14 @@ def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
             detail = f"the background box of {t.name} hides {length:.2f} units of {e.desc} {where}"
         found.append(Finding("stroke_text", key, detail, [t.box], score=length))
     return found
+
+
+def _ink_box(t: TextGeom) -> TextBox:
+    """The box of a text's glyphs alone. A background box is the colour of the background, so it
+    does not separate or join lines of text."""
+    g = t.glyphs
+    return TextBox(t.box.desc, float(g[:, 0].min()), float(g[:, 1].min()), float(g[:, 2].max()), float(g[:, 3].max()),
+                   t.box.font_size)
 
 
 def _text_gaps(boxes: list[TextBox]) -> list[Finding]:
