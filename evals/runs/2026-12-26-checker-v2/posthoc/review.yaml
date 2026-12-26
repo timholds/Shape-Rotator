@@ -1,0 +1,207 @@
+# Review of every finding in the post-hoc re-run (checker 5047179). Classes carry over from ../review.yaml where
+# the finding is the same (kind, time span, detail apart from its location); the rest were reviewed as noted.
+cholesky_psd/baseline#1:
+  class: D1
+cholesky_psd/baseline#2:
+  class: D1
+cholesky_psd/baseline#3:
+  class: D1
+cholesky_psd/baseline#4:
+  class: D1
+cholesky_psd/baseline#5:
+  class: D1
+cholesky_psd/baseline#6:
+  class: D1
+cholesky_psd/A#1:
+  class: D1
+cholesky_psd/A#2:
+  class: D1
+cholesky_psd/A#3:
+  class: D1
+cholesky_psd/A#4:
+  class: D1
+cholesky_psd/A#5:
+  class: D1
+cholesky_psd/A#6:
+  class: D1
+gradient_sharpness/baseline#1:
+  class: D2
+gradient_sharpness/baseline#2:
+  class: D3
+gradient_sharpness/baseline#3:
+  class: D3
+gradient_sharpness/A#1:
+  class: D2
+gradient_sharpness/A#2:
+  class: D3
+gradient_sharpness/A#3:
+  class: D3
+gradient_sharpness/B#1:
+  class: D3
+gradient_sharpness/B#2:
+  class: D3
+gradient_sharpness/A2#1:
+  class: D2
+hilbert_projection_theorem/baseline#1:
+  class: D4
+hilbert_projection_theorem/baseline#2:
+  class: D4
+hilbert_projection_theorem/baseline#3:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/baseline#4:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/baseline#5:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/baseline#6:
+  class: minor
+  note: the two condition lines touch, overlapping by ~1 unit with no gap; the 12-21 grading judged this state acceptable and called A's 3.5-unit
+    flush version (D7) a regression
+hilbert_projection_theorem/baseline#7:
+  class: D5
+hilbert_projection_theorem/baseline#8:
+  class: D6
+hilbert_projection_theorem/baseline#9:
+  class: D6
+hilbert_projection_theorem/A#1:
+  class: D4
+hilbert_projection_theorem/A#2:
+  class: D4
+hilbert_projection_theorem/A#3:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/A#4:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/A#5:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/A#6:
+  class: D7
+hilbert_projection_theorem/A#7:
+  class: D5
+hilbert_projection_theorem/A#8:
+  class: D6
+hilbert_projection_theorem/A#9:
+  class: D6
+hilbert_projection_theorem/B#1:
+  class: minor
+  note: 'minor (contested): B draws the text above the ball, so the ball passes behind the title band and shows above it. B''s grading took this
+    as the fix for D4; under D3 and D12''s standard it is still a collision'
+hilbert_projection_theorem/B#2:
+  class: minor
+  note: 'minor (contested): B draws the text above the ball, so the ball passes behind the title band and shows above it. B''s grading took this
+    as the fix for D4; under D3 and D12''s standard it is still a collision'
+hilbert_projection_theorem/B#3:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/B#4:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/B#5:
+  class: new
+  note: 'new: the p label sits on C''s edge, the supporting line and the inflating ball (crop zoom x8). Gone in A2, B2, which moved the label'
+hilbert_projection_theorem/B#6:
+  class: D7
+hilbert_projection_theorem/B#7:
+  class: D5
+hilbert_projection_theorem/B#8:
+  class: D6
+hilbert_projection_theorem/B#9:
+  class: D6
+diagonalizable/baseline#1:
+  class: D8
+diagonalizable/baseline#2:
+  class: minor
+  note: 'minor: a v-grid line through v_1''s arrow tip touches the foot of the subscript (crop at 27.4 s, where the detail''s point is, in posthoc/review);
+    new with post-hoc fix 3'
+diagonalizable/baseline#3:
+  class: new
+  note: 'new: a line of the v-grid runs through the v_2 label (N2); flagged over more keyframes than in the frozen run, since the off-frame v-grid
+    lines now count'
+diagonalizable/A#1:
+  class: D8
+diagonalizable/A#2:
+  class: minor
+  note: 'minor: a v-grid line through v_1''s arrow tip touches the foot of the subscript (crop at 27.4 s, where the detail''s point is, in posthoc/review);
+    new with post-hoc fix 3'
+diagonalizable/A#3:
+  class: new
+  note: 'new: a line of the v-grid runs through the v_2 label (N2); flagged over more keyframes than in the frozen run, since the off-frame v-grid
+    lines now count'
+diagonalizable/B#1:
+  class: minor
+  note: 'minor: a v-grid line through v_1''s arrow tip touches the foot of the subscript (crop at 27.4 s, where the detail''s point is, in posthoc/review);
+    new with post-hoc fix 3'
+diagonalizable/B#2:
+  class: new
+  note: 'new: a line of the v-grid runs through the v_2 label (N2); flagged over more keyframes than in the frozen run, since the off-frame v-grid
+    lines now count'
+diagonalizable/A2#1:
+  class: minor
+  note: 'minor: a v-grid line through v_1''s arrow tip touches the foot of the subscript (crop at 27.4 s, where the detail''s point is, in posthoc/review);
+    new with post-hoc fix 3'
+diagonalizable/A2#2:
+  class: new
+  note: 'new: a line of the v-grid runs through the v_2 label (N2); flagged over more keyframes than in the frozen run, since the off-frame v-grid
+    lines now count'
+diagonalizable/B2#1:
+  class: minor
+  note: 'minor: a v-grid line through v_1''s arrow tip touches the foot of the subscript (crop at 27.4 s, where the detail''s point is, in posthoc/review);
+    new with post-hoc fix 3'
+diagonalizable/B2#2:
+  class: new
+  note: 'new: a line of the v-grid runs through the v_2 label (N2); flagged over more keyframes than in the frozen run, since the off-frame v-grid
+    lines now count'
+mse_vs_mae/baseline#1:
+  class: D11
+mse_vs_mae/baseline#2:
+  class: new
+  note: 'new: the L1 diamond''s edge runs through y-hat_1, as D14 in A2; the A2 grading''s ''in the baseline it meets the x-axis away from the
+    label'' is wrong (same crossing, crops at 55.5 and 58.5 s)'
+mse_vs_mae/baseline#3:
+  class: D11
+mse_vs_mae/baseline#4:
+  class: D13
+mse_vs_mae/baseline#5:
+  class: D12
+mse_vs_mae/A#1:
+  class: D11
+mse_vs_mae/A#2:
+  class: new
+  note: 'new: the L1 diamond''s edge runs through y-hat_1, as D14 in A2; the A2 grading''s ''in the baseline it meets the x-axis away from the
+    label'' is wrong (same crossing, crops at 55.5 and 58.5 s)'
+mse_vs_mae/A#3:
+  class: D11
+mse_vs_mae/A#4:
+  class: D13
+mse_vs_mae/A#5:
+  class: D12
+mse_vs_mae/B#1:
+  class: new
+  note: 'new: the L1 diamond''s edge runs through y-hat_1, as D14 in A2; the A2 grading''s ''in the baseline it meets the x-axis away from the
+    label'' is wrong (same crossing, crops at 55.5 and 58.5 s)'
+mse_vs_mae/B#2:
+  class: D13
+mse_vs_mae/A2#1:
+  class: D14
+mse_vs_mae/A2#2:
+  class: D13
+reference_2025/gradient_sharpness#1:
+  class: new
+  note: the sharp-minimum parabola runs past its axis arrow and 10.5 units off the top of the frame
+reference_2025/gradient_sharpness#2:
+  class: new
+  note: the same parabola crosses 'Sharp Minimum (Large eigenvalue)' on both sides; the reported point is the centroid of the two crossings, where
+    there is no curve (post-hoc fix 2)
+reference_2025/hilbert_projection_theorem#1:
+  class: new
+  note: the C line runs through the 'p (Projection)' label
+reference_2025/hilbert_projection_theorem#2:
+  class: new
+  note: the moving point sits on the 'p (Projection)' label (8-9 s)
+reference_2025/hilbert_projection_theorem#3:
+  class: new
+  note: the segment to the moving point runs through the 'p (Projection)' label (8-12 s)

@@ -31,6 +31,24 @@ The 12 unflagged defects are the 10 known ones plus 2 baseline defects found dur
 marked A′ and B′. On Cholesky, see *Grading consistency*: under the previous run's standard both
 fresh arms are partial there, which gives 7 + 1 partial and 10 + 1 partial.
 
+*Erratum, 2026-12-26* ([checker v2 validation](../2026-12-26-checker-v2/REPORT.md)):
+
+- **A′ made no regression.** The L1 diamond's edge through `ŷ₁`, graded below as A′'s
+  regression, is in the baseline too, and in both 2026-12-21 arms. The crops at 55.5 and 58.5 s
+  show the same crossing. The note in `run.yaml` ("in the baseline it meets the x-axis away from
+  the label") is wrong.
+- **Two more baseline defects were missed:** the hilbert `p` label on C's edge, and a v-grid line
+  through `v₂`.
+- **Against all 15, the counts are:**
+  - A′ fixed 9 (+ the `p` label);
+  - B′ fixed 13 (+ the `p` label, + the L1 diamond);
+  - neither fixed the `v₂` line.
+- **What changes in this report:**
+  - The sheet did not "avoid the text arm's one regression". It fixed one more baseline defect.
+  - The prediction "regressions across the 5 A′ revisions ≥ 1" failed: there were 0.
+  - Finding 3 is left with the 2026-12-21 A regression (the hilbert caption flush on the
+    condition) as its only evidence.
+
 ## Results
 
 Produced by `python evals/summarize_run.py evals/runs/2026-12-25-fresh-revisers`. The evidence for

@@ -1,0 +1,4 @@
+gradient_sharpness.py: ok (3.63s wall)
+  LossLandscapeSharpness: ok, 13.0s of video, 10 plays, 6 keyframes
+    [stroke_text] t=4.0s, after the play at construct:77: ParametricFunction (made at construct:35) is drawn over Text('Sharp Minimum (Large eigenvalue)') (made at construct:24), crossing its glyphs for 0.50 units around x=-3.7, y=2.6: it comes later in the draw order
+    [shape_offframe] t=4.0s, after the play at construct:77: ParametricFunction (made at construct:35) extends past the top edge by 10.50

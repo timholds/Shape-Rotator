@@ -1,0 +1,787 @@
+{
+  "scene": "NormsOfResiduals",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-21-revision/mse_vs_mae/report/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "NormsOfResiduals.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 36.63,
+  "check_overhead_s": 4.97,
+  "duration_s": 76.67,
+  "n_plays": 47,
+  "n_keyframes": 37,
+  "n_samples": 171,
+  "max_visible_text": 24,
+  "defects": [
+    {
+      "kind": "stroke_text",
+      "detail": "Square (made at <lambda>:168) is drawn over MathTex('\\\\hat y_1') (made at perpendicular:156), crossing its glyphs for 0.11 units around x=-0.6, y=-2.9: it comes later in the draw order",
+      "first_t": 55.6,
+      "first_at": "construct:36 > perpendicular:180",
+      "last_t": 58.6,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "shape_offframe",
+      "detail": "Square (made at <lambda>:168) extends past the bottom edge by 0.80",
+      "first_t": 55.6,
+      "first_at": "construct:36 > perpendicular:180",
+      "last_t": 58.6,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "shape_offframe",
+      "detail": "Circle (made at <lambda>:170) extends past the bottom edge by 0.51",
+      "first_t": 62.13,
+      "first_at": "construct:36 > perpendicular:180",
+      "last_t": 65.13,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "Square (made at <lambda>:172) is drawn over MathTex('\\\\hat y_1') (made at perpendicular:156), crossing its glyphs for 0.20 units around x=-0.6, y=-2.7: it comes later in the draw order",
+      "first_t": 68.67,
+      "first_at": "construct:36 > perpendicular:180",
+      "last_t": 71.67,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "the background box of Tex('$L_2$ is the only one whose residual is ') (made at perpendicular:191) hides 0.23 units of Axes (made at perpendicular:154) around x=-3.0, y=-3.2",
+      "first_t": 73.67,
+      "first_at": "construct:36 > perpendicular:194",
+      "last_t": 76.67,
+      "n_keyframes": 2
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 3,
+    "shape_offframe": 2,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0002.00.png",
+      "t": 2.0,
+      "play": 1,
+      "at": "construct:33 > regression:47",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.80.png",
+      "t": 3.8,
+      "play": 2,
+      "at": "construct:33 > regression:48",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.80.png",
+      "t": 4.8,
+      "play": 3,
+      "at": "construct:33 > regression:54",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0006.60.png",
+      "t": 6.6,
+      "play": 4,
+      "at": "construct:33 > regression:55",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0008.60.png",
+      "t": 8.6,
+      "play": 5,
+      "at": "construct:33 > regression:65",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.60.png",
+      "t": 10.6,
+      "play": 6,
+      "at": "construct:33 > regression:67",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0012.60.png",
+      "t": 12.6,
+      "play": 7,
+      "at": "construct:33 > regression:67",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0014.60.png",
+      "t": 14.6,
+      "play": 8,
+      "at": "construct:33 > regression:67",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0017.07.png",
+      "t": 17.07,
+      "play": 10,
+      "at": "construct:33 > regression:79",
+      "n_text": 23,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0018.07.png",
+      "t": 18.07,
+      "play": 11,
+      "at": "construct:33 > regression:80",
+      "n_text": 24,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0021.53.png",
+      "t": 21.53,
+      "play": 13,
+      "at": "construct:33 > regression:83",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0023.53.png",
+      "t": 23.53,
+      "play": 14,
+      "at": "construct:34 > dominance:90",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0024.53.png",
+      "t": 24.53,
+      "play": 15,
+      "at": "construct:34 > dominance:113",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0026.53.png",
+      "t": 26.53,
+      "play": 16,
+      "at": "construct:34 > dominance:114",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0032.00.png",
+      "t": 32.0,
+      "play": 18,
+      "at": "construct:34 > dominance:116",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0033.00.png",
+      "t": 33.0,
+      "play": 19,
+      "at": "construct:34 > dominance:120",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0036.47.png",
+      "t": 36.47,
+      "play": 21,
+      "at": "construct:34 > dominance:124",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0038.47.png",
+      "t": 38.47,
+      "play": 22,
+      "at": "construct:35 > unit_balls:138",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0039.47.png",
+      "t": 39.47,
+      "play": 23,
+      "at": "construct:35 > unit_balls:139",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0040.47.png",
+      "t": 40.47,
+      "play": 24,
+      "at": "construct:35 > unit_balls:141",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0043.47.png",
+      "t": 43.47,
+      "play": 25,
+      "at": "construct:35 > unit_balls:143",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0044.47.png",
+      "t": 44.47,
+      "play": 26,
+      "at": "construct:35 > unit_balls:145",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0048.27.png",
+      "t": 48.27,
+      "play": 28,
+      "at": "construct:35 > unit_balls:143",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0049.27.png",
+      "t": 49.27,
+      "play": 29,
+      "at": "construct:35 > unit_balls:145",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0051.07.png",
+      "t": 51.07,
+      "play": 31,
+      "at": "construct:35 > unit_balls:148",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0052.07.png",
+      "t": 52.07,
+      "play": 32,
+      "at": "construct:36 > perpendicular:163",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0053.07.png",
+      "t": 53.07,
+      "play": 33,
+      "at": "construct:36 > perpendicular:164",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0055.60.png",
+      "t": 55.6,
+      "play": 34,
+      "at": "construct:36 > perpendicular:180",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        },
+        {
+          "desc": "Square (made at <lambda>:168)",
+          "box": [
+            -5.211,
+            -4.8,
+            0.289,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/029_t0056.60.png",
+      "t": 56.6,
+      "play": 35,
+      "at": "construct:36 > perpendicular:187",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe",
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        },
+        {
+          "desc": "Square (made at <lambda>:168)",
+          "box": [
+            -5.211,
+            -4.8,
+            0.289,
+            0.7
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        },
+        {
+          "desc": "Square (made at <lambda>:168)",
+          "box": [
+            -5.211,
+            -4.8,
+            0.289,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/030_t0059.60.png",
+      "t": 59.6,
+      "play": 37,
+      "at": "construct:36 > perpendicular:189",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/031_t0062.13.png",
+      "t": 62.13,
+      "play": 38,
+      "at": "construct:36 > perpendicular:180",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Circle (made at <lambda>:170)",
+          "box": [
+            -4.921,
+            -4.51,
+            -0.001,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/032_t0063.13.png",
+      "t": 63.13,
+      "play": 39,
+      "at": "construct:36 > perpendicular:187",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "shape_offframe",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Circle (made at <lambda>:170)",
+          "box": [
+            -4.921,
+            -4.51,
+            -0.001,
+            0.41
+          ]
+        },
+        {
+          "desc": "Circle (made at <lambda>:170)",
+          "box": [
+            -4.921,
+            -4.51,
+            -0.001,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/033_t0066.13.png",
+      "t": 66.13,
+      "play": 41,
+      "at": "construct:36 > perpendicular:189",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/034_t0068.67.png",
+      "t": 68.67,
+      "play": 42,
+      "at": "construct:36 > perpendicular:180",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/035_t0069.67.png",
+      "t": 69.67,
+      "play": 43,
+      "at": "construct:36 > perpendicular:187",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat y_1')",
+          "box": [
+            -0.711,
+            -2.95,
+            -0.464,
+            -2.67
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/036_t0072.67.png",
+      "t": 72.67,
+      "play": 45,
+      "at": "construct:36 > perpendicular:189",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/037_t0073.67.png",
+      "t": 73.67,
+      "play": 46,
+      "at": "construct:36 > perpendicular:194",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('$L_2$ is the only one whose residual is ')",
+          "box": [
+            -4.806,
+            -3.8,
+            4.806,
+            -3.193
+          ]
+        },
+        {
+          "desc": "Tex('$L_2$ is the only one whose residual is ')",
+          "box": [
+            -4.806,
+            -3.8,
+            4.806,
+            -3.193
+          ]
+        }
+      ]
+    }
+  ]
+}

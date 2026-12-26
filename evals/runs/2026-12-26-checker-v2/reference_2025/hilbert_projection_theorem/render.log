@@ -1,0 +1,5 @@
+hilbert_projection_theorem.py: ok (4.5s wall)
+  HilbertProjection: ok, 18.0s of video, 15 plays, 14 keyframes
+    [stroke_text] t=6.0s, after the play at construct:59: Line (made at construct:25) runs through Text('p (Projection)') (made at construct:49) for 0.26 units around x=0.3, y=0.3 (the text has no background box)
+    [stroke_text] t=8.0s, after the play at construct:83: Dot (made at construct:75) is drawn over Text('p (Projection)') (made at construct:49), crossing its glyphs for 0.12 units around x=0.6, y=0.5: it comes later in the draw order
+    [stroke_text] t=8.0s, after the play at construct:83: Line (made at construct:76) is drawn over Text('p (Projection)') (made at construct:49), crossing its glyphs for 0.25 units around x=0.6, y=0.3: it comes later in the draw order

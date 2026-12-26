@@ -1,0 +1,731 @@
+{
+  "scene": "Diagonalizable",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-21-revision/diagonalizable/report/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Diagonalizable.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 29.66,
+  "check_overhead_s": 3.96,
+  "duration_s": 65.4,
+  "n_plays": 46,
+  "n_keyframes": 38,
+  "n_samples": 142,
+  "max_visible_text": 5,
+  "defects": [
+    {
+      "kind": "plane_gap",
+      "detail": "NumberPlane (made at construct:41) filled the frame, but now leaves 56% of it without grid lines (empty corners or bands)",
+      "first_t": 1.73,
+      "first_at": "construct:52 > transform:37",
+      "last_t": 60.07,
+      "when": "during",
+      "n_samples": 75,
+      "n_keyframes": 22
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "Line (made at construct:89) runs through MathTex('v_2') (made at construct:66) for 0.18 units around x=1.5, y=-0.7 (the text has no background box)",
+      "first_t": 27.47,
+      "first_at": "construct:95 > transform:37",
+      "last_t": 31.93,
+      "n_keyframes": 4
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 1,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:51 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 2,
+      "at": "construct:52 > transform:37",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0005.00.png",
+      "t": 5.0,
+      "play": 4,
+      "at": "construct:56 > hide:28",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0006.00.png",
+      "t": 6.0,
+      "play": 5,
+      "at": "construct:57 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.47.png",
+      "t": 9.47,
+      "play": 7,
+      "at": "construct:59 > transform:37",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.47.png",
+      "t": 10.47,
+      "play": 8,
+      "at": "construct:60 > hide:28",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.47.png",
+      "t": 11.47,
+      "play": 9,
+      "at": "construct:71 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0012.47.png",
+      "t": 12.47,
+      "play": 10,
+      "at": "construct:72",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0013.47.png",
+      "t": 13.47,
+      "play": 11,
+      "at": "construct:73 > show:23",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0015.47.png",
+      "t": 15.47,
+      "play": 12,
+      "at": "construct:76 > transform:37",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0016.47.png",
+      "t": 16.47,
+      "play": 13,
+      "at": "construct:79 > hide:28",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0017.47.png",
+      "t": 17.47,
+      "play": 14,
+      "at": "construct:80 > show:23",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0021.47.png",
+      "t": 21.47,
+      "play": 16,
+      "at": "construct:82 > transform:37",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0022.47.png",
+      "t": 22.47,
+      "play": 17,
+      "at": "construct:83 > hide:28",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0023.47.png",
+      "t": 23.47,
+      "play": 18,
+      "at": "construct:92 > show:23",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0025.47.png",
+      "t": 25.47,
+      "play": 19,
+      "at": "construct:93",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0027.47.png",
+      "t": 27.47,
+      "play": 20,
+      "at": "construct:95 > transform:37",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('v_2')",
+          "box": [
+            1.1,
+            -0.821,
+            1.402,
+            -0.6
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0028.47.png",
+      "t": 28.47,
+      "play": 21,
+      "at": "construct:100 > hide:28",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('v_2')",
+          "box": [
+            1.1,
+            -0.821,
+            1.402,
+            -0.6
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0029.47.png",
+      "t": 29.47,
+      "play": 22,
+      "at": "construct:101 > show:23",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "plane_gap",
+        "plane_gap",
+        "stroke_text",
+        "plane_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('v_2')",
+          "box": [
+            1.1,
+            -0.821,
+            1.402,
+            -0.6
+          ]
+        },
+        {
+          "desc": "MathTex('v_2')",
+          "box": [
+            1.1,
+            -0.821,
+            1.402,
+            -0.6
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0033.93.png",
+      "t": 33.93,
+      "play": 24,
+      "at": "construct:103 > transform:37",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0034.93.png",
+      "t": 34.93,
+      "play": 25,
+      "at": "construct:104 > hide:28",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0035.93.png",
+      "t": 35.93,
+      "play": 26,
+      "at": "construct:105",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0036.93.png",
+      "t": 36.93,
+      "play": 27,
+      "at": "construct:112 > hide:28",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0037.93.png",
+      "t": 37.93,
+      "play": 28,
+      "at": "construct:115 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0038.93.png",
+      "t": 38.93,
+      "play": 29,
+      "at": "construct:116",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0040.93.png",
+      "t": 40.93,
+      "play": 30,
+      "at": "construct:118 > transform:37",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0041.93.png",
+      "t": 41.93,
+      "play": 31,
+      "at": "construct:121 > hide:28",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0042.93.png",
+      "t": 42.93,
+      "play": 32,
+      "at": "construct:122 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/029_t0045.93.png",
+      "t": 45.93,
+      "play": 34,
+      "at": "construct:127 > hide:28",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/030_t0046.93.png",
+      "t": 46.93,
+      "play": 35,
+      "at": "construct:128 > show:23",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/031_t0051.93.png",
+      "t": 51.93,
+      "play": 37,
+      "at": "construct:130 > transform:37",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/032_t0052.93.png",
+      "t": 52.93,
+      "play": 38,
+      "at": "construct:131 > hide:28",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/033_t0053.93.png",
+      "t": 53.93,
+      "play": 39,
+      "at": "construct:132",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/034_t0054.93.png",
+      "t": 54.93,
+      "play": 40,
+      "at": "construct:138 > show:23",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/035_t0056.93.png",
+      "t": 56.93,
+      "play": 41,
+      "at": "construct:139 > transform:37",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap",
+        "plane_gap",
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/036_t0060.40.png",
+      "t": 60.4,
+      "play": 43,
+      "at": "construct:141 > transform:37",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "plane_gap"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/037_t0061.40.png",
+      "t": 61.4,
+      "play": 44,
+      "at": "construct:142 > hide:28",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/038_t0062.40.png",
+      "t": 62.4,
+      "play": 45,
+      "at": "construct:146 > show:23",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

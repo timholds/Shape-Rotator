@@ -115,6 +115,15 @@ unflagged defects were missed here. The sharpness closing caption is drawn over 
 and the y-axis (47–50 s). The mse L∞ square's right edge runs through the `ŷ₁` axis label
 (69–72 s). Both are text crossed by a stroke, which raises the unflagged count from 10 to 12.
 
+*Erratum, 2026-12-26* ([checker v2 validation](../2026-12-26-checker-v2/REPORT.md)): render_check v2 found three more
+unflagged baseline defects, all of them strokes through labels:
+
+- hilbert: the `p` label sits on C's edge, the supporting line and the inflating ball;
+- diagonalizable: a v-grid line runs through the `v₂` label;
+- mse: the L1 diamond's edge runs through `ŷ₁` (55–59 s).
+
+That raises the unflagged count from 12 to 15.
+
 ## Harness notes
 
 - **ManimCE 0.19 hangs on errors raised inside a `play`.** Its frame-writer thread is left waiting,

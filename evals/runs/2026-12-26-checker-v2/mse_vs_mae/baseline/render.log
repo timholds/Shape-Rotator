@@ -1,0 +1,11 @@
+scene.py: ok (39.45s wall)
+  NormsOfResiduals: ok, 76.67s of video, 47 plays, 37 keyframes
+    [text_offframe] t=2.0s, after the play at construct:33 > regression:47: Text('square feet (1000s)') extends past the bottom edge by 0.22 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=2.0s, after the play at construct:33 > regression:47: Text('price ($100k)') extends past the left edge by 0.12 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=8.6s, after the play at construct:33 > regression:65: MathTex('r = (+0.26,\\ +0.13,\\ -0.20,\\ -0.33,\\ -0.') extends past the right edge by 0.86 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=18.07s, after the play at construct:33 > regression:80: Tex('The outlier barely moves $L_1$, pulls $L') extends past the right edge by 1.13 (frame is 14.2 x 8.0 units)
+    [stroke_text] t=55.6s, after the play at construct:36 > perpendicular:180: Square (made at <lambda>:168) is drawn over MathTex('\\hat y_1') (made at perpendicular:156), crossing its glyphs for 0.11 units around x=-0.6, y=-2.9: it comes later in the draw order
+    [shape_offframe] t=55.6s, after the play at construct:36 > perpendicular:180: Square (made at <lambda>:168) extends past the bottom edge by 0.80
+    [shape_offframe] t=62.13s, after the play at construct:36 > perpendicular:180: Circle (made at <lambda>:170) extends past the bottom edge by 0.51
+    [stroke_text] t=68.67s, after the play at construct:36 > perpendicular:180: Square (made at <lambda>:172) is drawn over MathTex('\\hat y_1') (made at perpendicular:156), crossing its glyphs for 0.20 units around x=-0.6, y=-2.7: it comes later in the draw order
+    [stroke_text] t=73.67s, after the play at construct:36 > perpendicular:194: the background box of Tex('$L_2$ is the only one whose residual is ') (made at perpendicular:191) hides 0.23 units of Axes (made at perpendicular:154) around x=-3.0, y=-3.2

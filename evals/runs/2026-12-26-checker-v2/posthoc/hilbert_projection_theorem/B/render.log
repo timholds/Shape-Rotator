@@ -1,0 +1,11 @@
+scene.py: ok (31.56s wall)
+  HilbertProjection: ok, 44.93s of video, 24 plays, 18 keyframes
+    [stroke_text] t=9.0s, after the play at construct:51: the background box of Text('The Hilbert projection theorem') (made at construct:27) hides 2.87 units of Circle (made at <lambda>:47) around x=4.0, y=3.2
+    [stroke_text] t=9.0s, after the play at construct:51: the background box of Tex('For a closed convex set $C$ and any poin') (made at construct:28) hides 1.05 units of Circle (made at <lambda>:47) around x=0.3, y=2.9
+    [stroke_text] t=10.0s, after the play at construct:56: Polygon (made at construct:36) runs through MathTex('p') (made at construct:53) for 0.27 units around x=0.6, y=-0.5 (the text has no background box)
+    [stroke_text] t=10.0s, after the play at construct:56: Circle (made at <lambda>:47) runs through MathTex('p') (made at construct:53) for 0.29 units around x=0.6, y=-0.4 (the text has no background box)
+    [stroke_text] t=14.47s, after the play at construct:65: DashedLine (made at construct:62) is drawn over MathTex('p') (made at construct:53), crossing its glyphs for 0.13 units around x=0.6, y=-0.4: it comes later in the draw order
+    [text_gap] t=22.47s, after the play at construct:82: MathTex('\\langle x - p,\\; c - p \\rangle \\le 0 \\qu') and Tex('never less than $90^\\circ$: all of $C$ s') touch along 2.67 units of facing edge (minimum gap 0.05): they read as one block
+    [jump] t=24.93s, during the play at construct:99: jumped on the first frame of this play without being animated (an updater moved them): Dot (made at construct:38) by 2.83 units, MathTex('x') (made at construct:39) by 2.83 units, DashedLine (made at construct:54) by 1.68 units and 2 more
+    [shape_offframe] t=31.27s, during the play at construct:100: Dot (made at construct:38) is entirely outside the frame mid-play: it is inside the frame when this play starts and when it ends (as at t=31.93s)
+    [text_offframe] t=31.6s, during the play at construct:100: MathTex('x') extends past the bottom edge by 0.22 (frame is 14.2 x 8.0 units) mid-play: it is inside the frame when this play starts and when it ends (as at t=31.93s)

@@ -1,0 +1,4 @@
+scene.py: ok (36.91s wall)
+  NormsOfResiduals: ok, 76.67s of video, 47 plays, 37 keyframes
+    [stroke_text] t=55.6s, after the play at construct:38 > perpendicular:182: Square (made at <lambda>:170) is drawn over MathTex('\\hat y_1') (made at perpendicular:158), crossing its glyphs for 0.11 units around x=-1.3, y=-2.0: it comes later in the draw order
+    [stroke_text] t=68.67s, after the play at construct:38 > perpendicular:182: Square (made at <lambda>:174) is drawn over MathTex('\\hat y_1') (made at perpendicular:158), crossing its glyphs for 0.20 units around x=-1.4, y=-2.0: it comes later in the draw order

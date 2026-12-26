@@ -1,0 +1,11 @@
+scene.py: ok (26.2s wall)
+  HilbertProjection: ok, 44.93s of video, 24 plays, 18 keyframes
+    [stroke_text] t=9.0s, after the play at construct:48: Circle (made at <lambda>:44) is drawn over Text('The Hilbert projection theorem') (made at construct:27), crossing its glyphs for 0.76 units around x=3.8, y=3.4: it comes later in the draw order
+    [stroke_text] t=9.0s, after the play at construct:48: Circle (made at <lambda>:44) is drawn over Tex('For a closed convex set $C$ and any poin') (made at construct:28), crossing its glyphs for 0.04 units around x=0.2, y=2.7: it comes later in the draw order
+    [stroke_text] t=10.0s, after the play at construct:53: Polygon (made at construct:33) runs through MathTex('p') (made at construct:50) for 0.27 units around x=0.6, y=-0.5 (the text has no background box)
+    [stroke_text] t=10.0s, after the play at construct:53: Circle (made at <lambda>:44) runs through MathTex('p') (made at construct:50) for 0.29 units around x=0.6, y=-0.4 (the text has no background box)
+    [stroke_text] t=14.47s, after the play at construct:62: DashedLine (made at construct:59) is drawn over MathTex('p') (made at construct:50), crossing its glyphs for 0.13 units around x=0.6, y=-0.4: it comes later in the draw order
+    [text_gap] t=22.47s, after the play at construct:79: MathTex('\\langle x - p,\\; c - p \\rangle \\le 0 \\qu') and Tex('never less than $90^\\circ$: all of $C$ s') touch along 2.67 units of facing edge (minimum gap 0.05): they read as one block
+    [jump] t=24.93s, during the play at construct:96: jumped on the first frame of this play without being animated (an updater moved them): Dot (made at construct:35) by 2.83 units, MathTex('x') (made at construct:36) by 2.83 units, DashedLine (made at construct:51) by 1.68 units and 2 more
+    [shape_offframe] t=31.27s, during the play at construct:97: Dot (made at construct:35) is entirely outside the frame mid-play: it is inside the frame when this play starts and when it ends (as at t=31.93s)
+    [text_offframe] t=31.6s, during the play at construct:97: MathTex('x') extends past the bottom edge by 0.22 (frame is 14.2 x 8.0 units) mid-play: it is inside the frame when this play starts and when it ends (as at t=31.93s)

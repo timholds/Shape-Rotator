@@ -1,0 +1,312 @@
+{
+  "scene": "LossLandscapeSharpness",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/scenes/gradient_sharpness.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "LossLandscapeSharpness.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 2.91,
+  "check_overhead_s": 0.67,
+  "duration_s": 13.0,
+  "n_plays": 10,
+  "n_keyframes": 6,
+  "n_samples": 23,
+  "max_visible_text": 3,
+  "defects": [
+    {
+      "kind": "stroke_text",
+      "detail": "ParametricFunction (made at construct:35) is drawn over Text('Sharp Minimum (Large eigenvalue)') (made at construct:24), crossing its glyphs for 0.50 units around x=-3.7, y=2.6: it comes later in the draw order",
+      "first_t": 4.0,
+      "first_at": "construct:77",
+      "last_t": 13.0,
+      "n_keyframes": 8
+    },
+    {
+      "kind": "shape_offframe",
+      "detail": "ParametricFunction (made at construct:35) extends past the top edge by 10.50",
+      "first_t": 4.0,
+      "first_at": "construct:77",
+      "last_t": 13.0,
+      "n_keyframes": 8
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 1,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:75",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 2,
+      "at": "construct:76",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.00.png",
+      "t": 4.0,
+      "play": 3,
+      "at": "construct:77",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe",
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        },
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0006.00.png",
+      "t": 6.0,
+      "play": 5,
+      "at": "construct:81",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe",
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        },
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0008.00.png",
+      "t": 8.0,
+      "play": 7,
+      "at": "construct:85",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe",
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        },
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0011.00.png",
+      "t": 11.0,
+      "play": 9,
+      "at": "construct:93",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "shape_offframe",
+        "stroke_text",
+        "shape_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        },
+        {
+          "desc": "Text('Sharp Minimum (Large eigenvalue)')",
+          "box": [
+            -4.569,
+            2.25,
+            -1.431,
+            2.902
+          ]
+        },
+        {
+          "desc": "ParametricFunction (made at construct:35)",
+          "box": [
+            -6.0,
+            -1.5,
+            0.0,
+            14.5
+          ]
+        }
+      ]
+    }
+  ]
+}

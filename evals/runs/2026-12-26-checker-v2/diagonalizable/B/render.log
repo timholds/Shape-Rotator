@@ -1,0 +1,3 @@
+scene.py: ok (34.26s wall)
+  Diagonalizable: ok, 65.4s of video, 46 plays, 38 keyframes
+    [stroke_text] t=27.47s, after the play at construct:97 > transform:37: Line (made at construct:91) runs through MathTex('v_2') (made at construct:68) for 0.18 units around x=1.5, y=-0.7 (the text has no background box)

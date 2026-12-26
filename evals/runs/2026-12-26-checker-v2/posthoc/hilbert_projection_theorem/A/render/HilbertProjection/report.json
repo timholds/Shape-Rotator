@@ -1,0 +1,668 @@
+{
+  "scene": "HilbertProjection",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-21-revision/hilbert_projection_theorem/report/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "HilbertProjection.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 25.21,
+  "check_overhead_s": 2.77,
+  "duration_s": 44.93,
+  "n_plays": 24,
+  "n_keyframes": 18,
+  "n_samples": 109,
+  "max_visible_text": 8,
+  "defects": [
+    {
+      "kind": "stroke_text",
+      "detail": "Circle (made at <lambda>:44) is drawn over Text('The Hilbert projection theorem') (made at construct:27), crossing its glyphs for 0.76 units around x=3.8, y=3.4: it comes later in the draw order",
+      "first_t": 9.0,
+      "first_at": "construct:48",
+      "last_t": 11.47,
+      "worst_t": 9.0,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "Circle (made at <lambda>:44) is drawn over Tex('For a closed convex set $C$ and any poin') (made at construct:28), crossing its glyphs for 0.04 units around x=0.2, y=2.7: it comes later in the draw order",
+      "first_t": 9.0,
+      "first_at": "construct:48",
+      "last_t": 11.47,
+      "worst_t": 9.0,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "Polygon (made at construct:33) runs through MathTex('p') (made at construct:50) for 0.27 units around x=0.6, y=-0.5 (the text has no background box)",
+      "first_t": 10.0,
+      "first_at": "construct:53",
+      "last_t": 24.93,
+      "worst_t": 10.0,
+      "n_keyframes": 9
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "Circle (made at <lambda>:44) runs through MathTex('p') (made at construct:50) for 0.29 units around x=0.6, y=-0.4 (the text has no background box)",
+      "first_t": 10.0,
+      "first_at": "construct:53",
+      "last_t": 11.47,
+      "worst_t": 10.0,
+      "n_keyframes": 2
+    },
+    {
+      "kind": "stroke_text",
+      "detail": "DashedLine (made at construct:59) is drawn over MathTex('p') (made at construct:50), crossing its glyphs for 0.13 units around x=0.6, y=-0.4: it comes later in the draw order",
+      "first_t": 14.47,
+      "first_at": "construct:62",
+      "last_t": 23.93,
+      "worst_t": 14.47,
+      "n_keyframes": 5
+    },
+    {
+      "kind": "text_gap",
+      "detail": "MathTex('\\\\langle x - p,\\\\; c - p \\\\rangle \\\\le 0 \\\\qu') and Tex('never less than $90^\\\\circ$: all of $C$ s') touch along 2.67 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 22.47,
+      "first_at": "construct:79",
+      "last_t": 23.93,
+      "worst_t": 22.47,
+      "n_keyframes": 2
+    },
+    {
+      "kind": "jump",
+      "detail": "jumped on the first frame of this play without being animated (an updater moved them): Dot (made at construct:35) by 2.83 units, MathTex('x') (made at construct:36) by 2.83 units, DashedLine (made at construct:51) by 1.68 units and 2 more",
+      "first_t": 24.93,
+      "first_at": "construct:96",
+      "last_t": 24.93,
+      "worst_t": 24.93,
+      "when": "during",
+      "n_samples": 1
+    },
+    {
+      "kind": "shape_offframe",
+      "detail": "Dot (made at construct:35) is entirely outside the frame mid-play: it is inside the frame when this play starts and when it ends",
+      "first_t": 31.27,
+      "first_at": "construct:97",
+      "last_t": 32.6,
+      "worst_t": 31.93,
+      "when": "during",
+      "n_samples": 5
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('x') extends past the bottom edge by 0.22 (frame is 14.2 x 8.0 units) mid-play: it is inside the frame when this play starts and when it ends",
+      "first_t": 31.6,
+      "first_at": "construct:97",
+      "last_t": 32.27,
+      "worst_t": 31.93,
+      "when": "during",
+      "n_samples": 3
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 1,
+    "text_overlap": 0,
+    "text_gap": 1,
+    "stroke_text": 5,
+    "shape_offframe": 1,
+    "plane_gap": 0,
+    "jump": 1,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0002.00.png",
+      "t": 2.0,
+      "play": 1,
+      "at": "construct:31",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0004.00.png",
+      "t": 4.0,
+      "play": 2,
+      "at": "construct:37",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0005.00.png",
+      "t": 5.0,
+      "play": 3,
+      "at": "construct:38",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0006.00.png",
+      "t": 6.0,
+      "play": 4,
+      "at": "construct:47",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.00.png",
+      "t": 9.0,
+      "play": 5,
+      "at": "construct:48",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('The Hilbert projection theorem')",
+          "box": [
+            -4.403,
+            3.155,
+            4.403,
+            3.7
+          ]
+        },
+        {
+          "desc": "Tex('For a closed convex set $C$ and any poin')",
+          "box": [
+            -3.109,
+            2.254,
+            3.109,
+            2.955
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0010.00.png",
+      "t": 10.0,
+      "play": 6,
+      "at": "construct:53",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('The Hilbert projection theorem')",
+          "box": [
+            -4.403,
+            3.155,
+            4.403,
+            3.7
+          ]
+        },
+        {
+          "desc": "Tex('For a closed convex set $C$ and any poin')",
+          "box": [
+            -3.109,
+            2.254,
+            3.109,
+            2.955
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "Text('The Hilbert projection theorem')",
+          "box": [
+            -4.403,
+            3.155,
+            4.403,
+            3.7
+          ]
+        },
+        {
+          "desc": "Tex('For a closed convex set $C$ and any poin')",
+          "box": [
+            -3.109,
+            2.254,
+            3.109,
+            2.955
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0012.47.png",
+      "t": 12.47,
+      "play": 8,
+      "at": "construct:55",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0014.47.png",
+      "t": 14.47,
+      "play": 9,
+      "at": "construct:62",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0015.47.png",
+      "t": 15.47,
+      "play": 10,
+      "at": "construct:75",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0022.47.png",
+      "t": 22.47,
+      "play": 12,
+      "at": "construct:79",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "stroke_text",
+        "stroke_text",
+        "text_gap",
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\langle x - p,\\\\; c - p \\\\rangle \\\\le 0 \\\\qu')",
+          "box": [
+            -2.852,
+            -3.6,
+            2.852,
+            -3.226
+          ]
+        },
+        {
+          "desc": "Tex('never less than $90^\\\\circ$: all of $C$ s')",
+          "box": [
+            0.177,
+            -3.226,
+            6.711,
+            -3.0
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\langle x - p,\\\\; c - p \\\\rangle \\\\le 0 \\\\qu')",
+          "box": [
+            -2.852,
+            -3.6,
+            2.852,
+            -3.226
+          ]
+        },
+        {
+          "desc": "Tex('never less than $90^\\\\circ$: all of $C$ s')",
+          "box": [
+            0.177,
+            -3.226,
+            6.711,
+            -3.0
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        },
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0024.93.png",
+      "t": 24.93,
+      "play": 14,
+      "at": "construct:81",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('p')",
+          "box": [
+            0.514,
+            -0.573,
+            0.731,
+            -0.309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0025.93.png",
+      "t": 25.93,
+      "play": 15,
+      "at": "construct:96",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "jump",
+        "shape_offframe",
+        "text_offframe"
+      ],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0035.93.png",
+      "t": 35.93,
+      "play": 18,
+      "at": "construct:101",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0036.93.png",
+      "t": 36.93,
+      "play": 19,
+      "at": "construct:111",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0038.93.png",
+      "t": 38.93,
+      "play": 20,
+      "at": "construct:113",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0039.93.png",
+      "t": 39.93,
+      "play": 21,
+      "at": "construct:114",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0040.93.png",
+      "t": 40.93,
+      "play": 22,
+      "at": "construct:125",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0041.93.png",
+      "t": 41.93,
+      "play": 23,
+      "at": "construct:126",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

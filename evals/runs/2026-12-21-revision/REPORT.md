@@ -140,6 +140,11 @@ half-worked.
 - **Cholesky grading.** The Cholesky "partial" in B looks identical to both fresh revisions, which
   the blind grading there called fixed.
 
+*Erratum, 2026-12-26* ([checker v2 validation](../2026-12-26-checker-v2/REPORT.md)): three more baseline defects, found
+by render_check v2, are present in both arms. They are the hilbert `p` label on C's edge, a v-grid
+line through `v₂`, and the mse L1 diamond through `ŷ₁`. A fixed 0 of 15 unflagged defects, and B
+fixed 7 + 1 partial of 15.
+
 ## Blind grading (Tim)
 
 `blind/` holds each prompt's three versions as X, Y, Z, in an order shuffled per prompt, with

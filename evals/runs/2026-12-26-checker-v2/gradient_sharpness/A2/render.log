@@ -1,0 +1,3 @@
+scene.py: ok (19.3s wall)
+  GradientSharpness: ok, 50.47s of video, 34 plays, 27 keyframes
+    [stroke_text] t=15.0s, after the play at construct:22 > two_dimensions:76: ParametricFunction (made at two_dimensions:64) runs through MathTex('\\lambda_{\\min} = 1') (made at two_dimensions:75) for 0.11 units around x=-0.3, y=1.3 (the text has no background box)

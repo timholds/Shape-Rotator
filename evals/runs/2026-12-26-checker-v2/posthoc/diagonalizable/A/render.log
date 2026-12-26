@@ -1,0 +1,5 @@
+scene.py: ok (32.48s wall)
+  Diagonalizable: ok, 65.4s of video, 46 plays, 38 keyframes
+    [plane_gap] t=1.73s, during the play at construct:52 > transform:37: NumberPlane (made at construct:41) filled the frame, but now leaves 56% of it without grid lines (empty corners or bands) (as at t=55.93s)
+    [stroke_text] t=25.47s, after the play at construct:93: Line (made at construct:89) runs through MathTex('v_1') (made at construct:65) for 0.10 units around x=0.7, y=1.2 (the text has no background box)
+    [stroke_text] t=25.47s, after the play at construct:93: Line (made at construct:89) runs through MathTex('v_2') (made at construct:66) for 0.18 units around x=1.3, y=-0.7 (the text has no background box) (as at t=27.47s)
