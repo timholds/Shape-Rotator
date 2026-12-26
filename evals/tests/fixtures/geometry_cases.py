@@ -1,0 +1,137 @@
+"""Scenes with known geometry defects (and clean twins), used to test render_check's geometry checks.
+
+Each defect scene plants exactly one defect; its twin differs only in what the check is about.
+"""
+
+from manim import (
+    DOWN, LEFT, ORIGIN, RIGHT, UP, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, Line, MathTex,
+    NumberPlane, Scene, Square, Tex, Text, ValueTracker, Write, np,
+)
+
+
+class PlaneOverCaption(Scene):
+    """A grid created after a captioned title is drawn over it, backing or not."""
+
+    def construct(self):
+        title = Tex("A title with a backing").to_edge(UP)
+        title.add_background_rectangle(opacity=0.85)
+        self.play(Write(title))
+        self.play(Create(NumberPlane()))  # Create adds the plane last: on top of the title
+
+
+class PlaneUnderCaption(Scene):
+    """The same grid drawn first: the backing covers it, and a bare label on the grid is fine."""
+
+    def construct(self):
+        self.play(Create(NumberPlane()))
+        title = Tex("A title with a backing").to_edge(UP)
+        title.add_background_rectangle(opacity=0.85)
+        label = MathTex(r"v_1").move_to(2 * RIGHT + 1.5 * UP)
+        self.play(Write(title), FadeIn(label))
+
+
+class CircleThroughLabel(Scene):
+    def construct(self):
+        circle = Circle(radius=2)
+        on_edge = MathTex("r").move_to(circle.point_at_angle(0))  # sits on the outline
+        beside = MathTex("C").next_to(circle, UP)
+        box = Square(1).set_fill("#3060A0", 0.6).move_to(4.5 * LEFT)
+        inside = MathTex("S").move_to(box)  # a label inside a filled region is not a collision
+        self.play(Create(circle), Create(box))
+        self.play(FadeIn(on_edge), FadeIn(beside), FadeIn(inside))
+
+
+class CircleBesideLabel(Scene):
+    def construct(self):
+        circle = Circle(radius=2)
+        label = MathTex("r").next_to(circle.point_at_angle(0), RIGHT, buff=0.15)
+        self.play(Create(circle))
+        self.play(FadeIn(label))
+
+
+class CaptionHidesAxis(Scene):
+    """A caption's background box placed on top of the x-axis hides part of the plot."""
+
+    def construct(self):
+        axes = Axes(x_range=[0, 4, 1], y_range=[0, 3, 1], x_length=8, y_length=4)
+        caption = Tex("a caption over the axis").move_to(axes.c2p(2, 0))
+        caption.add_background_rectangle(opacity=0.85)
+        self.play(Create(axes))
+        self.play(Write(caption))
+
+
+class ShapeOffFrame(Scene):
+    def construct(self):
+        low = Circle(radius=1).move_to(3.6 * DOWN)  # 0.6 past the bottom edge
+        across = Line(10 * LEFT, 10 * RIGHT)  # a line meant to run off-screen: exempt
+        self.play(Create(low), Create(across), FadeIn(Dot(ORIGIN)))
+
+
+class OffFrameMidPlay(Scene):
+    """An updater takes a dot below the frame and back during a play; both keyframes are clean.
+
+    The caption slides in from off-screen in the same play: it is animated, so it is not flagged.
+    """
+
+    def construct(self):
+        tracker = ValueTracker(0)
+        dot = Dot(ORIGIN)
+        dot.add_updater(lambda m: m.move_to(5 * np.sin(tracker.get_value()) * DOWN))
+        self.add(dot)
+        self.wait(0.2)
+        caption = Text("sliding in").to_edge(UP)
+        self.play(tracker.animate.set_value(np.pi), FadeIn(caption, shift=9 * LEFT), run_time=2)
+
+
+class TeleportOnUpdater(Scene):
+    def construct(self):
+        dot = Dot(3 * LEFT)
+        self.play(FadeIn(dot))
+        tracker = ValueTracker(0)
+        dot.add_updater(lambda m: m.move_to(3 * RIGHT + tracker.get_value() * UP))  # (-3, 0) -> (3, 0)
+        self.play(tracker.animate.set_value(1))
+
+
+class SmoothMoves(Scene):
+    """The twin: the same motion animated, and an updater that starts where the dot already is."""
+
+    def construct(self):
+        dot = Dot(3 * LEFT)
+        self.play(FadeIn(dot))
+        self.play(dot.animate.move_to(3 * RIGHT))
+        tracker = ValueTracker(0)
+        dot.add_updater(lambda m: m.move_to(3 * RIGHT + tracker.get_value() * UP))
+        self.play(tracker.animate.set_value(1))
+
+
+class MovedBetweenPlays(Scene):
+    def construct(self):
+        square = Square(1).move_to(2 * LEFT)
+        self.play(Create(square))
+        square.move_to(2 * RIGHT)  # no animation: the square jumps
+        self.wait(0.2)
+
+
+class FlushText(Scene):
+    def construct(self):
+        upper = Text("upper line").shift(UP)
+        lower = Text("lower line").next_to(upper, DOWN, buff=0)
+        spaced = Text("spaced line").next_to(lower, DOWN, buff=0.3)
+        self.play(FadeIn(upper), FadeIn(lower), FadeIn(spaced))
+
+
+class PlaneSheared(Scene):
+    def construct(self):
+        plane = NumberPlane()
+        self.play(Create(plane))
+        self.play(ApplyMatrix([[1, 0.5], [0, 1]], plane))
+
+
+class PlaneShearedBig(Scene):
+    """The twins: a plane larger than the frame survives the shear, and a small local plane never filled it."""
+
+    def construct(self):
+        big = NumberPlane(x_range=(-20, 20, 1), y_range=(-12, 12, 1))
+        small = NumberPlane(x_range=(-2, 2, 1), y_range=(-2, 2, 1), x_length=3, y_length=3).to_corner(DOWN + RIGHT)
+        self.play(Create(big), Create(small))
+        self.play(ApplyMatrix([[1, 0.5], [0, 1]], big), ApplyMatrix([[1, 0.5], [0, 1]], small))

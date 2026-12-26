@@ -17,6 +17,9 @@ from pathlib import Path
 import yaml
 
 GRADE = {"met": 1.0, "partial": 0.5, "missed": 0.0}
+# render_check's geometry checks, with the short names used in the table; v1 reports lack them
+GEOMETRY_KINDS = {"stroke_text": "stroke", "shape_offframe": "shape off-frame", "text_gap": "gap",
+                  "plane_gap": "plane", "jump": "jump"}
 
 
 def flagged_share(report: dict) -> float:
@@ -50,6 +53,8 @@ def row(name: str, entry: dict, run_dir: Path) -> dict:
         "wall_s": r["render_wall_s"],
         "offframe": r["counts"]["text_offframe"],
         "overlap": r["counts"]["text_overlap"],
+        "geometry": ({k: r["counts"][k] for k in GEOMETRY_KINDS if r["counts"][k]}
+                     if all(k in r["counts"] for k in GEOMETRY_KINDS) else None),
         "share": flagged_share(r),
         "unflagged": len(entry.get("unflagged_defects", [])),
         "rubric": (sum(grades), len(grades)) if grades else None,
@@ -57,14 +62,18 @@ def row(name: str, entry: dict, run_dir: Path) -> dict:
 
 
 def table(rows: list[dict]) -> str:
-    head = ("| prompt | attempts | video (s) | render (s) | text off-frame | text overlap "
+    head = ("| prompt | attempts | video (s) | render (s) | text off-frame | text overlap | other checks "
             "| video with a flagged defect | defects not flagged | rubric |")
     lines = [head, "|" + "---|" * (head.count("|") - 1)]
     for r in rows:
         rubric = f"{r['rubric'][0]:g} / {r['rubric'][1]}" if r["rubric"] else "n/a"
         attempts = str(r["attempts"]) if r["attempts"] is not None else "-"
+        if r["geometry"] is None:
+            geometry = "n/a"  # rendered before render_check had these checks
+        else:
+            geometry = ", ".join(f"{n} {GEOMETRY_KINDS[k]}" for k, n in r["geometry"].items()) or "0"
         lines.append(f"| {r['name']} | {attempts} | {r['video_s']:.0f} | {r['wall_s']:.0f} | {r['offframe']} "
-                     f"| {r['overlap']} | {r['share']:.0%} | {r['unflagged']} | {rubric} |")
+                     f"| {r['overlap']} | {geometry} | {r['share']:.0%} | {r['unflagged']} | {rubric} |")
     return "\n".join(lines)
 
 

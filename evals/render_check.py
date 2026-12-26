@@ -7,10 +7,29 @@ successful render does not rule out:
 
   text_offframe   a text mobject extends past the camera frame (clipped)
   text_overlap    two text mobjects' boxes overlap by >= OVERLAP_FRACTION of the smaller box
+  text_gap        two text boxes face each other closer than MIN_TEXT_GAP: they read as one block
+  stroke_text     a line or shape edge crosses a text's glyphs (drawn over it, or running through
+                  text that has no background box), or a text's background box hides content
+  shape_offframe  a shape extends past the frame; background grids and straight lines that run
+                  off-screen on purpose are exempt
+  plane_gap       a NumberPlane that filled the frame no longer does (a transform left it empty
+                  in places)
+  jump            a visible mobject moves JUMP_UNITS or more at once without being animated: an
+                  updater taking over on a play's first frame, or a move made between two plays
   tiny_text       a text mobject's font size is below MIN_FONT_SIZE (warning, not a defect)
 
+Draw order is the camera's: z_index first, then the order of the scene's mobject list, with
+mobjects animated in a play drawn above the static ones while it runs. Each finding names the
+scene-file line that made the mobject ("made at construct:41").
+
+Between keyframes the scene is also sampled SAMPLES_PER_S times per second of video. There the
+checks apply only to mobjects that the running play does not animate: a dot moved off the frame
+by an updater counts, but a caption sliding in from off-screen does not. These findings say
+"during the play at". Mobjects mid-way through Create, Write or Uncreate are skipped there too.
+
 Text in a ThreeDScene that is not fixed in frame is counted as `unchecked_3d_text`
-instead of being checked: where it lands on screen depends on the camera projection.
+instead of being checked: where it lands on screen depends on the camera projection. The other
+geometry checks are skipped in a ThreeDScene.
 
 Output, per scene, under OUT/<SceneName>/:
   report.json        status, timings, defects, warnings, per-keyframe stats
@@ -49,6 +68,12 @@ import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
+try:
+    from . import layout_checks as lc  # imported as part of the evals package
+except ImportError:  # run as a script; the child runs with -I, which leaves its own dir off sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import layout_checks as lc
+
 OVERLAP_FRACTION = 0.10
 MIN_FONT_SIZE = 18
 # A keyframe repeats the previous one if fewer than this fraction of pixels changed visibly.
@@ -58,6 +83,19 @@ CHANGED_PIXEL_DELTA = 16
 QUALITIES = {"low": "low_quality", "medium": "medium_quality", "high": "high_quality"}
 THUMB_WIDTH = 384
 SHEET_COLUMNS = 4
+
+# Geometry checks, in scene units (the default frame is 14.2 x 8, about 60 px per unit at 480p).
+SHAPE_FRAME_TOL = 0.05   # a shape may reach this far past the frame (stroke width, rounding)
+MIN_CROSSING = 0.03      # this much stroke inside a text's glyph boxes crosses the text (~2 px at 480p)
+MIN_HIDDEN = 0.10        # this much content under a text's background box is hidden by it
+MIN_TEXT_GAP = 0.05      # facing text boxes closer than this read as one block ...
+MIN_SHARED_EDGE = 0.30   # ... if they face each other along at least this length
+JUMP_UNITS = 0.50        # a move this large in one step, with no animation, is a jump
+PLANE_UNCOVERED = 0.01   # share of the frame a plane that once filled it may leave empty
+PLANE_FILLS = 0.005      # a plane leaving at most this share empty at a keyframe fills the frame
+SAMPLES_PER_S = 3        # samples between keyframes, per second of video
+VISIBLE_OPACITY = 0.05
+V2_KINDS = ("text_gap", "stroke_text", "shape_offframe", "plane_gap", "jump")
 
 
 # --------------------------------------------------------------------------- parent
@@ -133,10 +171,12 @@ def _summarise(run: dict, reports: list[dict]) -> str:
         if r["error"]:
             lines.append("    " + r["error"]["summary"])
         for d in r["defects"] + r["warnings"]:
-            at = f", after the play at {d['first_at']}" if d.get("first_at") else ""
+            at = f", {d.get('when', 'after')} the play at {d['first_at']}" if d.get("first_at") else ""
             lines.append(f"    [{d['kind']}] t={d['first_t']}s{at}: {d['detail']}")
         if r["counts"]["unchecked_3d_text"]:
             lines.append(f"    ({r['counts']['unchecked_3d_text']} text mobjects in 3D space were not checked)")
+        for err in r.get("checker_errors", []):
+            lines.append(f"    (checker error, not the scene's: {err['summary']})")
     return "\n".join(lines)
 
 
@@ -167,6 +207,7 @@ class Finding:
     key: tuple
     detail: str
     boxes: list[TextBox]
+    score: float = 0.0  # severity; a later occurrence with a higher score replaces the detail
 
 
 @dataclass
@@ -177,10 +218,66 @@ class Recorder:
     keyframes: list[dict] = field(default_factory=list)
     findings: dict[tuple, dict] = field(default_factory=dict)
     n_plays: int = 0
+    n_samples: int = 0
     last_t: float = 0.0
     unchecked_3d: set[int] = field(default_factory=set)
     overhead_s: float = 0.0
+    checker_errors: list[dict] = field(default_factory=list)
     _last_frame: object = None
+    _scores: dict[tuple, float] = field(default_factory=dict)
+    _three_d: bool | None = None
+    _play_at: str = ""
+    _play_kinds: list[str] = field(default_factory=list)  # found during the running play, for its keyframe
+    _before_play: dict = field(default_factory=dict)
+    _after_play: dict = field(default_factory=dict)
+    _first_frame_pending: bool = False
+    _next_sample_t: float = 0.0
+    _filling_planes: set[int] = field(default_factory=set)
+
+    # Each hook below runs inside the scene's own play loop. A bug in this checker must not look
+    # like a failure of the scene, so these record their own exceptions and let the render go on.
+
+    def play_started(self, scene, at: str) -> None:
+        """Before a play: catch mobjects that moved since the last play without being animated."""
+        start = time.monotonic()
+        try:
+            self._play_at = at
+            now = _positions(scene)
+            if not self._is_3d(scene) and self._after_play:
+                moved = _jumps(self._after_play, now, exclude=set())
+                if moved:
+                    t = round(float(scene.renderer.time), 2)
+                    self._record([_jump_finding(moved, "before", at)], t, at, when="before")
+                    self._play_kinds.append("jump")
+            self._before_play = now
+            self._first_frame_pending = True
+        except Exception as exc:  # noqa: BLE001 - see the note above
+            self._checker_error(exc)
+        self.overhead_s += time.monotonic() - start
+
+    def on_frame(self, scene) -> None:
+        """After each frame's update inside a play: first-frame jumps, and samples between keyframes."""
+        start = time.monotonic()
+        try:
+            if not self._is_3d(scene):
+                t = float(scene.renderer.time)
+                if self._first_frame_pending:
+                    self._first_frame_pending = False
+                    animated, _ = _animated_ids(scene)
+                    moved = _jumps(self._before_play, _positions(scene), exclude=animated)
+                    if moved:
+                        self._record([_jump_finding(moved, "during", self._play_at)], round(t, 2), self._play_at,
+                                     when="during")
+                        self._play_kinds.append("jump")
+                if t >= self._next_sample_t:
+                    self._next_sample_t = t + 1.0 / SAMPLES_PER_S
+                    self.n_samples += 1
+                    found = self._sample(scene)
+                    self._record(found, round(t, 2), self._play_at, when="during")
+                    self._play_kinds.extend(f.kind for f in found)
+        except Exception as exc:  # noqa: BLE001 - see the note above
+            self._checker_error(exc)
+        self.overhead_s += time.monotonic() - start
 
     def snapshot(self, scene, at: str) -> None:
         """Record the state after a play; `at` is where the scene file called it (see _call_site)."""
@@ -191,15 +288,19 @@ class Recorder:
         bounds = _frame_bounds(scene)
         boxes = self._text_boxes(scene)
         found = _check_layout(boxes, bounds)
-        for f in found:
-            entry = self.findings.setdefault(f.key, {
-                "kind": f.kind, "detail": f.detail, "first_t": t, "first_at": at, "last_t": t, "n_keyframes": 0})
-            entry["last_t"] = t
-            entry["n_keyframes"] += 1
+        try:
+            if not self._is_3d(scene):
+                found += self._keyframe_geometry(scene, boxes, bounds)
+            self._after_play = _positions(scene)
+        except Exception as exc:  # noqa: BLE001 - see the note above
+            self._checker_error(exc)
+        self._record(found, t, at)
+        kinds = [f.kind for f in found] + list(dict.fromkeys(self._play_kinds))
+        self._play_kinds = []
 
         frame = _current_frame(scene)
         if self._last_frame is not None and _changed_fraction(frame, self._last_frame) < DUPLICATE_FRAME_CHANGED:
-            self.keyframes[-1]["findings"].extend(f.kind for f in found)
+            self.keyframes[-1]["findings"].extend(kinds)
             self.keyframes[-1]["boxes"].extend(_box_json(b) for f in found for b in f.boxes)
         else:
             from PIL import Image
@@ -209,25 +310,68 @@ class Recorder:
             Image.fromarray(frame).convert("RGB").save(self.out_dir / "keyframes" / name)
             self.keyframes.append({
                 "file": f"keyframes/{name}", "t": t, "play": self.n_plays, "at": at, "n_text": len(boxes),
-                "bounds": bounds, "findings": [f.kind for f in found],
+                "bounds": bounds, "findings": kinds,
                 "boxes": [_box_json(b) for f in found for b in f.boxes]})
             self._last_frame = frame
         self.overhead_s += time.monotonic() - start
 
     def _text_boxes(self, scene) -> list[TextBox]:
-        from manim import ThreeDScene
-
         fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
-        is_3d = isinstance(scene, ThreeDScene)
+        is_3d = self._is_3d(scene)
         boxes = []
         for mob in _text_mobjects(scene):
             if is_3d and mob not in fixed:
                 self.unchecked_3d.add(id(mob))
                 continue
-            x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
-            x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
-            boxes.append(TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), _font_size(mob)))
+            boxes.append(_text_box(mob))
         return boxes
+
+    def _keyframe_geometry(self, scene, boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
+        geo = _geometry(scene, bounds, during_play=False)
+        for plane in geo.planes:
+            if plane.uncovered <= PLANE_FILLS:
+                self._filling_planes.add(plane.id)
+        return (_text_gaps(boxes) + _stroke_text(geo.texts, geo.edges) + _shape_offframe(geo.shapes, bounds)
+                + _plane_gaps(geo.planes, self._filling_planes))
+
+    def _sample(self, scene) -> list[Finding]:
+        """Checks between keyframes, on what the running play does not animate."""
+        bounds = _frame_bounds(scene)
+        geo = _geometry(scene, bounds, during_play=True)
+        texts = [t for t in geo.texts if not t.animated]
+        found = [f for f in _check_layout([t.box for t in texts], bounds) if f.kind != "tiny_text"]
+        found += _stroke_text(texts, [e for e in geo.edges if not e.animated])
+        found += _shape_offframe([s for s in geo.shapes if not s.animated], bounds)
+        found += _plane_gaps([p for p in geo.planes if not p.partial], self._filling_planes)
+        return found
+
+    def _record(self, found: list[Finding], t: float, at: str, when: str = "after") -> None:
+        for f in found:
+            entry = self.findings.get(f.key)
+            if entry is None:
+                entry = self.findings[f.key] = {"kind": f.kind, "detail": f.detail, "first_t": t, "first_at": at,
+                                                "last_t": t}
+                if when != "after":
+                    entry["when"] = when
+                self._scores[f.key] = f.score
+            elif f.score > self._scores[f.key]:
+                entry["detail"] = f.detail
+                self._scores[f.key] = f.score
+            entry["last_t"] = t
+            counter = "n_keyframes" if when == "after" else "n_samples"
+            entry[counter] = entry.get(counter, 0) + 1
+
+    def _is_3d(self, scene) -> bool:
+        if self._three_d is None:
+            from manim import ThreeDScene
+
+            self._three_d = isinstance(scene, ThreeDScene)
+        return self._three_d
+
+    def _checker_error(self, exc: BaseException) -> None:
+        if len(self.checker_errors) < 5:
+            self.checker_errors.append({"summary": f"{type(exc).__name__}: {exc}"[:300],
+                                        "traceback": "".join(traceback.format_exception(exc))[-3000:]})
 
 
 _RECORDER: Recorder | None = None
@@ -238,16 +382,34 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
     import logging
 
     import numpy as np
-    from manim import Scene, config, tempconfig
+    from manim import Mobject, Scene, config, tempconfig
 
     original_play = Scene.play
+    original_update_to_time = Scene.update_to_time
+    original_mobject_init = Mobject.__init__
 
     def play(self, *args, **kwargs):
+        at = _call_site(sys._getframe(1), scene_file)
+        if _RECORDER is not None:
+            _RECORDER.play_started(self, at)
         original_play(self, *args, **kwargs)
         if _RECORDER is not None:
-            _RECORDER.snapshot(self, _call_site(sys._getframe(1), scene_file))
+            _RECORDER.snapshot(self, at)
+
+    def update_to_time(self, t):
+        original_update_to_time(self, t)
+        if _RECORDER is not None:
+            _RECORDER.on_frame(self)
+
+    @functools.wraps(original_mobject_init)
+    def mobject_init(self, *args, **kwargs):
+        original_mobject_init(self, *args, **kwargs)
+        # where the scene file made this mobject, so a finding can point at the line; copies keep it
+        self._rc_site = _innermost_site(sys._getframe(1), scene_file)
 
     Scene.play = play
+    Scene.update_to_time = update_to_time
+    Mobject.__init__ = mobject_init
     logging.getLogger("manim").setLevel(logging.WARNING)
 
     module = _load_module(scene_file)
@@ -308,15 +470,18 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         report["duration_s"] = rec.last_t
         report["n_plays"] = rec.n_plays
         report["n_keyframes"] = len(rec.keyframes)
+        report["n_samples"] = rec.n_samples
         report["max_visible_text"] = max((k["n_text"] for k in rec.keyframes), default=0)
         report["defects"] = [f for f in rec.findings.values() if f["kind"] != "tiny_text"]
         report["warnings"] = [f for f in rec.findings.values() if f["kind"] == "tiny_text"]
         report["counts"] = {
             "text_offframe": sum(f["kind"] == "text_offframe" for f in rec.findings.values()),
             "text_overlap": sum(f["kind"] == "text_overlap" for f in rec.findings.values()),
+            **{kind: sum(f["kind"] == kind for f in rec.findings.values()) for kind in V2_KINDS},
             "tiny_text": len(report["warnings"]),
             "unchecked_3d_text": len(rec.unchecked_3d),
         }
+        report["checker_errors"] = rec.checker_errors
         report["keyframes"] = rec.keyframes
         if rec.keyframes:
             _contact_sheet(rec.keyframes, scene_out)
@@ -386,6 +551,15 @@ def _call_site(frame, scene_file: Path) -> str:
     return " > ".join(reversed(sites))
 
 
+def _innermost_site(frame, scene_file: Path) -> str | None:
+    """The scene-file line nearest the top of the stack: where a helper or construct made something."""
+    while frame is not None:
+        if _is_file(frame.f_code.co_filename, scene_file):
+            return f"{frame.f_code.co_name}:{frame.f_lineno}"
+        frame = frame.f_back
+    return None
+
+
 @functools.lru_cache(maxsize=None)
 def _is_file(filename: str, path: Path) -> bool:
     return Path(filename).resolve() == path
@@ -404,9 +578,9 @@ def _scene_traceback(exc: BaseException, scene_file: Path) -> str:
 
 def _text_mobjects(scene):
     """Visible text-like mobjects, outermost first; never descends into a text mobject."""
-    from manim import DecimalNumber, Matrix, MarkupText, SingleStringMathTex, Text
+    from manim import Matrix
 
-    text_types = (Text, MarkupText, SingleStringMathTex, DecimalNumber)
+    text_types = _text_types()
     seen, skip = set(), set()
     stack = list(reversed(list(dict.fromkeys(scene.mobjects + scene.foreground_mobjects))))
     while stack:
@@ -432,6 +606,12 @@ def _is_visible(mob) -> bool:
         if m.get_fill_opacity() > 0.01 or (m.get_stroke_opacity() > 0.01 and m.get_stroke_width() > 0):
             return True
     return False
+
+
+def _text_box(mob) -> TextBox:
+    x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
+    x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
+    return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), _font_size(mob))
 
 
 def _describe(mob) -> str:
@@ -502,6 +682,341 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
 
 def _box_json(b: TextBox) -> dict:
     return {"desc": b.desc, "box": [round(v, 3) for v in (b.x0, b.y0, b.x1, b.y1)]}
+
+
+# --------------------------------------------------------------------------- geometry beyond text boxes
+
+
+@dataclass
+class TextGeom:
+    box: TextBox
+    site: str | None
+    glyphs: object             # (g, 4) array: one box per glyph outline
+    backing: tuple | None      # its BackgroundRectangle, if opaque enough to hide what is under it
+    backing_order: int
+    order: int                 # draw-order index of its first glyph
+    animated: bool
+
+    @property
+    def name(self) -> str:
+        return _with_site(self.box.desc, self.site)
+
+
+@dataclass
+class EdgeGeom:
+    """A drawn leaf mobject that is not text: its stroke, or the outline of its fill."""
+
+    desc: str
+    points: object
+    box: tuple
+    order: int
+    background: bool           # a NumberPlane's grid, or a straight line that runs off-frame on purpose
+    animated: bool
+    _segs: object = None
+
+    @property
+    def segs(self):
+        if self._segs is None:
+            self._segs = lc.bezier_segments(self.points)
+        return self._segs
+
+
+@dataclass
+class ShapeGeom:
+    desc: str
+    box: tuple
+    animated: bool
+
+
+@dataclass
+class PlaneGeom:
+    id: int
+    desc: str
+    uncovered: float           # share of the frame its grid does not reach
+    partial: bool              # mid-way through Create / Uncreate, so only part of the grid exists
+
+
+@dataclass
+class Geometry:
+    texts: list[TextGeom]
+    edges: list[EdgeGeom]
+    shapes: list[ShapeGeom]
+    planes: list[PlaneGeom]
+
+
+@functools.lru_cache(maxsize=None)
+def _text_types() -> tuple:
+    from manim import DecimalNumber, MarkupText, SingleStringMathTex, Text
+
+    return (Text, MarkupText, SingleStringMathTex, DecimalNumber)
+
+
+@functools.lru_cache(maxsize=None)
+def _generic_types() -> tuple[tuple, type]:
+    """Containers too generic to name in a finding, and arrow tips, which are named by their arrow."""
+    from manim import Group, Mobject, VDict, VGroup, VMobject
+    from manim.mobject.geometry.tips import ArrowTip
+    from manim.mobject.svg.svg_mobject import VMobjectFromSVGPath
+
+    return (Mobject, VMobject, VGroup, Group, VDict, VMobjectFromSVGPath), ArrowTip
+
+
+def _geometry(scene, bounds: list[float], during_play: bool) -> Geometry:
+    """Texts, edges, shapes and planes as the camera draws them now, in draw order."""
+    import numpy as np
+    from manim import BackgroundRectangle, NumberPlane, VMobject, config
+    from manim.utils.family import extract_mobject_family_members
+    from manim.utils.iterables import list_update
+
+    top = list_update(scene.mobjects, scene.foreground_mobjects)
+    static, moving = getattr(scene, "static_mobjects", None), getattr(scene, "moving_mobjects", None)
+    if during_play and static is not None and moving is not None:
+        drawn = list(static) + list(moving)  # the Cairo renderer draws what a play animates on top
+    else:
+        drawn = extract_mobject_family_members(top, use_z_index=scene.renderer.camera.use_z_index,
+                                               only_those_with_points=True)
+    order: dict[int, int] = {}
+    for i, m in enumerate(drawn):
+        order.setdefault(id(m), i)
+    last = len(drawn)
+    animated, partial = _animated_ids(scene) if during_play else (set(), set())
+
+    texts = []
+    for mob in _text_mobjects(scene):
+        leaves = mob.family_members_with_points()
+        glyphs = [m for m in leaves if not isinstance(m, BackgroundRectangle)]
+        if not glyphs:
+            continue
+        backing = next((m for m in leaves if isinstance(m, BackgroundRectangle) and m.get_fill_opacity() >= 0.5), None)
+        texts.append(TextGeom(
+            box=_text_box(mob), site=getattr(mob, "_rc_site", None),
+            glyphs=np.array([lc.points_box(m.points) for m in glyphs]),
+            backing=lc.points_box(backing.points) if backing is not None else None,
+            backing_order=order.get(id(backing), last) if backing is not None else -1,
+            order=min(order.get(id(m), last) for m in glyphs),
+            animated=any(id(m) in animated for m in mob.get_family())))
+
+    generic, tip_type = _generic_types()
+    background_rgb = np.array(config.background_color.to_rgb())
+    edges, shapes, planes = [], {}, {}
+    seen: set[int] = set()
+    stack = [(m, None, None) for m in reversed(top)]
+    while stack:
+        mob, owner, plane = stack.pop()
+        if id(mob) in seen or isinstance(mob, _text_types()):  # text is checked as text, never as an edge
+            continue
+        seen.add(id(mob))
+        if owner is None and not (type(mob) in generic or isinstance(mob, tip_type)):
+            owner = mob  # the outermost mobject with a meaningful class names everything inside it
+        if plane is None and isinstance(mob, NumberPlane):
+            plane = mob
+            planes[id(mob)] = (mob, [])
+        stack.extend((s, owner, plane) for s in reversed(mob.submobjects))
+        if not isinstance(mob, VMobject) or len(mob.points) < 4:
+            continue
+        stroke = mob.get_stroke_width() > 0 and mob.get_stroke_opacity() > VISIBLE_OPACITY
+        fill = (mob.get_fill_opacity() > VISIBLE_OPACITY and not isinstance(mob, BackgroundRectangle)
+                and np.abs(np.array(mob.get_fill_color().to_rgb()) - background_rgb).max() > 0.08)
+        if not (stroke or fill):
+            continue
+        box = lc.points_box(mob.points)
+        if plane is not None:
+            planes[id(plane)][1].append(mob.points)
+        runs_off = max(lc.overflow(box, bounds).values()) > SHAPE_FRAME_TOL
+        background = plane is not None or (runs_off and lc.is_straight(mob.points))
+        named = owner if owner is not None else mob
+        desc = _with_site(type(named).__name__, getattr(named, "_rc_site", None) or getattr(mob, "_rc_site", None))
+        moved = id(mob) in animated
+        edges.append(EdgeGeom(desc, mob.points, box, order.get(id(mob), last), background, moved))
+        if not background:
+            prev = shapes.get((desc, moved))
+            shapes[(desc, moved)] = ShapeGeom(desc, box if prev is None else _union(prev.box, box), moved)
+
+    plane_geoms = []
+    for pid, (p, pts) in planes.items():
+        if pts:
+            hull = lc.convex_hull(np.concatenate(pts))
+            plane_geoms.append(PlaneGeom(pid, _with_site(type(p).__name__, getattr(p, "_rc_site", None)),
+                                         lc.uncovered_fraction(hull, bounds),
+                                         any(id(m) in partial for m in p.get_family())))
+    return Geometry(texts, edges, list(shapes.values()), plane_geoms)
+
+
+def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
+    """Edges crossing text glyphs, and content hidden under a text's background box.
+
+    An edge drawn after a text is visible over its glyphs, whatever is behind them: that includes a
+    background grid drawn over a caption. An edge drawn before a text is covered by the text's
+    background box if it has one, and that is only a defect if the edge is content rather than a
+    background grid. Without a box, content under the glyphs shows through them.
+    """
+    import numpy as np
+
+    acc: dict[tuple, dict] = {}
+    for t in texts:
+        region = t.backing or (t.box.x0, t.box.y0, t.box.x1, t.box.y1)
+        for e in edges:
+            if not lc.boxes_overlap(e.box, region):
+                continue
+            above = e.order > t.order
+            if not above and e.background:
+                continue
+            segs = e.segs
+            lo, hi = segs.min(axis=1), segs.max(axis=1)
+            near = (hi[:, 0] >= region[0]) & (lo[:, 0] <= region[2]) & (hi[:, 1] >= region[1]) & (lo[:, 1] <= region[3])
+            segs = segs[near]
+            if not len(segs):
+                continue
+            if above or t.backing is None or t.backing_order < e.order:
+                inside = lc.clipped_lengths(segs, t.glyphs).max(axis=1)
+                mode, need = ("over" if above else "through"), MIN_CROSSING
+            else:
+                inside = lc.clipped_lengths(segs, np.array([t.backing]))[:, 0]
+                mode, need = "hides", MIN_HIDDEN
+            a = acc.setdefault(("stroke_text", t.box.desc, e.desc, mode),
+                               {"t": t, "e": e, "mode": mode, "need": need, "len": 0.0, "mid": np.zeros(2)})
+            a["len"] += float(inside.sum())
+            a["mid"] += (segs.mean(axis=1) * inside[:, None]).sum(axis=0)
+    found = []
+    for key, a in acc.items():
+        length = a["len"]
+        if length < a["need"]:
+            continue
+        x, y = a["mid"] / length
+        t, e, where = a["t"], a["e"], f"around x={x:.1f}, y={y:.1f}"
+        if a["mode"] == "over":
+            detail = (f"{e.desc} is drawn over {t.name}, crossing its glyphs for {length:.2f} units {where}: "
+                      "it comes later in the draw order")
+        elif a["mode"] == "through":
+            detail = f"{e.desc} runs through {t.name} for {length:.2f} units {where} (the text has no background box)"
+        else:
+            detail = f"the background box of {t.name} hides {length:.2f} units of {e.desc} {where}"
+        found.append(Finding("stroke_text", key, detail, [t.box], score=length))
+    return found
+
+
+def _text_gaps(boxes: list[TextBox]) -> list[Finding]:
+    """Text boxes that face each other with almost no gap; real overlaps are text_overlap's."""
+    found = []
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            gap, shared = lc.box_gap((a.x0, a.y0, a.x1, a.y1), (b.x0, b.y0, b.x1, b.y1))
+            if shared < MIN_SHARED_EDGE or gap >= MIN_TEXT_GAP:
+                continue
+            if gap < 0:
+                iw, ih = min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
+                if iw * ih / max(min(a.area, b.area), 1e-9) >= OVERLAP_FRACTION:
+                    continue
+            pair = tuple(sorted((a.desc, b.desc)))
+            how = "overlap slightly" if gap < -1e-3 else "touch" if gap < 1e-3 else f"are only {gap:.2f} apart"
+            found.append(Finding("text_gap", ("text_gap",) + pair,
+                                 f"{pair[0]} and {pair[1]} {how} along {shared:.2f} units of facing edge "
+                                 f"(minimum gap {MIN_TEXT_GAP}): they read as one block", [a, b],
+                                 score=MIN_TEXT_GAP - gap))
+    return found
+
+
+def _shape_offframe(shapes: list[ShapeGeom], bounds: list[float]) -> list[Finding]:
+    fx0, fy0, fx1, fy1 = bounds
+    found = []
+    for s in shapes:
+        x0, y0, x1, y1 = s.box
+        if x1 - x0 >= fx1 - fx0 - SHAPE_FRAME_TOL and y1 - y0 >= fy1 - fy0 - SHAPE_FRAME_TOL:
+            continue  # a backdrop the size of the frame
+        past = {edge: d for edge, d in lc.overflow(s.box, bounds).items() if d > SHAPE_FRAME_TOL}
+        if not past:
+            continue
+        if x0 >= fx1 or x1 <= fx0 or y0 >= fy1 or y1 <= fy0:
+            detail = f"{s.desc} is entirely outside the frame"
+        else:
+            detail = f"{s.desc} extends past " + " and ".join(f"the {edge} edge by {d:.2f}" for edge, d in past.items())
+        found.append(Finding("shape_offframe", ("shape_offframe", s.desc), detail,
+                             [TextBox(s.desc, x0, y0, x1, y1, None)], score=max(past.values())))
+    return found
+
+
+def _plane_gaps(planes: list[PlaneGeom], filling: set[int]) -> list[Finding]:
+    """Planes that filled the frame at some keyframe and no longer do. A small local plane never filled it."""
+    return [Finding("plane_gap", ("plane_gap", p.desc),
+                    f"{p.desc} filled the frame, but now leaves {p.uncovered:.0%} of it without grid lines "
+                    "(empty corners or bands)", [], score=p.uncovered)
+            for p in planes if p.id in filling and p.uncovered > PLANE_UNCOVERED]
+
+
+def _animated_ids(scene) -> tuple[set[int], set[int]]:
+    """ids of every mobject the running play animates, and of those being drawn or undrawn (Create, ...)."""
+    from manim import ShowPartial
+
+    animated, partial = set(), set()
+    for anim in _flat_animations(getattr(scene, "animations", None) or []):
+        ids = {id(m) for m in anim.mobject.get_family()}
+        animated |= ids
+        if isinstance(anim, ShowPartial):
+            partial |= ids
+    return animated, partial
+
+
+def _flat_animations(anims):
+    for a in anims:
+        yield a
+        yield from _flat_animations(getattr(a, "animations", None) or [])
+
+
+def _positions(scene) -> dict[int, tuple]:
+    """Centre and visibility of each top-level mobject, keyed by id; holds a reference so ids stay unique."""
+    import numpy as np
+    from manim import ValueTracker
+    from manim.utils.iterables import list_update
+
+    out = {}
+    for m in list_update(scene.mobjects, scene.foreground_mobjects):
+        if isinstance(m, ValueTracker):  # its 'position' is its value
+            continue
+        pts = [f.points for f in m.family_members_with_points()]
+        if not pts:
+            continue
+        flat = np.concatenate(pts)[:, :2]
+        out[id(m)] = (m, (flat.min(axis=0) + flat.max(axis=0)) / 2, _is_visible(m))
+    return out
+
+
+def _jumps(before: dict, after: dict, exclude: set[int]) -> list[tuple[object, float]]:
+    import numpy as np
+
+    moved = []
+    for key in before.keys() & after.keys():
+        _, c0, visible0 = before[key]
+        mob, c1, visible1 = after[key]
+        if not (visible0 and visible1) or (exclude and any(id(m) in exclude for m in mob.get_family())):
+            continue
+        dist = float(np.hypot(*(c1 - c0)))
+        if dist >= JUMP_UNITS:
+            moved.append((mob, dist))
+    return sorted(moved, key=lambda md: -md[1])
+
+
+def _jump_finding(moved: list[tuple[object, float]], when: str, at: str) -> Finding:
+    names = ", ".join(f"{_describe_mob(m)} by {d:.2f} units" for m, d in moved[:3])
+    if len(moved) > 3:
+        names += f" and {len(moved) - 3} more"
+    if when == "before":
+        what = "moved between the previous play and this one, with no animation"
+    else:
+        what = "jumped on the first frame of this play without being animated (an updater moved them)"
+    return Finding("jump", ("jump", at, when), f"{what}: {names}", [], score=moved[0][1])
+
+
+def _describe_mob(mob) -> str:
+    desc = _describe(mob) if isinstance(mob, _text_types()) else type(mob).__name__
+    return _with_site(desc, getattr(mob, "_rc_site", None))
+
+
+def _with_site(desc: str, site: str | None) -> str:
+    return f"{desc} (made at {site})" if site else desc
+
+
+def _union(a: tuple, b: tuple) -> tuple:
+    return min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])
 
 
 # --------------------------------------------------------------------------- images
