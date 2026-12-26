@@ -31,6 +31,18 @@ def bezier_segments(points, steps: int = BEZIER_STEPS) -> np.ndarray:
 
 def clipped_lengths(segs: np.ndarray, boxes: np.ndarray) -> np.ndarray:
     """Length of each segment's part inside each box, (n_segs, n_boxes), by Liang-Barsky clipping."""
+    _, d, t0, t1 = _clip(segs, boxes)
+    return np.clip(t1 - t0, 0.0, None) * np.hypot(d[..., 0], d[..., 1])
+
+
+def clipped_midpoints(segs: np.ndarray, boxes: np.ndarray) -> np.ndarray:
+    """Midpoint of each segment's part inside each box, (n_segs, n_boxes, 2); meaningless where that part is empty."""
+    segs, d, t0, t1 = _clip(segs, boxes)
+    return segs[:, None, 0, :] + ((t0 + t1) / 2)[..., None] * d
+
+
+def _clip(segs, boxes):
+    """Segments, their directions (n, 1, 2), and the parameters (n, m) where each enters and leaves each box."""
     segs = np.asarray(segs, dtype=float).reshape(-1, 2, 2)
     boxes = np.asarray(boxes, dtype=float).reshape(-1, 4)
     p0 = segs[:, None, 0, :]                      # (n, 1, 2)
@@ -48,7 +60,7 @@ def clipped_lengths(segs: np.ndarray, boxes: np.ndarray) -> np.ndarray:
             t0 = np.where(~parallel & (p < 0), np.maximum(t0, r), t0)
             t1 = np.where(~parallel & (p > 0), np.minimum(t1, r), t1)
             t1 = np.where(parallel & (np.broadcast_to(q, t0.shape) < 0), -1.0, t1)
-    return np.clip(t1 - t0, 0.0, None) * np.hypot(d[..., 0], d[..., 1])
+    return segs, d, t0, t1
 
 
 def points_box(points) -> tuple[float, float, float, float]:

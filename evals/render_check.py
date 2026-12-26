@@ -903,17 +903,18 @@ def _stroke_text(texts: list[TextGeom], edges: list[EdgeGeom]) -> list[Finding]:
             if not len(segs):
                 continue
             if hides:
-                inside = lc.clipped_lengths(segs, np.array([t.backing]))[:, 0]
-                mode, need = "hides", MIN_HIDDEN
+                boxes, mode, need = np.array([t.backing]), "hides", MIN_HIDDEN
             else:
-                inside = lc.clipped_lengths(segs, t.glyphs).max(axis=1)
-                mode, need = ("over" if above else "through"), MIN_CROSSING
+                boxes, mode, need = t.glyphs, ("over" if above else "through"), MIN_CROSSING
+            lengths = lc.clipped_lengths(segs, boxes)
+            inside = lengths.max(axis=1)
             a = acc.setdefault(("stroke_text", t.box.desc, e.desc, mode),
                                {"t": t, "e": e, "mode": mode, "need": need, "len": 0.0, "best": (0.0, None)})
             a["len"] += float(inside.sum())
             i = int(inside.argmax())
             if inside[i] > a["best"][0]:  # where to look: the longest single crossing, not a centroid of several
-                a["best"] = (float(inside[i]), segs[i].mean(axis=0))
+                j = int(lengths[i].argmax())
+                a["best"] = (float(inside[i]), lc.clipped_midpoints(segs[i:i + 1], boxes[j:j + 1])[0, 0])
     found = []
     for key, a in acc.items():
         length = a["len"]
@@ -1055,7 +1056,7 @@ def _jumps(before: dict, after: dict, exclude: set[int]) -> list[tuple[object, f
         dist = float(np.hypot(*(c1 - c0)))
         if dist >= JUMP_UNITS:
             moved.append((mob, dist))
-    return sorted(moved, key=lambda md: -md[1])
+    return sorted(moved, key=lambda md: (-round(md[1], 3), _describe_mob(md[0])))  # ties in a stable order
 
 
 def _jump_finding(moved: list[tuple[object, float]], when: str, at: str) -> Finding:

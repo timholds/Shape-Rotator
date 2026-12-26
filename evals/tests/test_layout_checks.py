@@ -105,3 +105,9 @@ def test_boxes_overlap_counts_a_flat_line_box():
 def test_overflow_names_the_edge():
     over = lc.overflow((-1, -4.8, 1, -3), (-7.1, -4, 7.1, 4))
     assert over["bottom"] == pytest.approx(0.8) and max(over["left"], over["right"], over["top"]) < 0
+
+
+def test_clipped_midpoint_is_the_middle_of_the_part_inside():
+    seg = np.array([[[-8.0, 0.0], [8.0, 0.0]]])  # one long piece, as a Line's sampled cubic can be
+    mid = lc.clipped_midpoints(seg, np.array([[-2.8, -0.2, -2.4, 0.2]]))
+    assert mid.shape == (1, 1, 2) and np.allclose(mid[0, 0], [-2.6, 0.0])

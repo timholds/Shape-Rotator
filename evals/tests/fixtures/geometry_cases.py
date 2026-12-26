@@ -187,7 +187,7 @@ class LongLineThroughLabel(Scene):
 
     def construct(self):
         line = Line(8 * LEFT, 8 * RIGHT)
-        label = MathTex("L").move_to(3 * LEFT)
+        label = MathTex("L").move_to(2.6 * LEFT)  # off the middle of the line's sampled pieces
         caption = Tex("a caption on the line").move_to(2.5 * RIGHT).add_background_rectangle(opacity=0.85)
         self.play(Create(line))
         self.play(FadeIn(label), FadeIn(caption))

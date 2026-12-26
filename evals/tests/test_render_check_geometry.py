@@ -137,6 +137,7 @@ def test_plane_gap_reports_the_worst_moment(geometry):
 def test_a_long_line_runs_through_a_bare_label_but_may_pass_under_a_backing(geometry):
     d = only(geometry[1], "LongLineThroughLabel", "stroke_text")
     assert d["detail"].startswith("Line (made at construct:") and "runs through MathTex('L')" in d["detail"]
+    assert "around x=-2.6, y=0.0" in d["detail"]  # at the label, though the line is sampled in 2-unit pieces
 
 
 def test_a_crossing_is_located_where_it_is_not_between_two(geometry):
