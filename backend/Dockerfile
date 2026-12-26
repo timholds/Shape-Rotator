@@ -25,6 +25,7 @@ COPY requirements_backend.txt .
 RUN pip install --no-cache-dir -r requirements_backend.txt
 
 COPY agent.py backend.py collect_data.py storage.py sandbox.py ./
+COPY tests/ tests/
 
 RUN mkdir -p media training_data
 
