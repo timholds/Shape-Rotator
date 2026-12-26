@@ -134,6 +134,15 @@ def test_plane_gap_reports_the_worst_moment(geometry):
     assert 5 <= share <= 10  # about 7% for this shear (see test_layout_checks)
 
 
+def test_the_detail_says_when_it_was_measured(geometry):
+    stdout, reports = geometry
+    d = only(reports, "ArcExcursion", "text_offframe")
+    assert d["first_t"] < d["worst_t"] <= d["last_t"]  # it first leaves on the way up; the worst is at the peak
+    assert f"(as at t={d['worst_t']}s)" in stdout
+    plain = only(reports, "ShapeOffFrame", "shape_offframe")
+    assert plain["worst_t"] == plain["first_t"]
+
+
 def test_a_long_line_runs_through_a_bare_label_but_may_pass_under_a_backing(geometry):
     d = only(geometry[1], "LongLineThroughLabel", "stroke_text")
     assert d["detail"].startswith("Line (made at construct:") and "runs through MathTex('L')" in d["detail"]

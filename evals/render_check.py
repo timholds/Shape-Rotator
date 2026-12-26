@@ -178,7 +178,8 @@ def _summarise(run: dict, reports: list[dict]) -> str:
             lines.append("    " + r["error"]["summary"])
         for d in r["defects"] + r["warnings"]:
             at = f", {d.get('when', 'after')} the play at {d['first_at']}" if d.get("first_at") else ""
-            lines.append(f"    [{d['kind']}] t={d['first_t']}s{at}: {d['detail']}")
+            worst = f" (as at t={d['worst_t']}s)" if d.get("worst_t", d["first_t"]) != d["first_t"] else ""
+            lines.append(f"    [{d['kind']}] t={d['first_t']}s{at}: {d['detail']}{worst}")
         if r["counts"]["unchecked_3d_text"]:
             lines.append(f"    ({r['counts']['unchecked_3d_text']} text mobjects in 3D space were not checked)")
         for err in r.get("checker_errors", []):
@@ -379,13 +380,14 @@ class Recorder:
         for f in found:
             entry = self.findings.get(f.key)
             if entry is None:
+                # worst_t: when the occurrence the detail describes happened, so its "around x, y" can be found
                 entry = self.findings[f.key] = {"kind": f.kind, "detail": f.detail, "first_t": t, "first_at": at,
-                                                "last_t": t}
+                                                "last_t": t, "worst_t": t}
                 if when != "after":
                     entry["when"] = when
                 self._scores[f.key] = f.score
             elif f.score > self._scores[f.key]:
-                entry["detail"] = f.detail
+                entry["detail"], entry["worst_t"] = f.detail, t
                 self._scores[f.key] = f.score
             entry["last_t"] = t
             counter = "n_keyframes" if when == "after" else "n_samples"
