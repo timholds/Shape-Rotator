@@ -1,0 +1,7 @@
+scene.py: ok (19.6s wall)
+  GradientSharpness: ok, 50.47s of video, 34 plays, 27 keyframes
+    [stroke_text] t=15.0s, after the play at construct:22 > two_dimensions:76: ParametricFunction (made at two_dimensions:64) runs through MathTex('\\lambda_{\\min} = 1') (made at two_dimensions:75) for 0.11 units around x=0.5, y=0.2 (the text has no background box)
+    [text_offframe] t=24.47s, after the play at construct:22 > two_dimensions:94: Tex('along eigenvector $i$: multiply by $1 - ') extends past the right edge by 0.41 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=26.47s, after the play at construct:22 > two_dimensions:94: MathTex('\\text{stable} \\iff \\eta < 2 / \\lambda_{\\') extends past the right edge by 0.04 (frame is 14.2 x 8.0 units)
+    [stroke_text] t=47.47s, after the play at construct:22 > two_dimensions:114: the background box of Tex('The sharpest direction sets the largest ') (made at two_dimensions:110) hides 1.44 units of Axes (made at two_dimensions:53) around x=-2.3, y=-3.4
+    [stroke_text] t=47.47s, after the play at construct:22 > two_dimensions:114: the background box of Tex('The sharpest direction sets the largest ') (made at two_dimensions:110) hides 0.13 units of ParametricFunction (made at two_dimensions:64) around x=-3.6, y=-2.7

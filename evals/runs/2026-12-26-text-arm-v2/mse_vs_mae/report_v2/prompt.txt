@@ -1,0 +1,41 @@
+You are revising a ManimCE 0.19 scene to fix its layout. Everything you need is in this folder:
+
+  /home/user/Shape-Rotator/evals/runs/2026-12-26-text-arm-v2/mse_vs_mae/report_v2
+
+- `scene.py`: the scene. It renders without errors at 854x480, 15 fps. Its content (the
+  mathematics, the numbers, the on-screen wording, the order of beats) is correct and must stay.
+- `feedback.txt`: the report from an automated layout checker run on that render. It measures
+  the scene's geometry; it does not look at the picture. At the end of each `play` or `wait` it
+  checks for: text that extends past the frame; text boxes that overlap; text boxes closer than
+  0.05 units (`text_gap`); a stroke that crosses text, or that a text's background box hides
+  (`stroke_text`); shapes that extend past the frame (`shape_offframe`); a grid that no longer
+  covers the frame (`plane_gap`). Between those points it samples each animation 3 times a
+  second, for objects that leave the frame and come back, and for objects that jump without being
+  animated (`jump`). Each finding names the call site in scene.py (`construct:22 > helper:94`
+  means line 94, in `helper`, called from line 22 of `construct`), the line that made each
+  object involved (`made at construct:41`), and where: the edge crossed and by how much, or
+  `around x=.., y=..`. `(as at t=..s)` says when that measurement was taken, if not at the
+  first time. The frame is about 14.2 x 8 units, centred on the origin.
+- `work/`: an empty directory for any scratch files you make.
+
+Task: make one revision pass that fixes the layout problems you can identify, editing
+`scene.py` in place. You get no second look: after you finish, the scene is rendered and judged
+as it is.
+
+Rules:
+- Layout only: position, size, spacing, draw order, what is on screen together, and whether
+  what is drawn looks right. Do not change the mathematics, the numbers, the on-screen wording or
+  the order of beats, and add no new beats.
+- Do not render. Do not run manim, render_check, or any code that imports manim. You may run
+  `python -m py_compile scene.py` to check syntax, and read ManimCE's installed source under
+  /home/user/.venvs/shaperotator/lib/python3.12/site-packages/manim to check an API.
+- Open nothing else: no other file in the repository, nothing outside this folder except that
+  manim source. Write scratch files only in `work/`.
+- When you are done, write two files in this folder:
+  - `edits.md`: one line per edit: what you changed (with line numbers), the problem it fixes,
+    and the evidence (a feedback line, or your reading of the code).
+  - `audit.md`: every file you opened and every command you ran.
+- Reply with the single word `done` (or `failed: <reason>`). Everything else goes in the files.
+
+If you later receive a render traceback, fix only what it requires, edit `scene.py` in place,
+append the change to `edits.md` and the commands to `audit.md`, and reply `done`.
