@@ -9,4 +9,4 @@ videos/
 node_modules/
 .env.development
 ssl-certificate.key
-ssl-certificate.crt
+ssl-certificate.crtevals/runs/

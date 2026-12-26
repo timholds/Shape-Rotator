@@ -7,6 +7,7 @@
 #   reference  optional hand-written scene to compare against (scenes/)
 #   rubric     what a good video must show; used by the human / VLM judge
 #   notes      anything else (math caveats, provenance)
+#   skip       true if the entry can't run yet (evals/run.py skips it)
 #
 # Render success is checked automatically; the rubric is for visual/pedagogical
 # quality, which render success does not capture.
@@ -46,6 +47,7 @@ prompts:
   - id: learning_rate_warmup
     prompt_file: prompts/learning_rate_warmup.txt
     reference: scenes/learning_rate_warmup.py
+    skip: true
     notes: >-
       The prompt file only says a PDF was pasted into context; the paper text is not
       in the repo, so this entry is not runnable until that context is added.

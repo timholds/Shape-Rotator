@@ -24,8 +24,7 @@ RUN pip install --no-cache-dir -r requirements_backend.txt
 RUN pip install manim
 
 # Copy backend code
-COPY backend.py collect_data.py spaces_storage.py ./ 
-COPY system_prompt.txt ./
+COPY agent.py backend.py collect_data.py spaces_storage.py ./
 
 # Create necessary directories
 RUN mkdir -p media training_data
