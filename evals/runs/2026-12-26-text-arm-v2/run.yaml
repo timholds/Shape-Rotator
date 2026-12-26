@@ -1,0 +1,101 @@
+# Text-only revisers given render_check v2's report. Protocol and predictions: PLAN.md (b2e8d5d,
+# committed before any reviser started). One fresh subagent per prompt, starting from the baseline
+# scene, with feedback.txt = render_check v2's report on the baseline (checker 5047179) and no image.
+#
+# Grading: Claude, NOT blind (one new arm). Each defect is called from frames and crops at the
+#   defect's own time and place, against the baseline and B' (the 2026-12-25 sheet arm, re-rendered
+#   in ../2026-12-26-checker-v2/posthoc). Crops are in evidence/; in them "base" is the baseline,
+#   "A2v2" is this arm (A''), "A1" is A' and "B1" is B'.
+# Regressions: every changed stretch of each video (evals/compare_strip.py against the baseline),
+#   sampled at 1 fps or finer, plus render_check v2 on each revision (0 findings in all 5).
+# Defects: the 15 baseline defects of ../2026-12-26-checker-v2 (D1-D13 without D7, N1-N3; D14 is
+#   N3) and the 9 v1 findings (8 defects, as counted in ../2026-12-21-revision). D1 is graded as
+#   the 2026-12-25 blind grading graded B': fixed when the grid stops at every text box. Under the
+#   2026-12-21 standard (axis faint through an 85%-opaque backing) it is partial, in A', B' and A''.
+# Layout scores are mine and not blind, so they do not compare cleanly with A' and B''s blind ones.
+
+run: 2026-12-26-text-arm-v2
+quality: low  # 854x480 @ 15 fps
+checker: 5047179
+baseline_run: 2026-12-20-baseline
+compares_with: 2026-12-25-fresh-revisers  # A' = report, B' = report_sheet
+
+prompts:
+  cholesky_psd:
+    attempts: [ok]
+    v1_flagged: {fixed: 1, of: 1}
+    defects:
+      D1: fixed  # grid and axis stop at every text box, as in B' (evidence/cholesky_*)
+    regressions: []
+    v2_findings: 0
+    lines_changed: [+28, -13]
+    layout: 4
+    rubric: [met, met, met, met]
+    notes: "same as B' in every changed frame; circle figure re-stacked between the note and the summary"
+
+  gradient_sharpness:
+    attempts: [ok]
+    v1_flagged: {fixed: 2, of: 2}
+    defects:
+      D2: fixed  # label right of the outer contour, clear (evidence/sharpness_lambda_min_16-19s)
+      D3: fixed  # plot raised; caption below it
+    regressions: []
+    v2_findings: 0
+    lines_changed: [+11, -9]
+    layout: 5
+    rubric: [met, met, met, met, met]
+    notes: "1-D panel axes widened to the plotted range; diverging iterates stay below the eta label"
+
+  hilbert_projection_theorem:
+    attempts: [ok]
+    v1_flagged: {fixed: 1, of: 1}
+    defects:
+      D4: fixed  # figure scaled 0.68 and lowered; ball clear of title and statement
+      D5: fixed  # same frame before and after the updaters attach (24.87 / 24.93 s)
+      D6: fixed  # x's path now an ellipse through its start; in frame through 31-33 s
+      N1: fixed  # p label outside C, off the ball and the supporting line (x5 crops)
+    regressions: []
+    v2_findings: 0
+    lines_changed: [+43, -17]
+    layout: 5
+    rubric: [met, met, met, met, met]
+    notes: "31 min: built a numpy model of the layout that reproduces the checker's numbers, then searched placements"
+
+  diagonalizable:
+    attempts: [ok]
+    v1_flagged: {fixed: 1, of: 1}
+    defects:
+      D8: fixed  # grid fills the frame throughout, including the quarter turn
+      N2: fixed  # v1 and v2 labels backed; the v-grid line stops at the box (x6 crop)
+    regressions: []
+    v2_findings: 0
+    lines_changed: [+17, -6]
+    layout: 5
+    rubric: [met, met, met, met, met]
+    notes: "also, from the code: three draw-order fixes (parallelogram, eigen-grid and eigenline below the arrows); D to the DR corner"
+
+  mse_vs_mae:
+    attempts: [ok]
+    v1_flagged: {fixed: 4, of: 4}  # 3 defects in the 2026-12-21 count
+    defects:
+      D9: remains   # name lags the morph: 'diamond' under p = 1.8, 'circle' under p = 39.6
+      D10: remains  # p = 40 square still has the gap in its right edge
+      D11: fixed    # axes raised; balls in frame
+      D12: fixed    # final caption below the axes
+      D13: fixed    # x-axis extended; y-hat_1 outside the square
+      N3: fixed     # and outside the diamond
+    regressions: []
+    v2_findings: 0
+    lines_changed: [+12, -12]
+    layout: 3
+    rubric: [met, met, met, met, met]
+    notes: "also, from the code: 'nearly a square' moved off the unit-ball grid's edge line (a faint crossing in the baseline, not among the 15; B' moved it too)"
+
+totals:
+  v1_flagged_defects_fixed: "8 of 8"
+  v2_named_fixed: "13 of 13"
+  vision_only_fixed: "0 of 2"
+  all_fixed: "13 of 15"   # A' 9, B' 13 (with the 2026-12-26 errata)
+  regressions: 0          # A' 0, B' 0
+  v2_findings_left: 0     # A' 5, B' 2 (same checker)
+  render_attempts: "1 each"

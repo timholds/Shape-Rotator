@@ -33,7 +33,7 @@ class GradientSharpness(Scene):
 
         panels = VGroup()
         for lam, name, color in ((8.0, "sharp minimum", RED), (1.0, "flat minimum", GREEN)):
-            axes = Axes(x_range=[-2, 2, 1], y_range=[0, 4, 1], x_length=4.5, y_length=3,
+            axes = Axes(x_range=[-3, 3, 1], y_range=[0, 4, 1], x_length=4.5, y_length=3,
                         axis_config={"include_tip": False})
             curve = axes.plot(lambda w, lam=lam: 0.5 * lam * w ** 2, x_range=[-np.sqrt(8 / lam), np.sqrt(8 / lam)],
                               color=color)
@@ -50,9 +50,9 @@ class GradientSharpness(Scene):
 
     # ------------------------------------------------------------------ 2D
     def two_dimensions(self):
-        axes = Axes(x_range=[-5, 5, 1], y_range=[-3, 3, 1], x_length=9, y_length=5.4,
+        axes = Axes(x_range=[-5, 5, 1], y_range=[-3, 3, 1], x_length=8, y_length=4.8,
                     axis_config={"include_tip": False, "stroke_opacity": 0.4})
-        axes.to_edge(LEFT, buff=0.3).to_edge(DOWN, buff=0.3)
+        axes.to_edge(LEFT, buff=0.3).to_edge(DOWN, buff=1.7)
 
         def to_scene(w):
             return axes.c2p(w[0], w[1])
@@ -73,22 +73,24 @@ class GradientSharpness(Scene):
         flat_arrow = Arrow(origin, to_scene(3.0 * V_FLAT), buff=0, color=GREEN)
         sharp_label = MathTex(r"\lambda_{\max} = 10", font_size=32, color=RED).next_to(sharp_arrow.get_end(), UL, buff=0.1)
         flat_label = MathTex(r"\lambda_{\min} = 1", font_size=32, color=GREEN).next_to(flat_arrow.get_end(), RIGHT, buff=0.1)
+        flat_label.set_x(contours.get_right()[0] + 0.15, LEFT)
         self.play(GrowArrow(sharp_arrow), GrowArrow(flat_arrow), FadeIn(sharp_label), FadeIn(flat_label))
 
         side = VGroup(
             MathTex(r"H = \nabla^2 L(w)", font_size=36),
             Tex(r"eigenvectors: principal\\directions of curvature", font_size=28),
             MathTex(r"\text{sharpness} = \lambda_{\max}(H)", font_size=36, color=YELLOW),
-        ).arrange(DOWN, buff=0.35).to_edge(RIGHT, buff=0.4).shift(UP * 1.2)
-        for m in side:
-            self.play(FadeIn(m, shift=LEFT * 0.3))
-        self.wait(1.5)
-
+        ).arrange(DOWN, buff=0.35)
         update = VGroup(
             MathTex(r"w \leftarrow w - \eta \nabla L = (I - \eta H)\, w", font_size=32),
             Tex(r"along eigenvector $i$: multiply by $1 - \eta\lambda_i$", font_size=28),
             MathTex(r"\text{stable} \iff \eta < 2 / \lambda_{\max} = 0.2", font_size=32, color=YELLOW),
-        ).arrange(DOWN, buff=0.3).next_to(side, DOWN, buff=0.6)
+        ).arrange(DOWN, buff=0.3)
+        VGroup(side, update).arrange(DOWN, buff=0.6).to_edge(RIGHT, buff=0.3).shift(UP * 0.15)
+        for m in side:
+            self.play(FadeIn(m, shift=LEFT * 0.3))
+        self.wait(1.5)
+
         self.play(FadeOut(sharp_label), FadeOut(flat_label))
         for m in update:
             self.play(Write(m))

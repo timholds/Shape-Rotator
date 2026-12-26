@@ -38,7 +38,10 @@ class Diagonalizable(Scene):
 
     def construct(self):
         ghost = NumberPlane(background_line_style={"stroke_opacity": 0.25}, axis_config={"stroke_opacity": 0.3})
-        plane = NumberPlane(background_line_style={"stroke_color": BLUE_D, "stroke_width": 2})
+        # Reaches well past the frame so A, S, the quarter turn (and every in-between
+        # matrix of those animations) still leave the whole frame covered by grid lines.
+        plane = NumberPlane(x_range=(-16, 16, 1), y_range=(-13, 13, 1),
+                            background_line_style={"stroke_color": BLUE_D, "stroke_width": 2})
         i_hat = Arrow(ORIGIN, RIGHT, buff=0, color=GREEN)
         j_hat = Arrow(ORIGIN, UP, buff=0, color=RED)
         self.add(ghost, plane, i_hat, j_hat)
@@ -62,13 +65,14 @@ class Diagonalizable(Scene):
         # Eigenvectors: the edges of a parallelogram that A only stretches.
         v1 = Arrow(ORIGIN, p3(V1), buff=0, color=YELLOW)
         v2 = Arrow(ORIGIN, p3(V2), buff=0, color=TEAL)
-        v1_label = MathTex("v_1", color=YELLOW, font_size=36)
-        v2_label = MathTex("v_2", color=TEAL, font_size=36)
+        v1_label = MathTex("v_1", color=YELLOW, font_size=36).add_background_rectangle(opacity=0.85, buff=0.05)
+        v2_label = MathTex("v_2", color=TEAL, font_size=36).add_background_rectangle(opacity=0.85, buff=0.05)
         v1_label.add_updater(lambda m: m.next_to(v1.get_end(), UL, buff=0.1))
         v2_label.add_updater(lambda m: m.next_to(v2.get_end(), DR, buff=0.1))
         para = Polygon(ORIGIN, p3(V1), p3(V1 + V2), p3(V2), color=WHITE, fill_opacity=0.15, stroke_width=2)
         eig = self.caption(r"Eigenvectors: directions that $A$ only stretches")
         self.show(eig)
+        self.bring_to_back(ghost, plane, para)  # parallelogram behind the arrows, above the grid
         self.play(GrowArrow(v1), GrowArrow(v2), FadeIn(para))
         self.show(v1_label, v2_label)
         self.moving.append(para)
@@ -84,17 +88,23 @@ class Diagonalizable(Scene):
 
         # Change of basis: a grid built from v1, v2.
         eig_grid = VGroup()
-        for k in range(-5, 6):
+        # A halves the v2-coordinate, so the v1-lines and the reach of the v2-lines must go
+        # twice as far for the grid to still cover the frame after A.
+        for k in range(-8, 9):
             eig_grid.add(Line(p3(k * V2 - 8 * V1), p3(k * V2 + 8 * V1), color=YELLOW, stroke_width=1.5, stroke_opacity=0.6))
-            eig_grid.add(Line(p3(k * V1 - 5 * V2), p3(k * V1 + 5 * V2), color=TEAL, stroke_width=1.5, stroke_opacity=0.6))
+            if abs(k) <= 6:
+                eig_grid.add(Line(p3(k * V1 - 8 * V2), p3(k * V1 + 8 * V2), color=TEAL, stroke_width=1.5, stroke_opacity=0.6))
         cob = self.caption(r"Use $v_1, v_2$ as the basis instead.\\"
                            r"$B$ turns standard coordinates into $v$-coordinates")
         self.show(cob)
+        self.bring_to_back(ghost, plane, eig_grid)  # new grid under the parallelogram and arrows
         self.play(Create(eig_grid), run_time=2)
         self.moving.append(eig_grid)
         self.transform(A)
         diag = MathTex(r"D = B A B^{-1} = \begin{bmatrix} 2 & 0 \\ 0 & \tfrac12 \end{bmatrix}", font_size=36)
-        diag.next_to(a_label, DOWN, buff=0.3).add_background_rectangle(opacity=0.85, buff=0.1)
+        # Bottom-right corner: centred under A it ran off the right edge, and right-aligned
+        # under A its box would sit over the parallelogram's corner at (3, 1.5) after A.
+        diag.to_corner(DR, buff=0.3).add_background_rectangle(opacity=0.85, buff=0.1)
         same = self.caption(r"Same map, new coordinates: in the $v$-grid it is\\"
                             r"``stretch by 2, squash by $\tfrac12$'' --- diagonal")
         self.hide(cob)
@@ -113,6 +123,7 @@ class Diagonalizable(Scene):
         line = Line(LEFT * 8, RIGHT * 8, color=YELLOW, stroke_width=4)
         shear = self.caption(r"A shear: only one line of eigenvectors")
         self.show(shear, s_label)
+        self.bring_to_back(ghost, plane, line)  # eigenline under i_hat, which lies on it
         self.play(Create(line))
         self.moving.append(line)
         self.transform(SHEAR)
