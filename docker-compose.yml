@@ -1,41 +1,56 @@
+# Local development: http://localhost:3000 (frontend), http://localhost:8000 (API).
+# Model and storage settings come from .env (see .env.example).
 services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
-      - NODE_ENV=development
     depends_on:
       backend:
         condition: service_healthy
 
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    build: ./backend
     ports:
       - "8000:8000"
+    env_file: .env
+    environment:
+      - RENDER_JOBS_DIR=/jobs
     volumes:
       - ./backend/media:/app/media
       - ./backend/training_data:/app/training_data
-    environment:
-      - DOMAIN=theshaperotator.com
-      - ENVIRONMENT=development
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
-      - DO_BUCKET_ID=${DO_BUCKET_ID}
-      - DO_BUCKET_SECRET=${DO_BUCKET_SECRET}
-      - DO_BUCKET_NAME=${DO_BUCKET_NAME}
-    networks:
-      - app-network
+      - render_jobs:/jobs
+    depends_on:
+      - renderer
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
       interval: 10s
       timeout: 5s
       retries: 3
 
-networks:
-  app-network:
-    driver: bridge
+  # Runs model-written Manim code. No network, no secrets (no env_file), read-only filesystem,
+  # capped CPU/memory/processes. Renders themselves run as an unprivileged user (sandbox.py).
+  renderer:
+    build: ./backend
+    command: ["python", "sandbox.py"]
+    environment:
+      - RENDER_JOBS_DIR=/jobs
+      - RENDER_WORKERS=${RENDER_CPUS:-2}
+    volumes:
+      - render_jobs:/jobs
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,exec
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE, FOWNER, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    cpus: ${RENDER_CPUS:-2}
+    mem_limit: ${RENDER_MEM_LIMIT:-4g}
+
+volumes:
+  render_jobs:

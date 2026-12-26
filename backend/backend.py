@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from spaces_storage import SpacesStorage
+from storage import Storage
 
 from pydantic import BaseModel
 import uuid
@@ -14,6 +14,7 @@ import time
 from agent import MODEL, make_video, render, to_jsonable
 from collect_data import DataCollector
 import logging
+import os
 import shutil
 
 logging.basicConfig(level=logging.INFO)
@@ -50,12 +51,11 @@ app = FastAPI(title="Manim Animation Generator",
              description="API for generating mathematical animations using Manim",
              version="1.0.0")
 
-# Set up static file serving for local videos
+# Local file storage, used when no bucket is configured (see storage.py)
 MEDIA_DIR = Path("./media")
 MEDIA_DIR.mkdir(exist_ok=True)
-(MEDIA_DIR / "videos").mkdir(exist_ok=True)
-app.mount("/videos", StaticFiles(directory=str(MEDIA_DIR / "videos")), name="videos")
-spaces_client = SpacesStorage()
+app.mount("/files", StaticFiles(directory=str(MEDIA_DIR)), name="files")
+storage = Storage(MEDIA_DIR)
 
 async def generate_animation(task_id: str, prompt: str, options: dict):
     """Background task: run the render/fix/review loop, upload the result, log the conversation."""
@@ -73,10 +73,8 @@ async def generate_animation(task_id: str, prompt: str, options: dict):
             best = await asyncio.to_thread(render, best.code, workdir / "final", "h")
             if not best.ok:
                 raise RuntimeError(f"High-quality render failed:\n{best.log}")
-        task["code_url"] = await spaces_client.upload_code(best.code, task_id)
-        task["video_url"] = await spaces_client.upload_video(best.video, task_id)
-        if not task["video_url"]:
-            raise RuntimeError("Failed to upload video to storage")
+        task["code_url"] = await storage.upload_code(best.code, workdir, task_id)
+        task["video_url"] = await storage.upload_video(best.video, task_id)
         task["status"] = TaskStatus.COMPLETED
     except Exception as e:
         logger.exception(f"Generation failed for task {task_id}")
@@ -84,22 +82,11 @@ async def generate_animation(task_id: str, prompt: str, options: dict):
     finally:
         data_collector.log_attempt(task_id, prompt, MODEL, to_jsonable(msgs), task, time.time() - start)
         shutil.rmtree(workdir, ignore_errors=True)
-async def cleanup_old_videos():
-    """Remove videos older than 24 hours from storage bucket"""
-    try:
-        # List objects in bucket
-        old_videos = await spaces_client.list_objects(
-            prefix="videos/",
-            older_than=datetime.now() - timedelta(hours=24)
-        )
-        for video in old_videos:
-            await spaces_client.delete_object(video.key)
-    except Exception as e:
-        logger.error(f"Cleanup failed: {e}")
+
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "https://theshaperotator.com"],
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000").split(","),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -118,11 +105,18 @@ data_collector = DataCollector(TRAINING_DIR)
 # In-memory task storage
 generation_tasks: dict[str, dict] = {}
 
+# Each generation spends model tokens and a renderer slot; past this many running or queued,
+# new requests get 429 instead of piling up. The provider's spend limit is the hard cost cap.
+MAX_ACTIVE_TASKS = int(os.getenv("MAX_ACTIVE_TASKS", "10"))
+
 @app.post("/generate", response_model=GenerationStatus)
 async def create_animation(request: AnimationRequest, background_tasks: BackgroundTasks):
     """Create a new animation generation task."""
+    active = sum(t["status"] in (TaskStatus.PENDING, TaskStatus.PROCESSING) for t in generation_tasks.values())
+    if active >= MAX_ACTIVE_TASKS:
+        raise HTTPException(status_code=429, detail="Too many animations in progress; try again in a minute.")
     task_id = str(uuid.uuid4())
-    
+
     try:
         generation_tasks[task_id] = {
             "status": TaskStatus.PENDING,
@@ -173,16 +167,8 @@ async def get_video(task_id: str):
     if not video_url:
         raise HTTPException(status_code=404, detail="Video not found")
     
-    # If it's a full URL (starts with http), it's stored in Spaces
-    if video_url.startswith("http"):
-        return RedirectResponse(url=video_url)
-    
-    # Otherwise, it's a local path
-    local_path = MEDIA_DIR / video_url.lstrip("/")
-    if not local_path.exists():
-        raise HTTPException(status_code=404, detail="Video file not found")
-    
-    return FileResponse(local_path)
+    # A bucket URL, or a relative /files/... URL when stored locally
+    return RedirectResponse(url=video_url)
 
 @app.post("/feedback")
 async def submit_feedback(feedback: FeedbackRequest):
