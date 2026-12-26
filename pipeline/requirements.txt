@@ -1,0 +1,3 @@
+-r ../evals/requirements.txt
+anthropic>=2.25,<3
+pydantic>=2.7,<3
