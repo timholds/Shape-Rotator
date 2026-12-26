@@ -47,6 +47,8 @@ def line_of(text: str) -> int:
     ("CaptionHidesAxis", {"stroke_text": 1}),
     ("ShapeOffFrame", {"shape_offframe": 1}),
     ("OffFrameMidPlay", {"shape_offframe": 1}),
+    ("ArcExcursion", {"shape_offframe": 1, "text_offframe": 1}),
+    ("BallThroughLabel", {}),
     ("TeleportOnUpdater", {"jump": 1}),
     ("SmoothMoves", {}),
     ("MovedBetweenPlays", {"jump": 1}),
@@ -91,6 +93,18 @@ def test_an_updater_driven_exit_is_caught_between_keyframes_and_animated_text_is
     assert f"during the play at construct:{line_of('tracker.animate.set_value(np.pi)')}" in stdout
     # charged to the keyframe of the play it happened in, so flagged_share sees it
     assert any("shape_offframe" in kf["findings"] for kf in reports["OffFrameMidPlay"]["keyframes"])
+
+
+def test_an_animated_arc_out_of_the_frame_and_back(geometry):
+    reports = geometry[1]
+    shape = only(reports, "ArcExcursion", "shape_offframe")
+    text = only(reports, "ArcExcursion", "text_offframe")
+    for d in (shape, text):
+        assert d["when"] == "during" and "inside the frame when this play starts and when it ends" in d["detail"]
+    assert "Dot (made at construct:" in shape["detail"] and "is entirely outside the frame" in shape["detail"]
+    # the worst sample is kept: near the peak the label's top is about 1.8 above the frame
+    assert text["detail"].startswith("MathTex('q') extends past the top edge by 1.")
+    assert float(text["detail"].split("past the top edge by ")[1].split()[0]) >= 1.5
 
 
 def test_jump_on_the_first_frame_of_a_play(geometry):

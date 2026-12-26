@@ -18,14 +18,18 @@ successful render does not rule out:
                   updater taking over on a play's first frame, or a move made between two plays
   tiny_text       a text mobject's font size is below MIN_FONT_SIZE (warning, not a defect)
 
-Draw order is the camera's: z_index first, then the order of the scene's mobject list, with
-mobjects animated in a play drawn above the static ones while it runs. Each finding names the
+Draw order is the camera's: z_index first, then the order of the scene's mobject list. (Manim
+redraws the mobjects a play moves on top of a still image of the rest, but what it redraws is a
+suffix of that same order, so the order does not change during a play.) Each finding names the
 scene-file line that made the mobject ("made at construct:41").
 
-Between keyframes the scene is also sampled SAMPLES_PER_S times per second of video. There the
-checks apply only to mobjects that the running play does not animate: a dot moved off the frame
-by an updater counts, but a caption sliding in from off-screen does not. These findings say
-"during the play at". Mobjects mid-way through Create, Write or Uncreate are skipped there too.
+Between keyframes the scene is also sampled SAMPLES_PER_S times per second of video, for two
+checks. A shape or text that is inside the frame when a play starts and when it ends, but past the
+frame in a sample, left the frame and came back: shape_offframe or text_offframe, whether an
+animation or an updater moved it. A caption that slides in from off-screen is not flagged, since it
+was not in the frame at the start. And plane_gap, except for a plane that Create or Uncreate is
+drawing or undrawing. These findings say "during the play at". Crossings and overlaps are checked
+only at keyframes: mid-motion, they are usually the motion itself.
 
 Text in a ThreeDScene that is not fixed in frame is counted as `unchecked_3d_text`
 instead of being checked: where it lands on screen depends on the camera projection. The other
@@ -233,22 +237,30 @@ class Recorder:
     _first_frame_pending: bool = False
     _next_sample_t: float = 0.0
     _filling_planes: set[int] = field(default_factory=set)
+    _in_frame_at_start: set[str] = field(default_factory=set)  # descs of shapes and texts inside the frame
+    _excursions: dict[str, tuple] = field(default_factory=dict)  # desc -> (finding, t), worst so far this play
 
     # Each hook below runs inside the scene's own play loop. A bug in this checker must not look
     # like a failure of the scene, so these record their own exceptions and let the render go on.
 
     def play_started(self, scene, at: str) -> None:
-        """Before a play: catch mobjects that moved since the last play without being animated."""
+        """Before a play: catch mobjects that moved since the last play, and note what is in frame."""
         start = time.monotonic()
         try:
             self._play_at = at
+            self._excursions = {}
+            self._in_frame_at_start = set()
             now = _positions(scene)
-            if not self._is_3d(scene) and self._after_play:
-                moved = _jumps(self._after_play, now, exclude=set())
-                if moved:
-                    t = round(float(scene.renderer.time), 2)
-                    self._record([_jump_finding(moved, "before", at)], t, at, when="before")
-                    self._play_kinds.append("jump")
+            if not self._is_3d(scene):
+                if self._after_play:
+                    moved = _jumps(self._after_play, now, exclude=set())
+                    if moved:
+                        t = round(float(scene.renderer.time), 2)
+                        self._record([_jump_finding(moved, "before", at)], t, at, when="before")
+                        self._play_kinds.append("jump")
+                bounds = _frame_bounds(scene)
+                offframe = _offframe(_geometry(scene, bounds, keyframe=False), bounds)
+                self._in_frame_at_start = {key for key, f in offframe.items() if f is None}
             self._before_play = now
             self._first_frame_pending = True
         except Exception as exc:  # noqa: BLE001 - see the note above
@@ -272,7 +284,7 @@ class Recorder:
                 if t >= self._next_sample_t:
                     self._next_sample_t = t + 1.0 / SAMPLES_PER_S
                     self.n_samples += 1
-                    found = self._sample(scene)
+                    found = self._sample(scene, round(t, 2))
                     self._record(found, round(t, 2), self._play_at, when="during")
                     self._play_kinds.extend(f.kind for f in found)
         except Exception as exc:  # noqa: BLE001 - see the note above
@@ -291,6 +303,7 @@ class Recorder:
         try:
             if not self._is_3d(scene):
                 found += self._keyframe_geometry(scene, boxes, bounds)
+                self._confirm_excursions(scene, bounds)
             self._after_play = _positions(scene)
         except Exception as exc:  # noqa: BLE001 - see the note above
             self._checker_error(exc)
@@ -327,23 +340,38 @@ class Recorder:
         return boxes
 
     def _keyframe_geometry(self, scene, boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
-        geo = _geometry(scene, bounds, during_play=False)
+        geo = _geometry(scene, bounds, keyframe=True)
         for plane in geo.planes:
             if plane.uncovered <= PLANE_FILLS:
                 self._filling_planes.add(plane.id)
         return (_text_gaps(boxes) + _stroke_text(geo.texts, geo.edges) + _shape_offframe(geo.shapes, bounds)
                 + _plane_gaps(geo.planes, self._filling_planes))
 
-    def _sample(self, scene) -> list[Finding]:
-        """Checks between keyframes, on what the running play does not animate."""
+    def _sample(self, scene, t: float) -> list[Finding]:
+        """A sample between keyframes: plane gaps now, and candidates for _confirm_excursions."""
         bounds = _frame_bounds(scene)
-        geo = _geometry(scene, bounds, during_play=True)
-        texts = [t for t in geo.texts if not t.animated]
-        found = [f for f in _check_layout([t.box for t in texts], bounds) if f.kind != "tiny_text"]
-        found += _stroke_text(texts, [e for e in geo.edges if not e.animated])
-        found += _shape_offframe([s for s in geo.shapes if not s.animated], bounds)
-        found += _plane_gaps([p for p in geo.planes if not p.partial], self._filling_planes)
-        return found
+        geo = _geometry(scene, bounds, keyframe=False)
+        for key, f in _offframe(geo, bounds).items():
+            if f is not None and key in self._in_frame_at_start:
+                self._excursions.setdefault(key, []).append((f, t))
+        return _plane_gaps([p for p in geo.planes if not p.partial], self._filling_planes)
+
+    def _confirm_excursions(self, scene, bounds: list[float]) -> None:
+        """At the end of a play: what was past the frame in a sample, but is inside it again, left and came back.
+
+        Something still past the frame at the end is a keyframe finding; something removed by the
+        play, such as a caption sliding out, was not meant to come back.
+        """
+        if not self._excursions:
+            return
+        at_end = _offframe(_geometry(scene, bounds, keyframe=False), bounds)
+        for key, samples in self._excursions.items():
+            if key in at_end and at_end[key] is None:
+                for f, t in samples:
+                    f.detail += " mid-play: it is inside the frame when this play starts and when it ends"
+                    self._record([f], t, self._play_at, when="during")
+                self._play_kinds.append(key[0])
+        self._excursions = {}
 
     def _record(self, found: list[Finding], t: float, at: str, when: str = "after") -> None:
         for f in found:
@@ -691,11 +719,11 @@ def _box_json(b: TextBox) -> dict:
 class TextGeom:
     box: TextBox
     site: str | None
-    glyphs: object             # (g, 4) array: one box per glyph outline
-    backing: tuple | None      # its BackgroundRectangle, if opaque enough to hide what is under it
-    backing_order: int
-    order: int                 # draw-order index of its first glyph
-    animated: bool
+    # the rest is filled in at keyframes only, where crossings are checked
+    glyphs: object = None              # (g, 4) array: one box per glyph outline
+    backing: tuple | None = None       # its BackgroundRectangle, if opaque enough to hide what is under it
+    backing_order: int = -1
+    order: int = 0                     # draw-order index of its first glyph
 
     @property
     def name(self) -> str:
@@ -711,7 +739,6 @@ class EdgeGeom:
     box: tuple
     order: int
     background: bool           # a NumberPlane's grid, or a straight line that runs off-frame on purpose
-    animated: bool
     _segs: object = None
 
     @property
@@ -724,8 +751,7 @@ class EdgeGeom:
 @dataclass
 class ShapeGeom:
     desc: str
-    box: tuple
-    animated: bool
+    box: tuple                 # union of the boxes of its visible, non-background leaves
 
 
 @dataclass
@@ -761,25 +787,26 @@ def _generic_types() -> tuple[tuple, type]:
     return (Mobject, VMobject, VGroup, Group, VDict, VMobjectFromSVGPath), ArrowTip
 
 
-def _geometry(scene, bounds: list[float], during_play: bool) -> Geometry:
-    """Texts, edges, shapes and planes as the camera draws them now, in draw order."""
+def _geometry(scene, bounds: list[float], keyframe: bool) -> Geometry:
+    """Texts, edges, shapes and planes as the camera draws them now.
+
+    Draw order and glyph boxes, which only the crossing checks use, are worked out at keyframes
+    only; between keyframes, whether a plane is being drawn or undrawn is.
+    """
     import numpy as np
     from manim import BackgroundRectangle, NumberPlane, VMobject, config
     from manim.utils.family import extract_mobject_family_members
     from manim.utils.iterables import list_update
 
     top = list_update(scene.mobjects, scene.foreground_mobjects)
-    static, moving = getattr(scene, "static_mobjects", None), getattr(scene, "moving_mobjects", None)
-    if during_play and static is not None and moving is not None:
-        drawn = list(static) + list(moving)  # the Cairo renderer draws what a play animates on top
-    else:
+    order: dict[int, int] = {}
+    if keyframe:
         drawn = extract_mobject_family_members(top, use_z_index=scene.renderer.camera.use_z_index,
                                                only_those_with_points=True)
-    order: dict[int, int] = {}
-    for i, m in enumerate(drawn):
-        order.setdefault(id(m), i)
-    last = len(drawn)
-    animated, partial = _animated_ids(scene) if during_play else (set(), set())
+        for i, m in enumerate(drawn):
+            order.setdefault(id(m), i)
+    last = len(order)
+    partial = set() if keyframe else _animated_ids(scene)[1]
 
     texts = []
     for mob in _text_mobjects(scene):
@@ -787,14 +814,15 @@ def _geometry(scene, bounds: list[float], during_play: bool) -> Geometry:
         glyphs = [m for m in leaves if not isinstance(m, BackgroundRectangle)]
         if not glyphs:
             continue
-        backing = next((m for m in leaves if isinstance(m, BackgroundRectangle) and m.get_fill_opacity() >= 0.5), None)
-        texts.append(TextGeom(
-            box=_text_box(mob), site=getattr(mob, "_rc_site", None),
-            glyphs=np.array([lc.points_box(m.points) for m in glyphs]),
-            backing=lc.points_box(backing.points) if backing is not None else None,
-            backing_order=order.get(id(backing), last) if backing is not None else -1,
-            order=min(order.get(id(m), last) for m in glyphs),
-            animated=any(id(m) in animated for m in mob.get_family())))
+        text = TextGeom(box=_text_box(mob), site=getattr(mob, "_rc_site", None))
+        if keyframe:
+            backing = next((m for m in leaves if isinstance(m, BackgroundRectangle) and m.get_fill_opacity() >= 0.5),
+                           None)
+            text.glyphs = np.array([lc.points_box(m.points) for m in glyphs])
+            if backing is not None:
+                text.backing, text.backing_order = lc.points_box(backing.points), order.get(id(backing), last)
+            text.order = min(order.get(id(m), last) for m in glyphs)
+        texts.append(text)
 
     generic, tip_type = _generic_types()
     background_rgb = np.array(config.background_color.to_rgb())
@@ -826,11 +854,11 @@ def _geometry(scene, bounds: list[float], during_play: bool) -> Geometry:
         background = plane is not None or (runs_off and lc.is_straight(mob.points))
         named = owner if owner is not None else mob
         desc = _with_site(type(named).__name__, getattr(named, "_rc_site", None) or getattr(mob, "_rc_site", None))
-        moved = id(mob) in animated
-        edges.append(EdgeGeom(desc, mob.points, box, order.get(id(mob), last), background, moved))
+        if keyframe:
+            edges.append(EdgeGeom(desc, mob.points, box, order.get(id(mob), last), background))
         if not background:
-            prev = shapes.get((desc, moved))
-            shapes[(desc, moved)] = ShapeGeom(desc, box if prev is None else _union(prev.box, box), moved)
+            prev = shapes.get(desc)
+            shapes[desc] = ShapeGeom(desc, box if prev is None else _union(prev.box, box))
 
     plane_geoms = []
     for pid, (p, pts) in planes.items():
@@ -933,6 +961,24 @@ def _shape_offframe(shapes: list[ShapeGeom], bounds: list[float]) -> list[Findin
         found.append(Finding("shape_offframe", ("shape_offframe", s.desc), detail,
                              [TextBox(s.desc, x0, y0, x1, y1, None)], score=max(past.values())))
     return found
+
+
+def _offframe(geo: Geometry, bounds: list[float]) -> dict[tuple, Finding | None]:
+    """Every shape and text by finding key, with its off-frame finding now, or None if it is inside the frame.
+
+    Texts with the same description share a key, as in text_offframe; so do shapes made on one line.
+    """
+    out: dict[tuple, Finding | None] = {("shape_offframe", s.desc): None for s in geo.shapes}
+    for f in _shape_offframe(geo.shapes, bounds):
+        out[f.key] = f
+    boxes = [t.box for t in geo.texts]
+    out.update({("text_offframe", b.desc): None for b in boxes})
+    for f in _check_layout(boxes, bounds):
+        if f.kind == "text_offframe":
+            b = f.boxes[0]
+            f.score = max(lc.overflow((b.x0, b.y0, b.x1, b.y1), bounds).values())
+            out[f.key] = f
+    return out
 
 
 def _plane_gaps(planes: list[PlaneGeom], filling: set[int]) -> list[Finding]:

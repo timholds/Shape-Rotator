@@ -4,8 +4,8 @@ Each defect scene plants exactly one defect; its twin differs only in what the c
 """
 
 from manim import (
-    DOWN, LEFT, ORIGIN, RIGHT, UP, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, Line, MathTex,
-    NumberPlane, Scene, Square, Tex, Text, ValueTracker, Write, np,
+    DOWN, LEFT, ORIGIN, PI, RIGHT, UP, UR, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, FadeOut, Line,
+    MathTex, NumberPlane, Scene, Square, Tex, Text, ValueTracker, Write, always_redraw, np,
 )
 
 
@@ -81,6 +81,38 @@ class OffFrameMidPlay(Scene):
         self.wait(0.2)
         caption = Text("sliding in").to_edge(UP)
         self.play(tracker.animate.set_value(np.pi), FadeIn(caption, shift=9 * LEFT), run_time=2)
+
+
+class ArcExcursion(Scene):
+    """An animated move whose arc leaves the top of the frame and comes back; its label follows it.
+
+    The caption sliding out in the same play ends removed, so it is not flagged.
+    """
+
+    def construct(self):
+        dot = Dot(3 * LEFT + 3 * UP)
+        label = MathTex("q").add_updater(lambda m: m.next_to(dot, DOWN, buff=0.1))
+        caption = Text("sliding out").to_edge(DOWN)
+        self.play(FadeIn(dot), FadeIn(label), FadeIn(caption))
+        # clockwise half-turn about (0, 3): the dot peaks at y = 6, 2 units above the frame
+        self.play(dot.animate(path_arc=-PI).move_to(3 * RIGHT + 3 * UP), FadeOut(caption, shift=3 * DOWN),
+                  run_time=2)
+
+
+class BallThroughLabel(Scene):
+    """The twin: a ball inflating from its centre passes through the centre's label mid-play.
+
+    That crossing is the motion itself. At the end the ball is well clear of the label.
+    """
+
+    def construct(self):
+        r = ValueTracker(0.1)
+        centre = Dot(ORIGIN)
+        label = MathTex("x").next_to(centre, UR, buff=0.1)
+        ball = always_redraw(lambda: Circle(radius=r.get_value()).move_to(centre))
+        self.play(FadeIn(centre), FadeIn(label))
+        self.add(ball)
+        self.play(r.animate.set_value(2), run_time=2)
 
 
 class TeleportOnUpdater(Scene):
