@@ -1,0 +1,70 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 30.93,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 30.93,
+   "wall_s": 13.62,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Every beat is there and correct: the unit square and the GREEN and RED basis arrows, the matrix with green and red columns, the stretch to the 3 by 2 rectangle with its six cells outlined, then Area = 3 x 2 = 6 and det A = 3*2 - 0*0 = 6 with the colours right. Positions match the style guide (the rectangle's corner sits at plane (3, 2)). What is left is polish: the cell outlines briefly cover the arrows, and the scene ends on a black frame when the plan says it should end held on the full picture.",
+   "issues": [
+    {
+     "image": 8,
+     "severity": "minor",
+     "category": "drawing_artifact",
+     "problem": "While the six unit cells are outlined, the WHITE outlines are drawn on top of the arrows. The bottom outline edges hide the GREEN arrow's shaft and the left edges hide the RED arrow's shaft, so for about a second only the two arrowheads show and the arrows seem to break apart.",
+     "fix": "Keep the arrows above the cell outlines: call self.add_foreground_mobjects(green_arrow, red_arrow) before the outline animation, or give the outline squares a lower z_index than the arrows (e.g. outlines z_index=1, arrows z_index=2)."
+    },
+    {
+     "image": 15,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The scene's last frame (t=30.9s) is completely black: everything fades out at the end. The plan's hands_off says the scene ends held on the grid, both arrows, the YELLOW 3 by 2 rectangle, the title, the full panel and the last caption, and the final beat says 'Hold'.",
+     "fix": "Remove the closing FadeOut of all mobjects (the play at construct:196) and end with self.wait() so the final frame is the held full picture shown in image 14."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (30.9 s, checker clean): the fixed grid, GREEN/RED basis arrows with hat labels and the YELLOW unit square appear; A = [[3, 0], [0, 2]] writes in the right panel with GREEN/RED columns, each column indicated in turn; A is applied over 2 s (arrows to (3, 0) and (0, 2), square to the 3 by 2 rectangle), the six unit cells are outlined in WHITE bottom row then top row and fade; the area line and det line write and both final 6s are indicated in YELLOW, then a hold and a 0.5 s fade to empty for scene 2.\nSmall additions: when each column is indicated, the matching hat label is indicated with it; in the area and det lines the entries are coloured by column (3 and c-entry GREEN, 2 and b-entry RED), following the notation colour rule.\nThe j-hat label sits just up-left of its tip rather than straight left, so the y = 1 grid line does not run through it.",
+ "lookups": 3,
+ "wall_s": 447.9
+}

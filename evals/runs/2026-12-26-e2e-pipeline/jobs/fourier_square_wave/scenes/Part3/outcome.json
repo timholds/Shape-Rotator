@@ -1,0 +1,55 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 35.47,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 35.47,
+   "wall_s": 23.26,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. In beat 1 the dot at x = 0.3 rides the curve at the right heights (about 0.71, 0.96, 1.12, 1.17, 1.01, 0.96, 1.00 for n = 2, 3, 4, 6, 8, 20, 50), so the viewer sees it swing past 1 and settle. In beat 2 the RED peak dot sits at x = \u03c0/(2n) (about 0.78, 0.52, 0.31, 0.16, 0.03) on the 1.179 guide line, and the readouts 1.20, 1.19, 1.18, 1.18 match the plan. Beat 3 brings back the x = 0.3 line and a left-pointing arrow, which makes the point clearly; captions are on screen long enough and nothing overlaps. The scene fades to black in its last moments rather than ending on the populated view the hand-off describes, which does no harm because scene 4 starts from an empty frame.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 builds the ZOOM view (x from -1 to 1, dashed target, '1'/'-1', '-0.5'/'0.5') from an empty frame, with the title for about 3 s, then a GREY_B dashed x = 0.3 line and a YELLOW dot riding S_n(0.3) as the curve morphs through n = 1, 2, 3, 4, 5, 6, 8, 10, 20, 50 (0.8 s each). The dot heights come from the formula: highest 1.18 at n = 5, 0.91 at n = 10, 0.997 at n = 50.\nBeat 2 morphs back to S_2 and adds the RED peak dot at x = \u03c0/(2n), the RED dashed line at (2/\u03c0)Si(\u03c0) \u2248 1.179 and the readout 'peak = 1.20 / 1.19 / 1.18 / 1.18 / 1.18' through n = 3, 5, 10, 50 (1.5 s each). All of these values are computed from S_n.\nBeat 3 fades the x = 0.3 line back in and shows a short GREY_A arrow pointing left below the peak dot, then the last caption, a hold, and a fade-out (scene 4 starts empty).\nRuns 35.5 s against the 34 s asked; beat 1 is about 2 s longer than planned so both captions get their reading time. The checker reported no defects.",
+ "lookups": 2,
+ "wall_s": 462.7
+}

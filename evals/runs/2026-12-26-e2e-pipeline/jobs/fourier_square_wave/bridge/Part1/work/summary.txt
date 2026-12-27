@@ -1,0 +1,5 @@
+Render 2 (50.5 s, layout checker clean) fixes all three review notes. The scene now ends by holding the hands_off picture (FULL view, target, YELLOW S_50, general S_n formula, 'n = 50', final caption) for 3 s with no fade-out, so scene 2 can pick it up.
+No glyph morphs: each top formula fades out with a small upward drift before the next one fades in, and the counter keeps 'n =' fixed while only the number cross-fades in 0.6 s.
+The beat-4 caption fades out together with the S_4 formula, so the caption row stays empty during the n = 6 to 50 run until 'With 50 waves, the sum hugs the square wave' appears.
+Holding the last frame goes against my default fade-out rule; I followed the review, which reads the hands_off as a continuous hand-off. If scene 2 fades in from black, there will still be a brief cut to black at the seam.
+All curves, values and the RED arrow (1.273 to 0.849 at x = π/2) are unchanged from render 1.

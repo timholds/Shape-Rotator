@@ -1,0 +1,460 @@
+{
+ "question": "Why does gradient descent with momentum get down a long, narrow valley faster than plain gradient descent?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part1/renders/02/render/Part1/Part1.mp4",
+   "final_render": 2,
+   "final_findings": 1,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 50.33,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 2,
+     "duration_s": 50.33,
+     "wall_s": 25.09,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 2,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part1/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 1,
+     "duration_s": 50.33,
+     "wall_s": 21.59,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 1,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The scene does its job. The valley contours, the start point, the push split into along 0.38 and across 1.9, the 20-step orange zigzag (I checked the dot positions and the distance readouts 5.10, 4.35, 3.42, 2.91, 2.29, 1.96, 1.54, 1.31 and 1.04) and the red eta = 2.1 run that climbs out past the outer contour all match the plan and the mathematics. What remains is polish: two small labels, a caption drawn smaller than the others, and an ending that fades to black when the plan says the scene should end on the valley.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "other",
+       "problem": "The scene's last frame is completely black. Everything is faded out at the end, so the final state the plan's hands_off asks for (the valley, the orange 20-step path and dot, the eta = 1.9 formula, the TEAL 7.6% label and the last caption) is not what the scene ends on. The fade also cuts short the time the closing label and caption stay on screen (they are up at t=46.8 and gone by t=50.3).",
+       "fix": "Remove the closing FadeOut, the play at construct:225, and end beat 5 with a self.wait of about 2.5 s, so the last frame shows the valley, the path, the formula row, the 7.6% label and the caption."
+      },
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The caption 'A bigger step, eta = 2.1, bounces out of the valley' is drawn in the Tex font at about two-thirds the size of every other caption (about 8 px per character against about 13 px). At 854x480 it is small and thin, and it does not look like the other captions.",
+       "fix": "Scale the Tex caption to the height of the Text captions. For example, raise its font_size to about 44, or scale it so its height matches the previous caption's height. Keep it centred at y = -3.3."
+      },
+      {
+       "image": 6,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The YELLOW '-eta grad f' label next to the arrow is tiny, about 10 px tall, much smaller than the 'along: 0.38' and 'across: 1.9' labels beside it. The eta and nabla glyphs are hard to make out.",
+       "fix": "Raise the MathTex font_size of the '-\\eta\\nabla f' label from 26 to about 36, so it matches the visual size of the Text labels, and keep it centred near (-5.25, -0.1)."
+      },
+      {
+       "image": 7,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "The TEAL 'along' arrow is only about 20 px long, and the ORANGE start dot is drawn on top of its first third. What shows is little more than a teal arrowhead poking out of the dot, so the along component the label points to is easy to miss.",
+       "fix": "Give the TEAL arrow (and the PINK arrow) a higher z_index than the ORANGE dot, e.g. set_z_index(2), so the whole 0.34-unit arrow shows on top of the dot. Its start and end points stay as planned."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (50.3 s): the five-contour valley and f; the first push -eta*grad f from (-5, 1), split into TEAL along 0.38 and PINK across 1.9; 20 plain GD steps with eta = 1.9 (computed in code) zigzagging to (-1.03, 0.12), with step counter and distance readout 5.10 -> 1.04; a RED eta = 2.1 run of 6 steps that swings out of the valley; then eta back to 1.9, the TEAL \"7.6% of the gap\" label and the last caption, held, then faded out.\nDeviation: the -eta*grad f label is nudged about 0.15 left of (-5.25, -0.1) so its background box no longer covers the tip of the f = 0.6 contour.\nKept finding: the black background box of \"across: 1.9\" at the planned spot (-3.1, 0.05) covers the left tip of the f = 0.3 contour for about 5 s. The style guide asks for exactly this box, and every spot beside the PINK arrow crosses a contour, so I judge it harmless.",
+   "lookups": 3,
+   "wall_s": 651.7
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 53.27,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 53.27,
+     "wall_s": 36.48,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the momentum update, the push definition and the unrolled sum are correct and coloured as planned, and both panels animate the halve-then-add steps with the tips at the planned positions (left 1, 1.5, 1.75, 1.875 pushes short of the 2-push tick; right +1, -0.5, +0.75, -0.625 settling between the plus and minus two-thirds ticks). The sums build one term per step, and the final TEAL 3.8 and PINK 1.27 < 2 formulas and the captions are correct. The only thing worth polishing is how small the fraction coefficients are, since they carry the scene's key numbers.",
+     "issues": [
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The \\tfrac coefficients in the two panel sums (1/2, 1/4, 1/8 and the result 2/3) come out as digits about 8 px tall at 854x480, smaller than the size-26 labels and much smaller than the 1 and = 2 beside them. The '= 2/3' result in particular is the smallest text in the right panel. The same tiny fractions appear in the unrolled sum in image 5.",
+       "fix": "Keep the LaTeX exactly as given, but raise the font_size of the two panel sum MathTex objects from 36 to about 42 (the left one then spans roughly x = -6.85 to -2.35 around its centre at -4.6, still inside the frame). Raise the unrolled v_{k+1} sum at (0, 1.2) to about 44, since it has room. The effective-step formulas that replace the sums use full \\frac and need no change."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (53.3 s, checker clean): the title, then the momentum update (v GREEN, push YELLOW) with the parameter line, and Indicate on beta v_k and then on -eta grad f. Then p_k is defined and the update is transformed (TransformMatchingTex) into the unrolled half-weighted sum.\nLeft panel (TEAL, \"along the floor\"): four halve, add a push, merge steps whose tips land at -4.6, -4.0, -3.7 and -3.55, short of the dashed tick at 2 pushes, while 1 + 1/2 + 1/4 + 1/8 + ... = 2 builds one term per step. Right panel (PINK, \"across the valley\"): flipping pushes take the tip to 1.1, -0.7, 0.8 and -0.85, settling toward the ticks at plus and minus 2/3, while the alternating sum builds.\nThe sums are transformed into eta/(1-beta) = 1.9/0.5 = 3.8 (TEAL) and eta/(1+beta) = 1.9/1.5 ~ 1.27 < 2 (PINK). The final caption is held, then everything fades out. Every value is computed from beta = 0.5 and eta = 1.9.\nChange from the plan: in the right panel, a push that reverses the velocity is drawn 0.15 units to the right of the GREEN tip. Drawn exactly at the tip, it would lie on top of the GREEN arrow and hide it.\nPanel headers are size 30, since the style guide gives no header size.",
+   "lookups": 2,
+   "wall_s": 557.1
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 31.93,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 31.33,
+     "wall_s": 17.78,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 31.93,
+     "wall_s": 15.82,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The valley, the shared start and first step, the readouts (5.10, 3.70/2.95 at step 4, 1.81/0.44 at step 13, 1.04/0.09 at step 20, 0.34 at step 34, 0.09 at step 51) and the dot positions all match the plan, and the GREEN path visibly flattens within a few steps while the ORANGE one keeps zigzagging. The main flaw is that the final GREEN readout runs into the 'distance to minimum' label for the whole last beat. Two smaller polish points: the first caption is rendered smaller than the others, and the scene fades to black instead of holding its end state.",
+     "issues": [
+      {
+       "image": 14,
+       "severity": "major",
+       "category": "layout",
+       "problem": "When the GREEN readout changes to 'momentum: 0.09 at step 20' it gets much wider but stays centred at x = 4.3. Its left end now runs into the white 'distance to minimum' label: the 'm' of 'momentum' sits on top of the last 'm' of 'minimum', so the line reads 'distance to minimumomentum: ...'. The collision stays on screen from about t = 21.5 s to the end (images 14 to 19), and its right end comes within about 17 px of the frame edge.",
+       "fix": "Keep the GREEN readout's first line as 'momentum: 0.09' centred at (4.3, -2.2), and put 'at step 20' on a second GREEN line at font size 22 to 26, directly below at about y = -2.6. Alternatively, scale the one-line readout so it fits between x = 2.2 (at least 0.3 units right of the 'distance to minimum' label's right edge) and x = 6.7, and align its left edge to x = 2.2 instead of centring it at 4.3."
+      },
+      {
+       "image": 6,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The first caption ('Same start, same step size \u03b7 = 1.9; momentum adds \u03b2 = 0.5', rendered with Tex) is noticeably smaller and thinner than the other two captions, which are plain Text: its letters are only about 70% as wide (roughly 9 px against 12 to 13 px per character). This is the caption that carries the key values \u03b7 = 1.9 and \u03b2 = 0.5, so it is the hardest one to read at 854x480, and the jump in size between captions looks inconsistent.",
+       "fix": "Scale the Tex caption so its letter height matches the Text captions (for example, raise its font_size by about 1.4x, or scale it after creation to the height of a Text caption at size 30), keeping it centred at y = -3.3."
+      },
+      {
+       "image": 20,
+       "severity": "minor",
+       "category": "other",
+       "problem": "The scene ends by fading everything to black: at t = 31.3 s the frame is empty. The plan's hands_off says the scene ends holding the valley with both full paths, both dots at the minimum, the readouts and the final caption, and the next scene is the one that starts from an empty frame. Because of the fade, the final side-by-side comparison (51 steps against 20) is held for only about 2 to 3 seconds.",
+       "fix": "Remove the closing FadeOut of all mobjects at the end of construct and end on a wait of about 2 s with the final state on screen. If the pipeline needs the clearing, leave it to the start of the next scene."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job: both dots start together at (-4.5, 0.9) on the outer contour, take the shared first step to (-4.62, -0.9), and the GREEN zigzag visibly dies out within a few steps while ORANGE keeps bouncing wall to wall. Every readout I can check is correct (5.10, 3.70/2.95 at step 4, 3.42/2.45 at step 5, 1.81/0.44 at step 13, 1.04/0.09 at step 20, 0.34 at step 34, 0.09 at step 51), and the dot positions match the update rules. Only one small drawing-order slip remains.",
+    "issues": [
+     {
+      "image": 15,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "During the ORANGE-only run (steps 21 to 51), the new ORANGE trail and current dot are drawn over the frozen GREEN trail between screen x of about -0.8 and 0. The moving orange dot covers the green line, and by images 16 to 19 the last ten GREEN trail dots near the minimum are mostly hidden under the dense orange cluster. The style guide says GREEN is always drawn on top of ORANGE, and here momentum's final approach is hard to see.",
+      "fix": "Give every GREEN object (polyline, trail dots and current dot) a higher z_index than the ORANGE ones, e.g. z_index=2 for GREEN and 1 for ORANGE, so that ORANGE segments and dots added in the step-21-to-51 loop draw underneath. Alternatively, call self.bring_to_front(green_path, green_trail, green_dot) after each ORANGE step."
+     }
+    ]
+   },
+   "author_note": "Render 2 (31.9 s, the layout checker reported no defects) addresses the reviewer's notes.\n1 (major): the final GREEN readout no longer collides with \"distance to minimum\". \"momentum: 0.09\" stays centred at (4.3, -2.2), and \"at step 20\" fades in as a second GREEN line (size 26) directly below it.\n2 (minor): the Tex caption is now scaled to the x-height of a size-30 Text caption, so all three captions are the same size. It stays centred at y = -3.3.\n3 (minor, kept): the closing fade-out stays because the system rules say to fade out unless the next scene continues the same picture. The hands_off says scene 4 starts from an empty frame. To give the final 51-against-20 comparison more time, I lengthened the hold with the last caption to 3.6 s before the 0.5 s fade.",
+   "lookups": 2,
+   "wall_s": 730.3
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part4/renders/02/render/Part4/Part4.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 30.07,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 30.07,
+     "wall_s": 10.12,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part4/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 30.07,
+     "wall_s": 8.29,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene mostly does its job. The three statements are correct and use the right colours. The \u03ba formula counts up from 25 to 100 while the ellipses squash, and the bars grow by the planned amounts (0.75 to 3.0 and 0.15 to 0.30), so the \u221a\u03ba-versus-\u03ba message comes across. The main flaw is that the two bar labels collide: 'plain GD' runs into 'tuned momentum'. There are smaller problems too. The \u221d labels and the Tex caption are small, the two statement lines are different sizes, and the scene fades to black instead of ending on the planned final frame.",
+     "issues": [
+      {
+       "image": 12,
+       "severity": "major",
+       "category": "layout",
+       "problem": "The bar labels overlap. The 'D' of 'plain GD' (ORANGE) runs into the 't' of 'tuned momentum' (GREEN), so the row reads 'plain GDtuned momentum'. This stays on screen from t\u224816.7 s to the end (images 12-18). At size 26, 'tuned momentum' is about 3.25 units wide. Centred at x = 4.6, it starts at x\u22482.98, which is left of where 'plain GD' (centred at x = 2.4) ends, at x\u22483.2.",
+       "fix": "Move each bar and its two-line label apart: the ORANGE group to x = 2.1 and the GREEN group to x = 5.0. Extend the baseline to run from x = 1.4 to x = 5.8 and recentre the header on it. That leaves a gap of about 0.4 between the labels, and 'tuned momentum' still ends about 0.5 inside the right edge. Another option is to set the top-line labels to font_size 22 and move the GREEN group to x = 4.8. Either way, check that the gap between the label bounding boxes is at least 0.2."
+      },
+      {
+       "image": 15,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The second-line labels '\u221d \u03ba' and '\u221d \u221a\u03ba' are much smaller than the 'plain GD' and 'tuned momentum' lines above them, roughly 8 px tall at 854x480. The \u221a is hard to make out, especially in GREEN. These labels state each bar's scaling law, so they should be easy to read.",
+       "fix": "Make the MathTex lines '\\propto \\kappa' and '\\propto \\sqrt{\\kappa}' larger, for example font_size 34-36 or scale(1.4), so their glyphs are as tall as the Text labels above them. Keep each one centred under its bar, with its top about 0.15 below the first label line."
+      },
+      {
+       "image": 13,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The Tex caption 'Tune \u03b2 to the valley: steps grow like \u221a\u03ba, not \u03ba' comes out noticeably smaller and thinner than the plain-Text captions before and after it (compare images 6 and 17). It is harder to read and looks out of place.",
+       "fix": "Scale the Tex caption so its letter height matches a size-30 Text caption, for example by raising its font_size to about 38-40 or by calling .scale_to_fit_height() against a reference Text caption. Keep it centred at y = -3.3."
+      },
+      {
+       "image": 4,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The two statement lines are supposed to be size 34, but the PINK second line ('Flipping pushes across the valley cancel: no bouncing out') is visibly smaller than the TEAL first line. It looks like it was shrunk to fit the width, so the pair look mismatched.",
+       "fix": "Give both lines the same font size that fits the longer one, about 29-30, left-aligned at x = -4.6. Another option is to scale both lines by the same factor so that the PINK line's right edge sits at about x = 6.7."
+      },
+      {
+       "image": 19,
+       "severity": "minor",
+       "category": "other",
+       "problem": "The scene ends on a completely black frame: the last play fades everything out. The plan's hand-off says the final frame shows the valley at \u03ba = 100, the formula reading 100, both bars with their labels and the last caption.",
+       "fix": "Remove the final FadeOut of all mobjects (around construct:167). End the scene with self.wait() so the \u03ba = 100 picture and the caption 'The narrower the valley, the bigger momentum's win' stay on screen at the end."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job. The two colour-coded reasons and the plain-GD caption come in clearly. The schematic valley, the \u03ba readout and the bars match the plan's numbers: ellipse heights 1.2/0.8/0.4 becoming 0.6/0.4/0.2, bars 0.75/0.15 becoming 3.0/0.30, \u03ba counting from 25 to 100. The final frame hands off as planned. The only flaw is a small alignment slip in the bar labels.",
+    "issues": [
+     {
+      "image": 15,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The second lines of the two bar labels sit at different heights. The green '\u221d \u221a\u03ba' is about 8 px lower than the orange '\u221d \u03ba', so the two label rows look ragged even though the top lines ('plain GD', 'tuned momentum') line up. The radical sign makes the green formula taller, and placing each formula a fixed gap under its top line pushes it down.",
+      "fix": "Align the two formula lines on a shared baseline instead of placing each one a fixed gap under its top line. For example, after building both labels, call green_formula.align_to(orange_formula, DOWN), or set both formulas' y to the same value (about y = -2.3)."
+     }
+    ]
+   },
+   "author_note": "Render 2 (30.1 s, no checker findings) fixes all five notes.\n1. The bar labels no longer collide. The bars and their labels moved to x = 2.1 (ORANGE) and x = 5.0 (GREEN), and the baseline now runs from 1.4 to 5.8 with the header centred on it. The code checks that the labels are at least 0.35 apart. This changes the plan's 2.4 / 4.6 positions, which made them overlap.\n2. The labels '\\propto \\kappa' and '\\propto \\sqrt{\\kappa}' are drawn larger, so their letters are as tall as the size-26 Text labels. Each sits 0.15 below its first line.\n3. The Tex caption is enlarged so its letters match the size-30 Text captions. 4. Both statement lines now shrink by the same factor, so they are the same size.\n5. The closing fade-out is gone. The scene ends by holding the kappa = 100 picture and the last caption, as the hand-off asks.",
+   "lookups": 1,
+   "wall_s": 485.2
+  }
+ ],
+ "title": "Why Momentum Speeds Down a Narrow Valley",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/video.mp4",
+ "video_s": 165.6,
+ "wall_s": 3371.5,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 28,
+   "calls": 28
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 21,
+   "calls": 21
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 2,
+   "calls": 2
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

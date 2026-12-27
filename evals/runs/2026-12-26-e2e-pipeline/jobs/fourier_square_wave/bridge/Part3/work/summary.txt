@@ -1,0 +1,4 @@
+Part3 builds the ZOOM view (x from -1 to 1, dashed target, '1'/'-1', '-0.5'/'0.5') from an empty frame, with the title for about 3 s, then a GREY_B dashed x = 0.3 line and a YELLOW dot riding S_n(0.3) as the curve morphs through n = 1, 2, 3, 4, 5, 6, 8, 10, 20, 50 (0.8 s each). The dot heights come from the formula: highest 1.18 at n = 5, 0.91 at n = 10, 0.997 at n = 50.
+Beat 2 morphs back to S_2 and adds the RED peak dot at x = π/(2n), the RED dashed line at (2/π)Si(π) ≈ 1.179 and the readout 'peak = 1.20 / 1.19 / 1.18 / 1.18 / 1.18' through n = 3, 5, 10, 50 (1.5 s each). All of these values are computed from S_n.
+Beat 3 fades the x = 0.3 line back in and shows a short GREY_A arrow pointing left below the peak dot, then the last caption, a hold, and a fade-out (scene 4 starts empty).
+Runs 35.5 s against the 34 s asked; beat 1 is about 2 s longer than planned so both captions get their reading time. The checker reported no defects.

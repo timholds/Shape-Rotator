@@ -1,0 +1,63 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 38.53,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 38.53,
+   "wall_s": 10.15,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Every beat appears in order. The lopsided-die bars match the planned counts: 3:2:1 for one die, 9/12/10/4/1 for two, 27/54/63/44/21/6/1 for three, and 5 dice peak at sum 8. The 20-dice chart is a nearly symmetric hump with a slight right tail, and the yellow normal curve peaks near 33.3 and follows the bar tops closely. The Central Limit Theorem ending reads cleanly. The only flaw is that the scene ends on a black frame rather than on the planned final picture.",
+   "issues": [
+    {
+     "image": 24,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The last frame of the video is completely black. The title, 'Central Limit Theorem', the two-line statement and the final caption all fade out at the very end, but the plan's hands-off says the final frame should still show them, because the video ends here.",
+     "fix": "Remove the closing FadeOut of all mobjects (the play at construct:219). End the scene with self.wait(...) instead, so the last frame holds the title, the yellow theorem name, the two statement lines and the final caption."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 (38.5 s): the title writes, then the row of lopsided dice (1, 1, 1, 2, 2, 3), the counter and the PURPLE 1-die bars in ratio 3:2:1. The bars transform to 2, 3, 5 and 20 dice, with the counter and the end ticks changing at each step. For 20 dice only sums 20 to 50 are shown (31 bars, ticks 20/30/40/50).\nEvery count comes from the recurrence 3*old(s-1) + 2*old(s-2) + old(s-3), and asserts check it against the plan's 2-, 3- and 5-dice lists, the 6^n totals and the 20-dice tail (sums 51 to 60 below one in a million).\nThe YELLOW normal curve (mean 100/3, sd 10/3) is on the bar scale: 4 x density / P(tallest bar), at x = (s - 35) * 12/31. Then the chart fades and the Central Limit Theorem title, its two-line statement and the final two-line caption appear.\nDifferences from the plan: the final caption is split into two lines because it is too long for one at size 30. The baseline is a fixed line from x = -6.2 to 6.2, since the plan gives no length for it.\nThe final frame holds for about 4.5 s, then everything fades out over 0.5 s, the system default, since no scene follows. The layout checker reported no defects.",
+ "lookups": 0,
+ "wall_s": 1636.1
+}

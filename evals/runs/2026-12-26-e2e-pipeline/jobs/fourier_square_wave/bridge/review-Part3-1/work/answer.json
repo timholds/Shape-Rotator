@@ -1,0 +1,4 @@
+{
+  "summary": "The scene does its job. In beat 1 the dot at x = 0.3 rides the curve at the right heights (about 0.71, 0.96, 1.12, 1.17, 1.01, 0.96, 1.00 for n = 2, 3, 4, 6, 8, 20, 50), so the viewer sees it swing past 1 and settle. In beat 2 the RED peak dot sits at x = π/(2n) (about 0.78, 0.52, 0.31, 0.16, 0.03) on the 1.179 guide line, and the readouts 1.20, 1.19, 1.18, 1.18 match the plan. Beat 3 brings back the x = 0.3 line and a left-pointing arrow, which makes the point clearly; captions are on screen long enough and nothing overlaps. The scene fades to black in its last moments rather than ending on the populated view the hand-off describes, which does no harm because scene 4 starts from an empty frame.",
+  "issues": []
+}

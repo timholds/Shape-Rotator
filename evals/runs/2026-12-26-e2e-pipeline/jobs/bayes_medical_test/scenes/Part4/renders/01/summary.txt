@@ -1,0 +1,7 @@
+scene.py: ok (32.06s wall)
+  Part4: ok, 49.33s of video, 31 plays, 21 keyframes
+    (checker error, not the scene's: AttributeError: ValueTracker object has no attribute 'fill_opacity')
+    (checker error, not the scene's: AttributeError: ValueTracker object has no attribute 'fill_opacity')
+    (checker error, not the scene's: AttributeError: ValueTracker object has no attribute 'fill_opacity')
+    (checker error, not the scene's: AttributeError: ValueTracker object has no attribute 'fill_opacity')
+    (checker error, not the scene's: AttributeError: ValueTracker object has no attribute 'fill_opacity')

@@ -1,0 +1,63 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 40.13,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 40.13,
+   "wall_s": 20.04,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job: the sentence with its blank, the scored words, the softmax formula with a correct worked example for mat (7.39/12.36 \u2248 0.60), bars at the planned heights with labels 0.60, 0.22, 0.13, 0.05, and the sampling strip with three draws landing on mat, sofa, mat all appear in order, in the planned places and colours. The only thing worth changing is the size of the worked example's first line, whose coloured exponents are very small at 854x480.",
+   "issues": [
+    {
+     "image": 8,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "In the worked example p_mat = e^{2.0}/(e^{2.0}+e^{1.0}+e^{0.5}+e^{-0.5}), the exponents are the smallest text in the scene, only about 7 px tall. They carry the scores and the word colours, and the dim purple e^{-0.5} is hard to make out. The line spans only about 4.1 of the panel's 5.4 units, so there is room to make it bigger.",
+     "fix": "Raise the worked example's font_size from 28 to about 34 for both lines, keeping them centred at (4.0, 0.5) and (4.0, -0.6). Line 1 will then be about 5.0 units wide, roughly x = 1.5 to 6.5, still inside the panel. Check that line 1's top stays below the formula's denominator at about y = 1.4, and nudge line 1 down to about y = 0.4 if it gets close."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (40.1 s, no checker findings): \"The cat sat on the ___\" with its blank, then the standard chart: baseline, coloured word names, score row 2.0/1.0/0.5/\u22120.5 labelled z_i, and the first caption.\nBeat 2: the softmax formula at (3.8, 1.9) and the colour-coded worked example for mat (= 7.39/12.36 \u2248 0.60), all computed in Python. The bars grow to 3.6\u00d7p (2.15, 0.79, 0.48, 0.18) with labels 0.60/0.22/0.13/0.05, then the caption changes.\nBeat 3: the example lines fade, the strip (1.6 to 6.6, split by the shown probabilities) appears with 0 and 1, and the triangle draws u = 0.37, 0.71, 0.12 (mat, sofa, mat). Each hit segment flashes and the word appears on the blank. Hold, caption out, then everything fades out (scene 2 starts empty).\nDifferences from the plan: the worked example's fraction is built from a separate numerator, rule and denominator so each term can take its own colour, and the strip flash uses Indicate in WHITE, not the default yellow, which is floor's colour.",
+ "lookups": 1,
+ "wall_s": 468.5
+}

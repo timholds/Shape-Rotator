@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job: the to-scale area picture, the test split (bright 90% of the sliver vs a bright 9% band of the healthy block), the band cut into 10 pieces and stacked into a column the same height as the yellow strip, and the two formulas are all correct and clearly coloured, and the end state matches the hand-off. Only two small polish points remain: the beat-2 caption arrives before the picture it describes, and the re-aimed arrowhead in beat 2 is oversized and pokes into the blue area.",
+  "issues": [
+    {
+      "image": 8,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "The caption '90% of a thin sliver vs 9% of nearly everyone.' appears at about t=10.4s while the picture is still the untested one ('100 sick', '9,900 healthy', no bright/dim split). The yellow strip only splits at about 11.9s and the blue 9% band only appears some seconds later (image 10 at 13.2s still shows the whole healthy block and the '9,900 healthy' label), so for several seconds the viewer reads about '9% of nearly everyone' with nothing on screen showing it.",
+      "fix": "Move the swap_caption call for beat 2 (construct:123) to after both opacity changes and the label replacements ('90 positive', '891 positive'), so the caption fades in once the bright yellow part and the bright blue band are both visible, as the plan orders it."
+    },
+    {
+      "image": 9,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "After the label becomes '90 positive', the transformed arrow has a much bigger head than in beat 1. The yellow triangle sits right at the bright/dim boundary of the 0.12-wide strip (around y = 1.4 to 1.55) and sticks out into the blue region, so it looks like a yellow notch on the strip rather than an arrow pointing at its bright part.",
+      "fix": "Build the beat-2 arrow with the same tip size as the beat-1 arrow (e.g. tip_length=0.15, or max_tip_length_to_length_ratio set so the head matches), and end it lower and at the strip's right edge, around (-5.86, 1.2), so the tip clearly lands on the bright yellow part without overlapping the blue area."
+    }
+  ]
+}

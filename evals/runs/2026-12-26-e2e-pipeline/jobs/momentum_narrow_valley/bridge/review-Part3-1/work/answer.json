@@ -1,0 +1,26 @@
+{
+  "summary": "The scene does its job. The valley, the shared start and first step, the readouts (5.10, 3.70/2.95 at step 4, 1.81/0.44 at step 13, 1.04/0.09 at step 20, 0.34 at step 34, 0.09 at step 51) and the dot positions all match the plan, and the GREEN path visibly flattens within a few steps while the ORANGE one keeps zigzagging. The main flaw is that the final GREEN readout runs into the 'distance to minimum' label for the whole last beat. Two smaller polish points: the first caption is rendered smaller than the others, and the scene fades to black instead of holding its end state.",
+  "issues": [
+    {
+      "image": 14,
+      "severity": "major",
+      "category": "layout",
+      "problem": "When the GREEN readout changes to 'momentum: 0.09 at step 20' it gets much wider but stays centred at x = 4.3. Its left end now runs into the white 'distance to minimum' label: the 'm' of 'momentum' sits on top of the last 'm' of 'minimum', so the line reads 'distance to minimumomentum: ...'. The collision stays on screen from about t = 21.5 s to the end (images 14 to 19), and its right end comes within about 17 px of the frame edge.",
+      "fix": "Keep the GREEN readout's first line as 'momentum: 0.09' centred at (4.3, -2.2), and put 'at step 20' on a second GREEN line at font size 22 to 26, directly below at about y = -2.6. Alternatively, scale the one-line readout so it fits between x = 2.2 (at least 0.3 units right of the 'distance to minimum' label's right edge) and x = 6.7, and align its left edge to x = 2.2 instead of centring it at 4.3."
+    },
+    {
+      "image": 6,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The first caption ('Same start, same step size η = 1.9; momentum adds β = 0.5', rendered with Tex) is noticeably smaller and thinner than the other two captions, which are plain Text: its letters are only about 70% as wide (roughly 9 px against 12 to 13 px per character). This is the caption that carries the key values η = 1.9 and β = 0.5, so it is the hardest one to read at 854x480, and the jump in size between captions looks inconsistent.",
+      "fix": "Scale the Tex caption so its letter height matches the Text captions (for example, raise its font_size by about 1.4x, or scale it after creation to the height of a Text caption at size 30), keeping it centred at y = -3.3."
+    },
+    {
+      "image": 20,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The scene ends by fading everything to black: at t = 31.3 s the frame is empty. The plan's hands_off says the scene ends holding the valley with both full paths, both dots at the minimum, the readouts and the final caption, and the next scene is the one that starts from an empty frame. Because of the fade, the final side-by-side comparison (51 steps against 20) is held for only about 2 to 3 seconds.",
+      "fix": "Remove the closing FadeOut of all mobjects at the end of construct and end on a wait of about 2 s with the final state on screen. If the pipeline needs the clearing, leave it to the start of the next scene."
+    }
+  ]
+}

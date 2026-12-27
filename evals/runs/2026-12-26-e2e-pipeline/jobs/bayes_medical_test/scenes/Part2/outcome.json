@@ -1,0 +1,55 @@
+{
+ "index": 2,
+ "name": "Part2",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 33.33,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part2/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 33.33,
+   "wall_s": 14.29,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job: the two positive boxes slide up, the sum 90 + 891 = 981 is shown, the boxes become a to-scale stacked bar (yellow 1.0 unit, blue 9.9 units, spanning x = -5.45 to 5.45) with a brace and '981 test positive', and the formula 90/(90+891) = 90/981 \u2248 9.2% is correct and coloured by role, followed by the 1-yellow-10-blue row of circles for 'roughly 1 in 11'. All four beats appear in order with readable captions held for several seconds each, and positions, colours and numbers match the plan and the must_be_correct list. The render fades to an empty frame at the very end, which is consistent with scene 3 starting from an empty frame.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part2 (33.3 s, layout checker clean): opens on scene 1's two positive boxes, slides them up, writes 90 + 891 = 981, then morphs them into a to-scale stacked bar (yellow 1.0 = 90, blue 9.9 = 891, 1 unit = 90 people) with a brace and the labels \"981 test positive\", \"90 sick\" and \"891 healthy\".\nThen it writes chance of disease = 90/(90+891) = 90/981 \u2248 9.2% at y = 1.9 (90s yellow, 891 blue, 9.2% green), circles \"\u2248 9.2%\" once in green, and pops in 11 circles (1 yellow, 10 blue) for \"roughly 1 in 11\".\nEvery number is computed in the code and checked against must_be_correct (981, 9.2, 10.9 rounded to 11, bar widths 1.0 and 9.9 from x = -5.45 to 5.45).\nDifferences from the plan: the brace label sits at about y = 0.65, not 0.55, to keep clear of the brace. The fractions are written with \\over so each number can be coloured, and the \u2248 sign stays white as the beat says.\nIt ends by holding the final state for about 5 s, then fades everything out in 0.5 s, because scene 3 starts from an empty frame.",
+ "lookups": 0,
+ "wall_s": 380.5
+}

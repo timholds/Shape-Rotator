@@ -1,0 +1,250 @@
+{
+  "title": "What the Determinant of a 2x2 Matrix Measures",
+  "audience": "Students who can compute the determinant of a 2x2 matrix as ad - bc and can multiply a matrix by a vector, but have never been told what the number means. They know the areas of rectangles, triangles and circles. No other linear algebra is assumed.",
+  "big_idea": "A 2x2 matrix moves the plane, and its determinant is the factor by which it scales every area, negative when the plane gets flipped over and zero when the plane is squashed flat.",
+  "style_guide": "Background black. MAIN PICTURE on the left: a fixed NumberPlane with x_range [-2, 6, 1] and y_range [-1, 4, 1], 1 plane unit = 1 frame unit, shifted so the plane origin sits at frame point (-4.5, -1.8); it spans frame x from -6.5 to 1.5 and frame y from -2.8 to 2.2. Grid lines BLUE_E at stroke opacity 0.5, axes GREY_B, no axis numbers. The grid NEVER moves: it is a ruler for reading coordinates and areas; only the arrows and shapes move. (Scene 4 alone uses y_range [-2, 3, 1] with the plane origin at frame (-4.5, -0.8), so the same frame box holds negative y.) All coordinates like (3, 1) in the plans are plane coordinates: place things with plane.c2p. Apply a matrix to an object as the linear map about the plane origin (e.g. ApplyMatrix(matrix, mob, about_point=plane.c2p(0, 0))), animated over 2 s unless the beat says otherwise. COLOURS: i-hat and its image: GREEN arrow from the plane origin (Arrow with buff 0, stroke width 6). j-hat and its image: RED arrow. Labels \\hat{\\imath} (GREEN) just below-right of i-hat's tip and \\hat{\\jmath} (RED) just left of j-hat's tip, font size 26; they are shown only while the arrows sit at (1, 0) and (0, 1), and fade out (0.5 s) as a transformation starts. The unit square and every shape whose area is being tracked (its images, tiles, the disk): YELLOW fill at opacity 0.5 with YELLOW stroke width 3 (in scene 3 the tiles alternate YELLOW and GOLD). Bounding box and helper outlines: WHITE (the box dashed). Cut-off pieces in scene 2: the area-1.5 triangles BLUE, the area-1 triangles PURPLE, the 1-by-1 squares GREY_B, fill opacity 0.6. Orientation arrow in scene 4: WHITE. Key statements get a YELLOW SurroundingRectangle. NOTATION: A = [[a, b], [c, d]] written as a bmatrix, \\det A = ad - bc; \\hat{\\imath} = (1, 0), \\hat{\\jmath} = (0, 1); points written (x, y). In every matrix shown, the first column (and the letters a, c) is GREEN and the second column (and b, d) is RED, matching the arrows. TEXT: title is Text, font size 40, WHITE, centred at (0, 3.4), shown for the whole scene. Captions are Tex (inline math in $...$), font size 30, WHITE, centred at (0, -3.3); one caption at a time, the old one fading out as the new one fades in, never stacked. Labels font size 26. RIGHT PANEL for formulas: MathTex, font size 34, centred on x = 4.3; the matrix line at y = 1.9, later lines at y = 0.4, then -0.6, then -1.6; scale any line down so it is at most 5.2 wide. Whole-frame statements at the end of scenes 3 and 4 are centred at x = 0, font size 36 to 40.",
+  "scenes": [
+    {
+      "title": "Where does the unit square go?",
+      "goal": "The viewer sees that a 2x2 matrix moves the plane, that its columns are where i-hat and j-hat land, and that for A = [[3, 0], [0, 2]] the unit square's area goes from 1 to 6, exactly det A.",
+      "beats": [
+        {
+          "visual": "The fixed grid fades in (1 s) and the title appears at the top. A GREEN arrow from the origin to (1, 0) and a RED arrow to (0, 1) grow out (1 s), with their labels. The unit square with corners (0, 0), (1, 0), (1, 1), (0, 1) fades in, YELLOW. Caption fades in.",
+          "on_screen_text": [
+            "Where does the unit square go?",
+            "\\hat{\\imath}",
+            "\\hat{\\jmath}",
+            "Start with the unit square: area 1"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "In the right panel at (4.3, 1.9) the matrix A writes in (1 s), first column (3, 0) GREEN, second column (0, 2) RED. The caption is replaced. While it reads, the first column of A is indicated in GREEN (Indicate, 1 s), then the second column in RED.",
+          "on_screen_text": [
+            "A = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}",
+            "First column: where $\\hat{\\imath}$ lands. Second: where $\\hat{\\jmath}$ lands."
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The labels fade. Over 2 s A is applied: the GREEN arrow stretches to (3, 0), the RED arrow to (0, 2), and the yellow square stretches into the rectangle with corners (0, 0), (3, 0), (3, 2), (0, 2). Then the six unit grid cells inside the rectangle get a WHITE outline one after another, bottom row left to right, then top row left to right (0.25 s each), and the outlines fade. Caption replaced.",
+          "on_screen_text": [
+            "The square stretches into a 3 by 2 rectangle"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "In the panel, the area line writes at y = 0.4 (1 s), then the determinant line at y = -0.6 (1 s). The final 6 of each line is indicated in YELLOW at the same time. Caption replaced. Hold.",
+          "on_screen_text": [
+            "\\text{Area} = 3 \\times 2 = 6",
+            "\\det A = 3\\cdot 2 - 0\\cdot 0 = 6",
+            "Area went from 1 to 6, and $\\det A = 6$"
+          ],
+          "seconds": 9
+        }
+      ],
+      "must_be_correct": [
+        "Unit square corners (0, 0), (1, 0), (1, 1), (0, 1); area 1.",
+        "A = [[3, 0], [0, 2]]. First column (3, 0) is where i-hat = (1, 0) lands; second column (0, 2) is where j-hat = (0, 1) lands.",
+        "The image of the unit square is the rectangle with corners (0, 0), (3, 0), (3, 2), (0, 2); it covers exactly 6 unit grid cells; area 3 x 2 = 6.",
+        "det A = 3*2 - 0*0 = 6, equal to the new area.",
+        "Plane point (3, 2) sits at frame point (-1.5, 0.2) with the plane origin at (-4.5, -1.8)."
+      ],
+      "hands_off": "Ends on: the grid, GREEN arrow at (3, 0), RED arrow at (0, 2), no labels, YELLOW 3 by 2 rectangle, the title, the panel with A, the area line and the det line, and the last caption. Scene 2 starts from an empty frame and redraws the grid, the arrows at (1, 0) and (0, 1) with labels, and the unit square, in the same places."
+    },
+    {
+      "title": "A tilted square",
+      "goal": "The viewer sees that for a matrix with off-diagonal entries the unit square becomes a parallelogram, finds its area by cutting pieces off a box, and sees that it equals ad - bc, and that the same cuts done in letters give ad - bc.",
+      "beats": [
+        {
+          "visual": "The grid, GREEN arrow at (1, 0), RED arrow at (0, 1) with labels, YELLOW unit square and the title fade in (1 s). The matrix line writes in the panel at (4.3, 1.9), with a, c, 3 and the first 1 (first column) GREEN and b, d, the second 1 and the 2 (second column) RED. Caption fades in.",
+          "on_screen_text": [
+            "A tilted square",
+            "\\hat{\\imath}",
+            "\\hat{\\jmath}",
+            "A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = \\begin{bmatrix} 3 & 1 \\\\ 1 & 2 \\end{bmatrix}",
+            "Now $\\hat{\\imath}$ lands on $(3, 1)$ and $\\hat{\\jmath}$ on $(1, 2)$"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "The labels fade. Over 2 s A is applied: the GREEN arrow moves to (3, 1), the RED arrow to (1, 2), and the square becomes the parallelogram with vertices (0, 0), (3, 1), (4, 3), (1, 2). Caption replaced.",
+          "on_screen_text": [
+            "The square becomes a parallelogram. What is its area?"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "A dashed WHITE rectangle with corners (0, 0), (4, 0), (4, 3), (0, 3) draws around the parallelogram (1 s). The box line writes in the panel at y = 0.4. Caption replaced.",
+          "on_screen_text": [
+            "4 \\times 3 = 12",
+            "Fit it in a 4 by 3 box"
+          ],
+          "seconds": 6
+        },
+        {
+          "visual": "The six parts of the box outside the parallelogram fill in, two at a time, 1.5 s per pair, while the subtraction line at y = -0.6 writes term by term, each term coloured like its pieces: first the two BLUE triangles (0, 0), (3, 0), (3, 1) and (1, 2), (1, 3), (4, 3) with '- 1.5 - 1.5'; then the two PURPLE triangles (3, 1), (4, 1), (4, 3) and (0, 0), (0, 2), (1, 2) with '- 1 - 1'; then the two GREY_B unit squares with corners (3, 0), (4, 0), (4, 1), (3, 1) and (0, 2), (1, 2), (1, 3), (0, 3) with '- 1 - 1'. Finally '= 5' writes and the yellow parallelogram is indicated. Caption replaced.",
+          "on_screen_text": [
+            "12 - 1.5 - 1.5 - 1 - 1 - 1 - 1 = 5",
+            "Cut away the six pieces outside it"
+          ],
+          "seconds": 11
+        },
+        {
+          "visual": "The six pieces and the dashed box fade (1 s); the parallelogram and arrows stay. The panel lines at y = 0.4 and y = -0.6 fade and are replaced by two lines at the same heights, equals signs aligned: the det formula, then its value. Caption replaced.",
+          "on_screen_text": [
+            "\\det A = ad - bc",
+            "= 3\\cdot 2 - 1\\cdot 1 = 5",
+            "The area left over is exactly $\\det A$"
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The numeric line at y = -0.6 fades. Two lines write at y = -0.6 and y = -1.6, equals sign of the second under the first line's start: the box-minus-pieces expression, then its result. Terms coloured to match the pieces: (a+b)(c+d) WHITE, ac BLUE, bd PURPLE, 2bc GREY_B. Caption replaced. Hold.",
+          "on_screen_text": [
+            "(a+b)(c+d) - ac - bd - 2bc",
+            "= ad - bc",
+            "In letters, the same cuts leave $ad - bc$"
+          ],
+          "seconds": 9
+        }
+      ],
+      "must_be_correct": [
+        "A = [[3, 1], [1, 2]], so a = 3, b = 1, c = 1, d = 2.",
+        "i-hat lands on (3, 1) (first column); j-hat lands on (1, 2) (second column).",
+        "The image of the unit square is the parallelogram with vertices (0, 0), (3, 1), (4, 3), (1, 2).",
+        "Bounding box corners (0, 0), (4, 0), (4, 3), (0, 3); area 4 x 3 = 12; in letters (a+b)(c+d).",
+        "BLUE triangles (0, 0), (3, 0), (3, 1) and (1, 2), (1, 3), (4, 3): legs 3 and 1, area 1.5 each, together ac = 3.",
+        "PURPLE triangles (3, 1), (4, 1), (4, 3) and (0, 0), (0, 2), (1, 2): legs 1 and 2, area 1 each, together bd = 2.",
+        "GREY_B squares [3, 4] x [0, 1] and [0, 1] x [2, 3]: area 1 each, together 2bc = 2.",
+        "The six pieces do not overlap each other or the parallelogram and fill the rest of the box; they total 7; 12 - 7 = 5.",
+        "det A = ad - bc = 3*2 - 1*1 = 6 - 1 = 5, equal to the parallelogram's area.",
+        "(a+b)(c+d) = ac + ad + bc + bd, so (a+b)(c+d) - ac - bd - 2bc = ad - bc.",
+        "Plane point (4, 3) sits at frame point (-0.5, 1.2)."
+      ],
+      "hands_off": "Ends on: the grid, GREEN arrow at (3, 1), RED arrow at (1, 2), YELLOW parallelogram (0, 0), (3, 1), (4, 3), (1, 2), the title, the panel with the matrix line, the det formula line and the two letter lines, and the last caption. Scene 3 starts from an empty frame and uses the same A = [[3, 1], [1, 2]], starting again from the unit square."
+    },
+    {
+      "title": "Every area scales by 5",
+      "goal": "The viewer understands that det A is not only the unit square's new area: every small square grows by the same factor, so any region, even a disk, has its area multiplied by det A.",
+      "beats": [
+        {
+          "visual": "The grid, GREEN arrow at (1, 0), RED arrow at (0, 1) with labels, and the title fade in, with the unit square cut into a 4 by 4 checkerboard of 16 small squares of side 1/4 (YELLOW and GOLD alternating, fill 0.6, thin WHITE edges of stroke width 1). The panel shows matrix A at (4.3, 1.9) and the det line at y = 0.4. Caption fades in.",
+          "on_screen_text": [
+            "Every area scales by 5",
+            "\\hat{\\imath}",
+            "\\hat{\\jmath}",
+            "A = \\begin{bmatrix} 3 & 1 \\\\ 1 & 2 \\end{bmatrix}",
+            "\\det A = 5",
+            "Cut the unit square into 16 small squares"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "The labels fade. Over 2 s A is applied to the arrows and all 16 small squares at once: arrows move to (3, 1) and (1, 2), and the squares become 16 identical small parallelograms tiling the parallelogram (0, 0), (3, 1), (4, 3), (1, 2). The tile at the origin, with vertices (0, 0), (0.75, 0.25), (1, 0.75), (0.25, 0.5), is indicated. The tile line writes in the panel at y = -0.6. Caption replaced.",
+          "on_screen_text": [
+            "\\tfrac{1}{16} \\;\\to\\; \\tfrac{5}{16}",
+            "Each small square becomes a tile 5 times bigger"
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The tiles fade out and the arrows move back to (1, 0) and (0, 1) over 1 s; the labels stay hidden. A thin WHITE outline of the unit square and a YELLOW disk of radius 0.5 centred at (0.5, 0.5) appear inside it. The panel line at y = -0.6 is replaced by the disk area. Over 2 s A is applied to the arrows, the outline and the disk: the outline becomes the parallelogram (0, 0), (3, 1), (4, 3), (1, 2) and the disk becomes an ellipse centred at (2, 1.5) that touches the four sides at their midpoints. Then the ellipse area line writes at y = -1.6. Caption replaced.",
+          "on_screen_text": [
+            "\\pi (0.5)^2 \\approx 0.785",
+            "5 \\times 0.785 \\approx 3.93",
+            "Curved shapes too: every area is multiplied by 5"
+          ],
+          "seconds": 13
+        },
+        {
+          "visual": "Everything fades except the title (1 s). The key statement writes at the centre (0, 0.2), font size 40, then a YELLOW SurroundingRectangle draws around it. Hold.",
+          "on_screen_text": [
+            "\\det A = \\text{the factor by which } A \\text{ scales every area}"
+          ],
+          "seconds": 7
+        }
+      ],
+      "must_be_correct": [
+        "A = [[3, 1], [1, 2]], det A = 5.",
+        "16 small squares of side 1/4, each of area 1/16.",
+        "Each small square maps to a parallelogram spanned by (0.75, 0.25) and (0.25, 0.5); area 0.75*0.5 - 0.25*0.25 = 0.3125 = 5/16, five times 1/16.",
+        "The tile at the origin has vertices (0, 0), (0.75, 0.25), (1, 0.75), (0.25, 0.5).",
+        "The 16 tiles are congruent and exactly tile the parallelogram (0, 0), (3, 1), (4, 3), (1, 2) of area 5 = 16 x 5/16.",
+        "Disk: centre (0.5, 0.5), radius 0.5, area pi/4 = 0.7854, shown as approximately 0.785.",
+        "Its image is an ellipse centred at (2, 1.5), touching the parallelogram's sides at their midpoints (1.5, 0.5), (3.5, 2), (2.5, 2.5), (0.5, 1); area 5 pi/4 = 3.927, shown as approximately 3.93.",
+        "A linear map multiplies the area of every region by the same factor, det A (here 5)."
+      ],
+      "hands_off": "Ends on the title and the boxed statement at the centre, nothing else. Scene 4 starts from an empty frame with a new matrix M and refines the statement to include the sign."
+    },
+    {
+      "title": "Zero and negative determinants",
+      "goal": "The viewer sees what zero and negative determinants mean: as det M shrinks to 0 the square is squashed onto a line, and when det M goes negative the square comes back flipped over (orientation reversed), with area equal to |det M|.",
+      "beats": [
+        {
+          "visual": "The grid fades in with this scene's placement (y_range [-2, 3], plane origin at frame (-4.5, -0.8)), with the title, GREEN arrow at (1, 0), RED arrow at (0, 1) with labels, and the YELLOW unit square. The labels fade as, over 1.5 s, the arrows move to (2, 0) and (1, 2) and the square becomes the parallelogram (0, 0), (2, 0), (3, 2), (1, 2). The panel shows the matrix line at (4.3, 1.9), column (2, 0) GREEN and column (1, t) RED, and at y = 0.4 a live readout of t and det M (DecimalNumbers, one decimal place, det M always 2t). Caption fades in.",
+          "on_screen_text": [
+            "Zero and negative determinants",
+            "\\hat{\\imath}",
+            "\\hat{\\jmath}",
+            "M = \\begin{bmatrix} 2 & 1 \\\\ 0 & t \\end{bmatrix} \\qquad \\det M = 2t",
+            "t = 2.0 \\qquad \\det M = 4.0",
+            "$t$ is the height. At $t = 2$ the area is 4"
+          ],
+          "seconds": 9
+        },
+        {
+          "visual": "A WHITE curved arrow (the orientation marker) draws near the origin (1 s): an arc of radius 0.6 about the origin from the direction of the GREEN arrow (angle 0) to the direction of the RED arrow (angle atan2(t, 1), 63.4 degrees at t = 2), with its tip at the red end. From now on an updater redraws it from t. Caption replaced.",
+          "on_screen_text": [
+            "The white arrow turns from green to red: counterclockwise"
+          ],
+          "seconds": 6
+        },
+        {
+          "visual": "Over 4 s t decreases smoothly from 2 to 0: the RED arrow's tip slides straight down from (1, 2) to (1, 0), the parallelogram's top edge drops with it, the readout counts down through t = 1.0, det M = 2.0 to t = 0.0, det M = 0.0, and the orientation arc shrinks (hide it when |t| < 0.05). At t = 0 the RED arrow lies on the x-axis over the GREEN one's line and the shape is a flat YELLOW segment from (0, 0) to (3, 0), drawn with stroke width 6. Caption replaced.",
+          "on_screen_text": [
+            "t = 0.0 \\qquad \\det M = 0.0",
+            "Lower $t$ to 0: the square is squashed onto a line"
+          ],
+          "seconds": 9
+        },
+        {
+          "visual": "Over 2 s t continues from 0 to -1: the RED tip moves down to (1, -1), the parallelogram reopens below the x-axis as (0, 0), (2, 0), (3, -1), (1, -1), the readout reaches t = -1.0, det M = -2.0, and the orientation arc reappears turning clockwise from angle 0 down to -45 degrees, tip at the red end. Caption replaced.",
+          "on_screen_text": [
+            "t = -1.0 \\qquad \\det M = -2.0",
+            "Past zero the square flips over: $\\det M = -2$"
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The orientation arc is indicated (scale 1.3), then the -2.0 in the readout is indicated. Nothing else moves. Caption replaced.",
+          "on_screen_text": [
+            "Area is still 2; the minus sign records the flip"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "Everything fades (1 s). Three summary lines write one after another (1 s each), centred at x = 0 at y = 1.2, 0 and -1.2, font size 36; then a YELLOW SurroundingRectangle draws around the first line. Hold about 4 s.",
+          "on_screen_text": [
+            "|\\det A| = \\text{the factor by which } A \\text{ scales area}",
+            "\\det A < 0: \\ A \\text{ flips the plane over}",
+            "\\det A = 0: \\ A \\text{ squashes the plane onto a line or a point}"
+          ],
+          "seconds": 12
+        }
+      ],
+      "must_be_correct": [
+        "M = [[2, 1], [0, t]]: columns (2, 0) (image of i-hat) and (1, t) (image of j-hat); det M = 2*t - 1*0 = 2t.",
+        "The parallelogram has base 2 along the x-axis and height |t|, so its area is 2|t| = |det M|.",
+        "t = 2: vertices (0, 0), (2, 0), (3, 2), (1, 2); area 4; det M = 4.0.",
+        "t = 1: area 2; det M = 2.0.",
+        "t = 0: j-hat's image is (1, 0), on the same line as (2, 0); the square collapses onto the segment from (0, 0) to (3, 0); area 0; det M = 0.0.",
+        "t = -1: j-hat's image is (1, -1); vertices (0, 0), (2, 0), (3, -1), (1, -1); area 2; det M = -2.0.",
+        "Orientation: for t > 0 the turn from the green arrow (angle 0) to the red arrow (angle atan2(t, 1), 63.4 degrees at t = 2) is counterclockwise, as from i-hat to j-hat; for t < 0 it is clockwise (-45 degrees at t = -1), so the orientation is reversed.",
+        "With the plane origin at frame (-4.5, -0.8), plane point (3, 2) is at frame (-1.5, 1.2) and (3, -1) at frame (-1.5, -1.8).",
+        "Summary: |det A| is the area scale factor; det A < 0 exactly when A reverses orientation (flips the plane); det A = 0 exactly when A squashes the plane onto a line or a point."
+      ],
+      "hands_off": "The video ends on the three summary lines, the first boxed in YELLOW, held for about 4 s. Nothing follows."
+    }
+  ]
+}

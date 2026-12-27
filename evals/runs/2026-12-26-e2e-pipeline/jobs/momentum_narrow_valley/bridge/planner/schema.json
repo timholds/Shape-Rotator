@@ -1,0 +1,99 @@
+{
+ "$defs": {
+  "Beat": {
+   "additionalProperties": false,
+   "properties": {
+    "visual": {
+     "description": "What the viewer sees happen, concretely: objects, positions, motion.",
+     "type": "string"
+    },
+    "on_screen_text": {
+     "description": "Every caption, label and formula shown in this beat, word for word. Formulas in LaTeX.",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "seconds": {
+     "description": "About how long the beat runs, reading time included.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "visual",
+    "on_screen_text",
+    "seconds"
+   ],
+   "type": "object"
+  },
+  "ScenePlan": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "goal": {
+     "description": "What the viewer understands after this scene that they did not before.",
+     "type": "string"
+    },
+    "beats": {
+     "items": {
+      "$ref": "#/$defs/Beat"
+     },
+     "type": "array"
+    },
+    "must_be_correct": {
+     "description": "Every number, formula and factual claim this scene shows, with its correct value, for checking.",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "hands_off": {
+     "description": "What the scene ends on, and what the next scene picks up from it.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title",
+    "goal",
+    "beats",
+    "must_be_correct",
+    "hands_off"
+   ],
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "audience": {
+   "description": "Who this is for and what they are assumed to know.",
+   "type": "string"
+  },
+  "big_idea": {
+   "description": "The one thing the viewer should take away, in a sentence.",
+   "type": "string"
+  },
+  "style_guide": {
+   "description": "Shared by every scene: colour for each recurring object or role (ManimCE colour names or hex), notation, text sizes, and where captions and titles sit on the frame.",
+   "type": "string"
+  },
+  "scenes": {
+   "items": {
+    "$ref": "#/$defs/ScenePlan"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "title",
+  "audience",
+  "big_idea",
+  "style_guide",
+  "scenes"
+ ],
+ "type": "object"
+}

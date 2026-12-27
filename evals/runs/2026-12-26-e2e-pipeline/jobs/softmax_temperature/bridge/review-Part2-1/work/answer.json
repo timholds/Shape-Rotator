@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job. The formula gains its red /T, the row label becomes z_i/T, and T = 1 leaves the bars at 0.60, 0.22, 0.13, 0.05. At T = 0.5 the scores double to 4.0, 2.0, 1.0, −1.0 and the bars sharpen to 0.84, 0.11, 0.04, 0.01. At T = 2 the scores halve to 1.0, 0.5, 0.25, −0.25 and the bars flatten to 0.42, 0.26, 0.20, 0.12. Every number, bar height, colour and position matches the plan and the mathematics, and the ranking stays the same throughout. The one departure is the last frame: the scene fades to black instead of ending on the hands-off state.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The last frame (t = 38.4 s) is completely black: the final play fades out the title, chart, score row, formula and T = 2 readout along with the caption. The plan's hands-off says the scene ends with the T = 2 chart (0.42, 0.26, 0.20, 0.12), the score row labelled z_i/T, the formula and the readout still on screen, and only the caption fading out. Scene 3 redraws all of these in the same places, so the chart vanishes and then reappears at the cut.",
+      "fix": "In the last play (construct line ~218), fade out only the beat-3 caption ('High T shrinks the gaps, so the chances even out.') instead of every mobject. Leave the bars, value labels, word names, score row with its z_i/T label, the formula at (3.8, 1.9) and the 'T = 2' readout on screen, then add a short self.wait() so the scene ends on that state."
+    }
+  ]
+}

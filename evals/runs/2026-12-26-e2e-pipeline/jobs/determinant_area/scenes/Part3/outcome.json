@@ -1,0 +1,102 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 34.47,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 34.53,
+   "wall_s": 16.89,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part3/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 34.47,
+   "wall_s": 9.55,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene mostly does its job. The 4 by 4 checkerboard maps onto 16 congruent tiles that fill the parallelogram (0, 0), (3, 1), (4, 3), (1, 2). The disk becomes an ellipse centred at (2, 1.5) that touches the four side midpoints. Every number in the panel (A, det A = 5, 1/16 -> 5/16, 0.785, 3.93) is correct, and the boxed statement lands. Three things fall short. No tile is ever singled out, so the 1/16 -> 5/16 line has nothing on screen to point to. That line is set in tiny fractions. The scene fades to black at the end instead of finishing on the title and the boxed statement.",
+   "issues": [
+    {
+     "image": 9,
+     "severity": "major",
+     "category": "missing_beat",
+     "problem": "The plan says the tile at the origin, with vertices (0, 0), (0.75, 0.25), (1, 0.75), (0.25, 0.5), is indicated. It never is. In images 6 to 10 all 16 tiles look the same, with no highlight, outline or flash on the bottom-left tile. So when '1/16 -> 5/16' writes in the panel, the viewer has no particular small square and tile to match the two numbers to.",
+     "fix": "After the ApplyMatrix play and before or during the Write of the tile line, single out the origin tile (the tile made from the bottom-left small square). Give it a thicker WHITE or YELLOW stroke, around width 4, or play Indicate on it, and keep the highlight while the '1/16 -> 5/16' line is on screen. Fade the highlight together with the tiles at the start of beat 3."
+    },
+    {
+     "image": 9,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The panel line '1/16 -> 5/16' is set with \\tfrac at font size 34. Its digits are only about 6 to 7 px tall, much smaller than 'det A = 5' just above it. At 854x480 the denominators '16' are hard to make out.",
+     "fix": "Use \\frac or \\dfrac in place of \\tfrac, for example MathTex(r\"\\dfrac{1}{16} \\;\\to\\; \\dfrac{5}{16}\", font_size=34), so the numerals are about the size of the other panel lines. Keep the line centred at (4.3, -0.6)."
+    },
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The plan's hands_off says the scene ends on the title and the boxed statement. Instead the last play fades everything out, title included, and the final frame at 34.5 s is all black. This also cuts short the hold on the key statement: the box finishes drawing at 31.0 s and is gone by 34.5 s.",
+     "fix": "Delete the final FadeOut play (construct:219). End with self.wait() so the title and the boxed statement stay on screen for the rest of the 7 s beat. Scene 4 already clears the frame itself."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job. The 16-square checkerboard maps onto 16 congruent tiles that exactly fill the parallelogram (0, 0), (3, 1), (4, 3), (1, 2), and the origin tile is highlighted at the right vertices. The panel shows the correct matrix colouring, det A = 5, 1/16 -> 5/16, pi(0.5)^2 ~ 0.785 and 5 x 0.785 ~ 3.93. The disk maps to an ellipse centred at (2, 1.5) that touches the four sides at their midpoints, and the scene ends on the boxed statement with only the title left. Layout, colours and caption timing match the plan and style guide, and nothing is wrong or hard to read.",
+  "issues": []
+ },
+ "author_note": "Render 2 (34.5 s, checker clean) fixes all three review notes.\n1. The origin tile is now singled out: after A is applied it flashes (Indicate, scale 1.5), then gets a WHITE outline of width 4 with brighter fill (vertices computed from A: (0,0), (0.75,0.25), (1,0.75), (0.25,0.5)), kept while 1/16 -> 5/16 is on screen and faded with the tiles at the start of beat 3.\n2. The tile line now uses \\dfrac at font size 34, centred at (4.3, -0.6), so its numerals match the other panel lines.\n3. The final fade-out is gone: the scene ends holding the title and the boxed statement (3.5 s hold), as hands_off asks.",
+ "lookups": 2,
+ "wall_s": 660.2
+}

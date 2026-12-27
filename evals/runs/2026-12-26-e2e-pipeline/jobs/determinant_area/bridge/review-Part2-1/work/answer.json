@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job. The arrows land on (3, 1) and (1, 2), the parallelogram's vertices and the 4 by 3 box are where they should be, and the six coloured pieces sit in the right places without overlapping. The panel arithmetic (12 - 1.5 - 1.5 - 1 - 1 - 1 - 1 = 5, det A = 3*2 - 1*1 = 5, and the letter version) is correct and coloured like the pieces. The only problems are small timing and hand-off details.",
+  "issues": [
+    {
+      "image": 17,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "Captions change 1 to 3 s after their beat's visuals have started, so the old caption describes something that is no longer on screen. At t=32 to 35 the pieces and box are gone and det A = ad - bc is writing, but the caption still says 'Cut away the six pieces outside it'. The same lag happens at t=39.7 to 43.3, where the letter algebra writes under 'The area left over is exactly det A', and at t=15 to 17, where the box and 4 x 3 = 12 appear under 'What is its area?'.",
+      "fix": "Start each beat with its caption swap. Play the FadeOut of the old caption and FadeIn of the new one in the same self.play as the beat's first animation: with the FadeOut of the pieces and dashed box in beat 5 (about t=31), with the FadeOut of the numeric line in beat 6 (about t=39), and with the Create of the dashed box in beat 3 (about t=14)."
+    },
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The last frame is fully black: the final play fades out everything. The hand-off says the scene ends on the grid, the arrows at (3, 1) and (1, 2), the yellow parallelogram, the title, the full panel and the last caption.",
+      "fix": "Remove the closing FadeOut of all mobjects at the end of construct (about construct:270) and end on a wait, so the final frame is the end state the hand-off describes. Keep the fade only if the video assembler is meant to add transitions per scene."
+    }
+  ]
+}

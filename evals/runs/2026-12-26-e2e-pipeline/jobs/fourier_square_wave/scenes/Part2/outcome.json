@@ -1,0 +1,70 @@
+{
+ "index": 2,
+ "name": "Part2",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 46.67,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part2/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 46.67,
+   "wall_s": 25.25,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. All four beats are there and read clearly: the zoom to the jump, the three BLUE waves (k = 1, 3, 5) that all pass through the origin along the same line, the YELLOW sum stepping from n = 1 to 50 with a tangent that gets steeper and correct readouts (1.27, 3.82, 6.37, 63.7), and the deep zoom where S_50 is plainly a smooth S-shaped climb with its extremes at the planned places. The plotted curves match the must_be_correct values. Only two small polish points remain.",
+   "issues": [
+    {
+     "image": 10,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The TEAL line y = (4/\u03c0)x is drawn exactly on top of three BLUE curves that already coincide near the origin, and TEAL and BLUE are so close in hue that the line is nearly invisible. Only its two ends at x = \u00b10.35 poke out a little greener. A viewer barely notices that a shared straight line was added, which is the point of this part of the beat.",
+     "fix": "When the TEAL line is created, dim the three BLUE curves and their labels to about 0.4 stroke opacity (animate it with the Create), and draw the line at stroke 6 instead of 4 with a higher z_index. Restore nothing afterwards, because they all fade out at the start of beat 3."
+    },
+    {
+     "image": 14,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "In the ZOOM view the tick label '\u22120.5' sits above the x-axis while '0.5' sits below it, and the DEEP ZOOM labels '\u22120.05' and '0.05' are both below. This dodges the k = 5 wave in beat 2, but the odd placement stays for all of beat 3 (images 12 to 18), when nothing is there to dodge, and a careful viewer notices the mismatch.",
+     "fix": "When the BLUE curves fade out at the start of beat 3 (about t = 21 s), move the '\u22120.5' label to the same position below the axis as '0.5' (label.animate.next_to(axes.c2p(-0.5, 0), DOWN, buff=same as '0.5') in the same AnimationGroup as the fade), so beat 3 and the deep zoom use consistent below-axis labels."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part2 (46.7 s, checker clean): FULL view with S_50 fades in under the title, a GREY_A box at x in [-1, 1] expands into the ZOOM view; the k = 1, 3, 5 waves draw with labels and the TEAL line y = (4/\u03c0)x shows the shared slope 4/\u03c0 at 0.\nThen YELLOW S_n steps through n = 1, 2, 3, 5, 10, 50 while the 3-unit TEAL tangent rotates to slope 4n/\u03c0 (readouts 1.27 ... 63.7, computed); a second box zooms into the DEEP ZOOM view [-0.1, 0.1] with S_50 and its 55\u00b0 tangent, two captions, hold, fade out.\nDeviation: in the ZOOM view the '-0.5' tick label sits just above the axis instead of below, because below it the k = 5 wave (at about -0.15 there) would run through the label; '0.5' and the DEEP ZOOM labels are below as specified.\nThe opening redraw shows only what beat 1 lists (no 'n = 50' counter); the counter and slope readout appear with the top formula in beat 3.",
+ "lookups": 5,
+ "wall_s": 640.7
+}

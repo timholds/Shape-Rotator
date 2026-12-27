@@ -1,0 +1,377 @@
+{
+ "question": "A disease affects 1% of people. A test for it catches 90% of real cases, but it also comes back positive for 9% of healthy people. If I test positive, how likely is it that I actually have the disease, and why is that number so low?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 38.33,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 38.33,
+     "wall_s": 7.77,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. All five beats appear in order with correct numbers (100/9,900, 90/10, 891/9,009, which add to 10,000), the right role colours (yellow sick, blue healthy, grey negatives, 0.3 fill on positive boxes), and lines that run from bottom centre to top centre. It ends with exactly the two positive boxes at the hand-off positions. The only flaw is on the bottom-right of the tree, where the '9,009 negative' box has been squeezed against the '891 positive' box.",
+     "issues": [
+      {
+       "image": 16,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The '9,009 negative' box runs into the '891 positive' box. Its left outline (about x = 3.3) sits a few pixels inside the right outline of '891 positive' (about x = 3.4), so the two borders cross and the boxes look glued together. It is centred at about x = 5.05 rather than the planned 5.3, apparently pulled left to stay inside the frame, because at font 28 with full padding it is about 3.5 units wide. It stays like this from about 25 s to 31.8 s, on the box the scene is highlighting.",
+       "fix": "Keep '891 positive' at (1.9, -1.3), since scene 2 depends on that position, and narrow the '9,009 negative' box instead. Set its text to font_size 26 and its padding to about 0.25, so it comes out about 3.2 units wide, then centre it at (5.3, -1.3) as planned. Its left edge then lands near x = 3.7, about 0.3 units clear of '891 positive', and its right edge near x = 6.9. If it is still too wide, break the text onto two lines ('9,009' over 'negative'). Then re-aim the GREY_B line at the box's new top centre."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (38.3 s) builds the tree from the plan. It starts with the WHITE root '10,000 people'. YELLOW '100 sick' and BLUE '9,900 healthy' branch from it, then the sick branch splits into '90 positive' / '10 negative' and the healthy branch into '891 positive' (one BLUE Indicate) / '9,009 negative'. All counts are computed from the 1% / 90% / 9% rates and checked to sum to 10,000.\nThe last beat fades the root, the middle boxes, the negative boxes and all six lines over 1.5 s. It leaves '90 positive' at (-5.3, -1.3) and '891 positive' at (1.9, -1.3), unmoved, and both get an Indicate at scale 1.1. Each caption is replaced with a 0.5 s fade out and a 0.5 s fade in.\nAll boxes are the same height (text font 28, 0.3 padding) and their text shares one baseline. Lines run from the bottom centre of the parent box to the top centre of the child box.\nThe only safeguard: the '9,009 negative' box moves in from x = 5.3 only if it would come within 0.3 of the right edge. The two hands-off boxes are never moved. There is no fade-out at the end, because scene 2 continues from these two boxes. The checker reported no defects.",
+   "lookups": 1,
+   "wall_s": 262.8
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 33.33,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 33.33,
+     "wall_s": 14.29,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the two positive boxes slide up, the sum 90 + 891 = 981 is shown, the boxes become a to-scale stacked bar (yellow 1.0 unit, blue 9.9 units, spanning x = -5.45 to 5.45) with a brace and '981 test positive', and the formula 90/(90+891) = 90/981 \u2248 9.2% is correct and coloured by role, followed by the 1-yellow-10-blue row of circles for 'roughly 1 in 11'. All four beats appear in order with readable captions held for several seconds each, and positions, colours and numbers match the plan and the must_be_correct list. The render fades to an empty frame at the very end, which is consistent with scene 3 starting from an empty frame.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (33.3 s, layout checker clean): opens on scene 1's two positive boxes, slides them up, writes 90 + 891 = 981, then morphs them into a to-scale stacked bar (yellow 1.0 = 90, blue 9.9 = 891, 1 unit = 90 people) with a brace and the labels \"981 test positive\", \"90 sick\" and \"891 healthy\".\nThen it writes chance of disease = 90/(90+891) = 90/981 \u2248 9.2% at y = 1.9 (90s yellow, 891 blue, 9.2% green), circles \"\u2248 9.2%\" once in green, and pops in 11 circles (1 yellow, 10 blue) for \"roughly 1 in 11\".\nEvery number is computed in the code and checked against must_be_correct (981, 9.2, 10.9 rounded to 11, bar widths 1.0 and 9.9 from x = -5.45 to 5.45).\nDifferences from the plan: the brace label sits at about y = 0.65, not 0.55, to keep clear of the brace. The fractions are written with \\over so each number can be coloured, and the \u2248 sign stays white as the beat says.\nIt ends by holding the final state for about 5 s, then fades everything out in 0.5 s, because scene 3 starts from an empty frame.",
+   "lookups": 0,
+   "wall_s": 380.5
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 43.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 43.0,
+     "wall_s": 12.65,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the to-scale area picture, the test split (bright 90% of the sliver vs a bright 9% band of the healthy block), the band cut into 10 pieces and stacked into a column the same height as the yellow strip, and the two formulas are all correct and clearly coloured, and the end state matches the hand-off. Only two small polish points remain: the beat-2 caption arrives before the picture it describes, and the re-aimed arrowhead in beat 2 is oversized and pokes into the blue area.",
+     "issues": [
+      {
+       "image": 8,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The caption '90% of a thin sliver vs 9% of nearly everyone.' appears at about t=10.4s while the picture is still the untested one ('100 sick', '9,900 healthy', no bright/dim split). The yellow strip only splits at about 11.9s and the blue 9% band only appears some seconds later (image 10 at 13.2s still shows the whole healthy block and the '9,900 healthy' label), so for several seconds the viewer reads about '9% of nearly everyone' with nothing on screen showing it.",
+       "fix": "Move the swap_caption call for beat 2 (construct:123) to after both opacity changes and the label replacements ('90 positive', '891 positive'), so the caption fades in once the bright yellow part and the bright blue band are both visible, as the plan orders it."
+      },
+      {
+       "image": 9,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "After the label becomes '90 positive', the transformed arrow has a much bigger head than in beat 1. The yellow triangle sits right at the bright/dim boundary of the 0.12-wide strip (around y = 1.4 to 1.55) and sticks out into the blue region, so it looks like a yellow notch on the strip rather than an arrow pointing at its bright part.",
+       "fix": "Build the beat-2 arrow with the same tip size as the beat-1 arrow (e.g. tip_length=0.15, or max_tip_length_to_length_ratio set so the head matches), and end it lower and at the strip's right edge, around (-5.86, 1.2), so the tip clearly lands on the bright yellow part without overlapping the blue area."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 (43.0 s, checker clean): the scene opens on the title \"Why is it so low?\" and a to-scale 12 x 4.5 area for 10,000 people: a yellow 1% strip (labelled \"100 sick\" with an arrow) and blue \"9,900 healthy\". The test is then applied: 90% of the strip and a 9% band of the blue turn solid, the rest dims, and the labels become \"90 positive\" and \"891 positive\". The dimmed parts fade, the band is cut into 10 pieces of 1.188 x 0.405, and they stack into a 1.188 x 4.05 column beside the yellow strip (same height, 9.9x as wide), labelled 90 and 891. Then the formulas 9% x 9,900 = 891 and 90% x 100 = 90 are written, the column is indicated, and everything fades out.\nDifferences from the plan, and why: the pieces fly nearest-first from alternating sides, not left-to-right, and the yellow strip slides right after the stacking, not before. The bottom of the column, and the strip's new spot, are still covered by band pieces at first, so the plan's order would land pieces on top of others.\nAll numbers and sizes are computed from 1%, 90% and 9% and checked with assertions.",
+   "lookups": 0,
+   "wall_s": 698.8
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part4/renders/03/render/Part4/Part4.mp4",
+   "final_render": 3,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 48.87,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 49.33,
+     "wall_s": 32.06,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part4/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 49.33,
+     "wall_s": 18.33,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 3,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part4/renders/03",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 48.87,
+     "wall_s": 18.0,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The scene does its job. The general formula and the numerical version are correct and coloured as the style guide asks (0.01 yellow, 0.99 blue, 9.2% green). The green curve is accurate: it passes through the origin, is concave, and the dot lands at the right screen positions for 1% -> 9%, 10% -> 53% and 50% -> 91%, so the base-rate point comes across clearly. The main fault is the ending: the render fades everything to black, so the planned final frame is not what the video ends on. There is also a small mismatch between the readout and the dot while the dot is moving.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "major",
+       "category": "missing_beat",
+       "problem": "The plan's hands_off says the video's last frame is the axes, the green curve, the white dot at 1% with its dashed guides, the readout 'P(D) = 1% => P(D | +) ~ 9%', the title, and the caption 'Still, testing positive raised the risk from 1% to 9%.', held for 2 s with nothing after it. Instead, the last play fades everything out and the video ends on an empty black frame (image 24, t = 49.3 s). The closing takeaway is visible for only about 2 s (image 22 to image 23) before it disappears, and the summary picture is not the final frame.",
+       "fix": "Remove the final FadeOut of all mobjects (the play at construct:346). After the FadeIn of the final caption, end with self.wait(2) and leave the title, axes, curve, dot, dashed lines, readout and caption on screen."
+      },
+      {
+       "image": 19,
+       "severity": "minor",
+       "category": "misleading_visual",
+       "problem": "While the dot slides, the readout still shows the values for the point it just left. In image 19 the dot is at about 25% on the x-axis and 77% on the y-axis, but the text below it reads 'P(D) = 50% => P(D | +) ~ 91%'. In image 15 the dot is past 10% while the readout still says 10% -> 53%. For 2 to 2.5 s the readout contradicts the dot it describes.",
+       "fix": "On each slide, fade the old readout out (FadeOut, about 0.5 s) at the same time the dot starts moving, then FadeIn the new readout line when the dot arrives. This applies to the three slides: to 10%, to 50%, and back to 1%. Alternatively, dim the readout to GREY_B or to opacity 0.3 during the move and bring it back to full opacity with its new text when the dot arrives."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 3,
+    "summary": "The scene does its job. The general formula and its numerical version are correct and coloured as planned (0.01 yellow, 0.99 blue, 9.2% green). The green curve matches 10p/(1+9p): the dot lands at about 9%, 53% and 91% at the planned screen positions. The final frame matches the hand-off. The beat-2 caption and the Circumscribe fall between the sampled frames (15.1 s to 23.3 s), so I could not check them. Two small problems remain: the 10% readout is barely on screen, and the two-line caption in beat 4 sits tight under the x-axis tick labels.",
+    "issues": [
+     {
+      "image": 15,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "The middle example, 'P(D) = 10% \u21d2 P(D | +) \u2248 53%', shows in none of the frames. At 33.1 s (image 14) the dot has just reached 10% and there is no readout yet. By 35.4 s (image 15) the dot is already near 15% on its way to 50% and the readout is gone. So the 53% line is fully visible for at most about a second and a half. The other two stops each get about 3 s or more (the 50% line from 37.7 s to past 40.3 s; the 1% line at the end), so a viewer can easily miss the 53% figure, one of the three numbers the scene is meant to teach.",
+      "fix": "In the 10% call to move_dot, add self.wait(2.5) after the readout's FadeIn and before the slide to 50%, so the 53% line is held for about 2.5 to 3 s. Alternatively, start fading out the old readout only once the dot starts moving, not at the start of the slide."
+     },
+     {
+      "image": 19,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The two-line caption 'The rarer the disease, / the more positives are false alarms.' sits only about 12 px below the x-axis tick labels (20%, 30%). It looks jammed against the plot, whereas the one-line captions before and after it have clear space above them.",
+      "fix": "Shorten the caption so it fits on one line at font 30, under about 11 units wide, e.g. 'Rarer disease: more positives are false alarms.' The single line at y = -3.3 then clears the tick labels as the other captions do. If the wording must stay, set a tighter line spacing (e.g. line_spacing 0.8) and move the caption's centre down to about y = -3.45, so its top is at least 0.3 units below the tick labels."
+     }
+    ]
+   },
+   "author_note": "Fixed both review notes (48.9 s, checker reports no defects).\n1 (major): the final fade-out is gone. The video now ends on the planned picture: title, axes, GREEN curve, dot at 1% with its dashed guides, readout 'P(D) = 1% => P(D | +) \u2248 9%', and the final caption. The hold is 3 s rather than 2 s, so the 10-word caption can be read.\n2 (minor): on each of the three slides (to 10%, to 50%, back to 1%), the old readout fades out as the dot starts moving. The new readout fades in only once the dot has arrived, so the text never disagrees with the dot. Waits are 0.5 s shorter to keep the pacing.\nUnchanged from before: the readout is shifted left of x = 2.6 so it stays between the dashed lines at 10% and 50%, and the axis labels are nudged clear of the '50%' and '100%' tick labels.",
+   "lookups": 1,
+   "wall_s": 1133.7
+  }
+ ],
+ "title": "Tested Positive: Why Only About 9%?",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/video.mp4",
+ "video_s": 163.53,
+ "wall_s": 1873.9,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 19,
+   "calls": 19
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 13,
+   "calls": 13
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

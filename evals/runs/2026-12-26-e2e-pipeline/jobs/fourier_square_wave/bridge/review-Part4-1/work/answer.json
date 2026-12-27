@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job. The FULL view opens on S_50 with its Gibbs ripples and the correct series f(x) = (4/π)(sin x + sin 3x/3 + sin 5x/5 + ...) at the top. The curve then settles into a solid yellow square wave with the right signs on each interval (+1, −1, +1, −1 across (−2π, 2π)) and vertical segments at −π, 0 and π. The counter changes to n → ∞ and the three captions follow one at a time, each on screen long enough to read. The one departure from the plan is the ending: the video fades to black instead of holding the final picture.",
+  "issues": [
+    {
+      "image": 13,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The video's last frame is completely black. At t=16.4s (image 12) the planned closing picture is on screen: solid yellow square wave, series formula, 'n → ∞' and 'The corner exists only in the infinite sum'. The last play then fades everything out, so the video does not end on that picture as the hand-off requires ('Nothing follows', 'Hold the final frame 2 s'), and the final caption gets less time than planned.",
+      "fix": "Remove the closing FadeOut of all mobjects (the play at construct:124) and replace it with self.wait(2) after caption 2 has faded in. The last rendered frame is then the FULL view with the yellow square wave, the formula, 'n → ∞' and caption 2."
+    }
+  ]
+}

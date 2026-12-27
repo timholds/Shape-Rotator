@@ -1,0 +1,55 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 38.2,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 38.2,
+   "wall_s": 11.62,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The 1, 2, 3 and 5 dice charts go clearly from flat to triangle to rounded hump, each rescaled to the 4-unit tallest bar with the right ticks and the right bar heights (for example 3 dice 21/25/27, and 5 dice tallest at 17 and 18). The 10-dice chart correctly contrasts 4,395,456 ways for sum 35 (GREEN) with 1 way for sum 10 (RED arrow) out of 60,466,176. The YELLOW normal curve hugs the bar tops and peaks just above the tallest bar, as planned. Labels, captions and the counter sit where the plan puts them, and each caption stays up long enough to read. The scene fades to black at the very end instead of holding on the hand-off picture, but scene 4 starts from an empty frame anyway, so this does no harm.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (38.2 s, checker clean): the title and the GREY_B note, then the 1-die chart (six equal BLUE bars, ticks 1/6, counter '1 die'). It transforms to 2, 3 and 5 dice, holding about 2.5 s on each, then to 10 dice (51 bars, ticks 10/35/60) while the note fades out.\nAll counts are computed by repeated convolution with the chart rule from the plan: w = min(1.5, 12/(5n+1)), x = (s - 3.5n)w, tallest bar 4 units. The labels are made from that data: Sum 35 is GREEN with 'Sum 35: 4,395,456 ways' at (0, 2.1), and a RED arrow and 'Sum 10: 1 way' point to x = -5.88. The caption reads 'Out of 60,466,176 equally likely rolls.'\nThe YELLOW bell curve (stroke 5) has mean 35 and sd sqrt(175/6) = 5.40, scaled as 4\u00b7f(s)/P(35). It draws left to right with a peak of about 4.06 units. The scene then holds for 1 s and everything fades out over 0.5 s, since scene 4 starts from an empty frame.\nChoices the plan left open: the baseline runs from x = -6.2 to 6.2 for every chart. The Sum 10 arrow slants slightly, from under its label down to the baseline point, rather than running vertically.",
+ "lookups": 2,
+ "wall_s": 323.0
+}

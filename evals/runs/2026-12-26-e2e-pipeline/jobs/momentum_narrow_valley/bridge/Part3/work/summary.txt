@@ -1,0 +1,4 @@
+Render 2 (31.9 s, the layout checker reported no defects) addresses the reviewer's notes.
+1 (major): the final GREEN readout no longer collides with "distance to minimum". "momentum: 0.09" stays centred at (4.3, -2.2), and "at step 20" fades in as a second GREEN line (size 26) directly below it.
+2 (minor): the Tex caption is now scaled to the x-height of a size-30 Text caption, so all three captions are the same size. It stays centred at y = -3.3.
+3 (minor, kept): the closing fade-out stays because the system rules say to fade out unless the next scene continues the same picture. The hands_off says scene 4 starts from an empty frame. To give the final 51-against-20 comparison more time, I lengthened the hold with the last caption to 3.6 s before the 0.5 s fade.

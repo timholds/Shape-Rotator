@@ -1,0 +1,110 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part1/renders/02/render/Part1/Part1.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 50.47,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 51.0,
+   "wall_s": 28.69,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part1/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 50.47,
+   "wall_s": 26.7,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job: the target square wave, the first sine (peaks 1.27 at -3\u03c0/2 and \u03c0/2), the 1/3-height triple-frequency wave, the red arrow at x = \u03c0/2 from 1.27 to 0.85, S_2's humps near 1.20 with the dip at \u03c0/2, S_3 and S_4 with the right number of ripples and middle values, and the march to n = 50 are all present and match the plan's numbers and formulas. The main problem is the ending: the scene fades to an empty black frame instead of holding the full-view picture that scene 2 is supposed to pick up from. Smaller polish issues are scrambled glyphs while the formula and counter morph, and a caption that goes stale during the n = 6 to 50 run.",
+   "issues": [
+    {
+     "image": 24,
+     "severity": "major",
+     "category": "other",
+     "problem": "The last frame (t = 51.0 s) is completely black. The plan's hands_off says the scene ends on the FULL view with the axes, '1'/'-1', the dashed target, the YELLOW S_50, the general S_n formula, 'n = 50' and the final caption, and scene 2 opens by redrawing that picture. As rendered, the viewer sees the finished square-wave picture fade to black and then reappear at the start of scene 2, so the seam between the scenes blinks.",
+     "fix": "Remove the final FadeOut of all mobjects (the play at construct:208). End the scene after the 2 s hold on the frame shown in image 23 (at most add self.wait()), so the last frame matches the hands_off picture."
+    },
+    {
+     "image": 11,
+     "severity": "minor",
+     "category": "drawing_artifact",
+     "problem": "While the top formula changes from S_1 to S_2 (and again from S_3 to S_4 in image 18), the plain Transform scrambles the glyphs into unreadable blobs for about a second ('S_1(x) = 4/\u03c0 sin x' becomes broken shards before S_2 forms). The counter 'n = 1' to 'n = 2' shows the same broken digit. A viewer notices the formula visibly breaking apart.",
+     "fix": "Replace Transform on the top formula with TransformMatchingTex (split the MathTex into matching parts such as 'S_', '(x) =', '\\frac{4}{\\pi}', '\\sin x', '+', '\\frac{\\sin 3x}{3}' so shared terms slide and new terms fade in), or cross-fade with FadeOut(old, shift=UP*0.2) and FadeIn(new, shift=UP*0.2). For the counter, keep 'n =' fixed and only cross-fade the number, or use a DecimalNumber/Integer that updates in place."
+    },
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "misleading_visual",
+     "problem": "During the morphs through n = 6, 10, 25 and 50 (images 20 to 22, about 41 to 47 s), the caption still reads 'Keep going: 5 times as fast, 1/5 as tall; then 7', while the counter shows n = 25 or n = 50 and the top line shows the general formula. The caption no longer describes what is on screen.",
+     "fix": "Fade out the beat-4 caption when the top formula transforms into the general S_n formula (about t = 40 s), leave the caption row at y = -3.3 empty during the n = 6 to 50 morphs, then fade in 'With 50 waves, the sum hugs the square wave' as now."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job: the target square wave, (4/\u03c0) sin x, the 3x, 5x and 7x waves and the sums S_2, S_3, S_4 and S_10 to S_50 are all plotted at the right heights and positions (peak 1.27 at \u03c0/2, dip 0.85 and humps 1.20 for S_2, S_3(\u03c0/2) \u2248 1.10, S_4(\u03c0/2) \u2248 0.92), the formulas and counter match the curves, and the build-up to a near-square wave with spikes beside each jump is clear. The only flaw is a small polish issue in how the top formula changes between steps.",
+  "issues": [
+   {
+    "image": 17,
+    "severity": "minor",
+    "category": "drawing_artifact",
+    "problem": "Each time a wave is added, the formula at the top disappears completely before the new one fades in. The top line is empty while the new BLUE wave is on screen (image 11 at t=22.7 with n = 1, image 17 at t=33.0 with n = 2, image 19 at t=36.5 with n = 3). The formula blinks off and back on, and the viewer never sees the new term being added to the formula they were just reading. The plan says the formula transforms.",
+    "fix": "Remove the separate FadeOut of the old formula (the play just before each morph, e.g. construct:174 and construct:192). Instead, in the same self.play as the YELLOW curve's morph, use TransformMatchingTex(old_formula, new_formula), or ReplacementTransform if the TeX pieces don't match up. Then the S_{n-1} formula stays on screen until it turns into the S_n formula, and the shared terms stay in place while the new fraction appears."
+   }
+  ]
+ },
+ "author_note": "Render 2 (50.5 s, layout checker clean) fixes all three review notes. The scene now ends by holding the hands_off picture (FULL view, target, YELLOW S_50, general S_n formula, 'n = 50', final caption) for 3 s with no fade-out, so scene 2 can pick it up.\nNo glyph morphs: each top formula fades out with a small upward drift before the next one fades in, and the counter keeps 'n =' fixed while only the number cross-fades in 0.6 s.\nThe beat-4 caption fades out together with the S_4 formula, so the caption row stays empty during the n = 6 to 50 run until 'With 50 waves, the sum hugs the square wave' appears.\nHolding the last frame goes against my default fade-out rule; I followed the review, which reads the hands_off as a continuous hand-off. If scene 2 fades in from black, there will still be a brief cut to black at the seam.\nAll curves, values and the RED arrow (1.273 to 0.849 at x = \u03c0/2) are unchanged from render 1.",
+ "lookups": 4,
+ "wall_s": 794.1
+}

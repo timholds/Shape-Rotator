@@ -1,0 +1,110 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 31.93,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 31.33,
+   "wall_s": 17.78,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 31.93,
+   "wall_s": 15.82,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The valley, the shared start and first step, the readouts (5.10, 3.70/2.95 at step 4, 1.81/0.44 at step 13, 1.04/0.09 at step 20, 0.34 at step 34, 0.09 at step 51) and the dot positions all match the plan, and the GREEN path visibly flattens within a few steps while the ORANGE one keeps zigzagging. The main flaw is that the final GREEN readout runs into the 'distance to minimum' label for the whole last beat. Two smaller polish points: the first caption is rendered smaller than the others, and the scene fades to black instead of holding its end state.",
+   "issues": [
+    {
+     "image": 14,
+     "severity": "major",
+     "category": "layout",
+     "problem": "When the GREEN readout changes to 'momentum: 0.09 at step 20' it gets much wider but stays centred at x = 4.3. Its left end now runs into the white 'distance to minimum' label: the 'm' of 'momentum' sits on top of the last 'm' of 'minimum', so the line reads 'distance to minimumomentum: ...'. The collision stays on screen from about t = 21.5 s to the end (images 14 to 19), and its right end comes within about 17 px of the frame edge.",
+     "fix": "Keep the GREEN readout's first line as 'momentum: 0.09' centred at (4.3, -2.2), and put 'at step 20' on a second GREEN line at font size 22 to 26, directly below at about y = -2.6. Alternatively, scale the one-line readout so it fits between x = 2.2 (at least 0.3 units right of the 'distance to minimum' label's right edge) and x = 6.7, and align its left edge to x = 2.2 instead of centring it at 4.3."
+    },
+    {
+     "image": 6,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The first caption ('Same start, same step size \u03b7 = 1.9; momentum adds \u03b2 = 0.5', rendered with Tex) is noticeably smaller and thinner than the other two captions, which are plain Text: its letters are only about 70% as wide (roughly 9 px against 12 to 13 px per character). This is the caption that carries the key values \u03b7 = 1.9 and \u03b2 = 0.5, so it is the hardest one to read at 854x480, and the jump in size between captions looks inconsistent.",
+     "fix": "Scale the Tex caption so its letter height matches the Text captions (for example, raise its font_size by about 1.4x, or scale it after creation to the height of a Text caption at size 30), keeping it centred at y = -3.3."
+    },
+    {
+     "image": 20,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The scene ends by fading everything to black: at t = 31.3 s the frame is empty. The plan's hands_off says the scene ends holding the valley with both full paths, both dots at the minimum, the readouts and the final caption, and the next scene is the one that starts from an empty frame. Because of the fade, the final side-by-side comparison (51 steps against 20) is held for only about 2 to 3 seconds.",
+     "fix": "Remove the closing FadeOut of all mobjects at the end of construct and end on a wait of about 2 s with the final state on screen. If the pipeline needs the clearing, leave it to the start of the next scene."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job: both dots start together at (-4.5, 0.9) on the outer contour, take the shared first step to (-4.62, -0.9), and the GREEN zigzag visibly dies out within a few steps while ORANGE keeps bouncing wall to wall. Every readout I can check is correct (5.10, 3.70/2.95 at step 4, 3.42/2.45 at step 5, 1.81/0.44 at step 13, 1.04/0.09 at step 20, 0.34 at step 34, 0.09 at step 51), and the dot positions match the update rules. Only one small drawing-order slip remains.",
+  "issues": [
+   {
+    "image": 15,
+    "severity": "minor",
+    "category": "drawing_artifact",
+    "problem": "During the ORANGE-only run (steps 21 to 51), the new ORANGE trail and current dot are drawn over the frozen GREEN trail between screen x of about -0.8 and 0. The moving orange dot covers the green line, and by images 16 to 19 the last ten GREEN trail dots near the minimum are mostly hidden under the dense orange cluster. The style guide says GREEN is always drawn on top of ORANGE, and here momentum's final approach is hard to see.",
+    "fix": "Give every GREEN object (polyline, trail dots and current dot) a higher z_index than the ORANGE ones, e.g. z_index=2 for GREEN and 1 for ORANGE, so that ORANGE segments and dots added in the step-21-to-51 loop draw underneath. Alternatively, call self.bring_to_front(green_path, green_trail, green_dot) after each ORANGE step."
+   }
+  ]
+ },
+ "author_note": "Render 2 (31.9 s, the layout checker reported no defects) addresses the reviewer's notes.\n1 (major): the final GREEN readout no longer collides with \"distance to minimum\". \"momentum: 0.09\" stays centred at (4.3, -2.2), and \"at step 20\" fades in as a second GREEN line (size 26) directly below it.\n2 (minor): the Tex caption is now scaled to the x-height of a size-30 Text caption, so all three captions are the same size. It stays centred at y = -3.3.\n3 (minor, kept): the closing fade-out stays because the system rules say to fade out unless the next scene continues the same picture. The hands_off says scene 4 starts from an empty frame. To give the final 51-against-20 comparison more time, I lengthened the hold with the last caption to 3.6 s before the 0.5 s fade.",
+ "lookups": 2,
+ "wall_s": 730.3
+}

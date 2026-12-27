@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job: the momentum update, the push definition and the unrolled sum are correct and coloured as planned, and both panels animate the halve-then-add steps with the tips at the planned positions (left 1, 1.5, 1.75, 1.875 pushes short of the 2-push tick; right +1, -0.5, +0.75, -0.625 settling between the plus and minus two-thirds ticks). The sums build one term per step, and the final TEAL 3.8 and PINK 1.27 < 2 formulas and the captions are correct. The only thing worth polishing is how small the fraction coefficients are, since they carry the scene's key numbers.",
+  "issues": [
+    {
+      "image": 21,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The \\tfrac coefficients in the two panel sums (1/2, 1/4, 1/8 and the result 2/3) come out as digits about 8 px tall at 854x480, smaller than the size-26 labels and much smaller than the 1 and = 2 beside them. The '= 2/3' result in particular is the smallest text in the right panel. The same tiny fractions appear in the unrolled sum in image 5.",
+      "fix": "Keep the LaTeX exactly as given, but raise the font_size of the two panel sum MathTex objects from 36 to about 42 (the left one then spans roughly x = -6.85 to -2.35 around its centre at -4.6, still inside the frame). Raise the unrolled v_{k+1} sum at (0, 1.2) to about 44, since it has room. The effective-step formulas that replace the sums use full \\frac and need no change."
+    }
+  ]
+}

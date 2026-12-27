@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job. Every beat appears in order. The lopsided-die bars match the planned counts: 3:2:1 for one die, 9/12/10/4/1 for two, 27/54/63/44/21/6/1 for three, and 5 dice peak at sum 8. The 20-dice chart is a nearly symmetric hump with a slight right tail, and the yellow normal curve peaks near 33.3 and follows the bar tops closely. The Central Limit Theorem ending reads cleanly. The only flaw is that the scene ends on a black frame rather than on the planned final picture.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The last frame of the video is completely black. The title, 'Central Limit Theorem', the two-line statement and the final caption all fade out at the very end, but the plan's hands-off says the final frame should still show them, because the video ends here.",
+      "fix": "Remove the closing FadeOut of all mobjects (the play at construct:219). End the scene with self.wait(...) instead, so the last frame holds the title, the yellow theorem name, the two statement lines and the final caption."
+    }
+  ]
+}

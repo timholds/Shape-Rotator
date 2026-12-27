@@ -1,0 +1,330 @@
+{
+ "question": "What does the temperature parameter in softmax do, for example when a language model samples its next word?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 40.13,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 40.13,
+     "wall_s": 20.04,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the sentence with its blank, the scored words, the softmax formula with a correct worked example for mat (7.39/12.36 \u2248 0.60), bars at the planned heights with labels 0.60, 0.22, 0.13, 0.05, and the sampling strip with three draws landing on mat, sofa, mat all appear in order, in the planned places and colours. The only thing worth changing is the size of the worked example's first line, whose coloured exponents are very small at 854x480.",
+     "issues": [
+      {
+       "image": 8,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "In the worked example p_mat = e^{2.0}/(e^{2.0}+e^{1.0}+e^{0.5}+e^{-0.5}), the exponents are the smallest text in the scene, only about 7 px tall. They carry the scores and the word colours, and the dim purple e^{-0.5} is hard to make out. The line spans only about 4.1 of the panel's 5.4 units, so there is room to make it bigger.",
+       "fix": "Raise the worked example's font_size from 28 to about 34 for both lines, keeping them centred at (4.0, 0.5) and (4.0, -0.6). Line 1 will then be about 5.0 units wide, roughly x = 1.5 to 6.5, still inside the panel. Check that line 1's top stays below the formula's denominator at about y = 1.4, and nudge line 1 down to about y = 0.4 if it gets close."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (40.1 s, no checker findings): \"The cat sat on the ___\" with its blank, then the standard chart: baseline, coloured word names, score row 2.0/1.0/0.5/\u22120.5 labelled z_i, and the first caption.\nBeat 2: the softmax formula at (3.8, 1.9) and the colour-coded worked example for mat (= 7.39/12.36 \u2248 0.60), all computed in Python. The bars grow to 3.6\u00d7p (2.15, 0.79, 0.48, 0.18) with labels 0.60/0.22/0.13/0.05, then the caption changes.\nBeat 3: the example lines fade, the strip (1.6 to 6.6, split by the shown probabilities) appears with 0 and 1, and the triangle draws u = 0.37, 0.71, 0.12 (mat, sofa, mat). Each hit segment flashes and the word appears on the blank. Hold, caption out, then everything fades out (scene 2 starts empty).\nDifferences from the plan: the worked example's fraction is built from a separate numerator, rule and denominator so each term can take its own colour, and the strip flash uses Indicate in WHITE, not the default yellow, which is floor's colour.",
+   "lookups": 1,
+   "wall_s": 468.5
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part2/renders/02/render/Part2/Part2.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 38.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 38.4,
+     "wall_s": 16.16,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part2/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 38.4,
+     "wall_s": 11.99,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The scene does its job. The formula gains its red /T, the row label becomes z_i/T, and T = 1 leaves the bars at 0.60, 0.22, 0.13, 0.05. At T = 0.5 the scores double to 4.0, 2.0, 1.0, \u22121.0 and the bars sharpen to 0.84, 0.11, 0.04, 0.01. At T = 2 the scores halve to 1.0, 0.5, 0.25, \u22120.25 and the bars flatten to 0.42, 0.26, 0.20, 0.12. Every number, bar height, colour and position matches the plan and the mathematics, and the ranking stays the same throughout. The one departure is the last frame: the scene fades to black instead of ending on the hands-off state.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "other",
+       "problem": "The last frame (t = 38.4 s) is completely black: the final play fades out the title, chart, score row, formula and T = 2 readout along with the caption. The plan's hands-off says the scene ends with the T = 2 chart (0.42, 0.26, 0.20, 0.12), the score row labelled z_i/T, the formula and the readout still on screen, and only the caption fading out. Scene 3 redraws all of these in the same places, so the chart vanishes and then reappears at the cut.",
+       "fix": "In the last play (construct line ~218), fade out only the beat-3 caption ('High T shrinks the gaps, so the chances even out.') instead of every mobject. Leave the bars, value labels, word names, score row with its z_i/T label, the formula at (3.8, 1.9) and the 'T = 2' readout on screen, then add a short self.wait() so the scene ends on that state."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (38.4 s, no layout defects): the title with both T's RED, then the scene-1 chart fades in (bars 0.60/0.22/0.13/0.05, names, score row 2.0, 1.0, 0.5, \u22120.5, row label z_i) and the formula p_i = e^{z_i}/\u03a3 e^{z_j} at (3.8, 1.9). The formula morphs into the temperature version, with the new /T glyphs fading in RED, while the row label becomes z_i/T. Then the readout T = 1 and its caption appear.\nT = 0.5: the readout changes, the scores turn into 4.0, 2.0, 1.0, \u22121.0, then over 2 s the bars move to 3.6\u00b7softmax(z/T) with labels riding on top (0.84, 0.11, 0.04, 0.01). T = 2 works the same way (1.0, 0.5, 0.25, \u22120.25 \u2192 0.42, 0.26, 0.20, 0.12). Each caption fades out before the next fades in, and the scene ends with everything fading out.\nDepartures from the plan: the formula morph is a glyph-by-glyph Transform rather than TransformMatchingTex, because \\frac cannot be split into TeX parts; it looks the same. During each 2 s change the bars pass through real intermediate values of T. In the row label only the T is RED, as its beat says.",
+   "lookups": 0,
+   "wall_s": 617.7
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 34.8,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 34.8,
+     "wall_s": 51.74,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. All three beats are present: T sweeps down to 0.10 with the mat bar taking all the probability, then up to 10.00 with the bars flattening toward the dashed 0.25 line, then back to 1.00. Every value I checked is correct: the readout, z_i/T row, value labels, bar heights and slider dot position at T = 2, about 0.49, 0.1, about 3.08, 10 and 1 all match softmax(z/T) and x = 3.8 + 2 log10 T. The ranking mat > sofa > floor > moon holds in every frame, colours follow the style guide, and each caption is on screen for several seconds, one at a time.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 redraws the scene-2 end state (chart at T = 2, live score row z_i/T, temperature formula, RED readout 'T = 2.00') and adds the log-scale slider (0.1, 1, 10; dot at x = 3.8 + 2\u00b7log10 T).\nOne ValueTracker for log10(T), moved at a constant rate, drives everything: 2 -> 0.1 (5 s, TEAL box on the mat bar at 1.00), 0.1 -> 10 (6 s, dashed GREY_B line at p = 0.25, y = -0.5), 10 -> 1 (3 s). Bars, value labels and scores are computed from softmax(z/T) every frame.\nDifferences from the plan: each beat's caption fades out with the box or dashed line at the start of the next beat, and the new caption fades in after the sweep, so an outdated caption never stays up while T moves.\nThe bars have a thin stroke in their own colour, so bars near zero show as flat lines on the baseline. The two T's in the formula are coloured RED by matching glyph shapes, with index positions as a fallback.\nRender: 34.8 s, and the layout checker reported no defects.",
+   "lookups": 1,
+   "wall_s": 493.8
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 48.2,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "duration_s": 48.2,
+     "wall_s": 20.92,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The ratio derivation, the three e^{1/T} rows (7.39, 2.72, 1.65), the ratio bars (about 4.43, 1.63, 0.99 long from x = 2.0), both sampling strips, the five draws and both word lists all match the plan and the mathematics, and the colours follow the style guide. Only two small polish points remain: the video ends on black instead of holding the summary, and the two word lists are drawn at slightly different sizes.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "other",
+       "problem": "The boxed summary is held for about 2 s after t=45.2s, then everything fades out, so the last frame of the video (t=48.2s) is plain black. The plan's hands_off says the final frame is the 'In short' title, the three summary lines and the TEAL-boxed caption, with nothing after it.",
+       "fix": "Remove the closing FadeOut of all mobjects (the play at construct:298) and end the scene with self.wait(2) after the SurroundingRectangle is created, so the summary frame is the last frame."
+      },
+      {
+       "image": 18,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The top word list ('mat mat mat sofa mat', T = 0.5) is drawn about 10% larger than the bottom list ('mat sofa floor moon mat', T = 2). Compare the first 'mat' of each row: the top one is visibly bigger. The style calls for size 26 for both, and the mismatch makes the two rows look like different kinds of object. The top list also ends only about 20 px from the right edge.",
+       "fix": "Build every appended word in both lists with the same font_size=26 and do not scale the top list (check for a scale, scale_to_fit_width or a leftover Indicate scale on the top-row words). Position each new word with next_to(previous, RIGHT, buff=0.15) so both rows have the same spacing. Both lists then end well inside x = 6.8."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 (48.2 s, checker clean): the formula p_mat/p_sofa = e^{2.0/T}/e^{1.0/T} = e^{(2.0-1.0)/T} = e^{1/T} writes on in three steps with a TEAL box on e^{1/T}; then rows for T = 0.5, 1, 2 (7.39, 2.72, 1.65), each with a GREY_A bar 0.6 x ratio growing from x = 2.0; then the caption.\nBeat 2: the title changes; two 8-unit strips appear (T = 0.5 at y = 1.2, T = 2 at y = -0.8), with segment widths set from the two-decimal probabilities as in must_be_correct; five dashed draws at x = -4.30, -1.10, 0.26, 1.70, -2.70 build 'mat mat mat sofa mat' and 'mat sofa floor moon mat'. The picks are computed, not typed in.\nBeat 3: 'In short' with the three summary lines, then the TEAL-boxed final caption, held 2.5 s, then a 0.5 s fade to black.\nDifferences from the plan: the segment flash is like Indicate (it turns white) but stretches only vertically, so the wide mat segment never spills onto the 'T =' labels. The substituted T value in e^{1/0.5} etc. is also RED, to match the RED T in e^{1/T}. There is a thin space before the final e^{1/T} so its box clears the '=' sign.",
+   "lookups": 5,
+   "wall_s": 615.4
+  }
+ ],
+ "title": "Softmax temperature: sharper or flatter choices",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/video.mp4",
+ "video_s": 161.53,
+ "wall_s": 2942.2,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 21,
+   "calls": 21
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 16,
+   "calls": 16
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

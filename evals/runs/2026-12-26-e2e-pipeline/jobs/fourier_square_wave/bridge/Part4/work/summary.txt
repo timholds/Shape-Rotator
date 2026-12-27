@@ -1,0 +1,5 @@
+Part4 (18.1 s): the FULL view (x-axis with ticks at ±π, ±2π, '1'/'−1' labels, dashed target) fades in with YELLOW S_50 (4004 points) and 'n = 50', then the infinite-series formula appears at the top.
+S_50 morphs over 2 s into a solid YELLOW square wave lying on the target (+1, −1, +1, −1 on the four plateaus, vertical segments at x = −π, 0, π), while the counter becomes 'n → ∞'.
+The three captions follow one at a time, each faded out before the next; the final frame holds 3 s, then everything fades out over 0.5 s, because no scene follows.
+Both curves are sampled at the same x values, each plateau including its endpoints, so the morph moves every point straight up or down and the jumps become exact vertical segments.
+The scene matches the plan; the layout checker reported no defects.

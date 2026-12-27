@@ -1,0 +1,4 @@
+Fixed both review notes (48.9 s, checker reports no defects).
+1 (major): the final fade-out is gone. The video now ends on the planned picture: title, axes, GREEN curve, dot at 1% with its dashed guides, readout 'P(D) = 1% => P(D | +) ≈ 9%', and the final caption. The hold is 3 s rather than 2 s, so the 10-word caption can be read.
+2 (minor): on each of the three slides (to 10%, to 50%, back to 1%), the old readout fades out as the dot starts moving. The new readout fades in only once the dot has arrived, so the text never disagrees with the dot. Waits are 0.5 s shorter to keep the pacing.
+Unchanged from before: the readout is shifted left of x = 2.6 so it stays between the dashed lines at 10% and 50%, and the axis labels are nudged clear of the '50%' and '100%' tick labels.

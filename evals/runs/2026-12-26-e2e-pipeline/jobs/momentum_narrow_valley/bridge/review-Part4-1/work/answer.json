@@ -1,0 +1,40 @@
+{
+  "summary": "The scene mostly does its job. The three statements are correct and use the right colours. The κ formula counts up from 25 to 100 while the ellipses squash, and the bars grow by the planned amounts (0.75 to 3.0 and 0.15 to 0.30), so the √κ-versus-κ message comes across. The main flaw is that the two bar labels collide: 'plain GD' runs into 'tuned momentum'. There are smaller problems too. The ∝ labels and the Tex caption are small, the two statement lines are different sizes, and the scene fades to black instead of ending on the planned final frame.",
+  "issues": [
+    {
+      "image": 12,
+      "severity": "major",
+      "category": "layout",
+      "problem": "The bar labels overlap. The 'D' of 'plain GD' (ORANGE) runs into the 't' of 'tuned momentum' (GREEN), so the row reads 'plain GDtuned momentum'. This stays on screen from t≈16.7 s to the end (images 12-18). At size 26, 'tuned momentum' is about 3.25 units wide. Centred at x = 4.6, it starts at x≈2.98, which is left of where 'plain GD' (centred at x = 2.4) ends, at x≈3.2.",
+      "fix": "Move each bar and its two-line label apart: the ORANGE group to x = 2.1 and the GREEN group to x = 5.0. Extend the baseline to run from x = 1.4 to x = 5.8 and recentre the header on it. That leaves a gap of about 0.4 between the labels, and 'tuned momentum' still ends about 0.5 inside the right edge. Another option is to set the top-line labels to font_size 22 and move the GREEN group to x = 4.8. Either way, check that the gap between the label bounding boxes is at least 0.2."
+    },
+    {
+      "image": 15,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The second-line labels '∝ κ' and '∝ √κ' are much smaller than the 'plain GD' and 'tuned momentum' lines above them, roughly 8 px tall at 854x480. The √ is hard to make out, especially in GREEN. These labels state each bar's scaling law, so they should be easy to read.",
+      "fix": "Make the MathTex lines '\\propto \\kappa' and '\\propto \\sqrt{\\kappa}' larger, for example font_size 34-36 or scale(1.4), so their glyphs are as tall as the Text labels above them. Keep each one centred under its bar, with its top about 0.15 below the first label line."
+    },
+    {
+      "image": 13,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The Tex caption 'Tune β to the valley: steps grow like √κ, not κ' comes out noticeably smaller and thinner than the plain-Text captions before and after it (compare images 6 and 17). It is harder to read and looks out of place.",
+      "fix": "Scale the Tex caption so its letter height matches a size-30 Text caption, for example by raising its font_size to about 38-40 or by calling .scale_to_fit_height() against a reference Text caption. Keep it centred at y = -3.3."
+    },
+    {
+      "image": 4,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The two statement lines are supposed to be size 34, but the PINK second line ('Flipping pushes across the valley cancel: no bouncing out') is visibly smaller than the TEAL first line. It looks like it was shrunk to fit the width, so the pair look mismatched.",
+      "fix": "Give both lines the same font size that fits the longer one, about 29-30, left-aligned at x = -4.6. Another option is to scale both lines by the same factor so that the PINK line's right edge sits at about x = 6.7."
+    },
+    {
+      "image": 19,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The scene ends on a completely black frame: the last play fades everything out. The plan's hand-off says the final frame shows the valley at κ = 100, the formula reading 100, both bars with their labels and the last caption.",
+      "fix": "Remove the final FadeOut of all mobjects (around construct:167). End the scene with self.wait() so the κ = 100 picture and the caption 'The narrower the valley, the bigger momentum's win' stay on screen at the end."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 51.4,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 51.4,
+   "wall_s": 21.07,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The matrix, the live readout and the parallelogram agree at every keyframe: at t = 2, 1, 0 and -1 the vertices sit where they should on the fixed grid and det M reads 4.0, 2.0, 0.0 and -2.0. The orientation arc turns counterclockwise at t > 0, is hidden at t = 0 and turns clockwise to -45 degrees at t = -1, so the flip is easy to see. The three summary lines and the yellow box are correct and placed as planned. The one departure from the plan is that the video ends on a black frame instead of holding on the summary.",
+   "issues": [
+    {
+     "image": 21,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The hand-off says the video ends on the three summary lines with the first one boxed, and that nothing follows. Instead the summary is on screen with its box for only about 3 to 4 s (images 19 and 20) and then fades out, so the last frame of the whole video is black (image 21). A viewer who pauses at the end, or a player that holds the last frame, sees an empty screen instead of the takeaway.",
+     "fix": "Remove the final FadeOut (the play at construct:219). After the YELLOW SurroundingRectangle around the first summary line is drawn, end with self.wait(4) so the video finishes on the boxed summary."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 renders (51.4 s) with no layout findings: the unit square goes to the parallelogram for M = [[2, 1], [0, t]] at t = 2, and a live readout of t and det M = 2t sits under the matrix (columns GREEN/RED).\nA white orientation arc (radius 0.6, from angle 0 to atan2(t, 1)) follows t as it falls 2 -> 0 (flat yellow segment (0,0)-(3,0), stroke 6, arc hidden) -> -1 (parallelogram (0,0),(2,0),(3,-1),(1,-1), arc clockwise to -45 deg, det M = -2.0). Then the arc and the -2.0 are indicated, and the three summary lines write with the first boxed in YELLOW.\nDifferences from the plan: the j-hat label sits just above-left of its tip, not level with it, so the grid line y = 1 does not run through it. The matrix is a Matrix mobject (square brackets) so its columns can be coloured. The readout shows det as 2 x the rounded t, so the two numbers always agree.\n\"Everything fades\" in the last beat includes the title, since hands_off says the video ends on the summary alone. The summary holds 4 s and then fades out over 0.5 s.",
+ "lookups": 3,
+ "wall_s": 586.6
+}

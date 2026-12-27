@@ -1,0 +1,63 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 38.33,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 38.33,
+   "wall_s": 7.77,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. All five beats appear in order with correct numbers (100/9,900, 90/10, 891/9,009, which add to 10,000), the right role colours (yellow sick, blue healthy, grey negatives, 0.3 fill on positive boxes), and lines that run from bottom centre to top centre. It ends with exactly the two positive boxes at the hand-off positions. The only flaw is on the bottom-right of the tree, where the '9,009 negative' box has been squeezed against the '891 positive' box.",
+   "issues": [
+    {
+     "image": 16,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "The '9,009 negative' box runs into the '891 positive' box. Its left outline (about x = 3.3) sits a few pixels inside the right outline of '891 positive' (about x = 3.4), so the two borders cross and the boxes look glued together. It is centred at about x = 5.05 rather than the planned 5.3, apparently pulled left to stay inside the frame, because at font 28 with full padding it is about 3.5 units wide. It stays like this from about 25 s to 31.8 s, on the box the scene is highlighting.",
+     "fix": "Keep '891 positive' at (1.9, -1.3), since scene 2 depends on that position, and narrow the '9,009 negative' box instead. Set its text to font_size 26 and its padding to about 0.25, so it comes out about 3.2 units wide, then centre it at (5.3, -1.3) as planned. Its left edge then lands near x = 3.7, about 0.3 units clear of '891 positive', and its right edge near x = 6.9. If it is still too wide, break the text onto two lines ('9,009' over 'negative'). Then re-aim the GREY_B line at the box's new top centre."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (38.3 s) builds the tree from the plan. It starts with the WHITE root '10,000 people'. YELLOW '100 sick' and BLUE '9,900 healthy' branch from it, then the sick branch splits into '90 positive' / '10 negative' and the healthy branch into '891 positive' (one BLUE Indicate) / '9,009 negative'. All counts are computed from the 1% / 90% / 9% rates and checked to sum to 10,000.\nThe last beat fades the root, the middle boxes, the negative boxes and all six lines over 1.5 s. It leaves '90 positive' at (-5.3, -1.3) and '891 positive' at (1.9, -1.3), unmoved, and both get an Indicate at scale 1.1. Each caption is replaced with a 0.5 s fade out and a 0.5 s fade in.\nAll boxes are the same height (text font 28, 0.3 padding) and their text shares one baseline. Lines run from the bottom centre of the parent box to the top centre of the child box.\nThe only safeguard: the '9,009 negative' box moves in from x = 5.3 only if it would come within 0.3 of the right edge. The two hands-off boxes are never moved. There is no fade-out at the end, because scene 2 continues from these two boxes. The checker reported no defects.",
+ "lookups": 1,
+ "wall_s": 262.8
+}

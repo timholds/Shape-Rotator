@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job. The ratio derivation, the three e^{1/T} rows (7.39, 2.72, 1.65), the ratio bars (about 4.43, 1.63, 0.99 long from x = 2.0), both sampling strips, the five draws and both word lists all match the plan and the mathematics, and the colours follow the style guide. Only two small polish points remain: the video ends on black instead of holding the summary, and the two word lists are drawn at slightly different sizes.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The boxed summary is held for about 2 s after t=45.2s, then everything fades out, so the last frame of the video (t=48.2s) is plain black. The plan's hands_off says the final frame is the 'In short' title, the three summary lines and the TEAL-boxed caption, with nothing after it.",
+      "fix": "Remove the closing FadeOut of all mobjects (the play at construct:298) and end the scene with self.wait(2) after the SurroundingRectangle is created, so the summary frame is the last frame."
+    },
+    {
+      "image": 18,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The top word list ('mat mat mat sofa mat', T = 0.5) is drawn about 10% larger than the bottom list ('mat sofa floor moon mat', T = 2). Compare the first 'mat' of each row: the top one is visibly bigger. The style calls for size 26 for both, and the mismatch makes the two rows look like different kinds of object. The top list also ends only about 20 px from the right edge.",
+      "fix": "Build every appended word in both lists with the same font_size=26 and do not scale the top list (check for a scale, scale_to_fit_width or a leftover Indicate scale on the top-row words). Position each new word with next_to(previous, RIGHT, buff=0.15) so both rows have the same spacing. Both lists then end well inside x = 6.8."
+    }
+  ]
+}

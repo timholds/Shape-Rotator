@@ -1,0 +1,76 @@
+01:46:37 START bayes_medical_test
+01:46:37 NEEDS start planner bayes_medical_test planner inbox/01.md
+01:46:37 START fourier_square_wave
+01:46:37 NEEDS start planner fourier_square_wave planner inbox/01.md
+01:46:37 START determinant_area
+01:46:37 NEEDS start planner determinant_area planner inbox/01.md
+01:53:33 NEEDS start author determinant_area Part3 inbox/01.md
+01:53:33 NEEDS start author determinant_area Part1 inbox/01.md
+01:53:33 NEEDS start author determinant_area Part2 inbox/01.md
+01:54:34 NEEDS start author bayes_medical_test Part2 inbox/01.md
+01:54:34 NEEDS start author bayes_medical_test Part1 inbox/01.md
+01:54:34 NEEDS start author bayes_medical_test Part3 inbox/01.md
+01:55:37 NEEDS start author fourier_square_wave Part1 inbox/01.md
+01:55:37 NEEDS start author fourier_square_wave Part2 inbox/01.md
+01:55:37 NEEDS start author fourier_square_wave Part3 inbox/01.md
+01:57:38 NEEDS start review bayes_medical_test review-Part1-1 inbox/01.md
+01:58:57 NEEDS start author bayes_medical_test Part4 inbox/01.md
+01:59:12 NEEDS start review determinant_area review-Part3-1 inbox/01.md
+01:59:16 NEEDS start review bayes_medical_test review-Part2-1 inbox/01.md
+01:59:29 NEEDS start review determinant_area review-Part1-1 inbox/01.md
+02:00:27 NEEDS start review determinant_area review-Part2-1 inbox/01.md
+02:01:01 NEEDS start author determinant_area Part4 inbox/01.md
+02:01:04 NEEDS start review fourier_square_wave review-Part1-1 inbox/01.md
+02:01:05 NEEDS start review fourier_square_wave review-Part3-1 inbox/01.md
+02:01:15 NEEDS resume author determinant_area Part3 inbox/05.md
+02:02:54 NEEDS start review determinant_area review-Part3-2 inbox/01.md
+02:03:12 NEEDS start review fourier_square_wave review-Part2-1 inbox/01.md
+02:03:20 NEEDS start author fourier_square_wave Part4 inbox/01.md
+02:03:49 NEEDS resume author fourier_square_wave Part1 inbox/07.md
+02:04:24 NEEDS start review bayes_medical_test review-Part3-1 inbox/01.md
+02:06:12 NEEDS start review fourier_square_wave review-Part4-1 inbox/01.md
+02:06:25 NEEDS start review fourier_square_wave review-Part1-2 inbox/01.md
+02:08:51 DONE fourier_square_wave ok
+02:08:59 START momentum_narrow_valley
+02:08:59 NEEDS start planner momentum_narrow_valley planner inbox/01.md
+02:09:20 NEEDS start review determinant_area review-Part4-1 inbox/01.md
+02:10:48 DONE determinant_area ok
+02:10:56 START dice_bell_curve
+02:10:56 NEEDS start planner dice_bell_curve planner inbox/01.md
+02:11:27 NEEDS start review bayes_medical_test review-Part4-1 inbox/01.md
+02:13:47 NEEDS resume author bayes_medical_test Part4 inbox/05.md
+02:14:53 NEEDS start review bayes_medical_test review-Part4-2 inbox/01.md
+02:17:23 NEEDS start author dice_bell_curve Part1 inbox/01.md
+02:17:23 NEEDS start author dice_bell_curve Part2 inbox/01.md
+02:17:23 NEEDS start author dice_bell_curve Part3 inbox/01.md
+02:17:51 DONE bayes_medical_test ok
+02:18:05 START softmax_temperature
+02:18:05 NEEDS start planner softmax_temperature planner inbox/01.md
+02:21:03 NEEDS start review dice_bell_curve review-Part3-1 inbox/01.md
+02:21:28 NEEDS start review dice_bell_curve review-Part2-1 inbox/01.md
+02:22:46 NEEDS start author dice_bell_curve Part4 inbox/01.md
+02:22:58 NEEDS start review dice_bell_curve review-Part1-1 inbox/01.md
+02:47:48 NEEDS start author momentum_narrow_valley Part2 inbox/01.md
+02:47:48 NEEDS start author momentum_narrow_valley Part1 inbox/01.md
+02:47:48 NEEDS start author momentum_narrow_valley Part3 inbox/01.md
+02:48:07 NEEDS start review dice_bell_curve review-Part4-1 inbox/01.md
+02:49:03 NEEDS start author softmax_temperature Part1 inbox/01.md
+02:49:03 NEEDS start author softmax_temperature Part2 inbox/01.md
+02:49:03 NEEDS start author softmax_temperature Part3 inbox/01.md
+02:50:03 DONE dice_bell_curve ok
+02:54:22 NEEDS start review momentum_narrow_valley review-Part3-1 inbox/01.md
+02:54:37 NEEDS start review momentum_narrow_valley review-Part2-1 inbox/01.md
+02:55:02 NEEDS start review softmax_temperature review-Part1-1 inbox/01.md
+02:55:47 NEEDS start review momentum_narrow_valley review-Part1-1 inbox/01.md
+02:56:00 NEEDS start review softmax_temperature review-Part3-1 inbox/01.md
+02:56:29 NEEDS resume author momentum_narrow_valley Part3 inbox/05.md
+02:56:52 NEEDS start author softmax_temperature Part4 inbox/01.md
+02:57:05 NEEDS start author momentum_narrow_valley Part4 inbox/01.md
+02:57:29 NEEDS start review softmax_temperature review-Part2-1 inbox/01.md
+02:57:39 NEEDS start review momentum_narrow_valley review-Part3-2 inbox/01.md
+03:00:27 NEEDS start review momentum_narrow_valley review-Part4-1 inbox/01.md
+03:02:14 NEEDS resume author momentum_narrow_valley Part4 inbox/04.md
+03:03:32 NEEDS start review momentum_narrow_valley review-Part4-2 inbox/01.md
+03:05:10 DONE momentum_narrow_valley ok
+03:05:19 NEEDS start review softmax_temperature review-Part4-1 inbox/01.md
+03:07:07 DONE softmax_temperature ok

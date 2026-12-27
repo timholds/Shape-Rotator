@@ -1,0 +1,63 @@
+{
+ "index": 2,
+ "name": "Part2",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 53.27,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part2/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 53.27,
+   "wall_s": 36.48,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job: the momentum update, the push definition and the unrolled sum are correct and coloured as planned, and both panels animate the halve-then-add steps with the tips at the planned positions (left 1, 1.5, 1.75, 1.875 pushes short of the 2-push tick; right +1, -0.5, +0.75, -0.625 settling between the plus and minus two-thirds ticks). The sums build one term per step, and the final TEAL 3.8 and PINK 1.27 < 2 formulas and the captions are correct. The only thing worth polishing is how small the fraction coefficients are, since they carry the scene's key numbers.",
+   "issues": [
+    {
+     "image": 21,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The \\tfrac coefficients in the two panel sums (1/2, 1/4, 1/8 and the result 2/3) come out as digits about 8 px tall at 854x480, smaller than the size-26 labels and much smaller than the 1 and = 2 beside them. The '= 2/3' result in particular is the smallest text in the right panel. The same tiny fractions appear in the unrolled sum in image 5.",
+     "fix": "Keep the LaTeX exactly as given, but raise the font_size of the two panel sum MathTex objects from 36 to about 42 (the left one then spans roughly x = -6.85 to -2.35 around its centre at -4.6, still inside the frame). Raise the unrolled v_{k+1} sum at (0, 1.2) to about 44, since it has room. The effective-step formulas that replace the sums use full \\frac and need no change."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part2 (53.3 s, checker clean): the title, then the momentum update (v GREEN, push YELLOW) with the parameter line, and Indicate on beta v_k and then on -eta grad f. Then p_k is defined and the update is transformed (TransformMatchingTex) into the unrolled half-weighted sum.\nLeft panel (TEAL, \"along the floor\"): four halve, add a push, merge steps whose tips land at -4.6, -4.0, -3.7 and -3.55, short of the dashed tick at 2 pushes, while 1 + 1/2 + 1/4 + 1/8 + ... = 2 builds one term per step. Right panel (PINK, \"across the valley\"): flipping pushes take the tip to 1.1, -0.7, 0.8 and -0.85, settling toward the ticks at plus and minus 2/3, while the alternating sum builds.\nThe sums are transformed into eta/(1-beta) = 1.9/0.5 = 3.8 (TEAL) and eta/(1+beta) = 1.9/1.5 ~ 1.27 < 2 (PINK). The final caption is held, then everything fades out. Every value is computed from beta = 0.5 and eta = 1.9.\nChange from the plan: in the right panel, a push that reverses the velocity is drawn 0.15 units to the right of the GREEN tip. Drawn exactly at the tip, it would lie on top of the GREEN arrow and hide it.\nPanel headers are size 30, since the style guide gives no header size.",
+ "lookups": 2,
+ "wall_s": 557.1
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job. The general formula and its numerical version are correct and coloured as planned (0.01 yellow, 0.99 blue, 9.2% green). The green curve matches 10p/(1+9p): the dot lands at about 9%, 53% and 91% at the planned screen positions. The final frame matches the hand-off. The beat-2 caption and the Circumscribe fall between the sampled frames (15.1 s to 23.3 s), so I could not check them. Two small problems remain: the 10% readout is barely on screen, and the two-line caption in beat 4 sits tight under the x-axis tick labels.",
+  "issues": [
+    {
+      "image": 15,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "The middle example, 'P(D) = 10% ⇒ P(D | +) ≈ 53%', shows in none of the frames. At 33.1 s (image 14) the dot has just reached 10% and there is no readout yet. By 35.4 s (image 15) the dot is already near 15% on its way to 50% and the readout is gone. So the 53% line is fully visible for at most about a second and a half. The other two stops each get about 3 s or more (the 50% line from 37.7 s to past 40.3 s; the 1% line at the end), so a viewer can easily miss the 53% figure, one of the three numbers the scene is meant to teach.",
+      "fix": "In the 10% call to move_dot, add self.wait(2.5) after the readout's FadeIn and before the slide to 50%, so the 53% line is held for about 2.5 to 3 s. Alternatively, start fading out the old readout only once the dot starts moving, not at the start of the slide."
+    },
+    {
+      "image": 19,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The two-line caption 'The rarer the disease, / the more positives are false alarms.' sits only about 12 px below the x-axis tick labels (20%, 30%). It looks jammed against the plot, whereas the one-line captions before and after it have clear space above them.",
+      "fix": "Shorten the caption so it fits on one line at font 30, under about 11 units wide, e.g. 'Rarer disease: more positives are false alarms.' The single line at y = -3.3 then clears the tick labels as the other captions do. If the wording must stay, set a tighter line spacing (e.g. line_spacing 0.8) and move the caption's centre down to about y = -3.45, so its top is at least 0.3 units below the tick labels."
+    }
+  ]
+}

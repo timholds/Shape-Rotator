@@ -1,0 +1,19 @@
+{
+ "summary": "The scene does its job. All four beats are there and read clearly: the zoom to the jump, the three BLUE waves (k = 1, 3, 5) that all pass through the origin along the same line, the YELLOW sum stepping from n = 1 to 50 with a tangent that gets steeper and correct readouts (1.27, 3.82, 6.37, 63.7), and the deep zoom where S_50 is plainly a smooth S-shaped climb with its extremes at the planned places. The plotted curves match the must_be_correct values. Only two small polish points remain.",
+ "issues": [
+  {
+   "image": 10,
+   "severity": "minor",
+   "category": "other",
+   "problem": "The TEAL line y = (4/π)x is drawn exactly on top of three BLUE curves that already coincide near the origin, and TEAL and BLUE are so close in hue that the line is nearly invisible. Only its two ends at x = ±0.35 poke out a little greener. A viewer barely notices that a shared straight line was added, which is the point of this part of the beat.",
+   "fix": "When the TEAL line is created, dim the three BLUE curves and their labels to about 0.4 stroke opacity (animate it with the Create), and draw the line at stroke 6 instead of 4 with a higher z_index. Restore nothing afterwards, because they all fade out at the start of beat 3."
+  },
+  {
+   "image": 14,
+   "severity": "minor",
+   "category": "layout",
+   "problem": "In the ZOOM view the tick label '−0.5' sits above the x-axis while '0.5' sits below it, and the DEEP ZOOM labels '−0.05' and '0.05' are both below. This dodges the k = 5 wave in beat 2, but the odd placement stays for all of beat 3 (images 12 to 18), when nothing is there to dodge, and a careful viewer notices the mismatch.",
+   "fix": "When the BLUE curves fade out at the start of beat 3 (about t = 21 s), move the '−0.5' label to the same position below the axis as '0.5' (label.animate.next_to(axes.c2p(-0.5, 0), DOWN, buff=same as '0.5') in the same AnimationGroup as the fade), so beat 3 and the deep zoom use consistent below-axis labels."
+  }
+ ]
+}

@@ -1,0 +1,931 @@
+{
+ "jobs": [
+  {
+   "id": "bayes_medical_test",
+   "status": "ok",
+   "error": null,
+   "title": "Tested Positive: Why Only About 9%?",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 38.33,
+     "lookups": 1,
+     "wall_s": 262.8,
+     "planned_s": 38
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.33,
+     "lookups": 0,
+     "wall_s": 380.5,
+     "planned_s": 33
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 43.0,
+     "lookups": 0,
+     "wall_s": 698.8,
+     "planned_s": 42
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 3,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 1,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 48.87,
+     "lookups": 1,
+     "wall_s": 1133.7,
+     "planned_s": 50
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 163.53,
+   "planned_s": 163,
+   "wall_s": 1873.9,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 19,
+     "calls": 19
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 13,
+     "calls": 13
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "determinant_area",
+   "status": "ok",
+   "error": null,
+   "title": "What the Determinant of a 2x2 Matrix Measures",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 30.93,
+     "lookups": 3,
+     "wall_s": 447.9,
+     "planned_s": 31
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 48.6,
+     "lookups": 3,
+     "wall_s": 570.8,
+     "planned_s": 48
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 34.47,
+     "lookups": 2,
+     "wall_s": 660.2,
+     "planned_s": 35
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 51.4,
+     "lookups": 3,
+     "wall_s": 586.6,
+     "planned_s": 51
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 165.4,
+   "planned_s": 165,
+   "wall_s": 1450.5,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 27,
+     "calls": 27
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 21,
+     "calls": 21
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "dice_bell_curve",
+   "status": "ok",
+   "error": null,
+   "title": "Why Dice Sums Make a Bell Curve",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 3,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 38.6,
+     "lookups": 0,
+     "wall_s": 1822.4,
+     "planned_s": 39
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 40.27,
+     "lookups": 2,
+     "wall_s": 1824.3,
+     "planned_s": 40
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 38.2,
+     "lookups": 2,
+     "wall_s": 323.0,
+     "planned_s": 37
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 38.53,
+     "lookups": 0,
+     "wall_s": 1636.1,
+     "planned_s": 38
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 155.6,
+   "planned_s": 154,
+   "wall_s": 2347.3,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 17,
+     "calls": 17
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 12,
+     "calls": 12
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "fourier_square_wave",
+   "status": "ok",
+   "error": null,
+   "title": "Smooth Waves, Sharp Corners: Building a Square Wave from Sines",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 50.47,
+     "lookups": 4,
+     "wall_s": 794.1,
+     "planned_s": 50
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 46.67,
+     "lookups": 5,
+     "wall_s": 640.7,
+     "planned_s": 44
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 35.47,
+     "lookups": 2,
+     "wall_s": 462.7,
+     "planned_s": 34
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 18.13,
+     "lookups": 1,
+     "wall_s": 253.8,
+     "planned_s": 18
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 150.73,
+   "planned_s": 146,
+   "wall_s": 1333.8,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 28,
+     "calls": 28
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 22,
+     "calls": 22
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "momentum_narrow_valley",
+   "status": "ok",
+   "error": null,
+   "title": "Why Momentum Speeds Down a Narrow Valley",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 2,
+     "findings_before_critic": 1,
+     "findings_final": 1,
+     "critic_serious": 0,
+     "critic_minor": 4,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 50.33,
+     "lookups": 3,
+     "wall_s": 651.7,
+     "planned_s": 51
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 53.27,
+     "lookups": 2,
+     "wall_s": 557.1,
+     "planned_s": 54
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 31.93,
+     "lookups": 2,
+     "wall_s": 730.3,
+     "planned_s": 32
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 4,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 30.07,
+     "lookups": 1,
+     "wall_s": 485.2,
+     "planned_s": 30
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 165.6,
+   "planned_s": 167,
+   "wall_s": 3371.5,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 28,
+     "calls": 28
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 21,
+     "calls": 21
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 2,
+     "calls": 2
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "softmax_temperature",
+   "status": "ok",
+   "error": null,
+   "title": "Softmax temperature: sharper or flatter choices",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 40.13,
+     "lookups": 1,
+     "wall_s": 468.5,
+     "planned_s": 41
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 38.4,
+     "lookups": 0,
+     "wall_s": 617.7,
+     "planned_s": 39
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 34.8,
+     "lookups": 1,
+     "wall_s": 493.8,
+     "planned_s": 35
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 48.2,
+     "lookups": 5,
+     "wall_s": 615.4,
+     "planned_s": 46
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 161.53,
+   "planned_s": 161,
+   "wall_s": 2942.2,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 21,
+     "calls": 21
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 16,
+     "calls": 16
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  }
+ ],
+ "pooled": {
+  "jobs_ok": "6/6",
+  "scenes_ok": "24/24",
+  "first_render_ok": "24/24",
+  "renders_per_scene_median_max": [
+   1.0,
+   3
+  ],
+  "first_ok_render_had_findings": "1/24",
+  "zero_findings_before_critic": "23/24",
+  "zero_findings_final": "23/24",
+  "critic_serious_in_round_1": "5/24",
+  "critic_serious_issues_round_1": 5,
+  "audit_serious_issues": 0,
+  "cost_per_video_usd": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wall_per_video_min": [
+   31.2,
+   24.2,
+   39.1,
+   22.2,
+   56.2,
+   49.0
+  ],
+  "tokens": {
+   "input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "output_tokens": 0
+  },
+  "cost_by_role_usd": {
+   "planner": 0.0,
+   "author": 0.0,
+   "critic": 0.0,
+   "audit": 0.0
+  },
+  "unpriced_calls": 140,
+  "call_errors": 0
+ }
+}

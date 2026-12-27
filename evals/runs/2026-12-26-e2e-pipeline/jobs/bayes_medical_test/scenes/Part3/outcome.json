@@ -1,0 +1,70 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 43.0,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 43.0,
+   "wall_s": 12.65,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job: the to-scale area picture, the test split (bright 90% of the sliver vs a bright 9% band of the healthy block), the band cut into 10 pieces and stacked into a column the same height as the yellow strip, and the two formulas are all correct and clearly coloured, and the end state matches the hand-off. Only two small polish points remain: the beat-2 caption arrives before the picture it describes, and the re-aimed arrowhead in beat 2 is oversized and pokes into the blue area.",
+   "issues": [
+    {
+     "image": 8,
+     "severity": "minor",
+     "category": "pacing",
+     "problem": "The caption '90% of a thin sliver vs 9% of nearly everyone.' appears at about t=10.4s while the picture is still the untested one ('100 sick', '9,900 healthy', no bright/dim split). The yellow strip only splits at about 11.9s and the blue 9% band only appears some seconds later (image 10 at 13.2s still shows the whole healthy block and the '9,900 healthy' label), so for several seconds the viewer reads about '9% of nearly everyone' with nothing on screen showing it.",
+     "fix": "Move the swap_caption call for beat 2 (construct:123) to after both opacity changes and the label replacements ('90 positive', '891 positive'), so the caption fades in once the bright yellow part and the bright blue band are both visible, as the plan orders it."
+    },
+    {
+     "image": 9,
+     "severity": "minor",
+     "category": "drawing_artifact",
+     "problem": "After the label becomes '90 positive', the transformed arrow has a much bigger head than in beat 1. The yellow triangle sits right at the bright/dim boundary of the 0.12-wide strip (around y = 1.4 to 1.55) and sticks out into the blue region, so it looks like a yellow notch on the strip rather than an arrow pointing at its bright part.",
+     "fix": "Build the beat-2 arrow with the same tip size as the beat-1 arrow (e.g. tip_length=0.15, or max_tip_length_to_length_ratio set so the head matches), and end it lower and at the strip's right edge, around (-5.86, 1.2), so the tip clearly lands on the bright yellow part without overlapping the blue area."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (43.0 s, checker clean): the scene opens on the title \"Why is it so low?\" and a to-scale 12 x 4.5 area for 10,000 people: a yellow 1% strip (labelled \"100 sick\" with an arrow) and blue \"9,900 healthy\". The test is then applied: 90% of the strip and a 9% band of the blue turn solid, the rest dims, and the labels become \"90 positive\" and \"891 positive\". The dimmed parts fade, the band is cut into 10 pieces of 1.188 x 0.405, and they stack into a 1.188 x 4.05 column beside the yellow strip (same height, 9.9x as wide), labelled 90 and 891. Then the formulas 9% x 9,900 = 891 and 90% x 100 = 90 are written, the column is indicated, and everything fades out.\nDifferences from the plan, and why: the pieces fly nearest-first from alternating sides, not left-to-right, and the yellow strip slides right after the stacking, not before. The bottom of the column, and the strip's new spot, are still covered by band pieces at first, so the plan's order would land pieces on top of others.\nAll numbers and sizes are computed from 1%, 90% and 9% and checked with assertions.",
+ "lookups": 0,
+ "wall_s": 698.8
+}

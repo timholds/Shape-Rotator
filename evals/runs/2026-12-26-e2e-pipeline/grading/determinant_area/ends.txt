@@ -1,0 +1,4 @@
+Part1: last frame mean brightness 0.0
+Part2: last frame mean brightness 0.0
+Part3: last frame mean brightness 3.6
+Part4: last frame mean brightness 0.0

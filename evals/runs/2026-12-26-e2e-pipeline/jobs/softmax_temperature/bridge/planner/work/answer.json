@@ -1,0 +1,262 @@
+{
+  "title": "Softmax temperature: sharper or flatter choices",
+  "audience": "Curious viewers who know that a language model picks its next word with some randomness, and who are comfortable with fractions, probabilities and the exponential e^x. No prior knowledge of softmax is assumed.",
+  "big_idea": "Temperature divides every score before softmax: T below 1 stretches the gaps so the top word dominates, T above 1 shrinks them so the choices even out, and the ranking of words never changes.",
+  "style_guide": "Background black. Colours by role, the same in every scene: the word 'mat' and everything that belongs to it (its bar, its strip segment, its name, its terms in formulas, sampled copies of it) BLUE; 'sofa' GREEN; 'floor' YELLOW; 'moon' PURPLE. Temperature is RED: the symbol T wherever it appears (titles, captions, formulas, row labels), every T readout and T value label, and the slider dot. All other text, numbers and formulas WHITE. Axes, baselines, ticks, slider track and dashed guide lines GREY_B; the ratio bars in scene 4 GREY_A. Emphasis boxes (SurroundingRectangle, buff 0.1) TEAL. Notation: z_i = the model's score (logit) for word i; T = temperature; p_i = probability of word i; softmax with temperature p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}. Running example: the prompt 'The cat sat on the ___' with four candidate words, always in this order left to right: mat, sofa, floor, moon, with scores 2.0, 1.0, 0.5, −0.5. Probabilities are always shown with two decimals (0.60); negative numbers use a true minus sign (typeset with MathTex). Text sizes: titles 40, captions 30, labels and numbers 26, tick labels 24, formulas 36 unless a beat says otherwise; captions as Text (colour single words such as T or mat with t2c), anything with math as MathTex. Layout: title centred at the top, y = 3.4. One caption at a time, centred at the bottom, y = −3.3; each new caption replaces the last (fade out, fade in), never stacked. Standard probability chart (scenes 1 to 3, always in the same place): GREY_B baseline from x = −5.6 to x = 0.8 at y = −1.4; four bars of width 1.0 centred at x = −4.8 (mat), −3.2 (sofa), −1.6 (floor), 0.0 (moon), standing on the baseline with height 3.6 × p (p = 1 reaches y = 2.2), fill opacity 0.8 in the word's colour; each bar's value label (two decimals, white, size 26) sits 0.25 above the bar's top and moves with it; word names in their colours, size 26, at y = −1.8 under their bars; the score row (when shown) is white, size 26, at y = −2.3 under the word names, with its row label (MathTex) at x = −6.3, y = −2.3. No y-axis. Right panel: centred on x = 3.8, spanning x = 1.4 to 6.8; its formula is centred at (3.8, 1.9); the T readout sits at (3.8, 0.3), size 48. Sampling strip: a horizontal bar 0.4 tall divided into four touching segments, left to right mat, sofa, floor, moon in their colours, each segment's width = strip length × its probability; a draw with random number u is marked at x = left end + u × length, and the segment it lands in flashes (Indicate) to show the pick.",
+  "scenes": [
+    {
+      "title": "From scores to probabilities",
+      "goal": "The viewer sees that a language model gives each candidate next word a score, that softmax turns those scores into probabilities that add up to 1, and that sampling picks the next word at random in proportion to those probabilities.",
+      "beats": [
+        {
+          "visual": "Empty black frame. At the top, centred at y = 3.4, the white text 'The cat sat on the' (size 40) writes on, followed on the same baseline by a white underline about 1.6 wide (the blank); the sentence and blank are centred together as one group. Then the chart's GREY_B baseline draws left to right at y = −1.4 from x = −5.6 to x = 0.8 (no bars yet). The four word names fade in under it at y = −1.8: 'mat' (BLUE) at x = −4.8, 'sofa' (GREEN) at x = −3.2, 'floor' (YELLOW) at x = −1.6, 'moon' (PURPLE) at x = 0.0. Then the score row fades in at y = −2.3 under the names, white, size 26: '2.0', '1.0', '0.5', '−0.5', with the row label MathTex z_i at (−6.3, −2.3). The caption fades in at the bottom.",
+          "on_screen_text": [
+            "The cat sat on the ____",
+            "mat",
+            "sofa",
+            "floor",
+            "moon",
+            "z_i",
+            "2.0",
+            "1.0",
+            "0.5",
+            "−0.5",
+            "A toy model scores four candidate next words."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "In the right panel the formula p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}} (size 36, white) writes on, centred at (3.8, 1.9). Below it the worked example for mat writes on at size 28 (scale it down if needed to fit between x = 1.4 and x = 6.8): line 1 centred at (4.0, 0.5): p_{\\text{mat}} = \\frac{e^{2.0}}{e^{2.0}+e^{1.0}+e^{0.5}+e^{-0.5}}, with p_mat and both e^{2.0} terms BLUE, e^{1.0} GREEN, e^{0.5} YELLOW, e^{-0.5} PURPLE; line 2 centred at (4.0, −0.6): = \\frac{7.39}{12.36} \\approx 0.60. Then the four bars grow up from the baseline together over 2 s, each in its word's colour, to heights mat 2.15, sofa 0.79, floor 0.48, moon 0.18. Their value labels appear 0.25 above their tops: '0.60', '0.22', '0.13', '0.05'. The caption is replaced.",
+          "on_screen_text": [
+            "p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+            "p_{\\text{mat}} = \\frac{e^{2.0}}{e^{2.0}+e^{1.0}+e^{0.5}+e^{-0.5}}",
+            "= \\frac{7.39}{12.36} \\approx 0.60",
+            "0.60",
+            "0.22",
+            "0.13",
+            "0.05",
+            "Softmax turns scores into probabilities that add up to 1."
+          ],
+          "seconds": 15
+        },
+        {
+          "visual": "Both worked-example lines fade out; the formula stays. A sampling strip appears in the right panel at y = 0.0 from x = 1.6 to x = 6.6 (length 5): segments mat x 1.6 to 4.6, sofa 4.6 to 5.7, floor 5.7 to 6.35, moon 6.35 to 6.6, with tick labels '0' under the left end and '1' under the right end at y = −0.45. Three draws, one after another, about 2.5 s each: a small white downward triangle drops from y = 1.0 until its tip touches the top of the strip at x = 3.45; the mat segment flashes and 'mat' (BLUE, size 40) appears sitting on the sentence's blank at the top. The triangle lifts, then drops at x = 5.15; the sofa segment flashes and the word on the blank is replaced by 'sofa' (GREEN). It lifts and drops at x = 2.2; the mat segment flashes and the blank shows 'mat' (BLUE) again. The caption is replaced at the start of the beat.",
+          "on_screen_text": [
+            "0",
+            "1",
+            "mat",
+            "sofa",
+            "mat",
+            "Sampling: drop a random point; the word it hits comes next."
+          ],
+          "seconds": 16
+        }
+      ],
+      "must_be_correct": [
+        "Candidate words and scores (logits): mat z = 2.0, sofa z = 1.0, floor z = 0.5, moon z = −0.5; always ordered left to right mat, sofa, floor, moon.",
+        "Softmax: p_i = e^{z_i} / Σ_j e^{z_j}; every p_i is positive and they sum to 1.",
+        "e^{2.0} = 7.389, e^{1.0} = 2.718, e^{0.5} = 1.649, e^{−0.5} = 0.607; their sum is 12.363, shown as 12.36.",
+        "p_mat = 7.389 / 12.363 = 0.598, shown 0.60; p_sofa = 0.220, shown 0.22; p_floor = 0.133, shown 0.13; p_moon = 0.049, shown 0.05; the shown values sum to 1.00.",
+        "Bar heights = 3.6 × p: mat 2.15, sofa 0.79, floor 0.48, moon 0.18.",
+        "Strip from x = 1.6 to 6.6 (length 5): mat 1.6 to 4.6 (0.60), sofa 4.6 to 5.7 (0.22), floor 5.7 to 6.35 (0.13), moon 6.35 to 6.6 (0.05); cumulative boundaries 0.60, 0.82, 0.95, 1.00.",
+        "Draws: u = 0.37 at x = 3.45 lands on mat; u = 0.71 at x = 5.15 lands on sofa; u = 0.12 at x = 2.2 lands on mat.",
+        "This is a toy: a real model scores every token in its vocabulary (tens of thousands) and softmax runs over all of them; here the four words are treated as the only options."
+      ],
+      "hands_off": "Ends on: the sentence reading 'The cat sat on the mat' (mat BLUE on the blank) at the top; the chart at T = 1 with bars, value labels 0.60, 0.22, 0.13, 0.05, word names, score row 2.0, 1.0, 0.5, −0.5 and its label z_i; the formula p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}} in the right panel; the strip with its '0' and '1'. The last caption fades out. Scene 2 starts from an empty frame and redraws the chart (with score row) and the formula in the same places; the sentence and strip are not carried over."
+    },
+    {
+      "title": "Dividing the scores by T",
+      "goal": "The viewer sees that temperature divides every score before softmax: T = 1 changes nothing, T = 0.5 doubles the gaps between scores and piles probability onto the top word, and T = 2 halves the gaps and spreads probability out.",
+      "beats": [
+        {
+          "visual": "Empty frame. Title (size 40) at y = 3.4: 'Temperature T: divide every score by T', both T's RED. The chart fades in exactly as scene 1 left it: baseline, bars at heights 2.15, 0.79, 0.48, 0.18 with value labels 0.60, 0.22, 0.13, 0.05, word names, score row 2.0, 1.0, 0.5, −0.5 with row label z_i. The right-panel formula p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}} fades in at (3.8, 1.9), then transforms (TransformMatchingTex) into p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}, the new '/T' pieces appearing in RED. At the same moment the row label z_i transforms into z_i/T (T RED). Then the readout 'T = 1' (MathTex, size 48, RED) appears at (3.8, 0.3). The bars do not move. Caption.",
+          "on_screen_text": [
+            "Temperature T: divide every score by T",
+            "mat",
+            "sofa",
+            "floor",
+            "moon",
+            "0.60",
+            "0.22",
+            "0.13",
+            "0.05",
+            "2.0",
+            "1.0",
+            "0.5",
+            "−0.5",
+            "z_i",
+            "z_i/T",
+            "p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+            "p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}",
+            "T = 1",
+            "T = 1 changes nothing: these are the model's own probabilities."
+          ],
+          "seconds": 13
+        },
+        {
+          "visual": "The readout changes to 'T = 0.5'. The four score numbers transform in place to '4.0', '2.0', '1.0', '−1.0' (each doubled). Then over 2 s the bars change height to mat 3.02, sofa 0.41, floor 0.15, moon 0.02, their value labels riding on top and changing to '0.84', '0.11', '0.04', '0.01'. Caption replaced.",
+          "on_screen_text": [
+            "T = 0.5",
+            "4.0",
+            "2.0",
+            "1.0",
+            "−1.0",
+            "0.84",
+            "0.11",
+            "0.04",
+            "0.01",
+            "Low T stretches the gaps, so the top word takes over."
+          ],
+          "seconds": 13
+        },
+        {
+          "visual": "The readout changes to 'T = 2'. The score numbers transform in place to '1.0', '0.5', '0.25', '−0.25' (each half the original score). Then over 2 s the bars change height to mat 1.52, sofa 0.92, floor 0.72, moon 0.44, value labels changing to '0.42', '0.26', '0.20', '0.12'. Caption replaced.",
+          "on_screen_text": [
+            "T = 2",
+            "1.0",
+            "0.5",
+            "0.25",
+            "−0.25",
+            "0.42",
+            "0.26",
+            "0.20",
+            "0.12",
+            "High T shrinks the gaps, so the chances even out."
+          ],
+          "seconds": 13
+        }
+      ],
+      "must_be_correct": [
+        "Softmax with temperature: p_i = e^{z_i/T} / Σ_j e^{z_j/T}, with T > 0; T = 1 gives exactly the ordinary softmax of scene 1.",
+        "T = 1: scaled scores 2.0, 1.0, 0.5, −0.5; p = 0.60, 0.22, 0.13, 0.05.",
+        "T = 0.5: scaled scores 4.0, 2.0, 1.0, −1.0; e^4 = 54.598, e^2 = 7.389, e^1 = 2.718, e^{−1} = 0.368, sum 65.073; p = 0.839, 0.114, 0.042, 0.006, shown 0.84, 0.11, 0.04, 0.01 (sum 1.00); bar heights 3.02, 0.41, 0.15, 0.02.",
+        "T = 2: scaled scores 1.0, 0.5, 0.25, −0.25; e^1 = 2.718, e^{0.5} = 1.649, e^{0.25} = 1.284, e^{−0.25} = 0.779, sum 6.430; p = 0.423, 0.256, 0.200, 0.121, shown 0.42, 0.26, 0.20, 0.12 (sum 1.00); bar heights 1.52, 0.92, 0.72, 0.44.",
+        "Gap between the mat and sofa scores: 1.0 at T = 1, 2.0 at T = 0.5, 0.5 at T = 2.",
+        "Lower T makes the distribution sharper (the top word gains probability); higher T makes it flatter (lower words gain). The order mat > sofa > floor > moon is the same at every T."
+      ],
+      "hands_off": "Ends at T = 2: chart with bars 0.42, 0.26, 0.20, 0.12, score row 1.0, 0.5, 0.25, −0.25 labelled z_i/T, the temperature formula, and the readout 'T = 2'. The caption fades out. Scene 3 starts from an empty frame, redraws all of these in the same places (score row and readout now with two decimals) and adds a slider."
+    },
+    {
+      "title": "Turning the dial to the extremes",
+      "goal": "The viewer sees the whole range of T: as T approaches 0 the top word gets all the probability and is always chosen; as T grows large all four words approach 0.25; and at every T the ranking stays mat > sofa > floor > moon.",
+      "beats": [
+        {
+          "visual": "Empty frame. Title 'Turning the temperature dial' at y = 3.4. Redraw the end of scene 2: the chart at T = 2 (bars 1.52, 0.92, 0.72, 0.44 with labels 0.42, 0.26, 0.20, 0.12), word names, score row now as live two-decimal numbers '1.00', '0.50', '0.25', '−0.25' with row label z_i/T, the formula p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}} at (3.8, 1.9), and the readout 'T = 2.00' at (3.8, 0.3) (MathTex 'T =' plus a two-decimal DecimalNumber, RED, size 48). New: a log-scale slider under the readout: GREY_B line from x = 1.8 to x = 5.8 at y = −1.0, ticks at x = 1.8, 3.8, 5.8 labelled '0.1', '1', '10' (size 24) at y = −1.4, and a RED dot on the line at x = 3.8 + 2·log10(T), so x = 4.40 for T = 2. Then T falls from 2 to 0.1 over 5 s with log10(T) changing at a constant rate, and everything is driven by T: the dot slides left to x = 1.8; the readout counts down to 0.10; the score numbers show z_i/T and spread apart, ending '20.00', '10.00', '5.00', '−5.00'; bar heights are 3.6 × softmax(z/T) with live value labels, ending at '1.00', '0.00', '0.00', '0.00' (mat bar 3.6 tall, the other three flat on the baseline). Then a TEAL box appears around the mat bar. Caption.",
+          "on_screen_text": [
+            "Turning the temperature dial",
+            "p_i = \\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}",
+            "z_i/T",
+            "mat",
+            "sofa",
+            "floor",
+            "moon",
+            "T = 2.00 (live readout, counts down to T = 0.10)",
+            "0.1",
+            "1",
+            "10",
+            "score row from 1.00, 0.50, 0.25, −0.25 to 20.00, 10.00, 5.00, −5.00",
+            "value labels from 0.42, 0.26, 0.20, 0.12 to 1.00, 0.00, 0.00, 0.00",
+            "Near T = 0, the model always picks the top word."
+          ],
+          "seconds": 13
+        },
+        {
+          "visual": "The TEAL box fades. T rises from 0.1 to 10 over 6 s (log10 T at a constant rate): the dot slides right to x = 5.8, the readout counts up to 10.00, the score numbers squeeze together, ending '0.20', '0.10', '0.05', '−0.05', and the bars flatten, ending at heights 1.02, 0.92, 0.87, 0.79 with labels '0.28', '0.26', '0.24', '0.22'. Then a dashed GREY_B horizontal line draws across the chart at p = 0.25 (y = −0.5) from x = −5.6 to x = 0.8, with the label '0.25' (GREY_B, size 24) at (−6.2, −0.5). Caption replaced.",
+          "on_screen_text": [
+            "T = 10.00",
+            "0.20",
+            "0.10",
+            "0.05",
+            "−0.05",
+            "0.28",
+            "0.26",
+            "0.24",
+            "0.22",
+            "0.25",
+            "Very large T: all four words head toward 0.25 each."
+          ],
+          "seconds": 13
+        },
+        {
+          "visual": "The dashed line and its '0.25' label fade. T glides from 10 back to 1 over 3 s (log rate): the dot returns to x = 3.8, the readout shows 1.00, the score numbers become '2.00', '1.00', '0.50', '−0.50', and the bars return to heights 2.15, 0.79, 0.48, 0.18 with labels '0.60', '0.22', '0.13', '0.05'. Caption replaced.",
+          "on_screen_text": [
+            "T = 1.00",
+            "2.00",
+            "1.00",
+            "0.50",
+            "−0.50",
+            "0.60",
+            "0.22",
+            "0.13",
+            "0.05",
+            "The order never changes. T only sets how peaked it is."
+          ],
+          "seconds": 9
+        }
+      ],
+      "must_be_correct": [
+        "At every moment: bar height = 3.6 × softmax(z/T) with z = (2.0, 1.0, 0.5, −0.5); the value labels are those probabilities to two decimals; the score row shows z_i/T to two decimals.",
+        "Slider position x = 3.8 + 2·log10(T): T = 0.1 at x = 1.8, T = 1 at x = 3.8, T = 2 at x = 4.40, T = 10 at x = 5.8.",
+        "T = 0.1: scaled scores 20, 10, 5, −5; p_mat = 0.99995, shown 1.00; p_sofa = 4.5e−5, p_floor = 3e−7, p_moon = 1e−11, all shown 0.00.",
+        "T = 10: scaled scores 0.20, 0.10, 0.05, −0.05; e^{0.2} = 1.221, e^{0.1} = 1.105, e^{0.05} = 1.051, e^{−0.05} = 0.951, sum 4.329; p = 0.282, 0.255, 0.243, 0.220, shown 0.28, 0.26, 0.24, 0.22 (sum 1.00); bar heights 1.02, 0.92, 0.87, 0.79.",
+        "As T grows without bound every p approaches 1/4 = 0.25; the dashed line at p = 0.25 is at y = −1.4 + 0.9 = −0.5.",
+        "As T approaches 0 from above, all probability goes to the highest score (mat). T = 0 itself would divide by zero; in practice 'temperature 0' is taken to mean always picking the top word (greedy decoding).",
+        "For every T > 0 the order stays mat > sofa > floor > moon.",
+        "Back at T = 1: scores 2.00, 1.00, 0.50, −0.50; p = 0.60, 0.22, 0.13, 0.05."
+      ],
+      "hands_off": "Ends at T = 1.00 with the chart back at 0.60, 0.22, 0.13, 0.05, score row 2.00, 1.00, 0.50, −0.50, formula, readout and slider. Everything fades out. Scene 4 starts from an empty frame and does not use the chart."
+    },
+    {
+      "title": "Why it works, and what it does to sampling",
+      "goal": "The viewer understands why temperature acts this way: softmax depends only on the gaps between scores, and the odds between two words are e^{gap/T}. Then they see that the same random draws give repetitive picks at low T and varied ones, including unlikely words, at high T, and leave with a one-line summary.",
+      "beats": [
+        {
+          "visual": "Empty frame. Title 'Why: T divides every gap between scores' at y = 3.4 (T RED). Centred at y = 1.9, the formula writes on in three steps of about 1.5 s each: first \\frac{p_{\\text{mat}}}{p_{\\text{sofa}}} = \\frac{e^{2.0/T}}{e^{1.0/T}}, then = e^{(2.0-1.0)/T}, then = e^{1/T}; mat terms BLUE, sofa terms GREEN, every T RED. A TEAL box surrounds the final e^{1/T}. Then three rows appear one at a time, left-aligned at x = −4.5, at y = 0.5, −0.5, −1.5 (MathTex, size 36, the T values RED): 'T = 0.5: e^{1/0.5} = e^{2} ≈ 7.39', 'T = 1: e^{1/1} = e^{1} ≈ 2.72', 'T = 2: e^{1/2} = e^{0.5} ≈ 1.65'. As each row appears, a GREY_A horizontal bar 0.3 tall grows rightward from x = 2.0 on that row's height, length 0.6 × the ratio: 4.43, 1.63, 0.99. Caption.",
+          "on_screen_text": [
+            "Why: T divides every gap between scores",
+            "\\frac{p_{\\text{mat}}}{p_{\\text{sofa}}} = \\frac{e^{2.0/T}}{e^{1.0/T}} = e^{(2.0-1.0)/T} = e^{1/T}",
+            "T = 0.5: \\quad e^{1/0.5} = e^{2} \\approx 7.39",
+            "T = 1: \\quad e^{1/1} = e^{1} \\approx 2.72",
+            "T = 2: \\quad e^{1/2} = e^{0.5} \\approx 1.65",
+            "Only the gaps between scores matter, and T divides every gap."
+          ],
+          "seconds": 16
+        },
+        {
+          "visual": "Formula, rows and bars fade out; the title transforms into 'Same random draws, two temperatures'. Two sampling strips appear, each 0.4 tall and 8 long, from x = −5.5 to x = 2.5. Top strip at y = 1.2 for T = 0.5: mat −5.5 to 1.22, sofa 1.22 to 2.10, floor 2.10 to 2.42, moon 2.42 to 2.50. Bottom strip at y = −0.8 for T = 2: mat −5.5 to −2.14, sofa −2.14 to −0.06, floor −0.06 to 1.54, moon 1.54 to 2.50. Labels 'T = 0.5' and 'T = 2' (RED, size 30) at x = −6.3 left of each strip. Five draws, one at a time, about 2 s each: a dashed white vertical line drops from y = 2.0 down through both strips to y = −1.3 at x = −4.30, then −1.10, then 0.26, then 1.70, then −2.70. Where the line crosses each strip, that strip's segment flashes and its word is appended, in its colour, size 26, to a word list to the right of that strip starting at x = 3.0 on the strip's height. The top list builds to 'mat mat mat sofa mat'; the bottom list builds to 'mat sofa floor moon mat'. Each dashed line fades before the next drops. Caption replaced after the last draw.",
+          "on_screen_text": [
+            "Same random draws, two temperatures",
+            "T = 0.5",
+            "T = 2",
+            "mat mat mat sofa mat",
+            "mat sofa floor moon mat",
+            "Low T repeats “mat”; high T explores, even “moon”."
+          ],
+          "seconds": 18
+        },
+        {
+          "visual": "Strips, labels and word lists fade out; the title transforms into 'In short'. Three lines write on one at a time, left-aligned at x = −4.5, at y = 1.4, 0.3, −0.8 (size 34, each T RED): 'T < 1: sharper, safer, more repetitive', 'T = 1: the model's own probabilities', 'T > 1: flatter, more varied, more odd picks'. Then the final caption appears at y = −3.3 with a TEAL box around it, and the frame holds for about 2 s.",
+          "on_screen_text": [
+            "In short",
+            "T < 1: sharper, safer, more repetitive",
+            "T = 1: the model's own probabilities",
+            "T > 1: flatter, more varied, more odd picks",
+            "Temperature sets how peaked the choice is, never the ranking."
+          ],
+          "seconds": 12
+        }
+      ],
+      "must_be_correct": [
+        "p_mat / p_sofa = e^{2.0/T} / e^{1.0/T} = e^{(2.0 − 1.0)/T} = e^{1/T}; the shared denominator Σ_j e^{z_j/T} cancels in the ratio.",
+        "In general p_i / p_j = e^{(z_i − z_j)/T}: only the gaps between scores matter (adding the same number to every score changes nothing), and dividing by T scales every gap by 1/T.",
+        "T = 0.5: e^{1/0.5} = e^2 = 7.389, shown 7.39 (check: 0.839 / 0.1135 = 7.39). T = 1: e^1 = 2.718, shown 2.72 (0.598 / 0.220). T = 2: e^{0.5} = 1.649, shown 1.65 (0.423 / 0.256).",
+        "Ratio bar lengths = 0.6 × ratio: 4.43, 1.63, 0.99.",
+        "Top strip (T = 0.5, p = 0.84, 0.11, 0.04, 0.01), x from −5.5 to 2.5: mat −5.5 to 1.22, sofa 1.22 to 2.10, floor 2.10 to 2.42, moon 2.42 to 2.50.",
+        "Bottom strip (T = 2, p = 0.42, 0.26, 0.20, 0.12): mat −5.5 to −2.14, sofa −2.14 to −0.06, floor −0.06 to 1.54, moon 1.54 to 2.50.",
+        "Draws u = 0.15, 0.55, 0.72, 0.90, 0.35 at x = −4.30, −1.10, 0.26, 1.70, −2.70 (x = −5.5 + 8u). Results at T = 0.5: mat, mat, mat, sofa, mat. Results at T = 2: mat, sofa, floor, moon, mat.",
+        "Summary: T < 1 sharpens the distribution (the top word becomes more likely, output more repetitive); T = 1 is the model's unmodified distribution; T > 1 flattens it (unlikely words get picked more often); for any T > 0 the ranking of the words never changes."
+      ],
+      "hands_off": "Final frame of the video: title 'In short', the three summary lines and the TEAL-boxed final caption, held about 2 s. Nothing follows."
+    }
+  ]
+}

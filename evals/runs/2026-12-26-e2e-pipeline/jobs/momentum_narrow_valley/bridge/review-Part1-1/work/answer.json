@@ -1,0 +1,33 @@
+{
+  "summary": "The scene does its job. The valley contours, the start point, the push split into along 0.38 and across 1.9, the 20-step orange zigzag (I checked the dot positions and the distance readouts 5.10, 4.35, 3.42, 2.91, 2.29, 1.96, 1.54, 1.31 and 1.04) and the red eta = 2.1 run that climbs out past the outer contour all match the plan and the mathematics. What remains is polish: two small labels, a caption drawn smaller than the others, and an ending that fades to black when the plan says the scene should end on the valley.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "other",
+      "problem": "The scene's last frame is completely black. Everything is faded out at the end, so the final state the plan's hands_off asks for (the valley, the orange 20-step path and dot, the eta = 1.9 formula, the TEAL 7.6% label and the last caption) is not what the scene ends on. The fade also cuts short the time the closing label and caption stay on screen (they are up at t=46.8 and gone by t=50.3).",
+      "fix": "Remove the closing FadeOut, the play at construct:225, and end beat 5 with a self.wait of about 2.5 s, so the last frame shows the valley, the path, the formula row, the 7.6% label and the caption."
+    },
+    {
+      "image": 21,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The caption 'A bigger step, eta = 2.1, bounces out of the valley' is drawn in the Tex font at about two-thirds the size of every other caption (about 8 px per character against about 13 px). At 854x480 it is small and thin, and it does not look like the other captions.",
+      "fix": "Scale the Tex caption to the height of the Text captions. For example, raise its font_size to about 44, or scale it so its height matches the previous caption's height. Keep it centred at y = -3.3."
+    },
+    {
+      "image": 6,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The YELLOW '-eta grad f' label next to the arrow is tiny, about 10 px tall, much smaller than the 'along: 0.38' and 'across: 1.9' labels beside it. The eta and nabla glyphs are hard to make out.",
+      "fix": "Raise the MathTex font_size of the '-\\eta\\nabla f' label from 26 to about 36, so it matches the visual size of the Text labels, and keep it centred near (-5.25, -0.1)."
+    },
+    {
+      "image": 7,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "The TEAL 'along' arrow is only about 20 px long, and the ORANGE start dot is drawn on top of its first third. What shows is little more than a teal arrowhead poking out of the dot, so the along component the label points to is easy to miss.",
+      "fix": "Give the TEAL arrow (and the PINK arrow) a higher z_index than the ORANGE dot, e.g. set_z_index(2), so the whole 0.34-unit arrow shows on top of the dot. Its start and end points stay as planned."
+    }
+  ]
+}

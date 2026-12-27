@@ -1,0 +1,63 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 18.13,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "duration_s": 18.13,
+   "wall_s": 8.5,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The FULL view opens on S_50 with its Gibbs ripples and the correct series f(x) = (4/\u03c0)(sin x + sin 3x/3 + sin 5x/5 + ...) at the top. The curve then settles into a solid yellow square wave with the right signs on each interval (+1, \u22121, +1, \u22121 across (\u22122\u03c0, 2\u03c0)) and vertical segments at \u2212\u03c0, 0 and \u03c0. The counter changes to n \u2192 \u221e and the three captions follow one at a time, each on screen long enough to read. The one departure from the plan is the ending: the video fades to black instead of holding the final picture.",
+   "issues": [
+    {
+     "image": 13,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The video's last frame is completely black. At t=16.4s (image 12) the planned closing picture is on screen: solid yellow square wave, series formula, 'n \u2192 \u221e' and 'The corner exists only in the infinite sum'. The last play then fades everything out, so the video does not end on that picture as the hand-off requires ('Nothing follows', 'Hold the final frame 2 s'), and the final caption gets less time than planned.",
+     "fix": "Remove the closing FadeOut of all mobjects (the play at construct:124) and replace it with self.wait(2) after caption 2 has faded in. The last rendered frame is then the FULL view with the yellow square wave, the formula, 'n \u2192 \u221e' and caption 2."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 (18.1 s): the FULL view (x-axis with ticks at \u00b1\u03c0, \u00b12\u03c0, '1'/'\u22121' labels, dashed target) fades in with YELLOW S_50 (4004 points) and 'n = 50', then the infinite-series formula appears at the top.\nS_50 morphs over 2 s into a solid YELLOW square wave lying on the target (+1, \u22121, +1, \u22121 on the four plateaus, vertical segments at x = \u2212\u03c0, 0, \u03c0), while the counter becomes 'n \u2192 \u221e'.\nThe three captions follow one at a time, each faded out before the next; the final frame holds 3 s, then everything fades out over 0.5 s, because no scene follows.\nBoth curves are sampled at the same x values, each plateau including its endpoints, so the morph moves every point straight up or down and the jumps become exact vertical segments.\nThe scene matches the plan; the layout checker reported no defects.",
+ "lookups": 1,
+ "wall_s": 253.8
+}
