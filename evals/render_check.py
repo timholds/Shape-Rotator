@@ -630,10 +630,16 @@ def _text_mobjects(scene):
 
 
 def _is_visible(mob) -> bool:
+    from manim import ValueTracker, VMobject
+
     if mob.width < 1e-3 and mob.height < 1e-3:
         return False
     for m in mob.family_members_with_points():
-        if not hasattr(m, "get_fill_opacity"):
+        if isinstance(m, ValueTracker):  # a number held as a point: never drawn
+            continue
+        # Not hasattr(m, "get_fill_opacity"): Mobject.__getattr__ makes up a getter for any get_* name, so that
+        # was true for every mobject and raised on the call for those without the attribute.
+        if not isinstance(m, VMobject):  # an image or a point cloud: assume it shows
             return True
         if m.get_fill_opacity() > 0.01 or (m.get_stroke_opacity() > 0.01 and m.get_stroke_width() > 0):
             return True
@@ -1038,7 +1044,9 @@ def _positions(scene) -> dict[int, tuple]:
     for m in list_update(scene.mobjects, scene.foreground_mobjects):
         if isinstance(m, ValueTracker):  # its 'position' is its value
             continue
-        pts = [f.points for f in m.family_members_with_points()]
+        # A tracker inside a group, such as the Group(tracker, b) an AnimationGroup holds during a play, is skipped
+        # too: its point is its value, and counting it would move the group's centre whenever the value changes.
+        pts = [f.points for f in m.family_members_with_points() if not isinstance(f, ValueTracker)]
         if not pts:
             continue
         flat = np.concatenate(pts)[:, :2]

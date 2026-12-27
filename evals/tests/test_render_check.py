@@ -121,3 +121,12 @@ def test_timeout_is_reported(tmp_path):
     code, _, _ = run_tool(HERE / "fixtures" / "layout_cases.py", tmp_path, "--timeout", "0.5")
     assert code == 1
     assert json.loads((tmp_path / "run.json").read_text())["status"] == "timeout"
+
+
+def test_a_tracker_inside_a_group_is_not_a_checker_error(tmp_path):
+    code, stdout, reports = run_tool(HERE / "fixtures" / "tracker_in_group.py", tmp_path)
+    assert code == 0, stdout
+    r = reports["TrackerInGroup"]
+    assert r["status"] == "ok"
+    assert r["checker_errors"] == [], r["checker_errors"]
+    assert r["defects"] == []  # the tracker's value moving is not a jump
