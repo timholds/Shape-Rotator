@@ -39,7 +39,8 @@ class ScenePlan(BaseModel):
     beats: list[Beat]
     must_be_correct: list[str] = Field(description="Every number, formula and factual claim this scene "
                                                    "shows, with its correct value, for checking.")
-    hands_off: str = Field(description="What the scene ends on, and what the next scene picks up from it.")
+    hands_off: str = Field(description="The picture the scene ends on and holds (scenes never fade out), "
+                                       "and what the next scene picks up from it.")
 
     @property
     def duration_s(self) -> int:

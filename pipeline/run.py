@@ -61,7 +61,7 @@ def make_video(question: str, out: Path, cfg: PipelineConfig | None = None, *, c
         result["scenes"] = scenes
         videos = [Path(s["video"]) for s in scenes if s["status"] == "ok"]
         if videos:
-            video = assemble(videos, out / "video.mp4")
+            video = assemble(videos, out / "video.mp4", crossfade_s=cfg.crossfade_s)
             result["video"] = str(video)
             result["video_s"] = round(duration_s(video), 2)
         result["status"] = "ok" if len(videos) == len(scenes) else ("partial" if videos else "failed")

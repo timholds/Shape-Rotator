@@ -14,6 +14,10 @@ server-side refusal fallbacks). The scene author works in text only: it reads re
 `evals/runs/2026-12-26-text-arm-v2` found enough to fix layout. The critic looks at the pixels, for
 what geometry cannot show: wrong content, misleading labels, missing beats, drawing artefacts.
 
+Every scene ends by holding the picture its plan's `hands_off` describes; none fades out. The
+assembler joins the scenes with a half-second crossfade (`crossfade_s`). Into a scene that starts
+empty, that reads as a fade to black; into one that redraws the same picture, it cannot be seen.
+
 ## Setup
 
 ManimCE 0.19 with LaTeX and ffmpeg (see `evals/requirements.txt`), then:

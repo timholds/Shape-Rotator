@@ -44,6 +44,15 @@ def test_a_render_reports_its_findings_and_hides_the_environment(moving):
     assert moving.video.exists() and moving.duration_s == pytest.approx(7.0, abs=0.2)
     report = tool_report(moving, renders_left=2, target_s=10)
     assert "Render 1: ok. Renders left: 2." in report and "about 10s" in report and "1 defect" in report
+    assert moving.ends_empty is False and "last frame is empty" not in report
+
+
+def test_a_scene_that_fades_out_at_the_end_is_told_so(tmp_path):
+    fading = MOVING.replace("self.play(FadeIn(hello), FadeIn(world))",
+                            "self.play(FadeIn(hello), FadeIn(world))\n        self.play(FadeOut(*self.mobjects))")
+    res = render(fading, "Part1", tmp_path, index=1)
+    assert res.ok and res.ends_empty is True and res.to_dict()["ends_empty"] is True
+    assert "last frame is empty" in tool_report(res, renders_left=1, target_s=10)
 
 
 def test_a_failed_render_returns_the_traceback_from_the_scene_file(tmp_path):

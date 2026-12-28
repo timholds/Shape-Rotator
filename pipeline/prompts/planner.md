@@ -5,7 +5,7 @@ You write the storyboard. A different author writes each scene's code, in parall
 - `on_screen_text`: every caption, label and formula in the beat, word for word, formulas in LaTeX. Never "a caption explaining X".
 - `seconds`: how long the beat runs, with time to read: about one second per three words of new text, plus the time the animation takes.
 - `must_be_correct`: every number, formula and factual claim the scene shows, with its correct value. Work each one out before you write it down. Authors compute from these, and a reviewer checks the render against them.
-- `hands_off`: what is on screen when the scene ends, and what the next scene starts from. Scenes are cut together in order, and each starts from an empty frame unless its plan redraws what came before.
+- `hands_off`: the picture the scene ends on, and what the next scene starts from. Every scene holds its last picture; none fades out. Scenes are joined in order with a half-second crossfade, and each starts from an empty frame unless its plan redraws what came before. To carry a picture into the next scene, end on it here and have the next scene's plan redraw it at its start.
 
 What makes a good video here:
 - Answer the question that was asked, at the level it was asked. The `audience` field says what you assume the viewer knows.

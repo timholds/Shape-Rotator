@@ -15,7 +15,8 @@ defects in the run, all real and all fixed. Three of them were collisions the la
 didn't.
 
 The run exposed three faults to fix before an API run:
-1. The prompts disagree about how a scene should end. As a result, 18 of the 24 final scenes fade to black.
+1. The prompts disagree about how a scene should end. As a result, 17 of the 24 final scenes fade to an empty frame, and one more fades out everything but a
+   trail of dots.
 2. render_check v2 cannot see two short labels running into each other side by side.
 3. render_check v2 crashes when a scene keeps a ValueTracker on screen.
 
@@ -88,7 +89,9 @@ apart:
 - *What it caught.* Two of the five were text collisions in momentum and one was an indicated tile that never appears
   in determinant. It also caught the touching boxes in bayes Part1, rated minor.
 - *What it missed.* Nothing that changes meaning. Its main miss is momentum Part4's schematic bars. They imply
-  momentum needs a fifth of the steps, while the untuned race the viewer has just watched took 20 against 51.
+  momentum needs a fifth of the steps, while the untuned race the viewer has just watched took 20 against 51. It
+  also missed the orange trail dots that momentum Part3's fade-out leaves on its last frame; the round-1 critique
+  called that frame empty.
 - *Minor issues.* It raised 37 in round 1, and none that I checked is false. Minor issues do not start a revision, by
   design, so most of them are in the final videos: small exponents and fractions, ragged label heights, the bayes
   boxes.
@@ -110,11 +113,12 @@ on the checker-v2 set.
 
 **5. The prompts disagree about how a scene ends.** scene.md tells authors to fade out unless `hands_off` continues
 the picture. Planners write `hands_off` as "Ends on …", which authors read as allowing the fade.
-- *First renders.* 22 of 24 end on a black frame.
+- *First renders.* 22 of 24 fade out at the end: 21 to an empty frame, and momentum Part3 to a stray trail of
+  orange dots that its fade-out missed.
 - *How the critic rated it.* The same defect got a different verdict each time: major twice, minor 13 times and not
   mentioned 7 times. Since only major issues start a revision, whether it was fixed depended on the critic's rating.
-- *Final scenes.* 4 scenes were changed to hold their picture, which leaves 18 of 24 ending on black. Each video
-  therefore passes through black between scenes.
+- *Final scenes.* 4 scenes were changed to hold their picture, which leaves 17 of 24 ending on an empty frame, plus
+  momentum Part3's stray dots. Each video therefore passes through black between scenes.
 
 I did not grade the fade as a fault, because the authors followed their instructions. It is a fault in the
 instructions, and the fix belongs there: one rule, either hold the last frame and let the assembler add transitions,
@@ -191,3 +195,19 @@ stop, every job falls within 10–45 minutes. Even so, the prediction was not te
 3. Run the same six prompts on the API from a machine with a key, using the commit and command in PLAN.md. That
    measures cost and wall time, and whether the configured model matches the stand-ins.
 4. Write a harder prompt set to get off the rubric's ceiling.
+
+## After the run
+
+- **Checker crash fixed** (db72b7a). render_check now skips ValueTrackers when it decides visibility and centres, and a
+  fixture covers the case. Bayes Part4 render 1 now checks with no errors and no findings.
+- **Ending rule fixed** in the commit that adds this section.
+  - *The rule.* Every scene ends holding its `hands_off` picture and never fades out (scene.md, the planner prompt and
+    the storyboard schema). The critic prompt treats a fade-out at the end as major.
+  - *The assembler.* It joins scenes with a 0.5 s crossfade (`crossfade_s`). Into a scene that starts empty, that reads
+    as a fade to black; into one that redraws the same picture, it cannot be seen.
+  - *The render tool.* It now tells the author when the last frame is empty (brightest pixel below 24 of 255). On this
+    run's 32 renders the check agrees with the frames: 21 of the 24 first renders end empty.
+- **Correction.** The first version of this report counted 22 first renders and 18 final scenes ending on black. Those
+  counts came from mean brightness. Momentum Part3's last frame keeps a trail of orange dots that its fade-out missed,
+  so the counts are 21 and 17, plus that scene. No critique noticed the dots, and it is now listed among the critic's
+  misses.

@@ -107,6 +107,7 @@ class SceneOutcome:
             "video": str(self.video) if self.video else None,
             "final_render": self.final.index if self.final else None,
             "final_findings": self.final.n_findings if self.final else None,
+            "final_ends_empty": self.final.ends_empty if self.final else None,
             "final_counts": (self.final.report or {}).get("counts") if self.final else None,
             "duration_s": self.final.duration_s if self.final else None,
             "renders": [r.to_dict() for r in self.renders],
@@ -137,8 +138,8 @@ class SceneAgent:
         return (f"<storyboard>\n{self.board.to_json()}\n</storyboard>\n\n"
                 f"Write scene {self.index} of {n}, \"{self.plan.title}\". Name the scene class `{self.name}`. "
                 f"The storyboard gives it about {self.plan.duration_s} seconds. Other authors are writing the "
-                f"other scenes from the same storyboard at the same time, and the scenes are cut together in "
-                f"order, so keep to the style guide. You have {self.cfg.max_renders} renders.")
+                f"other scenes from the same storyboard at the same time, and the scenes are joined in order, so "
+                f"keep to the style guide. You have {self.cfg.max_renders} renders.")
 
     def run(self) -> SceneOutcome:
         """Never raises: one scene's failure (API, model, render) must not sink the job. Once a

@@ -40,6 +40,7 @@ class PipelineConfig:
     max_critic_images: int = 24
 
     quality: str = "low"               # every render, the final one included
+    crossfade_s: float = 0.5           # the assembler's crossfade between scenes; 0 cuts them end to end
     render_timeout_s: float = 600.0
     parallel_scenes: int = 3           # scene authors running at once (each renders on one CPU)
 
@@ -55,6 +56,8 @@ class PipelineConfig:
                 raise ValueError(f"{name} must be at least 1")
         if self.max_cost_usd <= 0:
             raise ValueError("max_cost_usd must be positive")
+        if not 0 <= self.crossfade_s <= 2:
+            raise ValueError(f"crossfade_s must be in [0, 2], not {self.crossfade_s}")
         for name in ("critic_rounds", "renders_per_critic_round"):
             if getattr(self, name) < 0:
                 raise ValueError(f"{name} must not be negative")

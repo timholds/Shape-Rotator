@@ -27,8 +27,7 @@ class {name}(Scene):
     def construct(self):
         word = Text("{word}", font_size=48)
         self.play(FadeIn(word))
-        self.wait(1)
-        self.play(FadeOut(word), run_time=0.5)
+        self.wait(1.5)  # ends holding its picture, as scene.md asks
 '''
 
 

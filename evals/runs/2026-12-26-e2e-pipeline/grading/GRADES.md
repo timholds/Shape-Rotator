@@ -144,18 +144,22 @@ sheets show them (small exponents and fractions, a label covering a dot, ragged 
 found false, but not each one against its own frame. Minor issues do not start a revision, so most of them are still in
 the final videos, bayes Part1's touching boxes among them.
 
-The fade, measured as the mean brightness of each render's last frame (below 1 of 255 counts as black): 22 of the 24
-first renders end on black; only bayes Part1 (5.2) and softmax Part3 (4.8) end on their picture. The round-1 critic
-named the black ending in 15 of the 22, inconsistently for one and the same defect: major in 2 (fourier Part1, bayes
-Part4), minor in 13, and not at all in 7 (bayes Part2 and Part3, dice Part3, fourier Part2 and Part3, momentum Part2,
-softmax Part1). It was removed in 4 scenes: the 2 rated major, plus determinant Part3 and momentum Part4, whose authors
-dropped it while fixing another major issue. 18 of the 24 final scenes end on black.
+The fade, from each render's last frame. A frame counts as empty when its brightest pixel is below 24 of 255, which
+is the check the render tool now runs. 22 of the 24 first renders fade out at the end: 21 to an empty frame, and
+momentum Part3 to the orange trail dots its fade-out missed. Only bayes Part1 and softmax Part3 end on their picture. (A first count, from mean brightness below 1, put
+momentum Part3 among the empty frames.) The round-1 critic named the fade-out in 15 of the 22, inconsistently for one
+and the same defect: major in 2 (fourier Part1, bayes Part4), minor in 13, and not at all in 7 (bayes Part2 and Part3,
+dice Part3, fourier Part2 and Part3, momentum Part2, softmax Part1). It was removed in 4 scenes: the 2 rated major, plus
+determinant Part3 and momentum Part4, whose authors dropped it while fixing another major issue. Of the 24 final
+scenes, 17 end on an empty frame and momentum Part3 on its stray dots.
 
 ## Critic misses
 
 None that change meaning. Let pass by the critics:
 - determinant Part2's "tilted square" and Part3's missing absolute value (loose wording);
-- momentum Part4's schematic bars, which overstate the race the viewer has just watched (see above).
+- momentum Part4's schematic bars, which overstate the race the viewer has just watched (see above);
+- momentum Part3's last frame, which keeps the orange trail dots the fade-out missed. The round-1 critique called the
+  frame empty, and the audit did not mention it.
 
 ## Checker misses
 

@@ -102,6 +102,8 @@ def test_config_overrides_reach_roles_without_capturing_top_level_fields():
     assert cfg.planner.effort == "high"
     with pytest.raises(ValueError):
         RoleConfig(effort="extreme")
+    with pytest.raises(ValueError):
+        PipelineConfig(crossfade_s=-0.5)
 
 
 def test_no_call_starts_once_the_spend_cap_is_reached(tmp_path):

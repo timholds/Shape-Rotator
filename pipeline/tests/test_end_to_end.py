@@ -44,9 +44,9 @@ def test_a_question_becomes_a_video(tmp_path, board_dict):
     result = make_video("What follows Hello?", tmp_path, cfg, client=client)
     assert result["status"] == "ok", result
     assert [s["status"] for s in result["scenes"]] == ["ok", "ok"]
-    assert all(s["final_findings"] == 0 for s in result["scenes"])
-    # two scenes of 1s fade-in + 1s wait + 0.5s fade-out
-    assert abs(result["video_s"] - 5.0) < 0.3
+    assert all(s["final_findings"] == 0 and s["final_ends_empty"] is False for s in result["scenes"])
+    # two scenes of 1s fade-in + 1.5s hold, joined by a 0.5s crossfade
+    assert abs(result["video_s"] - 4.5) < 0.3
     roles = [role_of(r) for r in client.requests]
     assert roles.count("planner") == 1 and roles.count("scene") == 4 and roles.count("critic") == 2
     usage = result["usage"]
@@ -79,14 +79,40 @@ def test_a_failed_scene_leaves_a_partial_video(tmp_path, board_dict):
     assert (tmp_path / "video.mp4").exists()
 
 
-def test_assembly_joins_videos_in_order(tmp_path):
+def _clips(tmp_path, colours, seconds=1):
     import subprocess
 
     parts = []
-    for i, colour in enumerate(("red", "blue")):
+    for i, colour in enumerate(colours):
         p = tmp_path / f"{i}.mp4"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={colour}:s=320x180:d=1:r=15",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={colour}:s=320x180:d={seconds}:r=15",
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", str(p)], check=True)
         parts.append(p)
-    out = assemble(parts, tmp_path / "joined.mp4")
+    return parts
+
+
+def _rgb(video, t):
+    import numpy as np
+
+    from pipeline.critic import frames_at
+
+    return np.asarray(frames_at(video, [t])[0][1], dtype=float).mean(axis=(0, 1))
+
+
+def test_assembly_crossfades_videos_in_order(tmp_path):
+    out = assemble(_clips(tmp_path, ("red", "lime", "blue"), seconds=2), tmp_path / "joined.mp4", crossfade_s=0.5)
+    assert abs(duration_s(out) - 5.0) < 0.15  # 3 x 2 s, less 0.5 s for each of the 2 joins
+    red, green, blue = _rgb(out, 0.5), _rgb(out, 2.5), _rgb(out, 4.8)
+    assert red[0] > 200 > 60 > red[1] and green[1] > 200 > 60 > green[0] and blue[2] > 200 > 60 > blue[0]
+    mixed = _rgb(out, 1.75)  # half-way through the first join: red and green both show
+    assert 60 < mixed[0] < 200 and 60 < mixed[1] < 200
+
+
+def test_assembly_with_no_crossfade_cuts_end_to_end(tmp_path):
+    out = assemble(_clips(tmp_path, ("red", "blue")), tmp_path / "joined.mp4", crossfade_s=0)
     assert abs(duration_s(out) - 2.0) < 0.15
+
+
+def test_a_crossfade_is_never_longer_than_half_the_shortest_scene(tmp_path):
+    out = assemble(_clips(tmp_path, ("red", "blue")), tmp_path / "joined.mp4", crossfade_s=2.0)
+    assert abs(duration_s(out) - 1.5) < 0.15

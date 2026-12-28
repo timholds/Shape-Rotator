@@ -42,6 +42,7 @@ class RenderResult:
     duration_s: float | None
     wall_s: float | None
     rendered: bool = True  # False when the file failed the pre-check and was not run
+    ends_empty: bool | None = None  # the last frame shows nothing (None: not rendered, or could not be read)
 
     @property
     def video(self) -> Path | None:
@@ -55,7 +56,7 @@ class RenderResult:
 
     def to_dict(self) -> dict:
         return {"index": self.index, "dir": str(self.dir), "ok": self.ok, "rendered": self.rendered,
-                "n_findings": self.n_findings,
+                "n_findings": self.n_findings, "ends_empty": self.ends_empty,
                 "duration_s": self.duration_s, "wall_s": self.wall_s,
                 "counts": (self.report or {}).get("counts"),
                 "error": None if self.ok else (self.summary.splitlines() or [""])[-1][:300]}
@@ -113,8 +114,32 @@ def render(code: str, scene_name: str, out_dir: Path, *, index: int, quality: st
         duration_s=report.get("duration_s") if ok else None,
         wall_s=run.get("wall_s") if run else None,
     )
+    if result.video is not None:
+        try:
+            result.ends_empty = last_frame_is_empty(result.video)
+        except Exception:  # noqa: BLE001 - an unreadable video is not a reason to fail a render that worked
+            result.ends_empty = None
     (out_dir / "summary.txt").write_text(summary + ("\n\n" + tb if tb else "") + "\n")
     return result
+
+
+EMPTY_MAX_LEVEL = 24  # of 255: a frame whose brightest pixel is darker than this shows nothing
+
+
+def last_frame_is_empty(video: Path) -> bool | None:
+    """Whether the video's last frame is blank: every pixel near black, as after a fade-out."""
+    import av
+
+    last = None
+    with av.open(str(video)) as container:
+        stream = container.streams.video[0]
+        if container.duration:  # from a keyframe shortly before the end, decode to the end
+            container.seek(max(0, container.duration - 2 * av.time_base), backward=True)
+        for frame in container.decode(stream):
+            last = frame
+    if last is None:
+        return None
+    return last.to_image().convert("L").getextrema()[1] < EMPTY_MAX_LEVEL
 
 
 def _read_json(path: Path) -> dict | None:
@@ -136,6 +161,10 @@ def tool_report(result: RenderResult, *, renders_left: int, target_s: float) -> 
             lines.append(f"The layout checker reported {result.n_findings} defect(s) above.")
         else:
             lines.append("The layout checker reported no defects.")
+        if result.ends_empty:
+            lines.append("The last frame is empty: the scene fades out or clears the frame at the end. End on the "
+                         "picture the plan's `hands_off` describes and hold it; the scenes are joined with a "
+                         "crossfade, which makes the transition.")
     return "\n".join(lines)
 
 
