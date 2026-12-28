@@ -1,0 +1,438 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 8.13,
+  "check_overhead_s": 1.34,
+  "duration_s": 30.07,
+  "n_plays": 23,
+  "n_keyframes": 14,
+  "n_samples": 46,
+  "max_visible_text": 9,
+  "defects": [
+    {
+      "kind": "text_gap",
+      "detail": "Text('plain GD') and Text('tuned momentum') overlap by 0.19 along 0.28 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 16.67,
+      "first_at": "construct:132",
+      "last_t": 29.53,
+      "worst_t": 16.67,
+      "n_keyframes": 9
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 1,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:48",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.80.png",
+      "t": 2.8,
+      "play": 3,
+      "at": "construct:67",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0006.13.png",
+      "t": 6.13,
+      "play": 5,
+      "at": "construct:69",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0008.33.png",
+      "t": 8.33,
+      "play": 7,
+      "at": "construct:73",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0011.53.png",
+      "t": 11.53,
+      "play": 9,
+      "at": "construct:77",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0013.07.png",
+      "t": 13.07,
+      "play": 10,
+      "at": "construct:102",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0014.27.png",
+      "t": 14.27,
+      "play": 11,
+      "at": "construct:104",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0015.67.png",
+      "t": 15.67,
+      "play": 13,
+      "at": "construct:131",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0016.67.png",
+      "t": 16.67,
+      "play": 14,
+      "at": "construct:132",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        },
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0017.87.png",
+      "t": 17.87,
+      "play": 16,
+      "at": "construct:140",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        },
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0023.47.png",
+      "t": 23.47,
+      "play": 18,
+      "at": "construct:156",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        },
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0024.87.png",
+      "t": 24.87,
+      "play": 20,
+      "at": "construct:163",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0025.27.png",
+      "t": 25.27,
+      "play": 21,
+      "at": "construct:164",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        },
+        {
+          "desc": "Text('plain GD')",
+          "box": [
+            1.614,
+            -2.025,
+            3.186,
+            -1.675
+          ]
+        },
+        {
+          "desc": "Text('tuned momentum')",
+          "box": [
+            2.991,
+            -1.99,
+            6.209,
+            -1.71
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0030.07.png",
+      "t": 30.07,
+      "play": 23,
+      "at": "construct:167",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

@@ -211,3 +211,8 @@ stop, every job falls within 10–45 minutes. Even so, the prediction was not te
   counts came from mean brightness. Momentum Part3's last frame keeps a trail of orange dots that its fade-out missed,
   so the counts are 21 and 17, plus that scene. No critique noticed the dots, and it is now listed among the critic's
   misses.
+- **Blind spot narrowed** (`../2026-12-28-text-gap/REPORT.md`). `text_gap` now catches two text boxes that intersect
+  when they face along half their shorter facing edge, so small labels side by side count. Both momentum collisions
+  are now reported. Re-checked on the checker-v2 set and this run's renders, it adds no other findings and loses none.
+  The pre-registered first version also flagged parts of one formula and was falsified (precision 0.29). Labels
+  0–0.05 apart without touching are still missed.

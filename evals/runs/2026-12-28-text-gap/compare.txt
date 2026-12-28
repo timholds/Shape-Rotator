@@ -1,0 +1,15 @@
+| render | reference | now | missing | new |
+|---|---|---|---|---|
+| e2e/momentum_narrow_valley/Part3/01 | 0 | 1 | 0 | 1 |
+    NEW e2e/momentum_narrow_valley/Part3/01#1 [text_gap] t=21.47-30.8: Text('distance to minimum') and Text('momentum: 0.09 at step 20') overlap by 0.12 along 0.28 units of facing edge (minimum gap 0.05): they read as one block
+| e2e/momentum_narrow_valley/Part4/01 | 0 | 1 | 0 | 1 |
+    NEW e2e/momentum_narrow_valley/Part4/01#1 [text_gap] t=16.67-29.53: Text('plain GD') and Text('tuned momentum') overlap by 0.19 along 0.28 units of facing edge (minimum gap 0.05): they read as one block
+
+Recall on the two momentum collisions:
+  e2e/momentum_narrow_valley/Part3/01: flagged - Text('distance to minimum') and Text('momentum: 0.09 at step 20') overlap by 0.12 along 0.28 units of facing edge (minimum gap 0.05): they read as one block
+  e2e/momentum_narrow_valley/Part4/01: flagged - Text('plain GD') and Text('tuned momentum') overlap by 0.19 along 0.28 units of facing edge (minimum gap 0.05): they read as one block
+
+New text_gap findings: 0 on the 28 checker-v2 renders, 2 on the 32 e2e renders (the two momentum ones included)
+Checker errors: 0 
+Overhead, median: 17.6% now, 15.8% in the reference
+Review pages: 2 in evals/runs/2026-12-28-text-gap/review

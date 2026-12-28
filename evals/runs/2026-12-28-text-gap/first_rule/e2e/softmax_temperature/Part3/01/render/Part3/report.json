@@ -1,0 +1,247 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part3/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 38.85,
+  "check_overhead_s": 2.03,
+  "duration_s": 34.8,
+  "n_plays": 23,
+  "n_keyframes": 14,
+  "n_samples": 65,
+  "max_visible_text": 22,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:168",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.67.png",
+      "t": 2.67,
+      "play": 3,
+      "at": "construct:170",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.20.png",
+      "t": 3.2,
+      "play": 4,
+      "at": "construct:171",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0008.67.png",
+      "t": 8.67,
+      "play": 6,
+      "at": "construct:174",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.93.png",
+      "t": 9.93,
+      "play": 8,
+      "at": "construct:178",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.47.png",
+      "t": 10.47,
+      "play": 9,
+      "at": "construct:181",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0014.00.png",
+      "t": 14.0,
+      "play": 11,
+      "at": "construct:185",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0020.00.png",
+      "t": 20.0,
+      "play": 12,
+      "at": "construct:186",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0021.47.png",
+      "t": 21.47,
+      "play": 14,
+      "at": "construct:193",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0022.47.png",
+      "t": 22.47,
+      "play": 16,
+      "at": "construct:197",
+      "n_text": 22,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0026.47.png",
+      "t": 26.47,
+      "play": 18,
+      "at": "construct:201",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0029.47.png",
+      "t": 29.47,
+      "play": 19,
+      "at": "construct:202",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0030.27.png",
+      "t": 30.27,
+      "play": 21,
+      "at": "construct:206",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0034.80.png",
+      "t": 34.8,
+      "play": 23,
+      "at": "construct:210",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

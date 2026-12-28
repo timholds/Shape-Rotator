@@ -1,0 +1,3 @@
+scene.py: ok (8.99s wall)
+  Part4: ok, 30.07s of video, 23 plays, 14 keyframes
+    [text_gap] t=16.67s, after the play at construct:132: Text('plain GD') and Text('tuned momentum') overlap by 0.19 along 0.28 units of facing edge (minimum gap 0.05): they read as one block

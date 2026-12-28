@@ -1,0 +1,3 @@
+scene.py: ok (18.24s wall)
+  Part1: ok, 50.33s of video, 65 plays, 50 keyframes
+    [stroke_text] t=16.2s, after the play at construct:136: the background box of Text('across: 1.9') (made at construct:134) hides 0.81 units of Ellipse (made at construct:77) around x=-3.4, y=0.2

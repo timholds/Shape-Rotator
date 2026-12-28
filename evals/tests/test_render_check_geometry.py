@@ -55,6 +55,7 @@ def line_of(text: str) -> int:
     ("MovedBetweenPlays", {"jump": 1}),
     ("FlushText", {"text_gap": 1}),
     ("SideBySideLabels", {"text_gap": 1}),
+    ("FormulaInParts", {}),
     ("PlaneSheared", {"plane_gap": 1}),
     ("PlaneShearedBig", {}),
     ("BackedStack", {}),

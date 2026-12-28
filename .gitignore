@@ -16,3 +16,5 @@ evals/runs/**/*film_strip.png
 evals/runs/**/blind/*/compare/
 # e2e stand-in run: the frames each critic stand-in was sent are copies of render keyframes, regenerable from the scenes
 evals/runs/2026-12-26-e2e-pipeline/jobs/*/bridge/*/inbox/*.png
+# text_gap re-check: the contact sheets repeat the reference runs' own (same scenes); review/ holds the evidence
+evals/runs/2026-12-28-text-gap/**/contact_sheet.png

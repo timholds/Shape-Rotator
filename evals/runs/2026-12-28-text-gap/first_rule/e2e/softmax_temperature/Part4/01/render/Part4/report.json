@@ -1,0 +1,2250 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 13.08,
+  "check_overhead_s": 3.25,
+  "duration_s": 48.2,
+  "n_plays": 58,
+  "n_keyframes": 38,
+  "n_samples": 96,
+  "max_visible_text": 18,
+  "defects": [
+    {
+      "kind": "text_gap",
+      "detail": "SingleStringMathTex('2.0') and SingleStringMathTex('e^{(') are only 0.04 apart along 0.18 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 4.67,
+      "first_at": "construct:184",
+      "last_t": 17.67,
+      "worst_t": 4.67,
+      "n_keyframes": 17
+    },
+    {
+      "kind": "text_gap",
+      "detail": "SingleStringMathTex('-') and SingleStringMathTex('2.0') are only 0.04 apart along 0.01 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 4.67,
+      "first_at": "construct:184",
+      "last_t": 17.67,
+      "worst_t": 4.67,
+      "n_keyframes": 17
+    },
+    {
+      "kind": "text_gap",
+      "detail": "SingleStringMathTex(')/') and SingleStringMathTex('1.0') are only 0.03 apart along 0.18 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 4.67,
+      "first_at": "construct:184",
+      "last_t": 17.67,
+      "worst_t": 4.67,
+      "n_keyframes": 17
+    },
+    {
+      "kind": "text_gap",
+      "detail": "SingleStringMathTex(')/') and SingleStringMathTex('T}') are only 0.03 apart along 0.18 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 4.67,
+      "first_at": "construct:184",
+      "last_t": 17.67,
+      "worst_t": 4.67,
+      "n_keyframes": 17
+    },
+    {
+      "kind": "text_gap",
+      "detail": "SingleStringMathTex('T}') and SingleStringMathTex('e^{1/') are only 0.03 apart along 0.18 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 6.07,
+      "first_at": "construct:186",
+      "last_t": 17.67,
+      "worst_t": 6.07,
+      "n_keyframes": 15
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 5,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:148",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 3,
+      "at": "construct:182",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.67.png",
+      "t": 4.67,
+      "play": 5,
+      "at": "construct:184",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0006.07.png",
+      "t": 6.07,
+      "play": 7,
+      "at": "construct:186",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0006.87.png",
+      "t": 6.87,
+      "play": 9,
+      "at": "construct:189",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0008.33.png",
+      "t": 8.33,
+      "play": 11,
+      "at": "construct:210",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0009.07.png",
+      "t": 9.07,
+      "play": 12,
+      "at": "construct:213",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0010.47.png",
+      "t": 10.47,
+      "play": 14,
+      "at": "construct:210",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0011.20.png",
+      "t": 11.2,
+      "play": 15,
+      "at": "construct:213",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0012.60.png",
+      "t": 12.6,
+      "play": 17,
+      "at": "construct:210",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0013.33.png",
+      "t": 13.33,
+      "play": 18,
+      "at": "construct:213",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0014.27.png",
+      "t": 14.27,
+      "play": 20,
+      "at": "construct:220",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{(')",
+          "box": [
+            -0.101,
+            1.768,
+            0.154,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('2.0')",
+          "box": [
+            0.189,
+            1.921,
+            0.545,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('-')",
+          "box": [
+            0.587,
+            1.986,
+            0.764,
+            1.998
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.0')",
+          "box": [
+            0.821,
+            1.921,
+            1.165,
+            2.1
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')/')",
+          "box": [
+            1.198,
+            1.861,
+            1.429,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            1.46,
+            1.926,
+            1.656,
+            2.103
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('e^{1/')",
+          "box": [
+            2.262,
+            1.768,
+            2.7,
+            2.123
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('T}')",
+          "box": [
+            2.732,
+            1.926,
+            2.927,
+            2.103
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0018.67.png",
+      "t": 18.67,
+      "play": 22,
+      "at": "construct:225",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0019.47.png",
+      "t": 19.47,
+      "play": 23,
+      "at": "construct:239",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0020.07.png",
+      "t": 20.07,
+      "play": 24,
+      "at": "construct:240",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0021.13.png",
+      "t": 21.13,
+      "play": 26,
+      "at": "construct:252",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0022.07.png",
+      "t": 22.07,
+      "play": 27,
+      "at": "construct:253",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0022.80.png",
+      "t": 22.8,
+      "play": 29,
+      "at": "construct:261",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0023.40.png",
+      "t": 23.4,
+      "play": 30,
+      "at": "construct:252",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0024.33.png",
+      "t": 24.33,
+      "play": 31,
+      "at": "construct:253",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0025.07.png",
+      "t": 25.07,
+      "play": 33,
+      "at": "construct:261",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0025.67.png",
+      "t": 25.67,
+      "play": 34,
+      "at": "construct:252",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0026.60.png",
+      "t": 26.6,
+      "play": 35,
+      "at": "construct:253",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0027.33.png",
+      "t": 27.33,
+      "play": 37,
+      "at": "construct:261",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0027.93.png",
+      "t": 27.93,
+      "play": 38,
+      "at": "construct:252",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0028.87.png",
+      "t": 28.87,
+      "play": 39,
+      "at": "construct:253",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0029.60.png",
+      "t": 29.6,
+      "play": 41,
+      "at": "construct:261",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0030.20.png",
+      "t": 30.2,
+      "play": 42,
+      "at": "construct:252",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/029_t0031.13.png",
+      "t": 31.13,
+      "play": 43,
+      "at": "construct:253",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/030_t0031.87.png",
+      "t": 31.87,
+      "play": 45,
+      "at": "construct:261",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/031_t0032.40.png",
+      "t": 32.4,
+      "play": 46,
+      "at": "construct:267",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/032_t0036.60.png",
+      "t": 36.6,
+      "play": 48,
+      "at": "construct:272",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/033_t0037.80.png",
+      "t": 37.8,
+      "play": 49,
+      "at": "construct:289",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/034_t0040.27.png",
+      "t": 40.27,
+      "play": 51,
+      "at": "construct:289",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/035_t0042.73.png",
+      "t": 42.73,
+      "play": 53,
+      "at": "construct:289",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/036_t0044.60.png",
+      "t": 44.6,
+      "play": 55,
+      "at": "construct:294",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/037_t0045.20.png",
+      "t": 45.2,
+      "play": 56,
+      "at": "construct:295",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/038_t0048.20.png",
+      "t": 48.2,
+      "play": 58,
+      "at": "construct:298",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

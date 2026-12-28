@@ -172,4 +172,5 @@ Three collisions the critic caught were not reported by render_check v2:
   0.28 edge. (Boxes recomputed with `render_check._text_box` from the scene's own text, size and position.) At font size 26 or below,
   no single line of text is tall enough to share a 0.30 edge, so side-by-side collisions of short labels can only be
   caught by `text_overlap`.
+  *Since fixed for boxes that intersect:* both are now reported (`../../2026-12-28-text-gap/REPORT.md`).
 - bayes Part1 (minor): two boxes touching. Shape-on-shape contact is outside v2's checks by design.

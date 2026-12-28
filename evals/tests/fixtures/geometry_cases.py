@@ -4,7 +4,7 @@ Each defect scene plants exactly one defect; its twin differs only in what the c
 """
 
 from manim import (
-    DOWN, LEFT, ORIGIN, PI, RIGHT, UP, UR, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, FadeOut, Line,
+    BLUE, DOWN, GREEN, LEFT, ORIGIN, PI, RIGHT, UP, UR, ApplyMatrix, Axes, Circle, Create, Dot, FadeIn, FadeOut, Line,
     MathTex, NumberPlane, Scene, Square, Tex, Text, ValueTracker, VMobject, Write, always_redraw, np,
 )
 
@@ -161,6 +161,18 @@ class SideBySideLabels(Scene):
         left = Text("plain GD", font_size=26).move_to([-2.2, -1, 0])
         right = Text("tuned momentum", font_size=26).next_to(left, RIGHT, buff=0.25)
         self.play(FadeIn(plain), FadeIn(tuned), FadeIn(left), FadeIn(right))
+
+
+class FormulaInParts(Scene):
+    """One formula written out in steps (e2e run, softmax Part4). Each step adds its parts to the scene as texts of their
+    own, which LaTeX's layout sets 0.03 apart: not a gap."""
+
+    def construct(self):
+        f = MathTex(r"e^{(", r"2.0", r"-", r"1.0", r")/", r"T}", r"=\,", r"e^{1/", r"T}", font_size=36)
+        f[1].set_color(BLUE)
+        f[3].set_color(GREEN)
+        self.play(Write(f[0:6]))
+        self.play(Write(f[6:9]))
 
 
 class PlaneSheared(Scene):
