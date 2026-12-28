@@ -24,6 +24,37 @@ the idea cleanly, reply LGTM with no code."""
 REVIEW = ("Above are evenly spaced frames from your render, ending on the last frame. "
           "Return the full revised file, or reply LGTM if it is good as is.")
 
+CHECK_SYSTEM = """You check the mathematics in a Manim scene before it is published. You are given the scene's
+code. Write a plain top-level Python script (no manim, no classes, no functions you do not call) that checks
+every mathematical claim the video shows or states: equations, numeric values, matrices and their products,
+and statements in words. Start with `from sympy import *` and use exact arithmetic. Use concrete numbers only,
+never symbols: test a general statement on a few specific examples (small matrices, numbers, functions).
+Call `check(condition, "the claim, as the video states it")` once per claim, where condition is a plain
+True/False; `check` is already defined. Recompute every value from its definition: never copy a value the
+video claims into the computation that checks it, and check the video's own numbers directly (multiply its
+matrices, substitute its values) instead of comparing them with a library routine whose conventions may
+differ (do not call decomposition routines such as cholesky, LU or QR). Ignore layout, colours and wording. sympy notes: M.T, M.is_upper, M.is_lower, M.is_symmetric(),
+M.is_positive_definite, M.det(), M.eigenvals() (a dict); compare exact values with ==.
+Return only the script in one ```python block."""
+
+# Runs a check script through render(), so through the sandbox in production. Each top-level statement runs
+# on its own: one that errors (e.g. an undecidable comparison) is skipped instead of losing every check.
+# A false claim fails the "render"; otherwise a tiny empty scene renders.
+MATH_RUNNER = """import ast
+from sympy import *
+_fails = []
+def check(ok, claim):
+    if not ok: _fails.append(claim)
+for _node in ast.parse({script!r}).body:
+    try: exec(compile(ast.Module([_node], []), "check", "exec"))
+    except Exception: pass
+if _fails: raise AssertionError("MATH CHECK FAILED" + "".join(f"\\n- {{c}}" for c in _fails))
+from manim import *
+class MathCheckDone(Scene):
+    def construct(self):
+        self.wait(0.1)
+"""
+
 # Appended to scene.py at render time. After each play/wait it notes objects cut off by the frame edge,
 # and at the end objects that were never on screen. Objects parked off-screen that later come into view
 # (slide-ins, camera pans) are not flagged.
@@ -85,13 +116,14 @@ class Render:
     video: Path | None = None
     frames: list[bytes] = field(default_factory=list)
     offscreen: str = ""
+    math: str = ""
 
 
-def llm(msgs: list[dict]):
+def llm(msgs: list[dict], system: str = SYSTEM):
     with client.beta.messages.stream(
         model=MODEL,
         max_tokens=64000,
-        system=SYSTEM,
+        system=system,
         messages=msgs,
         **CLAUDE_ONLY,
     ) as stream:
@@ -157,9 +189,30 @@ def render_local(code: str, workdir: Path, quality: str = "l", timeout: int = 30
     return Render(True, p.stderr[-2000:], code, videos[0], grab_frames(videos[0]), "\n".join(first.values()))
 
 
+def math_check(code: str, workdir: Path) -> str:
+    """Claims in the scene that a model-written sympy script finds false; "" if none were found."""
+    resp = llm([{"role": "user", "content": f"```python\n{code}```"}], CHECK_SYSTEM)
+    script = extract_code("".join(b.text for b in resp.content if b.type == "text"))
+    if not script:
+        return ""
+    r = render(MATH_RUNNER.format(script=script), workdir)
+    return "" if r.ok or "MATH CHECK FAILED" not in r.log else r.log[r.log.rindex("MATH CHECK FAILED") + 18:].strip()
+
+
 def image_block(png: bytes) -> dict:
     return {"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                         "data": base64.b64encode(png).decode()}}
+
+
+def problems(r: Render) -> str:
+    out = []
+    if r.offscreen:
+        out.append(f"Layout check found:\n{r.offscreen}\nIf content runs off-screen, clear or replace earlier "
+                   "content before adding more, rather than nudging positions.")
+    if r.math:
+        out.append(f"A sympy check of the scene's math found these claims false:\n{r.math}\n"
+                   "Fix the math.")
+    return "\n\n".join(out)
 
 
 def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render | None, list[dict]]:
@@ -171,16 +224,16 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
         msgs.append({"role": "assistant", "content": resp.content})  # keep thinking blocks intact
         code = extract_code("".join(b.text for b in resp.content if b.type == "text"))
         if code is None:  # LGTM (or no code at all on the first turn -> best stays None)
-            if not (best and best.offscreen):
+            if not (best and (best.offscreen or best.math)):
                 break
-            msgs.append({"role": "user", "content": f"Not accepted, the layout check still finds:\n{best.offscreen}\n"
+            msgs.append({"role": "user", "content": f"Not accepted, the checks still find:\n{problems(best)}\n"
                                                     "Return the full revised file."})
             continue
         r = render(code, workdir / f"turn{turn}")
         if r.ok:
+            r.math = math_check(code, workdir / f"turn{turn}" / "math_check")
             best = r
-            review = (f"Layout check found:\n{r.offscreen}\nIf content runs off-screen, clear or replace earlier "
-                      f"content before adding more, rather than nudging positions.\n\n{REVIEW}") if r.offscreen else REVIEW
+            review = f"{problems(r)}\n\n{REVIEW}" if r.offscreen or r.math else REVIEW
             msgs.append({"role": "user", "content": [*map(image_block, r.frames), {"type": "text", "text": review}]})
         else:
             msgs.append({"role": "user", "content": f"Render failed:\n{r.log}"})

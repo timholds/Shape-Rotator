@@ -10,3 +10,4 @@ ManimPango==0.6.0
 starlette==0.45.3
 requests==2.32.3
 pytest==8.4.2
+sympy==1.13.3

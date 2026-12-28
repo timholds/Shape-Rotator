@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from agent import MODEL, USAGE, make_video, to_jsonable  # noqa: E402
+from agent import MODEL, USAGE, make_video, problems, to_jsonable  # noqa: E402
 
 
 def main(ids: list[str]) -> None:
@@ -37,6 +37,7 @@ def main(ids: list[str]) -> None:
             "render_errors": sum(isinstance(m["content"], str) and m["content"].startswith("Render failed")
                                  for m in msgs),
             "video": str(best.video.relative_to(ROOT)) if best else None,
+            "final_checks": problems(best) if best else None,
             "seconds": round(time.time() - start, 1), "error": error,
             "tokens": {"input": sum(u["input"] for u in USAGE), "output": sum(u["output"] for u in USAGE),
                        "per_turn": list(USAGE)},
