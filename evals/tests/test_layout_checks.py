@@ -96,6 +96,18 @@ def test_box_gap(a, b, gap, shared):
     assert lc.box_gap(b, a) == pytest.approx((gap, shared))
 
 
+@pytest.mark.parametrize("a,b,span", [
+    ((0, 0, 2, 1), (0, 1.2, 3, 2), 2.0),          # one above the other: the narrower width
+    ((0, 0, 1.6, 0.28), (1.4, 0.02, 4.6, 0.3), 0.28),  # side by side, overlapping in x: the lower height
+    ((0, 0, 1, 0.3), (1.02, 0, 2, 0.2), 0.2),     # side by side, apart: the lower height
+    ((0, 0, 1, 1), (2, 2, 3, 3), 0.0),            # corner to corner
+    ((0, 0, 2, 1), (0.5, 0.9, 2.5, 2), 2.0),      # overlapping more in x than in y: they face along y
+])
+def test_facing_span(a, b, span):
+    assert lc.facing_span(a, b) == pytest.approx(span)
+    assert lc.facing_span(b, a) == pytest.approx(span)
+
+
 def test_boxes_overlap_counts_a_flat_line_box():
     horizontal_line = (-3, 0.5, 3, 0.5)  # zero height
     assert lc.boxes_overlap(horizontal_line, (0, 0, 1, 1))

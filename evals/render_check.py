@@ -7,7 +7,9 @@ successful render does not rule out:
 
   text_offframe   a text mobject extends past the camera frame (clipped)
   text_overlap    two text mobjects' boxes overlap by >= OVERLAP_FRACTION of the smaller box
-  text_gap        two text boxes face each other closer than MIN_TEXT_GAP: they read as one block
+  text_gap        two text boxes face each other closer than MIN_TEXT_GAP: they read as one block. They
+                  must face along MIN_SHARED_EDGE, or along SHARED_EDGE_FRACTION of the shorter facing
+                  edge if that is less, so two small labels side by side count too
   stroke_text     a line or shape edge crosses a text's glyphs (drawn over it, or running through
                   text that has no background box), or a text's background box hides content.
                   A NumberPlane grid may run under any text; a straight line that runs off the
@@ -95,7 +97,9 @@ SHAPE_FRAME_TOL = 0.05   # a shape may reach this far past the frame (stroke wid
 MIN_CROSSING = 0.03      # this much stroke inside a text's glyph boxes crosses the text (~2 px at 480p)
 MIN_HIDDEN = 0.10        # this much content under a text's background box is hidden by it
 MIN_TEXT_GAP = 0.05      # facing text boxes closer than this read as one block ...
-MIN_SHARED_EDGE = 0.30   # ... if they face each other along at least this length
+MIN_SHARED_EDGE = 0.30   # ... if they face each other along at least this length,
+SHARED_EDGE_FRACTION = 0.5  # ... or along this share of the shorter facing edge, if that is less: a line
+                            # of small text is under 0.30 tall, so two labels side by side face along less
 JUMP_UNITS = 0.50        # a move this large in one step, with no animation, is a jump
 PLANE_UNCOVERED = 0.01   # share of the frame a plane that once filled it may leave empty
 PLANE_FILLS = 0.005      # a plane leaving at most this share empty at a keyframe fills the frame
@@ -954,15 +958,18 @@ def _text_gaps(boxes: list[TextBox]) -> list[Finding]:
     found = []
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
-            gap, shared = lc.box_gap((a.x0, a.y0, a.x1, a.y1), (b.x0, b.y0, b.x1, b.y1))
-            if shared < MIN_SHARED_EDGE or gap >= MIN_TEXT_GAP:
+            ab, bb = (a.x0, a.y0, a.x1, a.y1), (b.x0, b.y0, b.x1, b.y1)
+            gap, shared = lc.box_gap(ab, bb)
+            if gap >= MIN_TEXT_GAP or shared <= 0:
+                continue
+            if shared < min(MIN_SHARED_EDGE, SHARED_EDGE_FRACTION * lc.facing_span(ab, bb)):
                 continue
             if gap < 0:
                 iw, ih = min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
                 if iw * ih / max(min(a.area, b.area), 1e-9) >= OVERLAP_FRACTION:
                     continue
             pair = tuple(sorted((a.desc, b.desc)))
-            how = "overlap slightly" if gap < -1e-3 else "touch" if gap < 1e-3 else f"are only {gap:.2f} apart"
+            how = f"overlap by {-gap:.2f}" if gap < -1e-3 else "touch" if gap < 1e-3 else f"are only {gap:.2f} apart"
             found.append(Finding("text_gap", ("text_gap",) + pair,
                                  f"{pair[0]} and {pair[1]} {how} along {shared:.2f} units of facing edge "
                                  f"(minimum gap {MIN_TEXT_GAP}): they read as one block", [a, b],

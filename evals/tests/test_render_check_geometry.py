@@ -4,6 +4,7 @@ plane_gap and jump. Renders the scenes in fixtures/geometry_cases.py once (well 
 Run from the repo root:  python -m pytest evals/tests -q
 """
 
+import re
 from pathlib import Path
 
 import pytest
@@ -53,6 +54,7 @@ def line_of(text: str) -> int:
     ("SmoothMoves", {}),
     ("MovedBetweenPlays", {"jump": 1}),
     ("FlushText", {"text_gap": 1}),
+    ("SideBySideLabels", {"text_gap": 1}),
     ("PlaneSheared", {"plane_gap": 1}),
     ("PlaneShearedBig", {}),
     ("BackedStack", {}),
@@ -124,6 +126,12 @@ def test_jump_between_plays(geometry):
 def test_flush_text_reads_as_one_block(geometry):
     d = only(geometry[1], "FlushText", "text_gap")
     assert "Text('lower line') and Text('upper line') touch" in d["detail"]
+
+
+def test_small_labels_side_by_side_read_as_one(geometry):
+    d = only(geometry[1], "SideBySideLabels", "text_gap")
+    # the boxes overlap by 0.20 and share a 0.28 edge: the glyphs' boxes, a little tighter
+    assert re.search(r"Text\('plain GD'\) and Text\('tuned momentum'\) overlap by 0\.(1[5-9]|2[0-2]) along 0\.2", d["detail"])
 
 
 def test_plane_gap_reports_the_worst_moment(geometry):

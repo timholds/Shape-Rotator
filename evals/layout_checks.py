@@ -147,3 +147,16 @@ def box_gap(a, b) -> tuple[float, float]:
     if dy >= 0:
         return dy, -dx
     return max(dx, dy), -min(dx, dy)
+
+
+def facing_span(a, b) -> float:
+    """The shorter of the two edges that face each other in box_gap: the boxes' heights when they sit
+    side by side along x, their widths when one is above the other. 0 when they meet only at a corner,
+    or not at all along either axis."""
+    dx = max(a[0], b[0]) - min(a[2], b[2])
+    dy = max(a[1], b[1]) - min(a[3], b[3])
+    if dx >= 0 and dy >= 0:
+        return 0.0
+    if dy < 0 and (dx >= 0 or dx >= dy):  # box_gap measures the gap along x
+        return min(a[3] - a[1], b[3] - b[1])
+    return min(a[2] - a[0], b[2] - b[0])

@@ -152,6 +152,17 @@ class FlushText(Scene):
         self.play(FadeIn(upper), FadeIn(lower), FadeIn(spaced))
 
 
+class SideBySideLabels(Scene):
+    """Two small labels in a row that run into each other (e2e run, momentum Part4), and a row that does not."""
+
+    def construct(self):
+        plain = Text("plain GD", font_size=26).move_to([-2.2, 1, 0])
+        tuned = Text("tuned momentum", font_size=26).move_to([0.0, 1, 0])  # starts 0.2 left of where plain ends
+        left = Text("plain GD", font_size=26).move_to([-2.2, -1, 0])
+        right = Text("tuned momentum", font_size=26).next_to(left, RIGHT, buff=0.25)
+        self.play(FadeIn(plain), FadeIn(tuned), FadeIn(left), FadeIn(right))
+
+
 class PlaneSheared(Scene):
     def construct(self):
         plane = NumberPlane()
