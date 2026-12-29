@@ -37,7 +37,9 @@ drawing or undrawing. These findings say "during the play at". Crossings and ove
 only at keyframes: mid-motion, they are usually the motion itself.
 
 Text in a ThreeDScene that is not fixed in frame is counted as `unchecked_3d_text`
-instead of being checked: where it lands on screen depends on the camera projection. The other
+instead of being checked: where it lands on screen depends on the camera projection. Text fixed
+in frame is checked against a frame around the camera's frame_center, which the scene can move
+(set_camera_orientation(frame_center=...)): that shifts fixed text on screen too. The other
 geometry checks are skipped in a ThreeDScene.
 
 Output, per scene, under OUT/<SceneName>/:
@@ -686,8 +688,8 @@ def _frame_bounds(scene) -> list[float]:
     if frame is not None:  # MovingCamera: the frame is a mobject that can pan and zoom
         cx, cy = frame.get_center()[:2]
         w, h = frame.width, frame.height
-    else:
-        cx = cy = 0.0
+    else:  # Camera and ThreeDCamera: a fixed size around frame_center, which a ThreeDScene can move
+        cx, cy = getattr(camera, "frame_center", (0.0, 0.0))[:2]
         w, h = config.frame_width, config.frame_height
     return [float(cx - w / 2), float(cy - h / 2), float(cx + w / 2), float(cy + h / 2)]
 

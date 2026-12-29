@@ -51,3 +51,15 @@ class ThreeD(ThreeDScene):
         title = Text("fixed title").move_to(ORIGIN + 4.05 * UP)
         self.add_fixed_in_frame_mobjects(title)
         self.play(FadeIn(title), FadeIn(Text("in 3D space")))
+
+
+class ThreeDMovedCentre(ThreeDScene):
+    """The camera's frame centre moved 1.5 to the right before the first frame. Text fixed in the
+    frame is drawn 1.5 to the left of where it sits, so a caption set against the left edge of the
+    default frame is clipped on screen (a defect)."""
+
+    def construct(self):
+        self.set_camera_orientation(frame_center=[1.5, 0, 0])
+        caption = Text("shifted caption", font_size=36).to_edge(LEFT)
+        self.add_fixed_in_frame_mobjects(caption)
+        self.play(FadeIn(caption))

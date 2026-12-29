@@ -34,7 +34,7 @@ def layout(tmp_path_factory):
 def test_every_scene_renders_in_source_order(layout):
     _, _, reports = layout
     assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
-        "Clean", "Overlap", "OffFrame", "Tiny", "ZoomedOut", "ThreeD"]
+        "Clean", "Overlap", "OffFrame", "Tiny", "ZoomedOut", "ThreeD", "ThreeDMovedCentre"]
     for r in reports.values():
         assert r["status"] == "ok" and r["video"] and r["n_keyframes"] >= 1
 
@@ -48,7 +48,8 @@ def test_clean_layout_has_no_findings(layout):
 
 
 @pytest.mark.parametrize("scene,kind", [("Overlap", "text_overlap"), ("OffFrame", "text_offframe"),
-                                        ("Tiny", "tiny_text"), ("ThreeD", "text_offframe")])
+                                        ("Tiny", "tiny_text"), ("ThreeD", "text_offframe"),
+                                        ("ThreeDMovedCentre", "text_offframe")])
 def test_planted_defect_is_found(layout, scene, kind):
     counts = layout[2][scene]["counts"]
     assert counts[kind] == 1
@@ -57,6 +58,13 @@ def test_planted_defect_is_found(layout, scene, kind):
 
 def test_frame_bounds_follow_a_moving_camera(layout):
     assert layout[2]["ZoomedOut"]["counts"]["text_offframe"] == 0
+
+
+def test_frame_bounds_follow_a_moved_3d_frame_centre(layout):
+    # the caption is inside the default frame but drawn 1.5 further left: clipped on screen
+    finding = layout[2]["ThreeDMovedCentre"]["defects"][0]
+    assert finding["kind"] == "text_offframe" and "past the left edge by" in finding["detail"]
+    assert layout[2]["ThreeDMovedCentre"]["keyframes"][-1]["bounds"][0] == pytest.approx(-7.111 + 1.5, abs=1e-3)
 
 
 def test_small_change_in_a_sparse_frame_is_a_new_keyframe(layout):
