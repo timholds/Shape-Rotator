@@ -14,6 +14,7 @@ import anthropic
 
 MODEL = os.getenv("SHAPE_MODEL", "claude-opus-5-5")
 LOCAL_URL = os.getenv("SHAPE_BASE_URL")  # e.g. http://localhost:11434 for Ollama's Anthropic-compatible API
+VISION = os.getenv("SHAPE_VISION", "1") != "0"  # 0 for text-only models: reviews get the checks but no frames
 
 SYSTEM = """You write Manim Community v0.19 code (`from manim import *`), not manimgl / 3b1b manimlib.
 Exactly one Scene subclass per file. Return the complete file in a single ```python block.
@@ -21,7 +22,8 @@ After each render you will see either the error or frames from the video. Fix er
 that overlaps, runs off-screen, is illegible, or does not explain the idea. When the video already explains
 the idea cleanly, reply LGTM with no code."""
 
-REVIEW = ("Above are evenly spaced frames from your render, ending on the last frame. "
+REVIEW = ("Above are evenly spaced frames from your render, ending on the last frame. " if VISION else
+          "The render succeeded. ") + (
           "Return the full revised file, or reply LGTM if it is good as is.")
 
 CHECK_SYSTEM = """You check the mathematics in a Manim scene before it is published. You are given the scene's
@@ -234,7 +236,8 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
             r.math = math_check(code, workdir / f"turn{turn}" / "math_check")
             best = r
             review = f"{problems(r)}\n\n{REVIEW}" if r.offscreen or r.math else REVIEW
-            msgs.append({"role": "user", "content": [*map(image_block, r.frames), {"type": "text", "text": review}]})
+            frames = [*map(image_block, r.frames)] if VISION else []
+            msgs.append({"role": "user", "content": [*frames, {"type": "text", "text": review}]})
         else:
             msgs.append({"role": "user", "content": f"Render failed:\n{r.log}"})
     return best, msgs
