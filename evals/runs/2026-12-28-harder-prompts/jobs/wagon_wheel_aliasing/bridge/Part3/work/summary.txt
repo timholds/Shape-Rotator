@@ -1,5 +1,4 @@
-Scene 3 "Only the leftover shows" (38.0 s, clean layout report): the 5-spoke wheel at (-3.6, 0.3) with the GREEN 72° gap arc and 360° ÷ 5 = 72°; a GREY_C ghost of frame 0, then a 72° clockwise turn that lands exactly on the ghost ("seen: 0° (frozen)"); 8° more clockwise (80° total) with five RED 8° clockwise arcs at radius 2.2 ("seen: 8° forward"); then the coloured rule and the four rows, aligned on "=".
-The table values (nearest multiple of 72°, signed leftover, word) are computed in Python from seen = true - 72·round(true/72).
-The ghost spokes are drawn above the black tyre fill but below the white spokes (z-index), so they show only where the white spokes have moved away.
-Small placement tweaks: the "72°" label sits at about radius 1.4 rather than 1.35, so it clears the green arc. The "8°" label is checked against the title so the two cannot touch.
-It ends holding the title, the wheel at 80° over its ghost, the rule, the table and the last caption, with no fade-out.
+Render 2 fixes both review notes (38.0 s; the layout checker reported nothing).
+1 (major): the old 'seen: 0° (frozen)' line now fades out in the same play as the 8° turn and the switch to 'true turn: 80° per frame'. 'seen: 8° forward' fades in together with the red 8° arrows and the '8°' label. No frame shows 80° next to 'frozen'.
+2 (minor): the rule and the four table rows are now MathTex size 35 instead of 30. The rule is still centred at (3.2, 1.8), and the rows still sit at y = 0.9, 0.3, -0.3, -0.9, aligned on '='.
+I moved 1.2 s of the beat-3 timing into the final hold, so the beat still lasts 10 s. Nothing else changed.

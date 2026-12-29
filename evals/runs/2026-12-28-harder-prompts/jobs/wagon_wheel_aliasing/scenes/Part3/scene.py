@@ -138,19 +138,16 @@ class Part3(Scene):
         self.play(FadeIn(cap3), run_time=0.5)
         self.wait(0.3)
         self.play(Rotate(spokes, angle=-(true_turn - GAP) * DEGREES, about_point=CENTER),
-                  ReplacementTransform(true72, true80), run_time=1.0)
+                  ReplacementTransform(true72, true80), FadeOut(seen0), run_time=1.0)
         self.wait(0.4)
-        self.play(*[Create(a) for a in red_arcs], FadeIn(lbl8), run_time=1.0)
-        self.wait(0.4)
-        self.play(FadeOut(seen0), run_time=0.4)
-        self.play(FadeIn(seen8), run_time=0.4)
-        self.wait(5.1)
+        self.play(*[Create(a) for a in red_arcs], FadeIn(lbl8), FadeIn(seen8), run_time=1.0)
+        self.wait(6.3)
 
         # ------------------------------------------------------------------
         # Beat 4: the rule and the table
         # ------------------------------------------------------------------
         rule = MathTex(r"\text{seen}", r"=", r"\text{true}", r"-", r"(",
-                       r"\text{nearest multiple of }72^\circ", r")", font_size=30)
+                       r"\text{nearest multiple of }72^\circ", r")", font_size=35)
         rule[0].set_color(RED)
         rule[2].set_color(YELLOW)
         rule[5].set_color(GREEN)
@@ -164,7 +161,7 @@ class Part3(Scene):
             s = t - m
             word = "forward" if s > 0 else ("backward" if s < 0 else "frozen")
             row = MathTex(deg_str(t), r"-", deg_str(m), r"=", deg_str(s, signed=True),
-                          r"\quad \text{" + word + "}", font_size=30)
+                          r"\quad \text{" + word + "}", font_size=35)
             row[0].set_color(YELLOW)
             row[2].set_color(GREEN)
             row[4].set_color(RED)

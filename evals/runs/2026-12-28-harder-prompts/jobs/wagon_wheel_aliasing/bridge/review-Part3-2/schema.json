@@ -1,0 +1,68 @@
+{
+ "$defs": {
+  "Issue": {
+   "additionalProperties": false,
+   "properties": {
+    "image": {
+     "description": "The number of the image where the problem shows best.",
+     "type": "integer"
+    },
+    "severity": {
+     "enum": [
+      "blocker",
+      "major",
+      "minor"
+     ],
+     "type": "string"
+    },
+    "category": {
+     "enum": [
+      "wrong_content",
+      "missing_beat",
+      "misleading_visual",
+      "unreadable",
+      "drawing_artifact",
+      "layout",
+      "pacing",
+      "other"
+     ],
+     "type": "string"
+    },
+    "problem": {
+     "description": "What is wrong, as a viewer would see it.",
+     "type": "string"
+    },
+    "fix": {
+     "description": "A concrete change that would fix it.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "image",
+    "severity",
+    "category",
+    "problem",
+    "fix"
+   ],
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "summary": {
+   "description": "Two or three sentences: does the scene do its job?",
+   "type": "string"
+  },
+  "issues": {
+   "items": {
+    "$ref": "#/$defs/Issue"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "summary",
+  "issues"
+ ],
+ "type": "object"
+}

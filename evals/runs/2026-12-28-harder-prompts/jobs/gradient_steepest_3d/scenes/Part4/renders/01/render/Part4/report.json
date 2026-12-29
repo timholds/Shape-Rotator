@@ -11,8 +11,8 @@
     480
   ],
   "fps": 15,
-  "render_wall_s": 39.85,
-  "check_overhead_s": 6.47,
+  "render_wall_s": 39.22,
+  "check_overhead_s": 6.6,
   "duration_s": 33.4,
   "n_plays": 21,
   "n_keyframes": 15,

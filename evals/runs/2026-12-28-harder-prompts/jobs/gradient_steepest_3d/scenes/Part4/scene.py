@@ -48,16 +48,17 @@ def offset_point(p, dxy, phi, theta, zoom=1.0):
 
 
 def box_clear(c, w, h, obs):
+    """Gap between a label box and stroked obstacles (columns: x, y, stroke half-width)."""
     dx = np.maximum(np.abs(obs[:, 0] - c[0]) - w / 2, 0)
     dy = np.maximum(np.abs(obs[:, 1] - c[1]) - h / 2, 0)
-    return float(np.sqrt(dx * dx + dy * dy).min())
+    return float((np.sqrt(dx * dx + dy * dy) - obs[:, 2]).min())
 
 
 def place(anchor, w, h, obs, rmin, rmax):
-    """Label centre near anchor that keeps the label box clear of the obstacle points."""
+    """Label centre near anchor that keeps the label box clear of the obstacles."""
     best, best_score = anchor + np.array([0, -rmax]), -1e9
-    for r in np.arange(rmin, rmax + 1e-9, 0.02):
-        for ang in np.arange(0, TAU, TAU / 72):
+    for r in np.arange(rmin, rmax + 1e-9, 0.01):
+        for ang in np.arange(0, TAU, TAU / 144):
             c = anchor + r * np.array([np.cos(ang), np.sin(ang)])
             if abs(c[0]) + w / 2 > 6.7 or c[1] - h / 2 < -2.85 or c[1] + h / 2 > 2.95:
                 continue
@@ -180,30 +181,39 @@ class Part4(ThreeDScene):
         bases = [(1.8, 1.2), (-1.8, 1.2), (1.8, -1.2), (a147, 0), (-a147, 0), (0, b147), (0, -b147),
                  (np.sqrt(2), 0), (-np.sqrt(2), 0), (0, 1), (0, -1)]
 
-        # ------------------------------------------------ obstacle samples (axes coords)
+        # ------------------------------------------------ obstacles for label placement
         xs = np.linspace(-1.8, 0, 300)
         path_pts = np.array([path_ax(x) for x in xs])
         lin = np.linspace(0, 1, 200)[:, None]
-        x_axis_pts = np.array([-4, 0, 0]) + lin * np.array([8, 0, 0])
-        y_axis_pts = np.array([0, -3, 0]) + lin * np.array([0, 6, 0])
+        axis_pts = np.concatenate([
+            np.array([-4, 0, 0]) + lin * np.array([8, 0, 0]),
+            np.array([0, -3, 0]) + lin * np.array([0, 6, 0]),
+        ])
         z_axis_pts = lin * np.array([0, 0, 3.5])
         rim_pts = ell(0.0, np.linspace(0, TAU, 900, endpoint=False))
-        front_pts = np.concatenate([ell(c, np.linspace(t0, t1, 600)) for c, t0, t1 in ranges])
-        full_pts = np.concatenate([ell(c, np.linspace(0, TAU, 900)) for c in LEVELS])
         parrow_pts = arrow_samples(*P_XY)
         all_arrow_pts = np.concatenate([arrow_samples(x, y) for x, y in bases])
         circ = 0.075 * np.stack([np.cos(np.linspace(0, TAU, 24)), np.sin(np.linspace(0, TAU, 24))], 1)
 
-        obsA = np.concatenate([
-            scrA(np.concatenate([front_pts, rim_pts, path_pts, parrow_pts,
-                                 x_axis_pts, y_axis_pts, z_axis_pts])),
-            scrA(np.array([[*P_XY, Pz]])) + circ,
-        ])
-        obsB = np.concatenate([
-            scrB(np.concatenate([full_pts, rim_pts, path_pts, parrow_pts, all_arrow_pts,
-                                 x_axis_pts, y_axis_pts])),
-            scrB(np.array([[*P_XY, Pz]])) + circ,
-        ])
+        def tag(scr, hw):
+            return np.column_stack([scr, np.full(len(scr), hw)])
+
+        def level_hw(c):
+            return 0.02 if abs(c - 1.47) < 1e-9 else 0.01
+
+        obsA = np.concatenate(
+            [tag(scrA(ell(c, np.linspace(t0, t1, 600))), level_hw(c)) for c, t0, t1 in ranges]
+            + [tag(scrA(rim_pts), 0.01), tag(scrA(path_pts), 0.025), tag(scrA(parrow_pts), 0.03),
+               tag(scrA(np.concatenate([axis_pts, z_axis_pts])), 0.015),
+               tag(scrA(np.array([[*P_XY, Pz]])) + circ, 0.0)]
+        )
+        obsB = np.concatenate(
+            [tag(scrB(ell(c, np.linspace(0, TAU, 900))), level_hw(c)) for c in LEVELS]
+            + [tag(scrB(rim_pts), 0.01), tag(scrB(path_pts), 0.025),
+               tag(scrB(np.concatenate([parrow_pts, all_arrow_pts])), 0.03),
+               tag(scrB(axis_pts), 0.015),
+               tag(scrB(np.array([[*P_XY, Pz]])) + circ, 0.0)]
+        )
 
         # ------------------------------------------------ labels (face the camera)
         plab = MathTex("P", font_size=26, color=YELLOW)
@@ -226,7 +236,7 @@ class Part4(ThreeDScene):
         xlab.move_to(label_pos(xlab, [4, 0, 0], 0.15, 0.5, "A"))
         ylab.move_to(label_pos(ylab, [0, 3, 0], 0.15, 0.5, "A"))
         zlab.move_to(label_pos(zlab, [0, 0, 3.5], 0.15, 0.5, "A"))
-        plab_B = label_pos(plab, P_ax, 0.12, 0.5, "B")
+        plab_B = label_pos(plab, P_ax, 0.12, 0.6, "B")
         xlab_B = label_pos(xlab, [4, 0, 0], 0.15, 0.5, "B")
         ylab_B = label_pos(ylab, [0, 3, 0], 0.15, 0.5, "B")
 

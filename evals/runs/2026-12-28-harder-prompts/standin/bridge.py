@@ -3,8 +3,15 @@
 `pipeline.run.make_video` runs unchanged at the frozen commit; only the Anthropic client is
 replaced. Each request is written to a channel folder as files a stand-in agent reads, and the
 stand-in's reply (a tool call, the end of its turn, or a JSON answer) is handed back to the pipeline
-as the assistant message. Copied unchanged from the first e2e run's standin/bridge.py (only this line
-differs); see ../PLAN.md.
+as the assistant message. Copied from the first e2e run's standin/bridge.py; see ../PLAN.md.
+
+Restarting a job (../DEVIATION.md). The pipeline's own resume keeps the storyboard and every scene
+that finished, and starts the others over. Their requests come again in the same order, so a request
+already sent (inbox/NN.md) is answered from outbox/NN.json without the stand-in, once its text and
+images are checked against the recorded ones (a mismatch holds the job: REPLAY-MISMATCH in the log;
+images may differ by the critic's CHANGED_PIXEL_DELTA, as a re-encoded video does).
+The first request a replayed channel has no reply for is announced with "after-restart". STANDIN_CODE
+names the checkout whose pipeline the job runs.
 
 Channels, under JOB/bridge/:
   planner/            the storyboard request (and the retry, if the first storyboard breaks the limits)
@@ -41,7 +48,11 @@ JOBS = RUN / "jobs"
 PYTHON = sys.executable
 WAIT_S = 100  # an act call returns before the caller's 2-minute command timeout; `wait` resumes it
 
-sys.path.insert(0, str(REPO))
+# The pipeline code a job runs: this checkout, or the one STANDIN_CODE names. A run resumed after this
+# checkout has moved on uses a checkout of the commit it started on (see ../DEVIATION.md).
+CODE = Path(os.environ.get("STANDIN_CODE", str(REPO))).resolve()
+sys.path.insert(0, str(CODE))
+WALL = re.compile(r"\(\d+(?:\.\d+)?s wall\)")  # the only part of a request that differs between runs
 
 
 def now() -> str:
@@ -71,6 +82,20 @@ def last_reply(d: Path) -> dict | None:
 
 # --------------------------------------------------------------------------- pipeline side
 
+def _pixel_delta(a: bytes, b: bytes) -> int:
+    """The largest difference of any pixel between two PNGs, in levels of 255 (256: other sizes).
+    A frame the critic takes from the video differs by a few levels when the video is encoded again."""
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    if a == b:
+        return 0
+    x, y = (np.asarray(Image.open(io.BytesIO(v)).convert("RGB"), dtype=np.int16) for v in (a, b))
+    return int(np.abs(x - y).max()) if x.shape == y.shape else 256
+
+
 def _get(block: Any, key: str) -> Any:
     return block.get(key) if isinstance(block, dict) else getattr(block, key, None)
 
@@ -82,6 +107,8 @@ class Responder:
         self.job, self.root, self.events = job, job / "bridge", events
         self.lock = threading.Lock()
         self.reviews: dict[int, int] = {}
+        self.calls: dict[str, int] = {}   # requests made on each channel by this process
+        self.replayed: set[str] = set()   # channels answered from their outbox since this process began
 
     def emit(self, line: str) -> None:
         with self.lock, self.events.open("a") as f:
@@ -102,12 +129,25 @@ class Responder:
         d = self.root / channel
         if not d.exists():
             self._open(d, kind, params)
-        seq = len(seqs(d / "inbox", ".md")) + 1
-        self._write_inbox(d, seq, params["messages"])
-        before = last_reply(d)
-        if kind != "author" or before is None or before["type"] == "end_turn":
-            self.emit(f"NEEDS {'start' if seq == 1 else 'resume'} {kind} {self.job.name} {channel} inbox/{seq:02d}.md")
+        with self.lock:
+            seq = self.calls[channel] = self.calls.get(channel, 0) + 1
         reply_path = d / "outbox" / f"{seq:02d}.json"
+        if (d / "inbox" / f"{seq:02d}.md").exists():
+            # Sent before the job was restarted. Replay the reply given then, if the request is the same.
+            delta = self._check_replay(d, seq, params["messages"], channel)
+            if reply_path.exists():
+                self.replayed.add(channel)
+                self.emit(f"REPLAY {self.job.name} {channel} {seq:02d}" + (f" pixels within {delta}" if delta else ""))
+                return self._message(json.loads(reply_path.read_text()), seq)
+            restarted = True  # asked but never answered: whoever stood in must be told again
+        else:
+            self._write_inbox(d, seq, params["messages"])
+            restarted = channel in self.replayed
+        self.replayed.discard(channel)
+        before = last_reply(d)
+        if restarted or kind != "author" or before is None or before["type"] == "end_turn":
+            self.emit(f"NEEDS {'start' if seq == 1 else 'resume'} {kind} {self.job.name} {channel} inbox/{seq:02d}.md"
+                      + (" after-restart" if restarted else ""))
         while not reply_path.exists():
             time.sleep(0.5)
         return self._message(json.loads(reply_path.read_text()), seq)
@@ -128,12 +168,46 @@ class Responder:
         script.chmod(0o755)
 
     def _write_inbox(self, d: Path, seq: int, messages: list[dict]) -> None:
+        text, images = self._inbox(d, seq, messages)
+        for name, data in images.items():
+            (d / "inbox" / name).write_bytes(data)
+        write_atomic(d / "inbox" / f"{seq:02d}.md", text)
+
+    def _check_replay(self, d: Path, seq: int, messages: list[dict], channel: str) -> int:
+        """Hold the job, and say so in the events log, if a request differs from the one recorded
+        before the restart: a reply given to one request must not be replayed to another. Text must
+        match but for wall times; images, to within the critic's CHANGED_PIXEL_DELTA. Returns the
+        largest pixel difference found."""
+        text, images = self._inbox(d, seq, messages)
+        diffs = []
+        if WALL.sub("(wall)", text) != WALL.sub("(wall)", (d / "inbox" / f"{seq:02d}.md").read_text()):
+            diffs.append("text")
+            write_atomic(d / "inbox" / f"{seq:02d}.replay.md", text)
+        # the critic's own "visibly changed"
+        from pipeline.critic import CHANGED_PIXEL_DELTA
+
+        worst = 0
+        for name, data in images.items():
+            path = d / "inbox" / name
+            delta = _pixel_delta(path.read_bytes(), data) if path.exists() else 256
+            worst = max(worst, delta)
+            if delta > CHANGED_PIXEL_DELTA:
+                diffs.append(f"{name} by {delta}")
+        if diffs:
+            self.emit(f"REPLAY-MISMATCH {self.job.name} {channel} {seq:02d}: {', '.join(diffs)}")
+            while True:  # stop the job by hand; nothing more of it may run on a different request
+                time.sleep(3600)
+        return worst
+
+    @staticmethod
+    def _inbox(d: Path, seq: int, messages: list[dict]) -> tuple[str, dict[str, bytes]]:
+        """The request as the stand-in reads it: text, and images by file name."""
         last_assistant = max((i for i, m in enumerate(messages) if m["role"] == "assistant"), default=-1)
         names = {}
         if last_assistant >= 0:
             names = {_get(b, "id"): _get(b, "name") for b in messages[last_assistant]["content"]
                      if _get(b, "type") == "tool_use"}
-        parts, img = [], 0
+        parts, img, images = [], 0, {}
         for m in messages[last_assistant + 1:]:
             content = m["content"]
             if isinstance(content, str):
@@ -145,14 +219,14 @@ class Responder:
                 elif b["type"] == "image":
                     img += 1
                     name = f"{seq:02d}-img-{img:02d}.png"
-                    (d / "inbox" / name).write_bytes(base64.b64decode(b["source"]["data"]))
+                    images[name] = base64.b64decode(b["source"]["data"])
                     parts.append(f"[image: {d / 'inbox' / name}  (open it with the Read tool now)]")
                 elif b["type"] == "tool_result":
                     flag = ", is_error" if b.get("is_error") else ""
                     parts.append(f"[tool_result for {names.get(b['tool_use_id'], '?')}{flag}]\n{b['content']}")
                 else:
                     raise ValueError(f"unexpected block type {b['type']}")
-        write_atomic(d / "inbox" / f"{seq:02d}.md", "\n\n".join(parts) + "\n")
+        return "\n\n".join(parts) + "\n", images
 
     @staticmethod
     def _message(reply: dict, seq: int):
@@ -178,6 +252,10 @@ def run(job_id: str, jobs: Path) -> int:
     jobs.mkdir(parents=True, exist_ok=True)
     responder = Responder(jobs / job_id, jobs / "events.log")
     responder.emit(f"START {job_id}")
+    import subprocess
+    commit = subprocess.run(["git", "-C", str(CODE), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip()
+    responder.emit(f"CODE {job_id} {CODE} {commit or '?'}")
     try:
         result = make_video(prompts[job_id], jobs / job_id, cfg, client=FakeClient(responder))
     except BaseException as exc:

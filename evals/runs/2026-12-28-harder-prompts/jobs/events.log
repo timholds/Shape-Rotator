@@ -54,3 +54,47 @@
 05:59:01 NEEDS resume author wagon_wheel_aliasing Part3 inbox/05.md
 05:59:06 NEEDS resume author wagon_wheel_aliasing Part2 inbox/04.md
 05:59:20 NEEDS start author wagon_wheel_aliasing Part4 inbox/01.md
+22:35:32 START gradient_steepest_3d
+22:35:32 CODE gradient_steepest_3d /home/user/sr-run d979050
+22:35:32 REPLAY gradient_steepest_3d Part4 01
+22:35:37 REPLAY gradient_steepest_3d Part4 02
+22:35:38 REPLAY gradient_steepest_3d Part4 03
+22:35:38 REPLAY gradient_steepest_3d Part4 04
+22:36:19 NEEDS resume author gradient_steepest_3d Part4 inbox/05.md after-restart
+22:36:19 START backprop_numbers
+22:36:19 CODE backprop_numbers /home/user/sr-run d979050
+22:36:19 REPLAY backprop_numbers Part4 01
+22:36:19 REPLAY backprop_numbers Part3 01
+22:36:20 NEEDS resume author backprop_numbers Part4 inbox/02.md after-restart
+22:36:20 NEEDS resume author backprop_numbers Part3 inbox/02.md after-restart
+22:36:56 START wagon_wheel_aliasing
+22:36:56 CODE wagon_wheel_aliasing /home/user/sr-run d979050
+22:36:56 NEEDS start author wagon_wheel_aliasing Part4 inbox/01.md after-restart
+22:36:56 REPLAY wagon_wheel_aliasing Part3 01
+22:36:56 REPLAY wagon_wheel_aliasing Part2 01
+22:36:56 REPLAY wagon_wheel_aliasing Part2 02
+22:36:56 REPLAY wagon_wheel_aliasing Part3 02
+22:36:57 REPLAY wagon_wheel_aliasing Part3 03
+22:37:05 REPLAY wagon_wheel_aliasing Part3 04
+22:37:07 REPLAY wagon_wheel_aliasing review-Part3-1 01
+22:37:07 NEEDS resume author wagon_wheel_aliasing Part3 inbox/05.md after-restart
+22:37:13 REPLAY wagon_wheel_aliasing Part2 03
+22:37:14 REPLAY-MISMATCH wagon_wheel_aliasing review-Part2-1 01: 01-img-11.png
+22:38:43 START wagon_wheel_aliasing
+22:38:43 CODE wagon_wheel_aliasing /home/user/sr-run d979050
+22:38:43 NEEDS start author wagon_wheel_aliasing Part4 inbox/01.md after-restart
+22:38:43 REPLAY wagon_wheel_aliasing Part3 01
+22:38:43 REPLAY wagon_wheel_aliasing Part2 01
+22:38:44 REPLAY wagon_wheel_aliasing Part3 02
+22:38:44 REPLAY wagon_wheel_aliasing Part2 02
+22:38:45 REPLAY wagon_wheel_aliasing Part3 03
+22:38:53 REPLAY wagon_wheel_aliasing Part3 04
+22:38:55 REPLAY wagon_wheel_aliasing review-Part3-1 01
+22:38:55 NEEDS resume author wagon_wheel_aliasing Part3 inbox/05.md after-restart
+22:39:01 REPLAY wagon_wheel_aliasing Part2 03
+22:39:03 REPLAY wagon_wheel_aliasing review-Part2-1 01 pixels within 11
+22:39:03 NEEDS resume author wagon_wheel_aliasing Part2 inbox/04.md after-restart
+22:39:26 NEEDS start review backprop_numbers review-Part4-1 inbox/01.md
+22:39:27 NEEDS start review gradient_steepest_3d review-Part4-1 inbox/01.md
+22:39:39 NEEDS start review backprop_numbers review-Part3-1 inbox/01.md
+22:40:44 NEEDS start review wagon_wheel_aliasing review-Part3-2 inbox/01.md

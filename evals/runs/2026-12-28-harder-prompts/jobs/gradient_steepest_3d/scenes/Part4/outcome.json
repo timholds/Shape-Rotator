@@ -3,8 +3,8 @@
  "name": "Part4",
  "status": "running",
  "error": null,
- "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/01/render/Part4/Part4.mp4",
- "final_render": 1,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/03/render/Part4/Part4.mp4",
+ "final_render": 3,
  "final_findings": 0,
  "final_ends_empty": false,
  "final_counts": {
@@ -28,7 +28,51 @@
    "n_findings": 0,
    "ends_empty": false,
    "duration_s": 33.4,
-   "wall_s": 40.52,
+   "wall_s": 39.96,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 4
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/02",
+   "ok": false,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": null,
+   "duration_s": null,
+   "wall_s": 1.05,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": "    ValueError: P_A: anchor=(-2.22,-0.19) c=(-2.11,-0.60) w=0.19 h=0.18 clear=0.151 || x_A: anchor=(4.01,-2.00) c=(3.97,-2.21) w=0.12 h=0.11 clear=0.150 || y_A: anchor=(0.91,-0.10) c=(0.91,0.13) w=0.11 h=0.16 clear=0.149 || z_A: anchor=(0.00,2.02) c=(0.21,2.02) w=0.11 h=0.11 clear=0.157 || P_B: anch"
+  },
+  {
+   "index": 3,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/03",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 33.4,
+   "wall_s": 41.83,
    "counts": {
     "text_offframe": 0,
     "text_overlap": 0,

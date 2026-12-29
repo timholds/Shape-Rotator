@@ -3,8 +3,8 @@
  "name": "Part3",
  "status": "running",
  "error": null,
- "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/01/render/Part3/Part3.mp4",
- "final_render": 1,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+ "final_render": 2,
  "final_findings": 0,
  "final_ends_empty": false,
  "final_counts": {
@@ -28,7 +28,29 @@
    "n_findings": 0,
    "ends_empty": false,
    "duration_s": 38.0,
-   "wall_s": 12.98,
+   "wall_s": 8.35,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 38.0,
+   "wall_s": 7.71,
    "counts": {
     "text_offframe": 0,
     "text_overlap": 0,
@@ -43,9 +65,30 @@
    "error": null
   }
  ],
- "critiques": [],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The 72\u00b0 spoke gap, the frozen 72\u00b0 turn landing exactly on the ghost, and the 80\u00b0 turn (spokes measured at about 10\u00b0, 82\u00b0, 154\u00b0, 226\u00b0, 298\u00b0, with five clockwise red 8\u00b0 arrows) are all correct. The rule and the four-row table are correct, correctly coloured and aligned on '=', and the scene ends holding the planned hands-off picture. Two things need fixing: for about two seconds after the 80\u00b0 turn the readout still says 'seen: 0\u00b0 (frozen)' next to 'true turn: 80\u00b0 per frame', and the rule and table are the smallest text on screen.",
+   "issues": [
+    {
+     "image": 14,
+     "severity": "major",
+     "category": "wrong_content",
+     "problem": "After the wheel turns to the 80\u00b0 state, the top readout already says 'true turn: 80\u00b0 per frame' while the red line below still says 'seen: 0\u00b0 (frozen)' (images 13 and 14, t\u224819.3\u201320.7s). The red 8\u00b0 arrows grow and the caption says 'it looks 8\u00b0 forward' over this stale line. For about two seconds the screen claims that an 80\u00b0 turn looks frozen, which is the exact mix-up between 72\u00b0 and 80\u00b0 that this beat is meant to clear up. Only at about t=21.9s does it change to 'seen: 8\u00b0 forward'.",
+     "fix": "Update both readouts in a single play right after the 8\u00b0 rotation: ReplacementTransform the 'true turn: 72\u00b0\u2026' line into the 80\u00b0 line and the 'seen: 0\u00b0 (frozen)' line into 'seen: 8\u00b0 forward' at the same time. Or FadeOut the old 'seen' line in the same play that rotates the wheel. Either way, no frame should show 'true turn: 80\u00b0' next to 'seen: 0\u00b0 (frozen)'. Then grow the red arcs."
+    },
+    {
+     "image": 23,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The rule 'seen = true \u2212 (nearest multiple of 72\u00b0)' and the four table rows (MathTex at size 30) are visibly smaller than the caption and smaller than the size-26 Text readouts earlier in the same column. The thin green lowercase 'nearest multiple of 72\u00b0' is especially small at 854x480. This is the scene's main takeaway, and it has the least legible text in the frame, though the right column has empty space to spare.",
+     "fix": "Scale the rule and the table group up by about 1.15\u20131.2 (for example font_size 35 for the MathTex). Keep the rule centred near (3.2, 1.8) and the rows on y = 0.9, 0.3, -0.3, -0.9, still aligned on '='. The widened rule (about 6.2 units) still fits between x \u2248 0.1 and 6.3."
+    }
+   ]
+  }
+ ],
  "audit": null,
- "author_note": "",
+ "author_note": "Scene 3 \"Only the leftover shows\" (38.0 s, clean layout report): the 5-spoke wheel at (-3.6, 0.3) with the GREEN 72\u00b0 gap arc and 360\u00b0 \u00f7 5 = 72\u00b0; a GREY_C ghost of frame 0, then a 72\u00b0 clockwise turn that lands exactly on the ghost (\"seen: 0\u00b0 (frozen)\"); 8\u00b0 more clockwise (80\u00b0 total) with five RED 8\u00b0 clockwise arcs at radius 2.2 (\"seen: 8\u00b0 forward\"); then the coloured rule and the four rows, aligned on \"=\".\nThe table values (nearest multiple of 72\u00b0, signed leftover, word) are computed in Python from seen = true - 72\u00b7round(true/72).\nThe ghost spokes are drawn above the black tyre fill but below the white spokes (z-index), so they show only where the white spokes have moved away.\nSmall placement tweaks: the \"72\u00b0\" label sits at about radius 1.4 rather than 1.35, so it clears the green arc. The \"8\u00b0\" label is checked against the title so the two cannot touch.\nIt ends holding the title, the wheel at 80\u00b0 over its ghost, the rule, the table and the last caption, with no fade-out.",
  "lookups": 2,
  "wall_s": 0.0
 }
