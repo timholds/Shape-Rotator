@@ -50,8 +50,11 @@ Commit 127e499 is a snapshot of everything up to then.
   and held the job on that frame. No stand-in had been given anything from it; the check was relaxed
   to the critic's threshold and the job restarted (22:38:43).
 - **The call log is in two parts** for the three resumed jobs: `calls.before-restart.jsonl` (all calls
-  up to the stop) and `calls.jsonl` (calls after the restart, replayed ones included). For measures,
-  take a finished scene's calls from the first and the rest from the second. Likewise
-  `JOB.before-restart.out` and `JOB.out`.
-- **Six stand-ins saw one extra message**, quoted above, that an uninterrupted run would not have
-  sent. Each carries on the same conversation, so what it knows is unchanged.
+  up to the stop) and `calls.jsonl` (every call after it, replayed ones included, and for wagon those
+  of the stopped first restart too). So the logs count some requests two or three times. The count
+  of requests each role made is taken from the bridge instead: one `inbox/NN.md` per request, each
+  answered once. Likewise `JOB.before-restart.out` and `JOB.out` (wagon's: the second restart only).
+- **Five stand-ins saw one extra message**, quoted above, that an uninterrupted run would not have
+  sent: the authors of gradient Part4, backprop Part3 and Part4 (cut off in a tool call) and wagon
+  Part2 and Part3 (cut off while answering). Each carries on the same conversation, so what it knows
+  is unchanged. The wagon Part1 reviewer had already sent its answer and was not needed again.
