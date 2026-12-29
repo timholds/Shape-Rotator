@@ -1,0 +1,33 @@
+{
+  "summary": "The scene does its job. All four beats appear in order with correct content: five level curves with P's drawn thicker, a curved red steepest path from P that ends at the summit heading along x, a top-down view where all 12 arrows point inward and are perpendicular to their ellipses, and a correct summary formula and final caption held for about 4 s. The final frame matches the hands_off. What is left is polish in the top-down contour map, plus some frame-to-frame inconsistency in how the dome is drawn.",
+  "issues": [
+    {
+      "image": 21,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "In the top-down view the dome's light BLUE_B mesh stays at full strength. It is a web of radial spokes and concentric rings, and the rings at r = 10/24, 14/24, 17/24, 20/24 and 22/24 sit almost exactly on the five white level curves. So the picture does not become the clean contour map the plan calls for. Near the rim, the c = 0.5 and c = 1.0 curves can't be told apart from the mesh rings: a viewer sees about a dozen similar ellipses instead of five. The straight radial spokes also compete with the curved red path.",
+      "fix": "In the camera-swing animation, fade the surface's stroke along with its fill, e.g. surface.animate.set_fill(opacity=0.3).set_stroke(opacity=0.1), or set stroke_width to 0. Then only the five white level curves, the red path and the arrows stand out from above."
+    },
+    {
+      "image": 21,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The four inner-ring arrows don't read as separate arrows. On the y-axis, the tip of the (0, ±1.75) arrow lands at (0, ±1.05), right on the base of the (0, ±1) arrow. So each pair looks like one long arrow with a second head in the middle. On the x-axis, the (±1.41, 0) arrows are only about 0.28 units long and sit on the grey axis line. Their heads are almost invisible, so they look like short red dashes with no direction.",
+      "fix": "Build all twelve Arrows with max_tip_length_to_length_ratio=0.5 and max_stroke_width_to_length_ratio=30 (or a fixed tip_length of about 0.12), so short arrows keep full width and a visible head. To separate the chained pairs on the y-axis, scale all twelve arrows to 0.3 x grad f instead of 0.4: the outer tip then stops at y = ±1.23, clear of the inner base at ±1. Then update the plan's factor to match."
+    },
+    {
+      "image": 16,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "Nothing on the hill is animated during holds, yet the dome is drawn differently from frame to frame. In images 4, 7, 15 and 17 it is lighter and lower in contrast, and in 3D the far halves of the level curves show through it (image 4). In images 5, 6, 8 and 16 it is darker and higher in contrast, and the far halves are hidden (image 6). Between images 15, 16 and 17, about 1.3 s apart with only a caption swap, the dome goes light, then dark, then light again. A viewer would see the hill flash.",
+      "fix": "Fix the draw order and shading so it is the same in every frame. Add the surface once and never re-add it in later plays. Make sure the level curves, red path and arrows are plain VMobjects without shade_in_3d, or give them a higher z_index than the surface, so they are always drawn over it the same way. Set the surface's shading or opacity once and only change it in the explicit opacity animation during the swing."
+    },
+    {
+      "image": 13,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "During the camera swing, the lower end of the y-axis sweeps down through the beat-2 caption. In image 13 the axis line and its end tick cut through \"∇f:\" in \"Keep stepping along ∇f: the steepest route to the top.\"",
+      "fix": "Fade out the beat-2 caption at the start of the swing (it has been up for about 7 s by then). Fade in the beat-3 caption after the arrows grow, as the plan orders. Alternatively, shorten the y-axis so its end stays above y = -2.8 throughout the camera move."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job: the orange dot carries -2 back from the loss, becomes -4 after the x2 on the v_1 edge, stays -4 at the ReLU (x1), and becomes -8 after the x2 on the x->h_1 edge. Each step's panel line is correct. The ending holds the expanded formula, '= (-2)(2)(1)(2) = -8' with the -8 boxed, and the tags '-2', '-4' and 'dL/dw_1 = -8'. Only two polish problems remain: the last 'x2' tag is never removed, and the riding number sometimes sits on the edge or circle it is passing.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "The ORANGE '\\times 2' tag below the x->h_1 edge, at about (-4.6, 0.55), is still on screen through beat 5 and in the final frame. The plan says it fades out at the start of beat 5, and the hands_off picture has no multiplier tags. The other two multiplier tags were faded correctly, so this one looks like a leftover. The final frame therefore differs from what Scene 4 crossfades onto.",
+      "fix": "At the start of beat 5 (around t=43.6s), add FadeOut of the x->h_1 '\\times 2' tag to the same play that fades panel lines 2 to 5, so it is gone before the product line transforms."
+    },
+    {
+      "image": 17,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The riding number is offset up and to the right of the dot instead of 'just above' it. While the dot slides, the number sits on the path it is travelling. In image 7, the '-2' and its black backing cut through the orange h_1->output edge. In image 17, the '-4' lands on the h_1 circle's outline right after the 'w_1 = 0.5' label, so for a moment it reads as 'w_1 = 0.5 -4'.",
+      "fix": "Attach the riding number with an always_redraw or updater that places it straight above the dot, next_to(dot, UP, buff=0.12), instead of the current up-right offset. On the x->h_1 slide, if it still meets the w_1 label, put it below the dot (DOWN, buff=0.12) for that segment."
+    }
+  ]
+}

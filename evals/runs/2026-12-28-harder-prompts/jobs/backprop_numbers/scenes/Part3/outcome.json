@@ -1,10 +1,10 @@
 {
  "index": 3,
  "name": "Part3",
- "status": "running",
+ "status": "ok",
  "error": null,
- "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/01/render/Part3/Part3.mp4",
- "final_render": 1,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+ "final_render": 2,
  "final_findings": 0,
  "final_ends_empty": false,
  "final_counts": {
@@ -41,11 +41,80 @@
     "unchecked_3d_text": 0
    },
    "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 54.8,
+   "wall_s": 13.71,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
   }
  ],
- "critiques": [],
- "audit": null,
- "author_note": "",
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene mostly does its job. Every number is correct. The riding number goes -2, -4, -4, -8 with the x2, x1 and x2 tags in the planned places, the panel lines match the chain rule, and the scene ends on the planned hand-off picture with the boxed -8. The main weakness is timing: each step's caption only appears after that step's animation and panel line have finished, so every multiplication plays under the previous step's caption. Two smaller problems: the final dL/dw_1 tag is hard to read, and the riding number sits right against the labels.",
+   "issues": [
+    {
+     "image": 17,
+     "severity": "major",
+     "category": "pacing",
+     "problem": "Each caption lags its beat by about 5-6 s. The dot crosses the h_1->output edge and -2 becomes -4 (images 6-8) while the caption still says 'Start at the loss...'. The x1 tag appears (image 11) under 'Cross the edge back to h_1...'. Worst of all, the last link runs (images 15-18): the number goes from -4 to -8 and the -8 tag lands above w_1, all while the caption says 'the signal passes unchanged'. With no narration, the viewer watches each multiplication without its explanation. In the last link the caption on screen seems to contradict the number that just doubled.",
+     "fix": "Replace the caption at the start of each beat, not the end. Move the caption swaps (now after the panel-line writes, at construct:282, 298, 320 and 336) so that each runs just before that beat's first animation. That is: before the dot starts along h_1->output (before the play ending at construct:272), before the x1 tag appears (construct:289), before the dot starts along x->h_1 (around construct:305) and before panel lines 2-5 fade out (construct:325). Keep the existing reading hold at the end of each beat."
+    },
+    {
+     "image": 24,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The orange tag 'dL/dw_1 = -8' above the w_1 label is the scene's headline result and the one object handed to scene 4. But its \\tfrac makes the 'dL' and 'dw_1' glyphs only about 6 px tall at 854x480, so the viewer can barely tell which derivative the -8 belongs to.",
+     "fix": "Make this tag larger: set its font size to about 34-36, or scale it by about 1.35. Keep it centred near (-5.2, 2.1) and check that it still clears the w_1 = 0.5 label below it (top at about y = 1.7). Draw scene 4's matching tag at the same size so the crossfade does not jump."
+    },
+    {
+     "image": 15,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "The riding number parks right against other labels. In image 15 the orange '-4' sits a few pixels right of the w_1 label, so it reads as 'w_1 = 0.5 -4'. In images 3-5 the riding '-2' sits just right of the output's hat-y label, so it reads as 'hat-y -2', next to a circle that shows -1.",
+     "fix": "Give the riding number an offset that keeps it at least about 0.3 units from any label. On the x->h_1 leg, put it further to the right of the dot (about +0.35 in x, +0.3 in y) so it passes clear of the right end of 'w_1 = 0.5'. While the dot rests at the output circle, put it to the right of the dot (about +0.4 in x, 0 in y) on the loss arrow, not up beside the hat-y label."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job: the orange dot carries -2 back from the loss, becomes -4 after the x2 on the v_1 edge, stays -4 at the ReLU (x1), and becomes -8 after the x2 on the x->h_1 edge. Each step's panel line is correct. The ending holds the expanded formula, '= (-2)(2)(1)(2) = -8' with the -8 boxed, and the tags '-2', '-4' and 'dL/dw_1 = -8'. Only two polish problems remain: the last 'x2' tag is never removed, and the riding number sometimes sits on the edge or circle it is passing.",
+  "issues": [
+   {
+    "image": 24,
+    "severity": "minor",
+    "category": "drawing_artifact",
+    "problem": "The ORANGE '\\times 2' tag below the x->h_1 edge, at about (-4.6, 0.55), is still on screen through beat 5 and in the final frame. The plan says it fades out at the start of beat 5, and the hands_off picture has no multiplier tags. The other two multiplier tags were faded correctly, so this one looks like a leftover. The final frame therefore differs from what Scene 4 crossfades onto.",
+    "fix": "At the start of beat 5 (around t=43.6s), add FadeOut of the x->h_1 '\\times 2' tag to the same play that fades panel lines 2 to 5, so it is gone before the product line transforms."
+   },
+   {
+    "image": 17,
+    "severity": "minor",
+    "category": "layout",
+    "problem": "The riding number is offset up and to the right of the dot instead of 'just above' it. While the dot slides, the number sits on the path it is travelling. In image 7, the '-2' and its black backing cut through the orange h_1->output edge. In image 17, the '-4' lands on the h_1 circle's outline right after the 'w_1 = 0.5' label, so for a moment it reads as 'w_1 = 0.5 -4'.",
+    "fix": "Attach the riding number with an always_redraw or updater that places it straight above the dot, next_to(dot, UP, buff=0.12), instead of the current up-right offset. On the x->h_1 slide, if it still meets the w_1 label, put it below the dot (DOWN, buff=0.12) for that segment."
+   }
+  ]
+ },
+ "author_note": "Render 2 (54.8 s, checker clean) fixes all three notes. Each caption now changes at the start of its beat, before the dot moves or the tags appear; each beat still ends with a reading hold.\nThe riding number no longer parks next to a label. It rests above the arrow to the right of the dot (away from hat-y), then beside h_1, then under 'w_1 = 0.5' above the edge. Between stops it rides on the edge just behind the dot, its black background covering the line, so it passes below and to the side of the w_1 and v_1 labels instead of beside them.\nIt still briefly crosses circle outlines when it goes through the output and h_1 circles. As it rises to become the tag, it still passes over 'w_1 = 0.5'.\nThe final dL/dw_1 = -8 tag is now size 34 (other tags are 26), centred at x = -5.2, about 0.2 above the w_1 label. Scene 4's opening tag needs the same size, or the crossfade will show it shrink.",
  "lookups": 3,
- "wall_s": 0.0
+ "wall_s": 940.1
 }

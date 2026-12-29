@@ -209,35 +209,42 @@ class Part3(Scene):
         P2 = O_C - RAD * u_h1o                # output circle, where the h_1 edge meets it
         P3 = H1_C + RAD * u_h1o               # h_1 circle, end of the h_1->output edge
         P4 = H1_C - RAD * u_xh1               # h_1 circle, end of the x->h_1 edge
-        P5 = X_C + (RAD + 0.1) * u_xh1        # just short of the input circle
+        P5 = X_C + 0.68 * u_xh1               # on the x->h_1 edge, short of the input circle
         track = Track([P0, P1, P2, P3, P4, P5])
         sP = track.cum
 
         rtxt = rider_tex(G_YHAT, P0)
         hw, hh = rtxt.width / 2, rtxt.height / 2
-        slope = abs(u_xh1[1] / u_xh1[0])
-        off_A = (LOSS_C[1] + BOX_H / 2 + 0.08 + hh) - P0[1]   # clears the loss box top
-        off_low = 0.08 + 0.04 + hh                             # just above the dot
-        off_E = hh + slope * hw + 0.08                         # clears the edge it rides on
-        rest3 = P(H1_C[0] + RAD + 0.1 + hw, H1_C[1] - 0.04)    # beside h_1, off its circle
-        y_over1 = val_h1.get_top()[1] + 0.04 + hh
-        OFFS = [
-            (sP[0], 0.0, off_A),
-            (sP[1], 0.0, off_A),
-            (0.5 * (sP[1] + sP[2]), 0.0, off_low),
-            (sP[2], 0.0, off_E),
-            (sP[3] - 0.5, 0.0, off_E),
-            (sP[3], rest3[0] - P3[0], rest3[1] - P3[1]),
-            (0.5 * (sP[3] + sP[4]), 0.0, y_over1 - P3[1]),
-            (sP[4] + 0.35, 0.0, off_E),
-            (sP[5], 0.0, off_E),
+        trail = 0.38                                           # rides on the line, just behind the dot
+
+        def on_track(sv):
+            return track.point(sv - trail)
+
+        # resting places: each one clear of lines, circles and labels
+        R1r = P(P0[0], LOSS_C[1] + BOX_H / 2 + 0.12 + hh)      # above the loss box corner
+        R2r = P1 + P(hw + 0.22, 0.30)                          # above the arrow, right of the dot
+        rest3 = P(H1_C[0] + RAD + 0.12 + hw, H1_C[1] - 0.04)   # beside h_1, off its circle
+        R5r = P5 + P(0.0, 0.36)                                # under 'w_1 = 0.5', above the edge
+        y_over_out = val_out.get_top()[1] + 0.06 + hh          # inside the output circle, over '-1'
+        y_over1 = val_h1.get_top()[1] + 0.04 + hh              # inside h_1, over its '1'
+        RK = [
+            (sP[0], R1r),
+            (sP[1], R2r),
+            (sP[2], P(O_C[0], y_over_out)),
+            (sP[2] + 0.30 + trail, on_track(sP[2] + 0.30 + trail)),
+            (sP[3] - 0.40, on_track(sP[3] - 0.40)),
+            (sP[3], rest3),
+            (0.5 * (sP[3] + sP[4]), P(H1_C[0], y_over1)),
+            (sP[4] + 0.30 + trail, on_track(sP[4] + 0.30 + trail)),
+            (sP[5] - 0.50, on_track(sP[5] - 0.50)),
+            (sP[5], R5r),
         ]
-        ks = [o[0] for o in OFFS]
-        oxs = [o[1] for o in OFFS]
-        oys = [o[2] for o in OFFS]
+        ks = [k for k, _ in RK]
+        rxs = [p[0] for _, p in RK]
+        rys = [p[1] for _, p in RK]
 
         def rider_pos(sv):
-            return track.point(sv) + P(np.interp(sv, ks, oxs), np.interp(sv, ks, oys))
+            return P(np.interp(sv, ks, rxs), np.interp(sv, ks, rys))
 
         dot = Dot(radius=0.08, color=ORANGE).move_to(track.point(0.0))
         dot.set_z_index(1)
@@ -253,37 +260,41 @@ class Part3(Scene):
         self.play(FadeIn(VGroup(net, prod)), run_time=1.0)
         self.play(Write(title), run_time=1.0)
         self.play(FadeIn(dot, scale=0.5), FadeIn(rtxt), run_time=0.6)
-        self.play(*ride(sP[0], sP[1]), run_time=1.5)
-        self.wait(0.3)
-        out_tag = tag(fmt(G_YHAT), -1.2, -0.35)
-        self.play(TransformFromCopy(rtxt[1], out_tag[0], path_arc=-0.9 * PI), run_time=0.9)
-        L2 = panel_tex(r"\frac{\partial L}{\partial \hat{y}} = \hat{y} - y = " + fmt(YHAT)
-                       + " - " + fmt(Y_T) + " = " + fmt(G_YHAT), y=PANEL_Y[1])
-        self.play(Write(L2), run_time=1.5)
         cap = caption(r"Start at the loss. Raising $\hat{y}$ would lower $L$: slope $"
                       + fmt(G_YHAT) + "$.")
         self.play(FadeIn(cap), run_time=0.5)
+        self.play(*ride(sP[0], sP[1]), run_time=1.5)
+        self.wait(0.3)
+        out_tag = tag(fmt(G_YHAT), -1.2, -0.35)
+        self.play(TransformFromCopy(rtxt[1], out_tag[0], path_arc=-0.5 * PI), run_time=0.9)
+        L2 = panel_tex(r"\frac{\partial L}{\partial \hat{y}} = \hat{y} - y = " + fmt(YHAT)
+                       + " - " + fmt(Y_T) + " = " + fmt(G_YHAT), y=PANEL_Y[1])
+        self.play(Write(L2), run_time=1.5)
         self.wait(3.8)
 
         # ================= Beat 2: cross the v_1 edge =================
+        cap = self.swap(cap, caption(r"Cross the edge back to $h_1$: multiply by its weight $v_1 = "
+                                     + fmt(V1) + "$."))
         times2a = tag(r"\times " + fmt(V1), -2.6, 0.75)
         s_mid = sP[2] + float(np.linalg.norm(P2 - 0.5 * (H1_C + O_C)))
+        s_past = sP[2] + float(np.linalg.norm(P2 - (H1_C + O_C) / 2)) + 0.5
         tm = t_for((s_mid - sP[1]) / (sP[3] - sP[1]))
+        tp = t_for((s_past - sP[1]) / (sP[3] - sP[1]))
         self.play(*ride(sP[1], sP[3]),
-                  FadeIn(times2a, rate_func=window(tm - 0.08, tm + 0.18)), run_time=2.0)
+                  FadeIn(times2a, rate_func=window(tm, tp)), run_time=2.0)
         self.play(Transform(rtxt, rider_tex(G_H1, rtxt.get_center())), run_time=0.5)
         self.wait(0.3)
         h1_tag = tag(fmt(G_H1), -3.6, 0.95)
-        self.play(TransformFromCopy(rtxt[1], h1_tag[0]), run_time=0.8)
+        self.play(TransformFromCopy(rtxt[1], h1_tag[0], path_arc=0.4 * PI), run_time=0.8)
         self.wait(0.3)
         L3 = panel_tex(r"\frac{\partial L}{\partial h_1} = " + par(G_YHAT) + r" \cdot v_1 = "
                        + par(G_YHAT) + par(V1) + " = " + fmt(G_H1), y=PANEL_Y[2])
         self.play(Write(L3), run_time=1.5)
-        cap = self.swap(cap, caption(r"Cross the edge back to $h_1$: multiply by its weight $v_1 = "
-                                     + fmt(V1) + "$."))
         self.wait(4.2)
 
         # ================= Beat 3: through the ReLU =================
+        cap = self.swap(cap, caption(r"$z_1 = " + fmt(Z1) + r" > 0$, so ReLU's slope is " + fmt(RP1)
+                                     + ": the signal passes unchanged."))
         self.play(FadeOut(times2a), run_time=0.5)
         times1 = tag(r"\times " + fmt(RP1), -2.8, 2.15)
         self.play(h1_c.animate(rate_func=there_and_back).set_fill(ORANGE, opacity=0.45).set_stroke(width=7),
@@ -295,11 +306,11 @@ class Part3(Scene):
                        + r" \cdot \mathrm{ReLU}'(z_1) = " + par(G_H1) + par(RP1) + " = " + fmt(G_Z1),
                        y=PANEL_Y[3])
         self.play(Write(L4), run_time=1.5)
-        cap = self.swap(cap, caption(r"$z_1 = " + fmt(Z1) + r" > 0$, so ReLU's slope is " + fmt(RP1)
-                                     + ": the signal passes unchanged."))
         self.wait(4.4)
 
         # ================= Beat 4: last link, multiply by x =================
+        cap = self.swap(cap, caption(r"Last link: $z_1 = w_1 x$, so multiply by the input $x = "
+                                     + fmt(X_IN) + "$."))
         self.play(FadeOut(times1), run_time=0.5)
         times2b = tag(r"\times " + fmt(X_IN), -4.6, 0.55)
         s_mid2 = sP[4] + float(np.linalg.norm(P4 - 0.5 * (X_C + H1_C)))
@@ -308,8 +319,10 @@ class Part3(Scene):
                   FadeIn(times2b, rate_func=window(tm2 - 0.08, tm2 + 0.18)), run_time=2.0)
         self.play(Transform(rtxt, rider_tex(G_W1, rtxt.get_center())), run_time=0.5)
         self.wait(0.3)
+        # the headline tag, drawn larger than the other tags so it can be read
         w1_tag = MathTex(r"\tfrac{\partial L}{\partial w_1} =", fmt(G_W1),
-                         font_size=TAG, color=ORANGE).move_to(P(-5.2, 2.05))
+                         font_size=34, color=ORANGE)
+        w1_tag.move_to(P(-5.2, max(2.1, w1_lab.get_top()[1] + 0.2 + w1_tag.height / 2)))
         self.remove(rtxt)
         self.add(rtxt[0], rtxt[1])
         self.play(FadeOut(dot), FadeOut(rtxt[0]), ReplacementTransform(rtxt[1], w1_tag[1]),
@@ -317,11 +330,10 @@ class Part3(Scene):
         L5 = panel_tex(r"\frac{\partial L}{\partial w_1} = " + par(G_Z1) + r" \cdot x = "
                        + par(G_Z1) + par(X_IN) + " = " + fmt(G_W1), y=PANEL_Y[4])
         self.play(Write(L5), run_time=1.5)
-        cap = self.swap(cap, caption(r"Last link: $z_1 = w_1 x$, so multiply by the input $x = "
-                                     + fmt(X_IN) + "$."))
         self.wait(4.2)
 
         # ================= Beat 5: the whole product with numbers =================
+        cap = self.swap(cap, caption("The first-layer gradient: the error times every slope on its path."))
         self.play(FadeOut(times2b), FadeOut(L2), FadeOut(L3), FadeOut(L4), FadeOut(L5), run_time=0.8)
         expd = panel_tex(*EXPD, y=PANEL_Y[0])
         self.play(
@@ -333,5 +345,4 @@ class Part3(Scene):
         self.play(Write(num), run_time=1.5)
         box = SurroundingRectangle(num[1], color=ORANGE, buff=0.07, stroke_width=3)
         self.play(Create(box), run_time=0.6)
-        cap = self.swap(cap, caption("The first-layer gradient: the error times every slope on its path."))
         self.wait(5.3)

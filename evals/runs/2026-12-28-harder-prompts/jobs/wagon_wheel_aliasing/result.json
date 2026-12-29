@@ -1,0 +1,443 @@
+{
+ "question": "Why do car wheels in videos sometimes look like they're slowly spinning backwards? What's actually going on?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 23.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 23.0,
+     "wall_s": 5.0,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The title, the teal car with two 5-spoke wheels drawn in front of the body, the road and its dashes, the YELLOW 'forward' arrow, the captions and the RED counterclockwise arc with 'backwards?' at the front wheel all sit where the plan puts them, in the style guide's colours, and the scene shows no numbers. Each caption replaces the one before rather than stacking, and the last frame holds exactly the picture `hands_off` describes, so scene 2 can crossfade onto it.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Scene 1 (23.0 s, checker clean): the title writes in, the teal car fades in on its road, and from 2.5 s the dashes scroll left (1.5 units/s) while both 5-spoke wheels turn clockwise at 0.5 turns/s, under the YELLOW 'forward' arrow and the first caption.\nAt 8 s the car speeds up: the dashes ramp to 6 units/s and the clockwise spin ramps to 1 turn/s. At 10 s the spin flips to 1 turn/s counterclockwise, then slows to a steady 0.25 turns/s by 12 s. The RED arc arrow (-30\u00b0 to 120\u00b0, tip at 120\u00b0) and 'backwards?' then appear at the front wheel.\nAt 17 s the caption changes to 'The car is fine...'. All motion stops at 21.5 s and the picture holds for 1.5 s, as the hands_off describes.\nOne extra in the final picture: the YELLOW 'forward' arrow stays. No beat removes it, and it supports 'the car is fine'. Every speed is computed from one scene-clock profile, and the wheel never turns more than 24\u00b0 per rendered frame, so the 15 fps render adds no aliasing of its own.",
+   "lookups": 3,
+   "wall_s": 417.9,
+   "resumed": true
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part2/renders/02/render/Part2/Part2.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 55.53,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 55.6,
+     "wall_s": 17.23,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part2/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 55.53,
+     "wall_s": 15.72,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene mostly does its job. The wheel geometry is right in every frame I checked: frame-1 spokes at 30\u00b0/102\u00b0/174\u00b0/246\u00b0/318\u00b0, the yellow spoke at 330\u00b0 at frame 2 and 210\u00b0 at frame 4, and the pattern back in frame-0 orientation at frame 6. The 12\u00b0 counterclockwise arcs point the right way, the per-second arithmetic is correct, and the final frame matches the hands_off picture. The one real gap is that the opening caption never appears, so the snapshot idea is never stated in words. The final summary formulas are also smaller than the rest of the text.",
+     "issues": [
+      {
+       "image": 3,
+       "severity": "major",
+       "category": "missing_beat",
+       "problem": "Beat 1's caption 'A video is a series of snapshots: 30 every second.' never appears. At t=3.2 s and again at t=7.6 s, just before beat 2's caption replaces it, the bottom of the frame is empty. For the first 8 seconds the only hint that video is a run of snapshots is the small '1 frame every 1/30 s' formula, so a viewer with no narration has nothing that frames the idea the whole scene rests on.",
+       "fix": "In the beat-1 block (between the formula FadeIn around construct:131 and the yellow-spoke change at construct:137), call new_caption(\"A video is a series of snapshots: 30 every second.\") and wait about 3 s so it can be read. Beat 2's new_caption at construct:140 will then replace it as planned."
+      },
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The four per-second lines that end the scene ('Real: 60\u00b0 \u00d7 30 = 1800\u00b0/s', '= 5 turns/s forward', 'Seen: 12\u00b0 \u00d7 30 = 360\u00b0/s', '= 1 turn/s backward') render noticeably smaller and thinner than the size-26 Text lines they replace. The glyphs are only about 10 px tall at 854x480, and the thin red strokes are hard to read. These are the scene's main numbers and the picture held into the crossfade.",
+       "fix": "Raise the MathTex font_size for these four lines from 28 to about 36, keeping the left edge at x = 0.8 and the y positions 1.6 / 1.0 / 0.0 / -0.6. The longest line still ends well inside the frame, at about x = 4.8."
+      },
+      {
+       "image": 2,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "In '1 frame every 1/30 s', the \\tfrac makes the '1' and '30' tiny, about 7-8 px tall, so the one number the formula exists to show is the hardest part to read.",
+       "fix": "Use \\frac instead of \\tfrac, or write it inline as '1/30', and raise the MathTex font_size to about 36 so the fraction digits are about as tall as the caption text."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job well. The wheel, the 60\u00b0 clockwise turn, the ghost-vs-current spokes, the five 12\u00b0 counterclockwise red arcs, both slow-motion playbacks (spoke angles check out at frames 2, 4, 5 and 6) and the final per-second Real/Seen lines are all correct and placed as planned, and it ends holding the hands_off picture. The one real gap is beat 3: its caption never shows, so the screen has no caption from about 17.9 s to about 26 s and the key question that sets up the 'nearest spoke' idea is lost.",
+    "issues": [
+     {
+      "image": 9,
+      "severity": "major",
+      "category": "missing_beat",
+      "problem": "Beat 3's caption 'But real spokes all look alike, so which is which?' never appears. Images 8 (t=17.9 s), 9 (t=23.5 s) and 10 (t=25.6 s) all have an empty caption line while the ghost spokes and the legend are on screen. A viewer sees grey and white spokes with no caption saying why they matter, and the red arcs then grow with no caption either. Since the video has no narration, this is the question that makes the 'eye matches the nearest spoke' step make sense.",
+      "fix": "In the beat-3 block (around construct:177-183), call new_caption('But real spokes all look alike, so which is which?') right after the ghost spokes and legend fade in, before the hold. That fades out the old caption and fades in the new one at y = -3.3. Keep it on screen for the whole hold (about 5 s) until beat 4's new_caption replaces it."
+     }
+    ]
+   },
+   "author_note": "Render 2 (55.5 s, checker clean) fixes all three notes. Note 1: render 1 did show the beat-1 caption, from 3.5 to 7.0 s, but only between the sampled frames. It now comes in at 2.4 s, right after the first shutter flash and before the formula, and stays up to 7.5 s.\nBeat 2 now turns the spoke yellow while the beat-1 caption is still up, then swaps captions (FadeOut, then FadeIn). The beat still takes 9 s.\nNote 3: the formula uses \\frac at font_size 36 instead of \\tfrac at 38, so the 1/30 digits are full size. Same text, left edge x = 0.8, y = 1.6.\nNote 2: the four per-second MathTex lines go from size 28 to 36. Left edge and y = 1.6 / 1.0 / 0.0 / -0.6 are unchanged, and the numbers are still computed (60x30 = 1800\u00b0/s = 5 turns/s, 12x30 = 360\u00b0/s = 1 turn/s).\nThe rest is unchanged from render 1.",
+   "lookups": 1,
+   "wall_s": 276.9
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 38.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 38.0,
+     "wall_s": 8.35,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 38.0,
+     "wall_s": 7.71,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The 72\u00b0 spoke gap, the frozen 72\u00b0 turn landing exactly on the ghost, and the 80\u00b0 turn (spokes measured at about 10\u00b0, 82\u00b0, 154\u00b0, 226\u00b0, 298\u00b0, with five clockwise red 8\u00b0 arrows) are all correct. The rule and the four-row table are correct, correctly coloured and aligned on '=', and the scene ends holding the planned hands-off picture. Two things need fixing: for about two seconds after the 80\u00b0 turn the readout still says 'seen: 0\u00b0 (frozen)' next to 'true turn: 80\u00b0 per frame', and the rule and table are the smallest text on screen.",
+     "issues": [
+      {
+       "image": 14,
+       "severity": "major",
+       "category": "wrong_content",
+       "problem": "After the wheel turns to the 80\u00b0 state, the top readout already says 'true turn: 80\u00b0 per frame' while the red line below still says 'seen: 0\u00b0 (frozen)' (images 13 and 14, t\u224819.3\u201320.7s). The red 8\u00b0 arrows grow and the caption says 'it looks 8\u00b0 forward' over this stale line. For about two seconds the screen claims that an 80\u00b0 turn looks frozen, which is the exact mix-up between 72\u00b0 and 80\u00b0 that this beat is meant to clear up. Only at about t=21.9s does it change to 'seen: 8\u00b0 forward'.",
+       "fix": "Update both readouts in a single play right after the 8\u00b0 rotation: ReplacementTransform the 'true turn: 72\u00b0\u2026' line into the 80\u00b0 line and the 'seen: 0\u00b0 (frozen)' line into 'seen: 8\u00b0 forward' at the same time. Or FadeOut the old 'seen' line in the same play that rotates the wheel. Either way, no frame should show 'true turn: 80\u00b0' next to 'seen: 0\u00b0 (frozen)'. Then grow the red arcs."
+      },
+      {
+       "image": 23,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The rule 'seen = true \u2212 (nearest multiple of 72\u00b0)' and the four table rows (MathTex at size 30) are visibly smaller than the caption and smaller than the size-26 Text readouts earlier in the same column. The thin green lowercase 'nearest multiple of 72\u00b0' is especially small at 854x480. This is the scene's main takeaway, and it has the least legible text in the frame, though the right column has empty space to spare.",
+       "fix": "Scale the rule and the table group up by about 1.15\u20131.2 (for example font_size 35 for the MathTex). Keep the rule centred near (3.2, 1.8) and the rows on y = 0.9, 0.3, -0.3, -0.9, still aligned on '='. The widened rule (about 6.2 units) still fits between x \u2248 0.1 and 6.3."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job. The 72\u00b0 spoke gap, the frozen 72\u00b0 turn (the wheel lands on its ghost), the 80\u00b0 turn shown as 8\u00b0 forward with five clockwise red arrows, and the colour-coded rule and table are all correct and match the plan's positions and colours. The final frame holds the title, the wheel at 80\u00b0 over its ghost, the rule, the four rows and the caption, as the hand-off asks. Only two small polish points remain.",
+    "issues": [
+     {
+      "image": 12,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "The new caption 'Turn 80\u00b0: that's 8\u00b0 past a gap, so it looks 8\u00b0 forward.' fades in while the wheel is still at the 72\u00b0 state and the readouts still say 'true turn: 72\u00b0 per frame' and 'seen: 0\u00b0 (frozen)'. For a second or two the caption and the readouts contradict each other, and the 80\u00b0 turn hasn't happened yet.",
+      "fix": "In beat 3, rotate the wheel the extra 8\u00b0 and transform the 'true turn' readout first (or at the same moment), then FadeOut the old caption and FadeIn the new one, e.g. in the same self.play as the 'true turn: 80\u00b0 per frame' Transform, so the caption never sits next to the stale 72\u00b0/frozen readouts."
+     },
+     {
+      "image": 21,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The rows line up on their '=' signs, but the words don't form a column. 'frozen' starts well left of 'forward' and 'backward' because '0\u00b0' is shorter than '+30\u00b0', '\u221212\u00b0' and '+8\u00b0', so the right side of the table looks ragged.",
+      "fix": "Make the word a separate mobject in each row, e.g. MathTex(r'\\text{forward}') in RED at size 30. Left-align all four words at one x, about 0.4 units right of the widest result (+30\u00b0), at roughly x \u2248 4.0, keeping each word's y equal to its row's. Alternatively, right-align the results so the gap before each word is the same."
+     }
+    ]
+   },
+   "author_note": "Render 2 fixes both review notes (38.0 s; the layout checker reported nothing).\n1 (major): the old 'seen: 0\u00b0 (frozen)' line now fades out in the same play as the 8\u00b0 turn and the switch to 'true turn: 80\u00b0 per frame'. 'seen: 8\u00b0 forward' fades in together with the red 8\u00b0 arrows and the '8\u00b0' label. No frame shows 80\u00b0 next to 'frozen'.\n2 (minor): the rule and the four table rows are now MathTex size 35 instead of 30. The rule is still centred at (3.2, 1.8), and the rows still sit at y = 0.9, 0.3, -0.3, -0.9, aligned on '='.\nI moved 1.2 s of the beat-3 timing into the final hold, so the beat still lasts 10 s. Nothing else changed.",
+   "lookups": 2,
+   "wall_s": 253.9
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/02/render/Part4/Part4.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 56.47,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 1,
+     "ends_empty": false,
+     "duration_s": 56.47,
+     "wall_s": 24.64,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 1,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 56.47,
+     "wall_s": 22.92,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The scene does its job. The sawtooth is built correctly as three separate segments with no verticals at the jumps, the backward bands, frozen dots, readout values (22, 43, 65, 86, 36 km/h) and the -12\u00b0 line through 60\u00b0 and 132\u00b0 all match the plan, and the final frame holds the hands_off picture. What remains is polish: the two-line caption crowds the x-axis title, and several small labels, including the key speed number, are rendered smaller than the text around them.",
+     "issues": [
+      {
+       "image": 20,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The two-line caption 'The camera can't tell them apart: / aliasing, the 'wagon-wheel effect'.' rises so high that its first line almost touches the YELLOW x-axis title 'true turn per frame' just above it. The gap is only a few pixels, so the axis title and caption read as one cramped block (images 20-21).",
+       "fix": "Keep two-line captions clear of the plot area by anchoring the caption's top edge at or below y = -2.85, e.g. caption.to_edge(DOWN, buff=0.15) for this beat instead of centring it at y = -3.3. Or move the x-axis title up to about y = -2.4, between the tick labels at y = -2.0 and the caption, so there is at least 0.2 units between them."
+      },
+      {
+       "image": 22,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "In the readout 'car speed \u2248 36 km/h', the number is a LaTeX DecimalNumber that is clearly smaller than the surrounding words and in a different font. The figure that matters most (22, 43, 86, 36) is the hardest part of the readout to read, and it looks like a leftover glyph rather than part of the sentence.",
+       "fix": "Increase the DecimalNumber's font_size until its digit height matches the capital height of the 'car speed' / 'km/h' Text (about 1.4x its current size), and align its baseline with the Text. Keep next_to(..., buff\u22480.1) in the updater so the spacing stays the same as the value changes."
+      },
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The tick labels ('0\u00b0' to '144\u00b0', '+36\u00b0', '0\u00b0', '\u221236\u00b0') and especially the YELLOW '60\u00b0' and '132\u00b0' labels on the final picture are tiny, only about 8 px tall at 854x480 and noticeably smaller than the size-24 'on video' label. The 60\u00b0/132\u00b0 labels mark the two speeds the whole ending is about, and they are barely legible.",
+       "fix": "Render the tick labels and the '60\u00b0' / '132\u00b0' labels at the specified size 24 to match the 'on video' Text, e.g. MathTex(..., font_size=34) or Text at 24. Then nudge '60\u00b0' and '132\u00b0' up to about data y = +6\u00b0 so they still clear the yellow dots and the x-axis line."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 \"Speed it up\" (56.5 s, checker clean): ValueTracker x drives the yellow/red dots, dashed guide, the sawtooth seen(x) = x - 72\u00b7round(x/72) drawn as three separate RED segments (no verticals at 36\u00b0 and 108\u00b0), RED bands that fade in as x enters 36\u201372\u00b0 and 108\u2013144\u00b0, GREEN frozen dots at 72\u00b0 and 144\u00b0, the right-hand wheel spinning at (seen/36\u00b0)\u00b7180\u00b0/s, and the 0.6\u00b7x km/h readout (22, 43, 86, then 36 at x = 60\u00b0); then the RED dashed -12\u00b0 line through 60\u00b0 and 132\u00b0, the aliasing caption and the pulse.\nLayout tweaks: the plot's left edge moves right of -6.2 only as far as the y tick labels need to stay 0.3 inside the frame. 'backward' sits at the planned (54\u00b0, -30\u00b0) only if segment 2 clears it; otherwise it moves to the band's lower-right corner, or to the top of the band. 'frozen' is raised above (62\u00b0, +10\u00b0) so it stays clear of the '60\u00b0' label.\nPulse: the band stretches 1.2\u00d7 horizontally and brightens instead of scaling in both directions, which would have pushed its edges into the tick labels and the y-axis title. The red dot scales 1.6\u00d7 because 1.2\u00d7 on a dot that small can't be seen.",
+   "lookups": 3,
+   "wall_s": 805.2
+  }
+ ],
+ "title": "Why Wheels Spin Backwards on Video",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/video.mp4",
+ "video_s": 171.47,
+ "wall_s": 812.0,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 30,
+   "calls": 30
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 24,
+   "calls": 24
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 2,
+   "calls": 2
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  }
+ }
+}

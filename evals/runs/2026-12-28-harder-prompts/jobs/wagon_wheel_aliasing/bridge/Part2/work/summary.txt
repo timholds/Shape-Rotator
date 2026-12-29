@@ -1,5 +1,5 @@
-Part2 "Between the frames" (55.6 s, checker clean): big 5-spoke wheel at (-2.6, 0) with 'frame N' counter, BLUE_B shutter flash and the 1/30 s formula; yellow spoke turns 60° clockwise with a growing yellow arc and '60°' label, then flash to 'frame 1'.
-Grey 40% ghost of frame 0 plus legend, five red 12° counterclockwise arcs with '12°'; then two runs of six instant 60° clockwise jumps (0.6 s each, counter frame 0-6), the second tracking the yellow spoke back to the top, with 'Seen: 12° backward per frame' and 'Real: 60° forward per frame' added after each run.
-Ends with the Real/Seen lines transformed into the four per-second MathTex lines (1800°/s = 5 turns/s forward, 360°/s = 1 turn/s backward), wheel in frame-0 orientation with yellow top spoke, counter faded out, 36 km/h caption held 5 s.
-Small differences: '60°' fades in just after the rotation instead of during it; each caption appears before its beat's motion so it can be read; Seen/Real lines appear after their frame runs as the conclusion.
-Ghost spokes are drawn above the tyre's black fill (z-order) but below the white spokes, so they stay visible "behind" the wheel.
+Render 2 (55.5 s, checker clean) fixes all three notes. Note 1: render 1 did show the beat-1 caption, from 3.5 to 7.0 s, but only between the sampled frames. It now comes in at 2.4 s, right after the first shutter flash and before the formula, and stays up to 7.5 s.
+Beat 2 now turns the spoke yellow while the beat-1 caption is still up, then swaps captions (FadeOut, then FadeIn). The beat still takes 9 s.
+Note 3: the formula uses \frac at font_size 36 instead of \tfrac at 38, so the 1/30 digits are full size. Same text, left edge x = 0.8, y = 1.6.
+Note 2: the four per-second MathTex lines go from size 28 to 36. Left edge and y = 1.6 / 1.0 / 0.0 / -0.6 are unchanged, and the numbers are still computed (60x30 = 1800°/s = 5 turns/s, 12x30 = 360°/s = 1 turn/s).
+The rest is unchanged from render 1.

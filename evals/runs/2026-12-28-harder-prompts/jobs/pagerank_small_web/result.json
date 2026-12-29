@@ -1,0 +1,324 @@
+{
+ "question": "How does PageRank decide which web page is most important? Show it on a tiny web of a few pages.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 25.67,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 25.67,
+     "wall_s": 6.62,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The web is drawn correctly: 7 grey arrows in the planned order with the two-way pairs offset as specified, and no A-C link. The links-in table reads 1, 3, 1, 2, and each count comes after the right incoming arrows flash. The ring goes on B, the three arrows into B glow, and the scene ends holding the hands_off picture. Only two small polish points remain.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "The white emphasis ring around B (radius 0.65) passes straight through the arrowheads of A->B, C->B and D->B and over the start of B->D. Those tips end 0.55 from B's centre and are 0.2 long, so each arrowhead pokes across the ring line. In the held final frame the ring looks notched where the three arrows meet it.",
+       "fix": "Keep the specified radius but draw the ring underneath the arrows (e.g. ring.set_z_index(-1), or add it to the scene before the arrows), so the arrowheads sit cleanly on top of the ring and are not cut by it. Do the same in image 23, where the yellow tips are also crossed by the ring."
+      },
+      {
+       "image": 11,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The caption 'Naive idea: count links pointing in. B has the most.' comes in at t=11.1s, before any count has been written into the table. The viewer reads the conclusion 'B has the most' while the tally is still empty, which spoils the counting beat. In the plan the caption change comes after the four counts and the ring.",
+       "fix": "Split the caption change: at t~11s fade in only 'Naive idea: count links pointing in.' Once D's count (2) is written, at about t=16.5s, Transform it into the full 'Naive idea: count links pointing in. B has the most.' together with Create(ring around B). Then add about 1 s to the wait before beat 3 so the full caption gets at least 3 s on screen."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (25.7 s, clean checker report): the title writes in, the nodes A-D grow at the style-guide positions, and the 7 GREY_B links grow in the given order. Offset arrows are used for the A<->D and B<->D pairs, and there is no A-C link.\nBeat 2: the links-in table (MathTex array, size 34, centred at (3.5, 0.4)) fades in. For each page in turn, its incoming arrows turn YELLOW and its count (1, 3, 1, 2, computed from the link list) pops into the table. Then a WHITE ring is drawn around B.\nBeat 3: the caption is replaced, the three arrows into B turn YELLOW for about 1 s and go back to GREY_B, and the final picture holds for 3.5 s with no fade-out.\nDifferences from the plan: the beat-2 caption appears with the table, not after the counting, so viewers know what is being counted. The table's header letters are in the page colours, and the array has a little extra row and column spacing for legibility; its text is as written.",
+   "lookups": 0,
+   "wall_s": 319.8
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 45.93,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 45.93,
+     "wall_s": 16.43,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The graph matches the style guide: 7 links, parallel two-way pairs, 6 dots in each page's cluster. Both rounds show the right dot counts on each arrow (round 1: 3/3, 6, 6, 2/2/2; round 2: 1/1, 11 on a thicker B->D arrow, 2, 3/3/3), and the clusters come out at 2/11/2/9 and then 3/6/3/12, 24 dots in total. The tallies are correct and coloured by the page that sent each term. The scene ends holding the planned picture: the round-2 clusters, the correct PR(p) rule with its two plain-word definitions on the right, and the final caption.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Scene 2 \"Importance flows along links\" (Part2, 45.9 s, checker clean): the graph is added as scene 1 left it, the title writes in, and 24 YELLOW dots fade in, 6 per page in the style-guide clusters.\nRound 1: D's dots go out in pairs first, then A, B and C send theirs. Each group lines up along its yellow arrow just before the tip, then all groups merge into the new clusters (A 2, B 11, C 2, D 9). Then the colour-coded tally appears, aligned at the first \"=\", and B's cluster and tally row pulse.\nRound 2: all pages send at once while B->D glows at width 6. The clusters end at 3/6/3/12, the tally transforms to the round-2 sums, and then the tally gives way to the PR(p) rule with its two definition lines. The scene holds on that picture.\nThe flows and tally numbers are computed in code from the 7 links, and the dot total is checked to stay 24.\nDifferences from the plan: dots walk around a node instead of across it so they never pass over a page letter. A cluster with a part-filled row fills its columns left to right.",
+   "lookups": 2,
+   "wall_s": 629.6
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 43.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 43.4,
+     "wall_s": 9.32,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. Every bar height I measured matches 7 x share for rounds 2 to 6 and the settled values, B visibly overtakes D in round 3 and falls behind again, the counter ticks through rounds 7 to 20, and the labels 0.13 / 0.33 / 0.13 / 0.40 are correct. The ending holds exactly the hands_off picture: ring on D, yellow B->D arrow, boxed D bar, 'Round 20' and the key-insight caption. Only two small polish points remain.",
+     "issues": [
+      {
+       "image": 3,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "Right after the dot clusters morph into bars (t=4.7s), every bar is striped with thin dark horizontal seams, as if built from stacked slices (D shows about seven uneven slices, even though it had 12 dots in 4 rows). By t=6.4s the bars are clean, so the seams just flicker and then vanish. The slices don't match the dot counts, so they read as a rendering glitch rather than 'the dots became the bar'.",
+       "fix": "Morph each dot cluster into a single solid Rectangle (one ReplacementTransform from the VGroup of dots to one Rectangle of the final size and colour, fill_opacity 0.85, stroke_width 0) rather than into a stack of sub-rectangles. If the stacked version is kept, set stroke_width=0 on every slice so no seams show, and swap in the clean bar during the same play rather than in a later one."
+      },
+      {
+       "image": 22,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The WHITE rectangle around D's bar stops about 0.1 below the WHITE baseline. Its bottom edge runs just under the baseline as a second white line, and the baseline pokes a hair past the rectangle's right side. The pink 'D' under the bar is left outside the box. The bottom of the highlight looks doubled and cramped instead of cleanly framing D's column.",
+       "fix": "Build the SurroundingRectangle around VGroup(D bar, its value label '0.40', its pink letter 'D' at y=-2.65) with buff 0.1. The bottom edge then sits below the letter at about y=-2.9, clear of the baseline at y=-2.3, and the box frames the whole column (value, bar, letter)."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 \"Repeat until it settles\" (43.4 s, no checker findings): the graph and the round-2 clusters (3, 6, 3, 12) are redrawn. Each cluster flies to its slot, and each dot becomes one 7/24-high block of its page's bar. 'Round 2' appears.\nRounds 3 to 6: all 7 arrows flash yellow, then the bars move to exact heights 7 x share and the counter steps. The counter then ticks through Round 7 to Round 20 at 0.25 s each, followed by the labels 0.13 / 0.33 / 0.13 / 0.40, then the ring on D, a rectangle around D's bar and its value label, the B->D arrow yellow at width 6, and the two captions.\nDifference from the plan: in the fast-forward the bars do not glide straight to the final heights. They follow each round's real share, so they wobble a little less each round and settle, matching the counter.\nAll shares are worked out with exact fractions in the file and checked against the plan's values (rounds 2 to 6, the settled 2/15, 1/3, 2/15, 2/5, and round 20 within 0.0005).",
+   "lookups": 2,
+   "wall_s": 541.2
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 42.2,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 42.2,
+     "wall_s": 10.32,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The surfer follows the planned path A->D->B->D->C->B->D->A->B->D along real links, then hops D->C and makes the dashed random leap C to A. The damped formula and the d, N line are correct and placed as planned. The bars move to the correct damped heights with labels 0.145, 0.330, 0.145, 0.380, D keeps first place, and the final frame matches the hands_off picture exactly and holds it for about 4.5 s. The only flaw I found is a small one: the emphasis ring around D collides with the arrows.",
+     "issues": [
+      {
+       "image": 22,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The WHITE ring around D (radius 0.65) runs straight through the arrowheads of A->D and B->D, which stop 0.55 from D's centre, and across the tails of D->A, D->B and D->C. At the top of D the grey arrowheads merge into the thick white ring, so the end of the picture looks cluttered around the winning page.",
+       "fix": "Keep the ring geometry from the style guide but put the arrows on top: give the seven link arrows a higher z_index than the ring (e.g. arrows.set_z_index(2), ring.set_z_index(1)), or add the ring with add_to_back, so each arrowhead stays drawn cleanly over the ring stroke."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 \"The random surfer\" (42.2 s, no layout defects): opens on scene 3's graph and settled bars (0.13/0.33/0.13/0.40). A white surfer dot hops A->D->B->D->C->B->D->A->B->D along the arrows, and the landing page's bar flashes (Indicate) each time; the two captions change as planned.\nIt then hops D->C and leaps from C to A along a dashed white arc while the damped formula and \"d = 0.85, N = 4\" write in at the top right. The dashed arc fades once the dot lands.\nThe bars glide to the damped heights and the labels change to 0.145/0.330/0.145/0.380. The code computes these values and the settled ones with PageRank iteration and checks them against the plan. The scene ends on the ring around D, a rectangle around D's bar and the closing caption.\nDifferences from the plan: the surfer sits on a node's rim, not its centre, and rides round the rim to the next arrow, so it never covers the letter. D's rectangle also takes in the letter D under its bar, along with the bar and its value label. The flashes on landing at C and A are kept in beat 2 so the hops behave the same way throughout.",
+   "lookups": 1,
+   "wall_s": 543.7
+  }
+ ],
+ "title": "How PageRank picks the most important page",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/video.mp4",
+ "video_s": 155.73,
+ "wall_s": 1474.1,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 18,
+   "calls": 18
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 13,
+   "calls": 13
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

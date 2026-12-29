@@ -1,0 +1,101 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/02/render/Part4/Part4.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 56.47,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 1,
+   "ends_empty": false,
+   "duration_s": 56.47,
+   "wall_s": 24.64,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part4/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 56.47,
+   "wall_s": 22.92,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 2,
+   "summary": "The scene does its job. The sawtooth is built correctly as three separate segments with no verticals at the jumps, the backward bands, frozen dots, readout values (22, 43, 65, 86, 36 km/h) and the -12\u00b0 line through 60\u00b0 and 132\u00b0 all match the plan, and the final frame holds the hands_off picture. What remains is polish: the two-line caption crowds the x-axis title, and several small labels, including the key speed number, are rendered smaller than the text around them.",
+   "issues": [
+    {
+     "image": 20,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "The two-line caption 'The camera can't tell them apart: / aliasing, the 'wagon-wheel effect'.' rises so high that its first line almost touches the YELLOW x-axis title 'true turn per frame' just above it. The gap is only a few pixels, so the axis title and caption read as one cramped block (images 20-21).",
+     "fix": "Keep two-line captions clear of the plot area by anchoring the caption's top edge at or below y = -2.85, e.g. caption.to_edge(DOWN, buff=0.15) for this beat instead of centring it at y = -3.3. Or move the x-axis title up to about y = -2.4, between the tick labels at y = -2.0 and the caption, so there is at least 0.2 units between them."
+    },
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "In the readout 'car speed \u2248 36 km/h', the number is a LaTeX DecimalNumber that is clearly smaller than the surrounding words and in a different font. The figure that matters most (22, 43, 86, 36) is the hardest part of the readout to read, and it looks like a leftover glyph rather than part of the sentence.",
+     "fix": "Increase the DecimalNumber's font_size until its digit height matches the capital height of the 'car speed' / 'km/h' Text (about 1.4x its current size), and align its baseline with the Text. Keep next_to(..., buff\u22480.1) in the updater so the spacing stays the same as the value changes."
+    },
+    {
+     "image": 24,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The tick labels ('0\u00b0' to '144\u00b0', '+36\u00b0', '0\u00b0', '\u221236\u00b0') and especially the YELLOW '60\u00b0' and '132\u00b0' labels on the final picture are tiny, only about 8 px tall at 854x480 and noticeably smaller than the size-24 'on video' label. The 60\u00b0/132\u00b0 labels mark the two speeds the whole ending is about, and they are barely legible.",
+     "fix": "Render the tick labels and the '60\u00b0' / '132\u00b0' labels at the specified size 24 to match the 'on video' Text, e.g. MathTex(..., font_size=34) or Text at 24. Then nudge '60\u00b0' and '132\u00b0' up to about data y = +6\u00b0 so they still clear the yellow dots and the x-axis line."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 \"Speed it up\" (56.5 s, checker clean): ValueTracker x drives the yellow/red dots, dashed guide, the sawtooth seen(x) = x - 72\u00b7round(x/72) drawn as three separate RED segments (no verticals at 36\u00b0 and 108\u00b0), RED bands that fade in as x enters 36\u201372\u00b0 and 108\u2013144\u00b0, GREEN frozen dots at 72\u00b0 and 144\u00b0, the right-hand wheel spinning at (seen/36\u00b0)\u00b7180\u00b0/s, and the 0.6\u00b7x km/h readout (22, 43, 86, then 36 at x = 60\u00b0); then the RED dashed -12\u00b0 line through 60\u00b0 and 132\u00b0, the aliasing caption and the pulse.\nLayout tweaks: the plot's left edge moves right of -6.2 only as far as the y tick labels need to stay 0.3 inside the frame. 'backward' sits at the planned (54\u00b0, -30\u00b0) only if segment 2 clears it; otherwise it moves to the band's lower-right corner, or to the top of the band. 'frozen' is raised above (62\u00b0, +10\u00b0) so it stays clear of the '60\u00b0' label.\nPulse: the band stretches 1.2\u00d7 horizontally and brightens instead of scaling in both directions, which would have pushed its edges into the tick labels and the y-axis title. The red dot scales 1.6\u00d7 because 1.2\u00d7 on a dot that small can't be seen.",
+ "lookups": 3,
+ "wall_s": 805.2
+}

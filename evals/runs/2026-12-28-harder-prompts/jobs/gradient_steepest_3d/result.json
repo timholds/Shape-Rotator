@@ -1,0 +1,525 @@
+{
+ "question": "Why does the gradient point in the direction of steepest ascent? I'd like to see it on a 3D surface.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 4
+   },
+   "duration_s": 41.2,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 41.2,
+     "wall_s": 50.57,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 4
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. All five beats are there and easy to follow: the dome with P, the walk in direction u with a correct live slope readout (0.90, about -1.42 near 254 degrees, settling at 1.50), the stop at 53.13 degrees, and the red gradient arrow lying along u in both the 3D view and the inset. The formulas and captions are correct, and the last frame holds exactly the hands-off picture. The remaining issues are small polish points about legibility and how the horizontal arrows read in 3D.",
+     "issues": [
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "misleading_visual",
+       "problem": "In 3D the horizontal green and red arrows point right on screen from P, while the green steepest-climb path points almost straight up. Both arrows are drawn on top of the surface, so they look as if they run sideways across the hillside rather than lying under the path. With the caption 'The gradient points exactly that way', the 3D picture seems to show the red arrow and the steepest path going in different directions. Only the inset shows that they agree. The same split between the green arrow and the green path is there throughout the sweep (images 12, 17, 18).",
+       "fix": "Add a faint GREY_D dashed vertical line, redrawn every frame with phi, from the end dot of the green path straight down (or up) to height 1.47 at the same (x, y). That is the point above the line of the horizontal arrow. The path, the drop line and the arrow then form a visible right triangle, so the arrow reads as the path's horizontal footprint. Keep the line in the final hold. In the final state it runs from about (-1.38, -0.64, 2.32) down to (-1.38, -0.64, 1.47)."
+      },
+      {
+       "image": 13,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The 'y' axis label sits on the face of the dome, just right of the summit at screen (434, 238). It is a small GREY_A letter on the light-blue checkerboard and is hard to pick out. It looks more like a mark on the surface than an axis label, because the end of the y-axis is hidden behind the dome.",
+       "fix": "Give the axis labels a black background stroke, e.g. label.set_stroke(BLACK, width=4, background=True), or draw 'y' in WHITE, so it reads against the dome. Or nudge it up by about 0.3 so it clears the densest part of the checkerboard."
+      },
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "In formula line 2, the \\tfrac{x}{2} is set at script size. At 854x480 the teal x and 2 are only a few pixels tall and much smaller than the rest of the line, so '-x/2' is the hardest part of the formula to read.",
+       "fix": "Write the TEAL component as an inline '-x/2' (e.g. MathTex '-x/2' with the same colouring), or use \\frac and move line 2 down about 0.1 so it does not touch the denominators of line 1."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (41.2 s) follows all five beats. First the title, then the 3D axes with the dome and P at (-1.8, -1.2, 1.47). Next the formula slot, the top-view inset, the green u arrow, the walking path and the live readout. The readout is 0.9cos \u03c6 + 1.2sin \u03c6 as \u03c6 sweeps 0\u2192360\u00b0, then settles at 1.50 at 53.13\u00b0. Last, the red \u2207f arrows appear (3D: to (-0.9, 0, 1.47); inset: offset (0.81, 1.08)) and line 2 becomes the coloured gradient formula.\nI placed the axes origin at screen (-1, -1.3) by solving the camera projection, so the summit lands near y = 1.5. P and the walking-path end dot always face the camera, so they render as round dots.\nChanges from the plan: the green arrows are drawn on top of the red ones (3D and inset), so both arrows stay visible: green u, with red \u2207f running on past it. The 'P' label sits about 0.7 up-left of the dot, outside the area the turning arrow and path sweep through.\nThe 'y' axis label sits at the +y axis end, which this camera puts behind the dome, so it appears over the dome surface.\nThe layout checker reported no defects. It did not check the four 3D-space labels (x, y, z, P); I placed those by hand so they clear the formulas and the moving arrows.",
+   "lookups": 3,
+   "wall_s": 1020.1,
+   "resumed": true
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/03/render/Part2/Part2.mp4",
+   "final_render": 3,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 1
+   },
+   "duration_s": 40.13,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 40.13,
+     "wall_s": 74.6,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 1
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 40.13,
+     "wall_s": 56.92,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 1
+     },
+     "error": null
+    },
+    {
+     "index": 3,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/03",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 40.13,
+     "wall_s": 58.03,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 1
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The 3D content follows the plan. The zoom works, the grey tangent patch touches P, the TEAL and PINK unit steps are drawn, the staircase meets the green arrow's tip, and the formulas carry the right numbers and colours, ending on D_u f = f_x u_1 + f_y u_2 = \u2207f \u00b7 u. But no caption appears in any frame, so a viewer with no narration is never told that the grey sheet is the tangent plane or why the staircase matters. The whole fixed-in-frame layer also sits too low and too far left, which clips the first letters of every formula line. The scene does not do its job until the overlay layer is put back where it belongs.",
+     "issues": [
+      {
+       "image": 4,
+       "severity": "blocker",
+       "category": "missing_beat",
+       "problem": "None of the four captions ('Zoom in on P.', 'Up close, the hill is nearly flat: its tangent plane.', 'One unit in x climbs 0.9; ...', 'Go 0.8 in x, then 0.6 in y: ...', 'The slope along u is the dot product \u2207f \u00b7 u.') is ever visible. That includes the frames taken right after each swap_caption (images 4, 8, 16, 23, 24). In images 3 and 5 only the top edge of a dark caption box shows along the very bottom of the frame, so the captions are being drawn below the frame. With no narration, nothing on screen says that the grey sheet is the tangent plane or that the staircase gives the same rise as walking along u. The ending is also missing the caption that the hands_off picture calls for.",
+       "fix": "The fixed-in-frame layer is shifted by roughly (-0.8, -0.9) units: formula line 1 sits at about y = 2.4 instead of 3.3, and its left edge is past x = -7.1. That pushes a caption placed at y = -3.3 down to about -4.2, off screen. Probably the formulas and captions were shifted together with the axes (for example, inside a group that was moved to put the origin at (-1, -1.3)), or they were positioned relative to the moved camera frame_center. Create captions and formulas in frame coordinates (captions at y = -3.3, formulas left-aligned at x = -6.6, y = 3.3 and 2.6). Call add_fixed_in_frame_mobjects on them before any camera move, and keep them out of any shift applied to the 3D scene. Then check that each caption shows centred at the bottom for its beat."
+      },
+      {
+       "image": 21,
+       "severity": "major",
+       "category": "layout",
+       "problem": "The formula lines run off the left edge of the frame. Line 1 reads '(x, y) = 3 \u2212 x\u00b2/4 \u2212 y\u00b2/2' with the f missing (image 1), then '\u2248 1.47 + 0.9\u0394x + 1.2\u0394y' with 'z' missing. Line 2 reads 'se = 0.9(0.8) + ...' with 'ri' cut off (image 19). The final rule shows its left side as a stray subscript 'u f =', with the D cut off, so the scene's main result is visibly broken.",
+       "fix": "This has the same cause as the missing captions. Left-align both formula lines at x = -6.6 in frame coordinates (to_edge(LEFT, buff=0.5) after fixing them in frame), with line 1 at y = 3.3 and line 2 at y = 2.6. Make sure every TransformMatchingTex or ReplacementTransform target is aligned the same way, so the longer D_u f line does not grow past the left edge."
+      },
+      {
+       "image": 10,
+       "severity": "major",
+       "category": "unreadable",
+       "problem": "The label 'f_x = 0.9' near the tip of the TEAL arrow comes out as dark, muddy text on a dark box, with the dome's grid lines running through it. At this size it is hard to read. The PINK 'f_y = 1.2' label beside it is bright and clear, so the TEAL label looks shaded or occluded as a 3D object rather than drawn on top.",
+       "fix": "Draw 'f_x = 0.9' the same way as 'f_y = 1.2': pure TEAL at full opacity, with add_fixed_orientation_mobjects (or fixed in frame at the projected tip position) and no 3D shading (shade_in_3d=False). Move it about 0.3 units to the right of the arrow tip so it sits clear of the patch edge and the dome's wireframe."
+      },
+      {
+       "image": 10,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "The TEAL x-step arrow shows no arrowhead and reads as a plain segment. The PINK and GREEN arrows have clear heads, so the x-step does not look like the same kind of object. Its head is probably lying edge-on to the camera.",
+       "fix": "Rotate the TEAL arrow about its own axis so the tip triangle faces the camera, for example by setting the arrow's normal so the tip lies in the plane through the arrow that contains the camera direction. Alternatively, build the tip as a small filled triangle oriented toward the camera, so its head looks like those of the PINK and GREEN arrows."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 3,
+    "summary": "The scene does its job. The zoom, the grey tangent patch through P, the TEAL and PINK unit steps (rising 0.9 and 1.2), the green u arrow, the staircase that ends at the arrow's tip, and the formula going from the numeric rise 0.9(0.8) + 1.2(0.6) = 1.44 to D_u f = f_x u_1 + f_y u_2 = \u2207f \u00b7 u are all correct, readable and coloured by role. The scene ends holding the picture that hands_off describes.",
+    "issues": [
+     {
+      "image": 15,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The dark background box of the green label 'u = (0.8, 0.6)' covers the z-axis just below the summit. Its right end ('0.6)') sits over the axis line, so the axis looks cut by a black box at the busiest point of the picture. The label stays readable, but the spot looks cluttered through to the end of the scene.",
+      "fix": "Move the u label so that it clears the z-axis, for example directly above the green arrow's tip (about 0.3 units up in frame, centred near screen x = 0.9) or about 0.3 units further left. Its right edge should stay left of the z-axis line, which is at about frame x = 2.7."
+     }
+    ]
+   },
+   "author_note": "Render 3 (40.1 s): the checker reports no defects. The beats and numbers are unchanged from render 2.\nNotes 1-2 (captions below the frame, formulas clipped): cause found. The camera's frame centre was moved to (0.75, 0.86) before the first frame was drawn, and Cairo kept that as a fixed offset for every frame. That shifted the whole frame by about (-0.75, -0.86), which matches the reviewer's (-0.8, -0.9). The frame centre now stays at the origin, and the 3D world is shifted to put the axes origin at screen (-1, -1.3). So captions should sit at y = -3.3 and formulas at x = -6.6, y = 3.3 and 2.6. I could not confirm this on frames: the checker cannot see the offset.\nNote 3: the 'f_x = 0.9' label is moved 0.2 further right, clear of the patch edge. The label backgrounds are more opaque (0.9; captions 0.85), so the dome's grid no longer shows through the text.\nNote 4: the TEAL, PINK and GREEN step arrows are each turned about their own axis so their heads face the camera; the x-step head is no longer seen edge-on.",
+   "lookups": 11,
+   "wall_s": 1511.5,
+   "resumed": true
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 44.67,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 44.67,
+     "wall_s": 21.47,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 44.67,
+     "wall_s": 13.78,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene follows its plan closely: the geometry is accurate (\u2207f = (0.9, 1.2), u at the right angles, the drop to O + (1.26, 0)), the formulas and captions are correct, the cosine graph has the right shape and values, and the final frame holds the picture hands_off describes. The main weakness is the ORANGE shadow, which the whole scene is about. It is drawn underneath the u and \u2207f arrows and lies along them, so at the key moments (u = (1, 0), \u03b8 = \u00b1180\u00b0, \u03b8 = 0) it reads as a slightly thicker arrow, not as a separate orange segment.",
+     "issues": [
+      {
+       "image": 5,
+       "severity": "major",
+       "category": "misleading_visual",
+       "problem": "The ORANGE shadow segment runs exactly along the green u arrow and is drawn beneath it. All the viewer sees is a thin orange edge under the green shaft, so the '0.9' shadow that the caption talks about ('the shadow of \u2207f along u') is hard to pick out, and so is where it ends at the dashed drop line. The same thing happens at \u03b8 = \u00b1180\u00b0 (images 14 and 16), where the shadow under the red \u2207f arrow just makes \u2207f look thicker, so 'covers the whole of \u2207f, counted negative' cannot be seen. It also happens in the final hold (images 21-24), where the 'full-length ORANGE shadow' is a sliver beside the stacked green and red arrows.",
+       "fix": "Raise the shadow above the arrows with set_z_index higher than both arrows. Shift it sideways by about 0.12 units, perpendicular to u's line, on the side of u rotated by -90\u00b0 (so below the line when u = (1, 0)). Do this inside the same always_redraw/updater that recomputes the foot O + 1.4(\u2207f\u00b7u)u, so the offset follows u as it turns. Keep stroke width 10 and extend the dashed drop line to the offset foot. The orange bar then sits as its own visible track next to u and \u2207f in every beat, including the final hold."
+      },
+      {
+       "image": 20,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "When the right-angle mark is removed, the '\u03b8' label next to the arc disappears as well. Image 19 has the label and image 20 does not. For the turn from 90\u00b0 to 0, the arc is drawn without its label.",
+       "fix": "In the FadeOut at the start of the last beat, remove only the right-angle mark and leave the \u03b8 label alone. Then let the label shrink or fade together with the arc as u reaches \u03b8 = 0."
+      },
+      {
+       "image": 22,
+       "severity": "minor",
+       "category": "misleading_visual",
+       "problem": "u has already landed on \u2207f and the dot is at the peak (0\u00b0, 1.5) with the dashed line at 1.5, but the caption still says '\u03b8 = 90\u00b0: slope 0, walking along a level curve'. Images 21-23, about 3 s, show a caption that contradicts the picture.",
+       "fix": "Fade caption B out when u starts turning from 90\u00b0 toward 0. Or move the swap to 'Largest at \u03b8 = 0: ...' forward so it runs together with the dot's flash at the peak, before the dashed line and the second formula line are drawn."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job. The shadow construction with \u2207f = (0.9, 1.2), u = (1, 0) and the 0.9 projection is drawn to scale. The formula 1.5 cos \u03b8 is correct. The cosine graph is traced correctly as u turns, the shadow flips behind O for |\u03b8| > 90\u00b0, and both landmark captions match the 180\u00b0 and 90\u00b0 states. The final hold matches hands_off exactly: u on \u2207f with a full-length orange shadow, the full curve with the dot at the peak, the dashed 1.5 line, both formula lines and the last caption. The only flaw is minor label crowding while u sweeps past \u2207f.",
+    "issues": [
+     {
+      "image": 14,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "When u passes close to \u2207f during the sweep, the \u03b8 arc is only a sliver and its white '\u03b8' label sits on top of the green u arrow and the orange shadow (image 14, around (213, 237)). The same crowding shows near \u03b8 \u2248 45\u00b0 in image 21, where the 'u' label lands on the top end of the orange bar and the dashed projection line. For those moments the labels sit on the arrows.",
+      "fix": "In the updaters, place the \u03b8 label at a larger radius (about 0.85 instead of just outside the 0.5 arc) along the arc bisector. Fade its opacity to 0 when |\u03b8| < 25\u00b0, since the arc is too small to read there anyway. Offset the 'u' label perpendicular to u, on the side away from \u2207f and the shadow, rather than just past u's tip."
+     }
+    ]
+   },
+   "author_note": "Render 2 (44.7 s, no checker findings) addresses all three notes:\n1. The ORANGE shadow (still stroke 10) now draws above both arrows and is offset 0.13 to u's clockwise side, recomputed every frame. It shows as its own track next to u and \u2207f, and the dashed drop line runs to its offset end.\n2. The \u03b8 label stays when the right-angle mark is removed. It follows the arc as u turns from 90\u00b0 to 0 and fades out as the arc shrinks away.\n3. Caption B fades out with the right-angle mark as u starts turning. 'Largest at \u03b8 = 0 ...' fades in with the flash at the peak, before the dashed 1.5 line and the second formula line.\nThe rest is unchanged from render 1, including the boxed graph with a faint line at slope 0.",
+   "lookups": 3,
+   "wall_s": 1004.2,
+   "resumed": true
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/03/render/Part4/Part4.mp4",
+   "final_render": 3,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 4
+   },
+   "duration_s": 33.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 33.4,
+     "wall_s": 39.96,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 4
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/02",
+     "ok": false,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": null,
+     "duration_s": null,
+     "wall_s": 1.05,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": "    ValueError: P_A: anchor=(-2.22,-0.19) c=(-2.11,-0.60) w=0.19 h=0.18 clear=0.151 || x_A: anchor=(4.01,-2.00) c=(3.97,-2.21) w=0.12 h=0.11 clear=0.150 || y_A: anchor=(0.91,-0.10) c=(0.91,0.13) w=0.11 h=0.16 clear=0.149 || z_A: anchor=(0.00,2.02) c=(0.21,2.02) w=0.11 h=0.11 clear=0.157 || P_B: anch"
+    },
+    {
+     "index": 3,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part4/renders/03",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 33.4,
+     "wall_s": 41.83,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 4
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 3,
+     "summary": "The scene does its job. All four beats appear in order with correct content: five level curves with P's drawn thicker, a curved red steepest path from P that ends at the summit heading along x, a top-down view where all 12 arrows point inward and are perpendicular to their ellipses, and a correct summary formula and final caption held for about 4 s. The final frame matches the hands_off. What is left is polish in the top-down contour map, plus some frame-to-frame inconsistency in how the dome is drawn.",
+     "issues": [
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "In the top-down view the dome's light BLUE_B mesh stays at full strength. It is a web of radial spokes and concentric rings, and the rings at r = 10/24, 14/24, 17/24, 20/24 and 22/24 sit almost exactly on the five white level curves. So the picture does not become the clean contour map the plan calls for. Near the rim, the c = 0.5 and c = 1.0 curves can't be told apart from the mesh rings: a viewer sees about a dozen similar ellipses instead of five. The straight radial spokes also compete with the curved red path.",
+       "fix": "In the camera-swing animation, fade the surface's stroke along with its fill, e.g. surface.animate.set_fill(opacity=0.3).set_stroke(opacity=0.1), or set stroke_width to 0. Then only the five white level curves, the red path and the arrows stand out from above."
+      },
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The four inner-ring arrows don't read as separate arrows. On the y-axis, the tip of the (0, \u00b11.75) arrow lands at (0, \u00b11.05), right on the base of the (0, \u00b11) arrow. So each pair looks like one long arrow with a second head in the middle. On the x-axis, the (\u00b11.41, 0) arrows are only about 0.28 units long and sit on the grey axis line. Their heads are almost invisible, so they look like short red dashes with no direction.",
+       "fix": "Build all twelve Arrows with max_tip_length_to_length_ratio=0.5 and max_stroke_width_to_length_ratio=30 (or a fixed tip_length of about 0.12), so short arrows keep full width and a visible head. To separate the chained pairs on the y-axis, scale all twelve arrows to 0.3 x grad f instead of 0.4: the outer tip then stops at y = \u00b11.23, clear of the inner base at \u00b11. Then update the plan's factor to match."
+      },
+      {
+       "image": 16,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "Nothing on the hill is animated during holds, yet the dome is drawn differently from frame to frame. In images 4, 7, 15 and 17 it is lighter and lower in contrast, and in 3D the far halves of the level curves show through it (image 4). In images 5, 6, 8 and 16 it is darker and higher in contrast, and the far halves are hidden (image 6). Between images 15, 16 and 17, about 1.3 s apart with only a caption swap, the dome goes light, then dark, then light again. A viewer would see the hill flash.",
+       "fix": "Fix the draw order and shading so it is the same in every frame. Add the surface once and never re-add it in later plays. Make sure the level curves, red path and arrows are plain VMobjects without shade_in_3d, or give them a higher z_index than the surface, so they are always drawn over it the same way. Set the surface's shading or opacity once and only change it in the explicit opacity animation during the swing."
+      },
+      {
+       "image": 13,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "During the camera swing, the lower end of the y-axis sweeps down through the beat-2 caption. In image 13 the axis line and its end tick cut through \"\u2207f:\" in \"Keep stepping along \u2207f: the steepest route to the top.\"",
+       "fix": "Fade out the beat-2 caption at the start of the swing (it has been up for about 7 s by then). Fade in the beat-3 caption after the arrows grow, as the plan orders. Alternatively, shorten the y-axis so its end stays above y = -2.8 throughout the camera move."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 (33.4 s): the hill returns with the axes origin at (0, -1.3). P, its 0.4\u00b7\u2207f arrow and five level curves (c = 0.5, 1.0, 1.47 thick, 2.0, 2.5) appear, then the red path y = -(10/27)x\u00b2 climbs to the summit with a yellow dot riding it. The camera swings to top-down while the dome fades to 0.3, the 11 extra 0.4\u00b7\u2207f arrows grow, and the scene ends on the summary formula and the final caption.\nChanges from the plan: in the 65\u00b0 view only the front, visible arcs of the level curves are drawn; the hidden back arcs fade in during the swing. The z-axis and its label fade out from above, because seen straight down they would sit on the summit.\nThe swing also zooms to 0.95 and slides the hill 0.44 units so the whole y-axis fits between the caption and the formula. Label positions (P, x, y, z) come from the camera's projection, computed so they stay clear of every curve and arrow in both views. The checker did not check these labels, because they are 3D text.\nP's label sits above P in a narrow gap between level curves in the top-down view. Its margin is small but it touches nothing. The checker reports no defects.",
+   "lookups": 3,
+   "wall_s": 530.9
+  }
+ ],
+ "title": "Why the Gradient Points the Steepest Way Uphill",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/video.mp4",
+ "video_s": 157.93,
+ "wall_s": 538.0,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 8,
+   "calls": 8
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 7,
+   "calls": 7
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  }
+ }
+}

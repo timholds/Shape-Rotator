@@ -1,0 +1,4 @@
+{
+  "summary": "The scene does its job. The nudge check is correct and easy to follow: w_1 0.5 to 0.51, h_1 1.02, y-hat -0.96, L 1.9208, and the panel lines show Delta L = -0.0792 against -8 x 0.01. h_2 stays 3, and everything reverts cleanly afterwards. The backward beat places the -2 output tag and the v_1 -2, v_2 -6 and w_2 4 tags at the planned positions, and its panel lines are correct. The video ends holding the planned final picture: the network at its original values, all five orange tags, the boxed key formula with its -4 and 2 underbraces, and the closing caption. Nothing fades out at the end.",
+  "issues": []
+}

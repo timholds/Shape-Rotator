@@ -1,0 +1,400 @@
+{
+ "question": "Walk me through backpropagation on a tiny neural network with actual numbers. How does the gradient for a weight in the first layer get computed?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 59.47,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 59.47,
+     "wall_s": 20.64,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the network is drawn at the style-guide coordinates and colours, the weights, input and target are shown, and the forward pass is worked in the panel with correct numbers (z_1 = 1, h_1 = 1, z_2 = 3, h_2 = 3, y-hat = 2*1 + (-1)*3 = -1, L = 1/2(-1 - 1)^2 = 2), with each value appearing in its circle after its line is written. Forward dots move left to right, captions are readable and on screen long enough, and the final frame holds the hands-off picture: every forward value, 'L = 2', 'y = 1', the weight and symbol labels, the title, an empty panel and the closing question about w_1.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (59.5 s, checker clean): the title writes in, the network draws left to right in the style-guide layout with its symbol labels, then the weight labels, input 2 and target y = 1 appear.\nYellow forward dots run input -> hidden -> output -> loss. Panel lines (computed in Python from x, w, v, y) show z_1 = 1, h_1 = 1, z_2 = 3, h_2 = 3, y-hat = 2*1 + (-1)*3 = -1 and L = 1/2(-1 - 1)^2 = 2. Each value appears in its circle, and 'L' turns into 'L = 2'.\nEnds with the panel empty, 'w_1 = 0.5' indicated twice (scale 1.3, yellow), and the caption 'How should w_1 change to make L smaller?' held for 3.5 s.\nSmall choices: each caption change fades the old caption out (0.5 s) and then the new one in (0.5 s). The loss dot stops just inside the box's left edge so it never covers the 'L'.",
+   "lookups": 2,
+   "wall_s": 371.5,
+   "resumed": true
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part2/renders/02/render/Part2/Part2.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 47.8,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 47.8,
+     "wall_s": 19.4,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part2/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 47.8,
+     "wall_s": 9.17,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene mostly does its job. The h_1 path lights ORANGE while the h_2 branch dims, the dependency line and the chain-rule product are correct, the four local-slope lines are correct and each is matched by an ORANGE underline under its factor, and the scene ends on the hands_off picture with the left-pointing arrow and caption. The weak spot is the network half of the factor-to-link pairing: in no frame, including the ones caught during the four indications, can a viewer see which link on the network goes with which factor.",
+     "issues": [
+      {
+       "image": 14,
+       "severity": "major",
+       "category": "missing_beat",
+       "problem": "The plan pairs each local slope with its link on the network (arrow and loss box, then h_1->output edge with 'v_1 = 2', then the h_1 circle, then the x->h_1 edge with the input circle), and must_be_correct lists that pairing. In images 14, 16 and 19, taken while the first three factors are underlined, the network looks exactly as it does at rest. Every link on the path is already ORANGE at stroke 7, so an ORANGE flash on it barely shows. The viewer sees the underline in the panel but nothing on the diagram that says 'this slope lives here', and that pairing is the point of the caption 'Each slope needs only the numbers right at that link.'",
+       "fix": "Make each indication contrast with the already-orange path. For example, while a factor is underlined, put an ORANGE SurroundingRectangle (buff 0.15, stroke 4) around the matching link group: Group(arrow, loss_box) first, then Group(edge_h1_out, v1_label), then h1_circle, then Group(edge_x_h1, x_circle). Alternatively, briefly recolour the link to YELLOW or WHITE and scale it by 1.15 with Indicate(..., color=WHITE). Hold it for about 1 s, then remove it at the same time as the underline."
+      },
+      {
+       "image": 1,
+       "severity": "minor",
+       "category": "misleading_visual",
+       "problem": "The forward value '-1' inside the output circle looks white or pale. The other forward values, '1' in h_1 and '3' in h_2, are bright YELLOW. The style guide says every forward value inside a circle is YELLOW, so the output value looks like a different kind of quantity.",
+       "fix": "Set the output circle's value MathTex('-1') to color=YELLOW, matching the h_1 and h_2 values. Check that both the minus sign and the 1 get the colour."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job. The w_1 path lights ORANGE while the h_2 branch dims, and the dependency line turns into the correct four-factor chain-rule product. The four local slopes (y-hat - y, v_1, ReLU'(z_1), x) are correct, each written at its planned height with the right factor underlined and the right link flashed. The scene ends holding the planned hands_off picture with the left-pointing arrow and the caption. The only problem is cosmetic: the flash rectangles are axis-aligned, so they cut through the neighbouring circles.",
+    "issues": [
+     {
+      "image": 16,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The ORANGE indicator rectangles are axis-aligned boxes around diagonal edges, so their sides slice through the node circles. In image 16 the box for the h_1->output edge cuts through the h_1 circle just right of its value '1', and its lower-right corner runs into the output circle beside '-1'. The same thing happens in image 12, where the box's left side crosses the output circle, and in image 21, where the box's upper-right corner cuts into the h_1 circle. For a moment it looks as though a node is being boxed, not a link.",
+      "fix": "Flash the link itself, not a bounding box. For example, use Indicate/Flash on the edge (plus the v_1 label in the second flash), or briefly raise the edge's stroke width to about 10 and set it back. If a box is kept, build a rectangle rotated to the edge's angle (width = edge length plus 0.2, height about 0.5) so it hugs the line and stays clear of the circles. For the first flash, start the box at the arrow's tail (x about -0.7) so it no longer overlaps the output circle."
+     }
+    ]
+   },
+   "author_note": "Render 2 (47.8 s, checker clean) fixes the reviewer notes; everything else is unchanged from render 1.\nMajor: while each factor is underlined, an ORANGE highlight box (stroke 4) now surrounds its link on the network, held about 2 s and removed with the underline: arrow + loss box, then the h_1->output edge + 'v_1 = 2', then the h_1 circle (with its label), then the x->h_1 edge + input circle (the box also takes in 'x' and 'w_1 = 0.5' so its edge does not cut through the w_1 label).\nThe non-orange parts (loss text, v_1 label, h_1 value, input circle) also get a brief ORANGE Indicate.\nMinor: the output value '-1' is now forced to YELLOW on every glyph, minus sign included, to match '1' and '3'.",
+   "lookups": 2,
+   "wall_s": 673.4,
+   "resumed": true
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 54.8,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 54.8,
+     "wall_s": 20.46,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part3/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 54.8,
+     "wall_s": 13.71,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene mostly does its job. Every number is correct. The riding number goes -2, -4, -4, -8 with the x2, x1 and x2 tags in the planned places, the panel lines match the chain rule, and the scene ends on the planned hand-off picture with the boxed -8. The main weakness is timing: each step's caption only appears after that step's animation and panel line have finished, so every multiplication plays under the previous step's caption. Two smaller problems: the final dL/dw_1 tag is hard to read, and the riding number sits right against the labels.",
+     "issues": [
+      {
+       "image": 17,
+       "severity": "major",
+       "category": "pacing",
+       "problem": "Each caption lags its beat by about 5-6 s. The dot crosses the h_1->output edge and -2 becomes -4 (images 6-8) while the caption still says 'Start at the loss...'. The x1 tag appears (image 11) under 'Cross the edge back to h_1...'. Worst of all, the last link runs (images 15-18): the number goes from -4 to -8 and the -8 tag lands above w_1, all while the caption says 'the signal passes unchanged'. With no narration, the viewer watches each multiplication without its explanation. In the last link the caption on screen seems to contradict the number that just doubled.",
+       "fix": "Replace the caption at the start of each beat, not the end. Move the caption swaps (now after the panel-line writes, at construct:282, 298, 320 and 336) so that each runs just before that beat's first animation. That is: before the dot starts along h_1->output (before the play ending at construct:272), before the x1 tag appears (construct:289), before the dot starts along x->h_1 (around construct:305) and before panel lines 2-5 fade out (construct:325). Keep the existing reading hold at the end of each beat."
+      },
+      {
+       "image": 24,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The orange tag 'dL/dw_1 = -8' above the w_1 label is the scene's headline result and the one object handed to scene 4. But its \\tfrac makes the 'dL' and 'dw_1' glyphs only about 6 px tall at 854x480, so the viewer can barely tell which derivative the -8 belongs to.",
+       "fix": "Make this tag larger: set its font size to about 34-36, or scale it by about 1.35. Keep it centred near (-5.2, 2.1) and check that it still clears the w_1 = 0.5 label below it (top at about y = 1.7). Draw scene 4's matching tag at the same size so the crossfade does not jump."
+      },
+      {
+       "image": 15,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The riding number parks right against other labels. In image 15 the orange '-4' sits a few pixels right of the w_1 label, so it reads as 'w_1 = 0.5 -4'. In images 3-5 the riding '-2' sits just right of the output's hat-y label, so it reads as 'hat-y -2', next to a circle that shows -1.",
+       "fix": "Give the riding number an offset that keeps it at least about 0.3 units from any label. On the x->h_1 leg, put it further to the right of the dot (about +0.35 in x, +0.3 in y) so it passes clear of the right end of 'w_1 = 0.5'. While the dot rests at the output circle, put it to the right of the dot (about +0.4 in x, 0 in y) on the loss arrow, not up beside the hat-y label."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job: the orange dot carries -2 back from the loss, becomes -4 after the x2 on the v_1 edge, stays -4 at the ReLU (x1), and becomes -8 after the x2 on the x->h_1 edge. Each step's panel line is correct. The ending holds the expanded formula, '= (-2)(2)(1)(2) = -8' with the -8 boxed, and the tags '-2', '-4' and 'dL/dw_1 = -8'. Only two polish problems remain: the last 'x2' tag is never removed, and the riding number sometimes sits on the edge or circle it is passing.",
+    "issues": [
+     {
+      "image": 24,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "The ORANGE '\\times 2' tag below the x->h_1 edge, at about (-4.6, 0.55), is still on screen through beat 5 and in the final frame. The plan says it fades out at the start of beat 5, and the hands_off picture has no multiplier tags. The other two multiplier tags were faded correctly, so this one looks like a leftover. The final frame therefore differs from what Scene 4 crossfades onto.",
+      "fix": "At the start of beat 5 (around t=43.6s), add FadeOut of the x->h_1 '\\times 2' tag to the same play that fades panel lines 2 to 5, so it is gone before the product line transforms."
+     },
+     {
+      "image": 17,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The riding number is offset up and to the right of the dot instead of 'just above' it. While the dot slides, the number sits on the path it is travelling. In image 7, the '-2' and its black backing cut through the orange h_1->output edge. In image 17, the '-4' lands on the h_1 circle's outline right after the 'w_1 = 0.5' label, so for a moment it reads as 'w_1 = 0.5 -4'.",
+      "fix": "Attach the riding number with an always_redraw or updater that places it straight above the dot, next_to(dot, UP, buff=0.12), instead of the current up-right offset. On the x->h_1 slide, if it still meets the w_1 label, put it below the dot (DOWN, buff=0.12) for that segment."
+     }
+    ]
+   },
+   "author_note": "Render 2 (54.8 s, checker clean) fixes all three notes. Each caption now changes at the start of its beat, before the dot moves or the tags appear; each beat still ends with a reading hold.\nThe riding number no longer parks next to a label. It rests above the arrow to the right of the dot (away from hat-y), then beside h_1, then under 'w_1 = 0.5' above the edge. Between stops it rides on the edge just behind the dot, its black background covering the line, so it passes below and to the side of the w_1 and v_1 labels instead of beside them.\nIt still briefly crosses circle outlines when it goes through the output and h_1 circles. As it rises to become the tag, it still passes over 'w_1 = 0.5'.\nThe final dL/dw_1 = -8 tag is now size 34 (other tags are 26), centred at x = -5.2, about 0.2 above the w_1 label. Scene 4's opening tag needs the same size, or the crossfade will show it shrink.",
+   "lookups": 3,
+   "wall_s": 940.1
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 42.73,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 42.73,
+     "wall_s": 23.05,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The nudge check is correct and easy to follow: w_1 0.5 to 0.51, h_1 1.02, y-hat -0.96, L 1.9208, and the panel lines show Delta L = -0.0792 against -8 x 0.01. h_2 stays 3, and everything reverts cleanly afterwards. The backward beat places the -2 output tag and the v_1 -2, v_2 -6 and w_2 4 tags at the planned positions, and its panel lines are correct. The video ends holding the planned final picture: the network at its original values, all five orange tags, the boxed key formula with its -4 and 2 underbraces, and the closing caption. Nothing fades out at the end.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 (42.7 s, checker clean): the network fades in with the -8 tag above w_1. w_1 is nudged to 0.51, and YELLOW dots update h_1 to 1.02, y-hat to -0.96 and L to 1.9208, with panel lines for Delta L = -0.0792 \u2248 -8 \u00d7 0.01. The values then revert, the -2 tag appears, and two ORANGE dots run back to the input while the v_1 -2, v_2 -6 and w_2 4 tags appear and the w_1 tag pulses. Three panel lines show the arithmetic, then the boxed key formula appears, the w_1 edge, h_1 circle and w_1 tag are indicated, and the picture holds.\nAll numbers are computed in Python and checked against must_be_correct with asserts.\nDifferences from the plan: the underbraces are Brace objects with size-24 labels instead of \\underbrace, so the labels stay readable and can draw in after the formula. The key formula is too wide for one line at size 22 or more, so the code puts the final \"= -8\" on a second line under the first \"=\" (I can't see the render, so I haven't confirmed which layout it used).\nThe backward dots go round the edge of the h_1 and h_2 circles instead of passing over the values inside. Caption 1 appears at the end of beat 1 as the plan says. Captions 2 and 3 come in early in their beats, so no outdated caption stays on screen.",
+   "lookups": 1,
+   "wall_s": 324.7
+  }
+ ],
+ "title": "Backprop by hand: the gradient of a first-layer weight",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/video.mp4",
+ "video_s": 203.33,
+ "wall_s": 948.6,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 13,
+   "calls": 13
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 10,
+   "calls": 10
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 2,
+   "calls": 2
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  }
+ }
+}

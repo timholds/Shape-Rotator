@@ -98,3 +98,22 @@
 22:39:27 NEEDS start review gradient_steepest_3d review-Part4-1 inbox/01.md
 22:39:39 NEEDS start review backprop_numbers review-Part3-1 inbox/01.md
 22:40:44 NEEDS start review wagon_wheel_aliasing review-Part3-2 inbox/01.md
+22:41:38 NEEDS start review wagon_wheel_aliasing review-Part2-2 inbox/01.md
+22:42:45 NEEDS resume author backprop_numbers Part3 inbox/06.md
+22:44:30 DONE gradient_steepest_3d ok
+22:44:35 START pagerank_small_web
+22:44:35 CODE pagerank_small_web /home/user/sr-run d979050
+22:44:35 NEEDS start planner pagerank_small_web planner inbox/01.md
+22:50:26 NEEDS start review backprop_numbers review-Part3-2 inbox/01.md
+22:50:51 NEEDS start review wagon_wheel_aliasing review-Part4-1 inbox/01.md
+22:52:08 DONE backprop_numbers ok
+22:52:15 DONE wagon_wheel_aliasing ok
+22:54:39 NEEDS start author pagerank_small_web Part1 inbox/01.md
+22:54:39 NEEDS start author pagerank_small_web Part2 inbox/01.md
+22:54:39 NEEDS start author pagerank_small_web Part3 inbox/01.md
+22:58:39 NEEDS start review pagerank_small_web review-Part1-1 inbox/01.md
+22:59:59 NEEDS start author pagerank_small_web Part4 inbox/01.md
+23:02:08 NEEDS start review pagerank_small_web review-Part3-1 inbox/01.md
+23:03:41 NEEDS start review pagerank_small_web review-Part2-1 inbox/01.md
+23:07:24 NEEDS start review pagerank_small_web review-Part4-1 inbox/01.md
+23:09:09 DONE pagerank_small_web ok

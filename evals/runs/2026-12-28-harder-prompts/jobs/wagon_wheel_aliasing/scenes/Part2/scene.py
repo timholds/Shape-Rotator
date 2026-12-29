@@ -11,6 +11,7 @@ STEP = -60                           # true turn per frame (clockwise)
 GAP = 360 / 5                        # spoke gap = 72
 SEEN = STEP + GAP                    # +12 (counterclockwise)
 COL_X = 0.8                          # right column left edge
+SUM_SIZE = 36                        # MathTex size of the per-second lines
 
 
 def polar(r, deg, centre=WC):
@@ -125,20 +126,19 @@ class Part2(Scene):
         self.counter = counter0
         flash()
 
-        formula = MathTex(r"1\ \text{frame every}\ \tfrac{1}{30}\ \text{s}",
-                          font_size=38, color=BLUE_B)
+        # caption first, so the snapshot idea is stated from t = 2.4 s on
+        new_caption("A video is a series of snapshots: 30 every second.")
+        self.wait(0.6)
+        formula = MathTex(r"1\ \text{frame every}\ \frac{1}{30}\ \text{s}",
+                          font_size=36, color=BLUE_B)
         left_at(formula, COL_X, 1.6)
         self.play(FadeIn(formula), run_time=0.8)
-        self.wait(0.3)
-        new_caption("A video is a series of snapshots: 30 every second.")
-        self.wait(3.0)
+        self.wait(2.7)
 
         # ---------------------------------------------------------- beat 2 (9 s)
-        self.play(FadeOut(self.caption),
-                  self.spokes[0].animate.set_color(YELLOW), run_time=0.6)
-        self.caption = None
+        self.play(self.spokes[0].animate.set_color(YELLOW), run_time=0.5)
         new_caption("Track one spoke (yellow): between frames it turns 60° clockwise.")
-        self.wait(1.0)
+        self.wait(0.6)
 
         t2 = ValueTracker(0.0)
         arc60 = always_redraw(lambda: turn_arc(90, t2.get_value(), YELLOW))
@@ -240,13 +240,13 @@ class Part2(Scene):
         seen_ps = seen_deg * fps            # 360
         seen_turns = seen_ps // 360         # 1
         r1 = MathTex(r"\text{Real: } %d^\circ \times %d = %d^\circ\text{/s}"
-                     % (real_deg, fps, real_ps), font_size=28, color=YELLOW)
+                     % (real_deg, fps, real_ps), font_size=SUM_SIZE, color=YELLOW)
         r2 = MathTex(r"= %d\ \text{turns/s forward}" % real_turns,
-                     font_size=28, color=YELLOW)
+                     font_size=SUM_SIZE, color=YELLOW)
         s1 = MathTex(r"\text{Seen: } %d^\circ \times %d = %d^\circ\text{/s}"
-                     % (seen_deg, fps, seen_ps), font_size=28, color=RED)
+                     % (seen_deg, fps, seen_ps), font_size=SUM_SIZE, color=RED)
         s2 = MathTex(r"= %d\ \text{turn/s backward}" % seen_turns,
-                     font_size=28, color=RED)
+                     font_size=SUM_SIZE, color=RED)
         left_at(r1, COL_X, 1.6)
         left_at(r2, COL_X, 1.0)
         left_at(s1, COL_X, 0.0)

@@ -1,0 +1,65 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 42.2,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 42.2,
+   "wall_s": 10.32,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The surfer follows the planned path A->D->B->D->C->B->D->A->B->D along real links, then hops D->C and makes the dashed random leap C to A. The damped formula and the d, N line are correct and placed as planned. The bars move to the correct damped heights with labels 0.145, 0.330, 0.145, 0.380, D keeps first place, and the final frame matches the hands_off picture exactly and holds it for about 4.5 s. The only flaw I found is a small one: the emphasis ring around D collides with the arrows.",
+   "issues": [
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "The WHITE ring around D (radius 0.65) runs straight through the arrowheads of A->D and B->D, which stop 0.55 from D's centre, and across the tails of D->A, D->B and D->C. At the top of D the grey arrowheads merge into the thick white ring, so the end of the picture looks cluttered around the winning page.",
+     "fix": "Keep the ring geometry from the style guide but put the arrows on top: give the seven link arrows a higher z_index than the ring (e.g. arrows.set_z_index(2), ring.set_z_index(1)), or add the ring with add_to_back, so each arrowhead stays drawn cleanly over the ring stroke."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 \"The random surfer\" (42.2 s, no layout defects): opens on scene 3's graph and settled bars (0.13/0.33/0.13/0.40). A white surfer dot hops A->D->B->D->C->B->D->A->B->D along the arrows, and the landing page's bar flashes (Indicate) each time; the two captions change as planned.\nIt then hops D->C and leaps from C to A along a dashed white arc while the damped formula and \"d = 0.85, N = 4\" write in at the top right. The dashed arc fades once the dot lands.\nThe bars glide to the damped heights and the labels change to 0.145/0.330/0.145/0.380. The code computes these values and the settled ones with PageRank iteration and checks them against the plan. The scene ends on the ring around D, a rectangle around D's bar and the closing caption.\nDifferences from the plan: the surfer sits on a node's rim, not its centre, and rides round the rim to the next arrow, so it never covers the letter. D's rectangle also takes in the letter D under its bar, along with the bar and its value label. The flashes on landing at C and A are kept in beat 2 so the hops behave the same way throughout.",
+ "lookups": 1,
+ "wall_s": 543.7
+}

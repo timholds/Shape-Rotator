@@ -1,7 +1,7 @@
 {
  "index": 3,
  "name": "Part3",
- "status": "running",
+ "status": "ok",
  "error": null,
  "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/renders/02/render/Part3/Part3.mp4",
  "final_render": 2,
@@ -87,8 +87,27 @@
    ]
   }
  ],
- "audit": null,
- "author_note": "Scene 3 \"Only the leftover shows\" (38.0 s, clean layout report): the 5-spoke wheel at (-3.6, 0.3) with the GREEN 72\u00b0 gap arc and 360\u00b0 \u00f7 5 = 72\u00b0; a GREY_C ghost of frame 0, then a 72\u00b0 clockwise turn that lands exactly on the ghost (\"seen: 0\u00b0 (frozen)\"); 8\u00b0 more clockwise (80\u00b0 total) with five RED 8\u00b0 clockwise arcs at radius 2.2 (\"seen: 8\u00b0 forward\"); then the coloured rule and the four rows, aligned on \"=\".\nThe table values (nearest multiple of 72\u00b0, signed leftover, word) are computed in Python from seen = true - 72\u00b7round(true/72).\nThe ghost spokes are drawn above the black tyre fill but below the white spokes (z-index), so they show only where the white spokes have moved away.\nSmall placement tweaks: the \"72\u00b0\" label sits at about radius 1.4 rather than 1.35, so it clears the green arc. The \"8\u00b0\" label is checked against the title so the two cannot touch.\nIt ends holding the title, the wheel at 80\u00b0 over its ghost, the rule, the table and the last caption, with no fade-out.",
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job. The 72\u00b0 spoke gap, the frozen 72\u00b0 turn (the wheel lands on its ghost), the 80\u00b0 turn shown as 8\u00b0 forward with five clockwise red arrows, and the colour-coded rule and table are all correct and match the plan's positions and colours. The final frame holds the title, the wheel at 80\u00b0 over its ghost, the rule, the four rows and the caption, as the hand-off asks. Only two small polish points remain.",
+  "issues": [
+   {
+    "image": 12,
+    "severity": "minor",
+    "category": "pacing",
+    "problem": "The new caption 'Turn 80\u00b0: that's 8\u00b0 past a gap, so it looks 8\u00b0 forward.' fades in while the wheel is still at the 72\u00b0 state and the readouts still say 'true turn: 72\u00b0 per frame' and 'seen: 0\u00b0 (frozen)'. For a second or two the caption and the readouts contradict each other, and the 80\u00b0 turn hasn't happened yet.",
+    "fix": "In beat 3, rotate the wheel the extra 8\u00b0 and transform the 'true turn' readout first (or at the same moment), then FadeOut the old caption and FadeIn the new one, e.g. in the same self.play as the 'true turn: 80\u00b0 per frame' Transform, so the caption never sits next to the stale 72\u00b0/frozen readouts."
+   },
+   {
+    "image": 21,
+    "severity": "minor",
+    "category": "layout",
+    "problem": "The rows line up on their '=' signs, but the words don't form a column. 'frozen' starts well left of 'forward' and 'backward' because '0\u00b0' is shorter than '+30\u00b0', '\u221212\u00b0' and '+8\u00b0', so the right side of the table looks ragged.",
+    "fix": "Make the word a separate mobject in each row, e.g. MathTex(r'\\text{forward}') in RED at size 30. Left-align all four words at one x, about 0.4 units right of the widest result (+30\u00b0), at roughly x \u2248 4.0, keeping each word's y equal to its row's. Alternatively, right-align the results so the gap before each word is the same."
+   }
+  ]
+ },
+ "author_note": "Render 2 fixes both review notes (38.0 s; the layout checker reported nothing).\n1 (major): the old 'seen: 0\u00b0 (frozen)' line now fades out in the same play as the 8\u00b0 turn and the switch to 'true turn: 80\u00b0 per frame'. 'seen: 8\u00b0 forward' fades in together with the red 8\u00b0 arrows and the '8\u00b0' label. No frame shows 80\u00b0 next to 'frozen'.\n2 (minor): the rule and the four table rows are now MathTex size 35 instead of 30. The rule is still centred at (3.2, 1.8), and the rows still sit at y = 0.9, 0.3, -0.3, -0.9, aligned on '='.\nI moved 1.2 s of the beat-3 timing into the final hold, so the beat still lasts 10 s. Nothing else changed.",
  "lookups": 2,
- "wall_s": 0.0
+ "wall_s": 253.9
 }

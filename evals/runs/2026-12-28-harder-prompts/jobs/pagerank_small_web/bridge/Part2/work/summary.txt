@@ -1,0 +1,5 @@
+Scene 2 "Importance flows along links" (Part2, 45.9 s, checker clean): the graph is added as scene 1 left it, the title writes in, and 24 YELLOW dots fade in, 6 per page in the style-guide clusters.
+Round 1: D's dots go out in pairs first, then A, B and C send theirs. Each group lines up along its yellow arrow just before the tip, then all groups merge into the new clusters (A 2, B 11, C 2, D 9). Then the colour-coded tally appears, aligned at the first "=", and B's cluster and tally row pulse.
+Round 2: all pages send at once while B->D glows at width 6. The clusters end at 3/6/3/12, the tally transforms to the round-2 sums, and then the tally gives way to the PR(p) rule with its two definition lines. The scene holds on that picture.
+The flows and tally numbers are computed in code from the 7 links, and the dot total is checked to stay 24.
+Differences from the plan: dots walk around a node instead of across it so they never pass over a page letter. A cluster with a part-filled row fills its columns left to right.

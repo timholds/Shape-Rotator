@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job. The web is drawn correctly: 7 grey arrows in the planned order with the two-way pairs offset as specified, and no A-C link. The links-in table reads 1, 3, 1, 2, and each count comes after the right incoming arrows flash. The ring goes on B, the three arrows into B glow, and the scene ends holding the hands_off picture. Only two small polish points remain.",
+  "issues": [
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "The white emphasis ring around B (radius 0.65) passes straight through the arrowheads of A->B, C->B and D->B and over the start of B->D. Those tips end 0.55 from B's centre and are 0.2 long, so each arrowhead pokes across the ring line. In the held final frame the ring looks notched where the three arrows meet it.",
+      "fix": "Keep the specified radius but draw the ring underneath the arrows (e.g. ring.set_z_index(-1), or add it to the scene before the arrows), so the arrowheads sit cleanly on top of the ring and are not cut by it. Do the same in image 23, where the yellow tips are also crossed by the ring."
+    },
+    {
+      "image": 11,
+      "severity": "minor",
+      "category": "pacing",
+      "problem": "The caption 'Naive idea: count links pointing in. B has the most.' comes in at t=11.1s, before any count has been written into the table. The viewer reads the conclusion 'B has the most' while the tally is still empty, which spoils the counting beat. In the plan the caption change comes after the four counts and the ring.",
+      "fix": "Split the caption change: at t~11s fade in only 'Naive idea: count links pointing in.' Once D's count (2) is written, at about t=16.5s, Transform it into the full 'Naive idea: count links pointing in. B has the most.' together with Create(ring around B). Then add about 1 s to the wait before beat 3 so the full caption gets at least 3 s on screen."
+    }
+  ]
+}
