@@ -1,0 +1,18 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "running",
+ "error": null,
+ "video": null,
+ "final_render": null,
+ "final_findings": null,
+ "final_ends_empty": null,
+ "final_counts": null,
+ "duration_s": null,
+ "renders": [],
+ "critiques": [],
+ "audit": null,
+ "author_note": "",
+ "lookups": 1,
+ "wall_s": 0.0
+}

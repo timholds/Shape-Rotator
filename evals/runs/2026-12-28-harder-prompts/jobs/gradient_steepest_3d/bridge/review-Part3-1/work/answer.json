@@ -1,0 +1,26 @@
+{
+  "summary": "The scene follows its plan closely: the geometry is accurate (∇f = (0.9, 1.2), u at the right angles, the drop to O + (1.26, 0)), the formulas and captions are correct, the cosine graph has the right shape and values, and the final frame holds the picture hands_off describes. The main weakness is the ORANGE shadow, which the whole scene is about. It is drawn underneath the u and ∇f arrows and lies along them, so at the key moments (u = (1, 0), θ = ±180°, θ = 0) it reads as a slightly thicker arrow, not as a separate orange segment.",
+  "issues": [
+    {
+      "image": 5,
+      "severity": "major",
+      "category": "misleading_visual",
+      "problem": "The ORANGE shadow segment runs exactly along the green u arrow and is drawn beneath it. All the viewer sees is a thin orange edge under the green shaft, so the '0.9' shadow that the caption talks about ('the shadow of ∇f along u') is hard to pick out, and so is where it ends at the dashed drop line. The same thing happens at θ = ±180° (images 14 and 16), where the shadow under the red ∇f arrow just makes ∇f look thicker, so 'covers the whole of ∇f, counted negative' cannot be seen. It also happens in the final hold (images 21-24), where the 'full-length ORANGE shadow' is a sliver beside the stacked green and red arrows.",
+      "fix": "Raise the shadow above the arrows with set_z_index higher than both arrows. Shift it sideways by about 0.12 units, perpendicular to u's line, on the side of u rotated by -90° (so below the line when u = (1, 0)). Do this inside the same always_redraw/updater that recomputes the foot O + 1.4(∇f·u)u, so the offset follows u as it turns. Keep stroke width 10 and extend the dashed drop line to the offset foot. The orange bar then sits as its own visible track next to u and ∇f in every beat, including the final hold."
+    },
+    {
+      "image": 20,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "When the right-angle mark is removed, the 'θ' label next to the arc disappears as well. Image 19 has the label and image 20 does not. For the turn from 90° to 0, the arc is drawn without its label.",
+      "fix": "In the FadeOut at the start of the last beat, remove only the right-angle mark and leave the θ label alone. Then let the label shrink or fade together with the arc as u reaches θ = 0."
+    },
+    {
+      "image": 22,
+      "severity": "minor",
+      "category": "misleading_visual",
+      "problem": "u has already landed on ∇f and the dot is at the peak (0°, 1.5) with the dashed line at 1.5, but the caption still says 'θ = 90°: slope 0, walking along a level curve'. Images 21-23, about 3 s, show a caption that contradicts the picture.",
+      "fix": "Fade caption B out when u starts turning from 90° toward 0. Or move the swap to 'Largest at θ = 0: ...' forward so it runs together with the dot's flash at the peak, before the dashed line and the second formula line are drawn."
+    }
+  ]
+}

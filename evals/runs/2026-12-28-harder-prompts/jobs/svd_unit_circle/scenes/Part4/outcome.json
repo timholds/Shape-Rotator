@@ -1,0 +1,65 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 29.07,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 29.07,
+   "wall_s": 14.98,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The redrawn picture is accurate: the grid is transformed by A, the ellipse has half-axes 3 and 2 along u1 and u2, the bright arrows end at 3u1 and 2u2, and the dim v1, v2 arrows sit on the dashed unit circle. The TEAL and PINK axis lines are at the planned endpoints. The three role lines, U^T A V = Sigma = diag(3, 2) and all three captions are mathematically correct and coloured to the legend. The final frame holds exactly the picture `hands_off` describes. The only flaw is a small inconsistency in caption size.",
+   "issues": [
+    {
+     "image": 14,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The three captions come out at clearly different sizes. The first caption ('Rotate, stretch along perpendicular axes, rotate.', image 5) is plain Text and is large. The second and third captions are Tex with inline math and are about two-thirds as tall: compare image 8 and image 14. So the take-away line at the end ('Every matrix has an SVD, though U or V may also flip the plane.') is the smallest caption in the scene, and its U and V are small at 854x480. The jump in size between captions is noticeable.",
+     "fix": "Render all three captions the same way. Either build caption 1 as Tex too, or raise the Tex captions to about font_size 38\u201340 so their letter height matches caption 1. At that size the final caption is about 11.5 units wide, which still fits in the caption band at y = -3.3. Keep the TEAL/PINK colouring of v1, u1, v2, u2."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 opens on scene 3's final plane picture (the grid after A, the ellipse, the TEAL arrow to 3u1 and the PINK arrow to 2u2) and the formula A = U Sigma V^T, then fades in the dashed unit circle, the dim v1 and v2 arrows and the title.\nThe three sidebar role lines appear one per second, and with each one its part of the picture pulses: the dim v arrows, then the ellipse, then the bright arrows. The TEAL and PINK axis lines (from -4u1 to 4u1 and from -2.8u2 to 2.8u2) are then drawn, and the formula changes into U^T A V = Sigma = diag(3, 2) with TransformMatchingTex. The formula pulses before the closing caption and the frame holds for 6 s. All values come from A, U, Sigma and V in code, and an assert checks U Sigma V^T = A. Render: 29.1 s, with no layout defects reported.\nDifferences from the plan: the arrows pulse by growing out from the origin and brightening, not with a plain yellow Indicate. Indicate would turn the arrows yellow and pull them off the origin. The static grid reaches plane x = 10 instead of 8, so it covers the frame under the sidebar. You cannot see the difference.",
+ "lookups": 3,
+ "wall_s": 487.6
+}

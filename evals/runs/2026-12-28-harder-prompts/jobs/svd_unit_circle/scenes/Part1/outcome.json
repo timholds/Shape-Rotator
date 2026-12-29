@@ -1,0 +1,57 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 35.2,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 35.2,
+   "wall_s": 12.06,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. All four beats play in order. Matrix A is correct in the sidebar, and A e1 and A e2 land on (2, -1) and (2, 2) on the ellipse. The 71.6 degree arc runs from A e1 to A e2 over the faint original pair. The ellipse fills plane x of about \u00b12.83 and y of about \u00b12.24. The TEAL half-axis labelled 3 ends at (2.68, 1.34) and the PINK half-axis labelled 2 ends at (-0.89, 1.79), with a right-angle mark between them. The final frame holds exactly the hands_off picture: transformed grid, ellipse, labelled half-axes with the right-angle mark, matrix A, title and last caption.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (35.2 s, checker clean): the bands, both grids, the unit circle, e1/e2 with labels and right-angle mark, and A in the sidebar appear. A is applied (ApplyMatrix, 3 s) to the moving grid and circle, and the arrows and labels follow their tips to (2,-1) and (2,2). The labels then change to Ae1/Ae2. Faint originals and the 71.6\u00b0 arc follow, then the TEAL half-axis \"3\", the PINK half-axis \"2\" and their right-angle mark. All numbers are computed from A in code.\nDifferences: the 71.6\u00b0 label sits at about plane (1.05, 0.32) instead of (0.9, 0.15), so it stays clear of the x-axis and the faint e1 arrow tip.\nThe grids run from -10 to 10 instead of -8 to 8 so they cover the whole frame. The extra lines sit only under the bands, so the visible picture is the same.\nIn each beat the caption changes at the start, so it can be read while the motion plays.",
+ "lookups": 2,
+ "wall_s": 579.8
+}

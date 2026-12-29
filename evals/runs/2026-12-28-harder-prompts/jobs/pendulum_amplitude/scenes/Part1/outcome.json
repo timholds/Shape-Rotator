@@ -1,0 +1,57 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 45.2,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 45.2,
+   "wall_s": 21.65,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The textbook formula is introduced, the 10\u00b0 and 20\u00b0 pendulums stay visibly in step through the 6 s race and end back at their release angles, and the 90\u00b0 pendulum visibly falls behind. Spot checks of the frames match real pendulum motion: at timer 4.0 the 90\u00b0 bob is about 33\u00b0 left of vertical and still moving right, at 4.4 it is about 61\u00b0 right, at 4.8 it is about 88\u00b0 right, and at 6.0 it is about -87\u00b0. The final frame matches the hands_off picture, and every number on screen (2.004 s, 2.361 s, 2.000 s, 18%) is correct.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (45.2 s, checker clean): title and GREEN T = 2\u03c0\u221a(L/g) with L then g indicated; two identical pendulums (rod 2.6, pivots (-3.5, 2.2) and (2.5, 2.2)) rotate to 10\u00b0 and 20\u00b0, with labels and a GREY_A timer at (-0.5, -2.1).\nBoth races use RK4 integration of \u03b8'' = -\u03c0\u00b2 sin \u03b8 (step 1/600 s) in real time, with the timer driven by the same clock: 10\u00b0 vs 20\u00b0 stay in step for 6 s; then B is reset to 90\u00b0 (label transforms, timer resets) and after 6 s A is near +10\u00b0 and B near -87\u00b0.\nPeriod labels 2.004 s / 2.361 s, the textbook 2.000 s and the 18% figure are computed from T/T_0 = 1/AGM(1, cos(\u03b8_0/2)); the orange period label is indicated and the final frame holds as hands_off describes.\nNo departures from the plan. The L and g glyphs to indicate are picked by position inside the formula (top and bottom of the fraction), since the formula is one MathTex string.",
+ "lookups": 0,
+ "wall_s": 408.1
+}

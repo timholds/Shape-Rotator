@@ -1,0 +1,26 @@
+{
+  "summary": "The scene does its job. The force split at 30° is drawn to the plan's geometry (bob at (-2.25, 0.36), mg 3.0, tangent 1.5, rod part 2.6). The force graph, the 10° readout, the 10°/20° pull readouts (0.17 mg, 0.34 mg) and the formula are all correct. The two-pendulum comparison ends on the picture hands_off asks for. All the issues below are polish.",
+  "issues": [
+    {
+      "image": 15,
+      "severity": "minor",
+      "category": "misleading_visual",
+      "problem": "At 10° the RED pull arrow is the right length (about 0.52 units), but Manim's automatic scaling for short arrows has thinned its stroke and shrunk its head. It shows as a faint red sliver whose tip sits on the dashed vertical, much thinner than the same arrow at 30° (image 7) and 20° (image 18). This beat's point is that the arrow doubles from 10° to 20°, and the 10° arrow is hard to see, so the comparison rests almost entirely on the readout.",
+      "fix": "Build the tangent arrow (and its always_redraw/updater version) with a constant look. Use Arrow(start, end, buff=0, stroke_width=6, max_stroke_width_to_length_ratio=100, max_tip_length_to_length_ratio=0.45, tip_length=0.18) so stroke and head stay the same as the length changes with 3.0·sin θ. Draw it with a higher z_index than the dashed vertical so its head is not lost on the dashed line."
+    },
+    {
+      "image": 11,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The first two captions ('Only the part of gravity along the arc pulls it back: mg sin θ.' and 'For small angles, sin θ is almost exactly θ (in radians).') are Tex. They render much smaller than the later Text captions (images 17, 22, 24): about 445 px wide for 55 characters, against about 756 px for 60. The first two are small to read at 854x480, and the caption size visibly jumps partway through the scene.",
+      "fix": "In swap_caption, scale Tex captions so their height matches a Text caption at size 30. For example, set Tex font_size to about 44, or scale_to_fit_height to the height of a reference Text('Ag', font_size=30). Keep them centred at y = -3.3."
+    },
+    {
+      "image": 5,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "Partway through splitting the gravity arrow into its two components, the frame shows a wavy red line and three arrowheads bunched beside the 'mg' label. It looks broken for about a second before the clean components appear in image 6.",
+      "fix": "Leave the mg arrow in place and grow the components out of the bob instead of morphing copies of it. Use GrowArrow on the RED tangent arrow and Create (or GrowArrow) on the GREY dashed rod arrow, both starting at the bob, run together over about 1.5 s."
+    }
+  ]
+}

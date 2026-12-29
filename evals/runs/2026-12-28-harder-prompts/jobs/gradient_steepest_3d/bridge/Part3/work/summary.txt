@@ -1,0 +1,5 @@
+Render 2 (44.7 s, no checker findings) addresses all three notes:
+1. The ORANGE shadow (still stroke 10) now draws above both arrows and is offset 0.13 to u's clockwise side, recomputed every frame. It shows as its own track next to u and ∇f, and the dashed drop line runs to its offset end.
+2. The θ label stays when the right-angle mark is removed. It follows the arc as u turns from 90° to 0 and fades out as the arc shrinks away.
+3. Caption B fades out with the right-angle mark as u starts turning. 'Largest at θ = 0 ...' fades in with the flash at the peak, before the dashed 1.5 line and the second formula line.
+The rest is unchanged from render 1, including the boxed graph with a faint line at slope 0.

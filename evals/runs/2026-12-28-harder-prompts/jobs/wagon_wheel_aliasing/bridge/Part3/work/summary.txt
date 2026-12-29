@@ -1,0 +1,5 @@
+Scene 3 "Only the leftover shows" (38.0 s, clean layout report): the 5-spoke wheel at (-3.6, 0.3) with the GREEN 72° gap arc and 360° ÷ 5 = 72°; a GREY_C ghost of frame 0, then a 72° clockwise turn that lands exactly on the ghost ("seen: 0° (frozen)"); 8° more clockwise (80° total) with five RED 8° clockwise arcs at radius 2.2 ("seen: 8° forward"); then the coloured rule and the four rows, aligned on "=".
+The table values (nearest multiple of 72°, signed leftover, word) are computed in Python from seen = true - 72·round(true/72).
+The ghost spokes are drawn above the black tyre fill but below the white spokes (z-index), so they show only where the white spokes have moved away.
+Small placement tweaks: the "72°" label sits at about radius 1.4 rather than 1.35, so it clears the green arc. The "8°" label is checked against the title so the two cannot touch.
+It ends holding the title, the wheel at 80° over its ghost, the rule, the table and the last caption, with no fade-out.

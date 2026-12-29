@@ -1,0 +1,56 @@
+05:14:58 START pendulum_amplitude
+05:14:58 START svd_unit_circle
+05:14:58 START gradient_steepest_3d
+05:14:58 NEEDS start planner pendulum_amplitude planner inbox/01.md
+05:14:58 NEEDS start planner svd_unit_circle planner inbox/01.md
+05:14:58 NEEDS start planner gradient_steepest_3d planner inbox/01.md
+05:24:03 NEEDS start author svd_unit_circle Part3 inbox/01.md
+05:24:03 NEEDS start author svd_unit_circle Part1 inbox/01.md
+05:24:03 NEEDS start author svd_unit_circle Part2 inbox/01.md
+05:25:11 NEEDS start author pendulum_amplitude Part3 inbox/01.md
+05:25:11 NEEDS start author pendulum_amplitude Part2 inbox/01.md
+05:25:11 NEEDS start author pendulum_amplitude Part1 inbox/01.md
+05:27:19 NEEDS start author gradient_steepest_3d Part1 inbox/01.md
+05:27:19 NEEDS start author gradient_steepest_3d Part3 inbox/01.md
+05:27:19 NEEDS start author gradient_steepest_3d Part2 inbox/01.md
+05:30:04 NEEDS start review pendulum_amplitude review-Part1-1 inbox/01.md
+05:31:24 NEEDS start review svd_unit_circle review-Part1-1 inbox/01.md
+05:31:59 NEEDS start author pendulum_amplitude Part4 inbox/01.md
+05:32:13 NEEDS start review pendulum_amplitude review-Part2-1 inbox/01.md
+05:32:55 NEEDS start review pendulum_amplitude review-Part3-1 inbox/01.md
+05:33:43 NEEDS start author svd_unit_circle Part4 inbox/01.md
+05:33:49 NEEDS start review svd_unit_circle review-Part2-1 inbox/01.md
+05:34:12 NEEDS start review pendulum_amplitude review-Part4-1 inbox/01.md
+05:35:34 DONE pendulum_amplitude ok
+05:35:40 START backprop_numbers
+05:35:40 NEEDS start planner backprop_numbers planner inbox/01.md
+05:35:57 NEEDS start review svd_unit_circle review-Part3-1 inbox/01.md
+05:37:45 NEEDS start review gradient_steepest_3d review-Part3-1 inbox/01.md
+05:39:38 NEEDS resume author gradient_steepest_3d Part3 inbox/04.md
+05:39:53 NEEDS start review svd_unit_circle review-Part4-1 inbox/01.md
+05:41:31 NEEDS start review gradient_steepest_3d review-Part1-1 inbox/01.md
+05:41:59 DONE svd_unit_circle ok
+05:42:04 START wagon_wheel_aliasing
+05:42:04 NEEDS start planner wagon_wheel_aliasing planner inbox/01.md
+05:42:10 NEEDS start review gradient_steepest_3d review-Part3-2 inbox/01.md
+05:43:09 NEEDS start author backprop_numbers Part1 inbox/01.md
+05:43:09 NEEDS start author backprop_numbers Part3 inbox/01.md
+05:43:09 NEEDS start author backprop_numbers Part2 inbox/01.md
+05:43:33 NEEDS start review gradient_steepest_3d review-Part2-1 inbox/01.md
+05:44:03 NEEDS start author gradient_steepest_3d Part4 inbox/01.md
+05:45:42 NEEDS resume author gradient_steepest_3d Part2 inbox/14.md
+05:48:15 NEEDS start review backprop_numbers review-Part1-1 inbox/01.md
+05:49:21 NEEDS start author backprop_numbers Part4 inbox/01.md
+05:49:30 NEEDS start review backprop_numbers review-Part2-1 inbox/01.md
+05:49:57 NEEDS start review gradient_steepest_3d review-Part2-2 inbox/01.md
+05:51:02 NEEDS resume author backprop_numbers Part2 inbox/05.md
+05:52:23 NEEDS start author wagon_wheel_aliasing Part1 inbox/01.md
+05:52:23 NEEDS start author wagon_wheel_aliasing Part2 inbox/01.md
+05:52:23 NEEDS start author wagon_wheel_aliasing Part3 inbox/01.md
+05:52:46 NEEDS start review backprop_numbers review-Part2-2 inbox/01.md
+05:57:14 NEEDS start review wagon_wheel_aliasing review-Part3-1 inbox/01.md
+05:57:15 NEEDS start review wagon_wheel_aliasing review-Part2-1 inbox/01.md
+05:57:42 NEEDS start review wagon_wheel_aliasing review-Part1-1 inbox/01.md
+05:59:01 NEEDS resume author wagon_wheel_aliasing Part3 inbox/05.md
+05:59:06 NEEDS resume author wagon_wheel_aliasing Part2 inbox/04.md
+05:59:20 NEEDS start author wagon_wheel_aliasing Part4 inbox/01.md

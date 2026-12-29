@@ -1,0 +1,65 @@
+{
+ "index": 4,
+ "name": "Part4",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 33.13,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part4/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 33.13,
+   "wall_s": 8.93,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The GREEN textbook formula becomes the corrected T \u2248 2\u03c0\u221a(L/g)(1 + \u03b8_0\u00b2/16) with the factor in YELLOW. The worked example (0.1745\u00b2/16 \u2248 0.0019 = 0.19%) and both summary lines (within 1% under 20\u00b0, 18% longer at 90\u00b0) are correct, and each caption stays up long enough to read. The final frame holds exactly the hands_off picture. The only thing worth fixing is that the '\u03b8_0 in radians' qualifier is much smaller than everything around it.",
+   "issues": [
+    {
+     "image": 17,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The qualifier '\u03b8_0 in radians' under the formula is by far the smallest text on screen. Its lowercase letters are about 6 px tall, roughly half the height of the caption letters, because a Tex at font_size 26 renders much smaller than the Text captions at 30. A viewer needs this qualifier to see why 10\u00b0 becomes 0.1745 in the worked example, yet it reads like fine print squeezed under a large formula.",
+     "fix": "Raise the label's font_size from 26 to about 34 so it matches the visual size of the other labels. Move it down slightly, to about y = 0.55, so it keeps a gap below the formula's lower edge (about y = 0.87). It still clears the worked example and the 'Under 20\u00b0' line at y = -0.4."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part4 \"The verdict\" (33.1 s, no layout findings): title, GREEN T = 2\u03c0\u221a(L/g) at (0, 1.6) transforms (TransformMatchingTex, '=' keyed to '\u2248') into T \u2248 2\u03c0\u221a(L/g), then the YELLOW factor (1 + \u03b8_0\u00b2/16) grows from the left on its right; '\u03b8_0 in radians' below it.\nWorked example 10\u00b0 = 0.1745 rad: 0.1745\u00b2/16 \u2248 0.0019 = 0.19% at (0, -0.4), computed in Python and checked against the exact AGM ratio (1.0019); then the two summary lines (within-1% check and the 18% computed from 1/AGM), YELLOW caption, factor indicated, final caption held to the end.\nDifferences from plan: the matched head (T \u2248 2\u03c0\u221a(L/g)) is transformed with TransformMatchingTex and the new factor is animated separately with GrowFromEdge so it visibly \"grows\" on the right; T and \u2248 are kept GREEN with the rest of the original formula. The final caption is WHITE (only beat 3's is specified YELLOW).",
+ "lookups": 1,
+ "wall_s": 206.4
+}

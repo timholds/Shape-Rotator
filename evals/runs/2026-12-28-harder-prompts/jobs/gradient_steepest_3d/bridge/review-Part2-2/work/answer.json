@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job. The zoom, the grey tangent patch through P, the TEAL and PINK unit steps (rising 0.9 and 1.2), the green u arrow, the staircase that ends at the arrow's tip, and the formula going from the numeric rise 0.9(0.8) + 1.2(0.6) = 1.44 to D_u f = f_x u_1 + f_y u_2 = ∇f · u are all correct, readable and coloured by role. The scene ends holding the picture that hands_off describes.",
+  "issues": [
+    {
+      "image": 15,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "The dark background box of the green label 'u = (0.8, 0.6)' covers the z-axis just below the summit. Its right end ('0.6)') sits over the axis line, so the axis looks cut by a black box at the busiest point of the picture. The label stays readable, but the spot looks cluttered through to the end of the scene.",
+      "fix": "Move the u label so that it clears the z-axis, for example directly above the green arrow's tip (about 0.3 units up in frame, centred near screen x = 0.9) or about 0.3 units further left. Its right edge should stay left of the z-axis line, which is at about frame x = 2.7."
+    }
+  ]
+}

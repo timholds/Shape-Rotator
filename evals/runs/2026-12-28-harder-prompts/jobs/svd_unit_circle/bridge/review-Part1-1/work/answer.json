@@ -1,0 +1,4 @@
+{
+  "summary": "The scene does its job. All four beats play in order. Matrix A is correct in the sidebar, and A e1 and A e2 land on (2, -1) and (2, 2) on the ellipse. The 71.6 degree arc runs from A e1 to A e2 over the faint original pair. The ellipse fills plane x of about ±2.83 and y of about ±2.24. The TEAL half-axis labelled 3 ends at (2.68, 1.34) and the PINK half-axis labelled 2 ends at (-0.89, 1.79), with a right-angle mark between them. The final frame holds exactly the hands_off picture: transformed grid, ellipse, labelled half-axes with the right-angle mark, matrix A, title and last caption.",
+  "issues": []
+}

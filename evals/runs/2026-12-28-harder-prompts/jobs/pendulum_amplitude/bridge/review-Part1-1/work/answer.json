@@ -1,0 +1,4 @@
+{
+  "summary": "The scene does its job. The textbook formula is introduced, the 10° and 20° pendulums stay visibly in step through the 6 s race and end back at their release angles, and the 90° pendulum visibly falls behind. Spot checks of the frames match real pendulum motion: at timer 4.0 the 90° bob is about 33° left of vertical and still moving right, at 4.4 it is about 61° right, at 4.8 it is about 88° right, and at 6.0 it is about -87°. The final frame matches the hands_off picture, and every number on screen (2.004 s, 2.361 s, 2.000 s, 18%) is correct.",
+  "issues": []
+}

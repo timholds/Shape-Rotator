@@ -1,0 +1,247 @@
+{
+  "title": "Why the Gradient Points the Steepest Way Uphill",
+  "audience": "Multivariable calculus students who know partial derivatives, have seen the gradient defined as (f_x, f_y), and know the dot product rule a·b = |a||b|cos θ, but have not seen why the gradient is the direction of steepest ascent.",
+  "big_idea": "Up close a smooth surface is a flat plane, so the slope in any unit direction u is ∇f · u = |∇f| cos θ, which is largest (equal to |∇f|) exactly when u points along ∇f.",
+  "style_guide": "Background BLACK. One shared hill in every 3D scene: f(x, y) = 3 - x^2/4 - y^2/2, drawn only where f >= 0 as the parametric Surface (x, y, z) = (2*sqrt(3)*r*cos t, sqrt(6)*r*sin t, 3*(1 - r^2)), r in [0, 1], t in [0, 2*pi], resolution (24, 48), checkerboard_colors [BLUE_D, BLUE_E], fill_opacity 0.75, stroke_color BLUE_B, stroke_width 0.4. 3D axes: ThreeDAxes(x_range=[-4, 4, 1], y_range=[-3, 3, 1], z_range=[0, 3.5, 1], x_length=8, y_length=6, z_length=3.5), so one unit has the same length on every axis (keep it so: slopes must look true), colour GREY_B, axis labels 'x', 'y', 'z' in GREY_A at size 24. Default 3D camera: phi = 65 degrees, theta = -70 degrees; place the axes origin at about (-1, -1.3) on screen in scenes 1 and 2 (leaving the top-right corner free) and at about (0, -1.3) in scene 4. From this view P sits on the camera-facing slope, left of the summit, and uphill from P runs to the right on screen. Colours by role: point P YELLOW (Dot radius 0.07, label 'P' size 26); the trial direction u, its arrow and the walking path on the surface GREEN; the gradient ∇f, its arrows and the steepest-ascent path RED; everything about the x-direction (x-steps, f_x) TEAL; everything about the y-direction (y-steps, f_y) PINK; tangent plane GREY_B at fill_opacity 0.55; slope values, readouts, the projection 'shadow' and the cosine graph ORANGE; level curves WHITE (stroke 2; the one through P stroke 4); the angle arc θ and captions WHITE; faint guide lines GREY_D; dashed helper circles and lines GREY_B. Arrows: stroke_width 6, buff 0. Notation (LaTeX): f(x, y); P = (-1.8, -1.2); \\nabla f = (f_x, f_y); unit direction \\mathbf u = (u_1, u_2); slope along u written D_{\\mathbf u} f; \\theta = signed angle from \\nabla f to \\mathbf u, counterclockwise positive; φ = compass angle of u measured counterclockwise from the +x axis (used in these plans, never shown on screen). Readouts show two decimals (0.90, 1.50, -1.20). Text sizes: title 40, captions 30, formulas 34, readouts 32, labels 26, tick labels 22. Layout: title top centre at y = 3.4; formula slot top-left, left-aligned at x = -6.6, line 1 at y = 3.3 and line 2 at y = 2.6 (scene 3, which is 2D, centres its formulas horizontally at y = 3.3 and y = 2.5 instead); captions centred at y = -3.3, max width 12, at most two lines, each new caption replaces the previous one (fade out / fade in, 0.4 s); main picture between y = -2.8 and y = 2.3. In 3D scenes every title, caption, formula, inset and readout is fixed in the frame (add_fixed_in_frame_mobjects); point and axis labels use add_fixed_orientation_mobjects so they face the camera. In 3D scenes draw arrows and curves as ordinary Arrow, Line, DashedLine and ParametricFunction objects between 3D points (not Arrow3D), so they always render on top of the surface. Captions are Tex strings in which $...$ parts are math; formulas are MathTex.",
+  "scenes": [
+    {
+      "title": "Standing on a hill: which way is steepest?",
+      "goal": "The viewer sees that from one point on a surface every horizontal direction has its own slope, that one direction is steepest (slope 1.50 here), and that the gradient (0.9, 1.2) points exactly that way, which raises the question why.",
+      "beats": [
+        {
+          "visual": "Empty black frame. The title writes at top centre (1.5 s). Then the 3D axes and the blue dome are created together (2.5 s) with the camera at phi = 65°, theta = -70°; the axes origin sits at about (-1, -1.3) on screen, so the dome is left of centre, its summit (0, 0, 3) near screen y = 1.4, its near rim near screen y = -2.4. A YELLOW dot P pops onto the surface at (-1.8, -1.2, 1.47), on the slope facing the camera, left of and below the summit; label 'P' just above-left of it. The caption fades in at the bottom.",
+          "on_screen_text": [
+            "Why does the gradient point the steepest way uphill?",
+            "x",
+            "y",
+            "z",
+            "P",
+            "You stand at $P$ on a hill whose height is $z = f(x, y)$."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "The title fades out. The formula slot (top-left) writes line 1 (the formula for f) and line 2 (the coordinates of P). An inset map fades in at top-right, fixed in frame: a dashed GREY_B circle of radius 0.9 centred at (5.3, 1.9) with thin GREY_B axis lines through its centre (horizontal from x = 4.2 to 6.4, labelled 'x' at its right end; vertical from y = 0.9 to 3.0, labelled 'y' at its top). It is the view from straight above, 1 unit = 0.9 screen units. In it a GREEN arrow from the centre to the circle points right (φ = 0), labelled 'u' in GREEN. At the same time in 3D: a horizontal GREEN arrow of length 1 from P in the +x direction at height 1.47 (tip at (-0.8, -1.2, 1.47)), and a thick GREEN curve drawn on the surface from P walking in that direction for a horizontal run of 0.7, ending in a small green dot; it visibly climbs. Below the inset, centred at (5.3, 0.45), the readout 'slope = 0.90' appears, the number in ORANGE. The caption is replaced.",
+          "on_screen_text": [
+            "f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}",
+            "P = (-1.8,\\ -1.2)",
+            "x",
+            "y",
+            "\\mathbf u",
+            "\\text{slope} = 0.90",
+            "Walk away from $P$ in direction $\\mathbf u$. How steep is it?"
+          ],
+          "seconds": 7
+        },
+        {
+          "visual": "The direction angle φ sweeps steadily from 0° to 360° over 8 s at a constant rate. The inset arrow, the 3D horizontal green arrow and the green walking path all turn together; the path is redrawn every frame as the surface points (-1.8 + s cos φ, -1.2 + s sin φ, f(...)) for s from 0 to 0.7, so it climbs on the uphill side of P and drops on the downhill side. The readout number is a live DecimalNumber equal to 0.9 cos φ + 1.2 sin φ, two decimals, minus sign when negative: 0.90, rising to 1.20 at 90°, falling to -0.90 at 180° and -1.20 at 270°, back to 0.90 at 360°. The caption is replaced as the sweep starts.",
+          "on_screen_text": [
+            "\\text{slope} = ",
+            "Every direction has its own slope: up, down, or level."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "φ turns on counterclockwise from 0° to 53.13° over 2 s and stops. The readout settles at 1.50, its largest value; the inset arrow now points up and to the right at 53.13°, and the green path heads straight up the slope from P. The caption is replaced.",
+          "on_screen_text": [
+            "\\text{slope} = 1.50",
+            "Steepest climb: slope $1.50$, at $53.13^\\circ$ from the $x$-axis."
+          ],
+          "seconds": 6
+        },
+        {
+          "visual": "A RED arrow grows from P, horizontal at height 1.47, to (-0.9, 0, 1.47): components (0.9, 1.2), length 1.5, lying exactly along the green arrow and 1.5 times as long. At the same time in the inset a RED arrow grows from the centre to on-screen offset (0.81, 1.08), on top of the green arrow and reaching past the circle, labelled '∇f' in RED at its tip. In the formula slot, line 2 (P's coordinates) is replaced by the gradient formula, with -x/2 and 0.9 in TEAL, -y and 1.2 in PINK. The caption is replaced. Hold.",
+          "on_screen_text": [
+            "\\nabla f",
+            "\\nabla f = \\left(-\\tfrac{x}{2},\\ -y\\right) = (0.9,\\ 1.2) \\text{ at } P",
+            "The gradient points exactly that way. Why?"
+          ],
+          "seconds": 8
+        }
+      ],
+      "must_be_correct": [
+        "f(x, y) = 3 - x²/4 - y²/2; summit at (0, 0, 3); the dome meets z = 0 on the ellipse x²/12 + y²/6 = 1, with half-widths 2√3 ≈ 3.46 along x and √6 ≈ 2.45 along y.",
+        "Dome parametrisation (2√3·r·cos t, √6·r·sin t, 3(1 - r²)) satisfies z = f(x, y): 3 - 3r²cos²t - 3r²sin²t = 3 - 3r².",
+        "P = (-1.8, -1.2); f(P) = 3 - 3.24/4 - 1.44/2 = 3 - 0.81 - 0.72 = 1.47.",
+        "f_x = -x/2 and f_y = -y; at P, f_x = 0.9 and f_y = 1.2, so ∇f(P) = (0.9, 1.2), with length √(0.81 + 1.44) = √2.25 = 1.5 and direction 53.13° from the +x axis (tan = 4/3).",
+        "Slope from P in compass direction φ: 0.9 cos φ + 1.2 sin φ = 1.5 cos(φ - 53.13°).",
+        "Readout values: φ = 0° → 0.90; 45° → 1.48; 53.13° → 1.50 (maximum); 90° → 1.20; 135° → 0.21; 143.13° → 0.00; 180° → -0.90; 233.13° → -1.50 (minimum); 270° → -1.20; 323.13° → 0.00; 360° → 0.90.",
+        "The steepest direction has unit vector (0.6, 0.8); the red ∇f arrow (0.9, 1.2) points the same way and is 1.5 long, while the green u arrow is 1 long.",
+        "3D red arrow: from (-1.8, -1.2, 1.47) to (-0.9, 0, 1.47), horizontal. Inset red arrow: on-screen offset 0.9 × (0.9, 1.2) = (0.81, 1.08).",
+        "The green walking path (run s from 0 to 0.7) stays on the dome for every φ; its lowest end height is about 0.21 (near φ ≈ 239°)."
+      ],
+      "hands_off": "Holds: axes, dome, P with label, the green path heading up at φ = 53.13°, the green and red horizontal arrows overlapping at P, the inset with both arrows, the readout 'slope = 1.50', the formula slot (f on line 1, ∇f on line 2) and the last caption. Scene 2 opens by redrawing, with the same camera and framing, the axes, dome, P and its label, the red ∇f arrow at P and formula line 1 only (no inset, readout, green items or caption)."
+    },
+    {
+      "title": "Zoom in: up close, the hill is a plane",
+      "goal": "The viewer sees that near P the surface is its tangent plane, on which height rises 0.9 per unit in x and 1.2 per unit in y, so walking one unit in a direction u = (u_1, u_2) rises f_x u_1 + f_y u_2: the slope along u is the dot product ∇f · u.",
+      "beats": [
+        {
+          "visual": "Opens on the same 3D picture as the end of scene 1 (phi = 65°, theta = -70°, axes origin at about (-1, -1.3) on screen): axes, dome, YELLOW P with label, RED horizontal ∇f arrow from P to (-0.9, 0, 1.47), and formula slot line 1. The first caption shows. The camera zooms in over 3 s (zoom about 1.6, frame centre moved to the axes point (-1.5, -0.9, 2.1)) so the neighbourhood of P fills the middle of the frame. A GREY_B patch of the tangent plane fades in over 1.5 s, covering x from -2.2 to -0.8 and y from -1.6 to -0.2 at height z = 1.47 + 0.9(x + 1.8) + 1.2(y + 1.2); it touches the dome at P and lies just above it everywhere else. The first caption is replaced by the second.",
+          "on_screen_text": [
+            "f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}",
+            "P",
+            "Zoom in on $P$.",
+            "Up close, the hill is nearly flat: its tangent plane."
+          ],
+          "seconds": 9
+        },
+        {
+          "visual": "The dome's fill opacity drops to 0.15 and the red arrow fades out, so the grey patch dominates. Formula slot line 1 transforms into the plane equation, with 0.9 in TEAL and 1.2 in PINK. A TEAL arrow is drawn along the plane from P (-1.8, -1.2, 1.47) to (-0.8, -1.2, 2.37): one unit in +x, rising 0.9; label 'f_x = 0.9' in TEAL beside its tip. Then a PINK arrow along the plane from P to (-1.8, -0.2, 2.67): one unit in +y, rising 1.2; label 'f_y = 1.2' in PINK beside its tip. The caption is replaced.",
+          "on_screen_text": [
+            "z \\approx 1.47 + 0.9\\,\\Delta x + 1.2\\,\\Delta y",
+            "f_x = 0.9",
+            "f_y = 1.2",
+            "One unit in $x$ climbs $0.9$; one unit in $y$ climbs $1.2$."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "The TEAL and PINK unit arrows fade to 25% opacity and their labels are removed. A GREEN arrow is drawn along the plane from P to (-1.0, -0.6, 2.91): one unit of horizontal distance in direction u = (0.8, 0.6); label in GREEN beside it. Then a two-step staircase is drawn on the plane: a TEAL segment from P to (-1.0, -1.2, 2.19) (0.8 in x, rise 0.72), then a PINK segment from there to (-1.0, -0.6, 2.91) (0.6 in y, rise 0.72), ending exactly at the green arrow's tip, where a small white flash plays. Formula slot line 2 writes the rise term by term: 0.9 TEAL, 1.2 PINK, 0.8 and 0.6 GREEN, 1.44 ORANGE. The caption is replaced.",
+          "on_screen_text": [
+            "\\mathbf u = (0.8,\\ 0.6)",
+            "\\text{rise} = 0.9(0.8) + 1.2(0.6) = 0.72 + 0.72 = 1.44",
+            "Go $0.8$ in $x$, then $0.6$ in $y$: the same rise as along $\\mathbf u$."
+          ],
+          "seconds": 12
+        },
+        {
+          "visual": "Formula slot line 2 transforms term by term into the general rule: 0.9 becomes f_x, 0.8 becomes u_1, 1.2 becomes f_y, 0.6 becomes u_2, 'rise' becomes D_u f, and the right-hand side '= ∇f · u' is appended; f_x TEAL, f_y PINK, u_1, u_2 and u GREEN, ∇f RED. A YELLOW SurroundingRectangle flashes once around line 2. The caption is replaced. Hold.",
+          "on_screen_text": [
+            "D_{\\mathbf u} f = f_x\\,u_1 + f_y\\,u_2 = \\nabla f \\cdot \\mathbf u",
+            "The slope along $\\mathbf u$ is the dot product $\\nabla f \\cdot \\mathbf u$."
+          ],
+          "seconds": 9
+        }
+      ],
+      "must_be_correct": [
+        "Tangent plane at P: z = 1.47 + 0.9Δx + 1.2Δy, where Δx = x + 1.8 and Δy = y + 1.2. It touches the dome only at P and lies above it elsewhere, because the dome curves downward.",
+        "Patch corners: (-2.2, -1.6) at height 0.63; (-0.8, -1.6) at 1.89; (-2.2, -0.2) at 2.31; (-0.8, -0.2) at 3.57.",
+        "x-step: from P (-1.8, -1.2, 1.47) to (-0.8, -1.2, 2.37), rise 0.9 = f_x. y-step: from P to (-1.8, -0.2, 2.67), rise 1.2 = f_y.",
+        "u = (0.8, 0.6) is a unit vector (0.64 + 0.36 = 1), at 36.87° from the +x axis.",
+        "Green arrow: from P to (-1.0, -0.6, 2.91). Staircase corner: (-1.0, -1.2, 2.19). Both routes end at the same point because the plane is flat.",
+        "rise = 0.9(0.8) + 1.2(0.6) = 0.72 + 0.72 = 1.44 over one unit of horizontal distance, so the slope along u is 1.44 (equal to 1.5 cos(53.13° - 36.87°) = 1.5 × 0.96).",
+        "D_u f = f_x u_1 + f_y u_2 = ∇f · u, for a unit vector u."
+      ],
+      "hands_off": "Holds the zoomed tangent patch with the faded unit arrows, the staircase, the green u arrow and its label, P, formula slot line 1 (plane equation) and line 2 (D_u f = f_x u_1 + f_y u_2 = ∇f · u), and the caption. Scene 3 is 2D: it starts from an empty frame and first writes D_u f = ∇f · u at top centre."
+    },
+    {
+      "title": "Why the dot product picks out ∇f",
+      "goal": "The viewer sees that ∇f · u = |∇f| cos θ is the length of ∇f's shadow along u, watches it vary as 1.5 cos θ as u turns, and sees it is largest, equal to |∇f|, when u points along ∇f; zero at 90° and most negative at 180°.",
+      "beats": [
+        {
+          "visual": "2D scene. The formula writes at top centre (y = 3.3). Left panel, origin O at (-4.0, -0.6), scale 1.4 screen units per unit: a dashed GREY_B unit circle (radius 1.4) around O; a faint GREY_D line through O along u's direction, extending 2.2 screen units each way; a RED arrow ∇f from O to O + (1.26, 1.68), labelled with its components near its tip; a GREEN arrow u from O to O + (1.4, 0), i.e. u = (1, 0), labelled 'u'. A dashed GREY_B line drops from ∇f's tip perpendicular onto u's line, meeting it at O + (1.26, 0); a thick ORANGE segment (stroke 10) runs along u's line from O to that foot, labelled '0.9' in ORANGE just below it. The caption fades in.",
+          "on_screen_text": [
+            "D_{\\mathbf u} f = \\nabla f \\cdot \\mathbf u",
+            "\\nabla f = (0.9,\\ 1.2)",
+            "\\mathbf u",
+            "0.9",
+            "Since $|\\mathbf u| = 1$, $\\nabla f \\cdot \\mathbf u$ is the shadow of $\\nabla f$ along $\\mathbf u$."
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The '0.9' label is removed. A WHITE arc of radius 0.5 appears at O, from the ∇f direction clockwise to the u direction (θ = -53.13°), labelled 'θ'. The top formula extends to the right, the last part '1.5 cos θ' in ORANGE. The caption is replaced.",
+          "on_screen_text": [
+            "\\theta",
+            "D_{\\mathbf u} f = \\nabla f \\cdot \\mathbf u = |\\nabla f|\\,|\\mathbf u|\\cos\\theta = 1.5\\cos\\theta",
+            "$\\theta$ is the angle from $\\nabla f$ to $\\mathbf u$. Here $|\\nabla f| = 1.5$."
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "Right panel appears: axes centred at (3.3, -0.4); horizontal axis θ from -180° to 180°, 6 units wide, ticks every 90° labelled below; vertical axis slope from -1.5 to 1.5, 3.6 units tall, ticks labelled at 1.5 and -1.5; axis labels 'θ' at the right end and 'slope' at the top. u swings clockwise to θ = -180° (pointing straight away from ∇f, u = (-0.6, -0.8)) in 1.5 s, and an ORANGE dot appears on the graph at (-180°, -1.5). Then u turns counterclockwise one full turn to θ = 180° over 7 s, linear in θ; the θ arc and the shadow update continuously (the shadow foot is O + 1.4(∇f · u)u, so the shadow points backwards along u's line when |θ| > 90° and shrinks to nothing at ±90°), and the dot traces the ORANGE curve 1.5 cos θ from left to right. The caption is replaced.",
+          "on_screen_text": [
+            "-180^\\circ",
+            "-90^\\circ",
+            "0^\\circ",
+            "90^\\circ",
+            "180^\\circ",
+            "1.5",
+            "-1.5",
+            "\\theta",
+            "\\text{slope}",
+            "Turn $\\mathbf u$ all the way around: slope $= 1.5\\cos\\theta$."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "At θ = 180° u points opposite ∇f; the shadow covers the whole of ∇f, counted negative, and the dot sits at (180°, -1.5) with a small flash; caption A shows. Then u turns clockwise to θ = 90° (u = (-0.8, 0.6)) in 2 s while the dot slides back along the curve to (90°, 0); the shadow shrinks to a point and a small WHITE right-angle mark appears at O between u and ∇f; caption B replaces caption A.",
+          "on_screen_text": [
+            "$\\theta = 180^\\circ$: slope $-1.5$, the steepest way down.",
+            "$\\theta = 90^\\circ$: slope $0$, walking along a level curve."
+          ],
+          "seconds": 9
+        },
+        {
+          "visual": "The right-angle mark disappears. u turns clockwise to θ = 0 in 2 s, landing exactly on ∇f (u = (0.6, 0.8)); the θ arc shrinks away; the ORANGE shadow grows to cover all of ∇f, length 1.5; the graph dot reaches the peak (0°, 1.5) and flashes, and a dashed ORANGE horizontal line marks slope 1.5 across the graph. The second formula line writes centred at y = 2.5. The caption is replaced. Hold.",
+          "on_screen_text": [
+            "\\max_{\\mathbf u} D_{\\mathbf u} f = |\\nabla f| = 1.5",
+            "Largest at $\\theta = 0$: when $\\mathbf u$ points along $\\nabla f$."
+          ],
+          "seconds": 9
+        }
+      ],
+      "must_be_correct": [
+        "∇f = (0.9, 1.2), |∇f| = 1.5, direction 53.13° from the +x axis; |u| = 1.",
+        "∇f · u = |∇f||u| cos θ = 1.5 cos θ, where θ = φ - 53.13° is the angle from ∇f to u.",
+        "The shadow (signed projection of ∇f onto u's line) has length ∇f · u; its foot is at O + 1.4(∇f · u)u on screen. It is negative (behind O) when |θ| > 90°.",
+        "u = (1, 0): θ = -53.13°, ∇f · u = 0.9 = 1.5 × 0.6; the foot is directly below ∇f's tip, at O + (1.26, 0).",
+        "Graph y = 1.5 cos θ: θ = -180° → -1.5; -90° → 0; 0° → 1.5; 90° → 0; 180° → -1.5.",
+        "θ = ±180°: u = (-0.6, -0.8), slope -1.5, steepest descent.",
+        "θ = 90°: u = (-0.8, 0.6), slope 0, the direction of the level curve through P.",
+        "θ = 0: u = ∇f/|∇f| = (0.6, 0.8), slope 1.5 = |∇f|, the maximum, because cos θ ≤ 1."
+      ],
+      "hands_off": "Holds: u lying on ∇f with the full-length ORANGE shadow, the full cosine curve with the dot at the peak and the dashed line at 1.5, both formula lines, and the last caption. Scene 4 starts from an empty frame and rebuilds the 3D hill."
+    },
+    {
+      "title": "Back on the hill: ∇f everywhere",
+      "goal": "The viewer connects the result back to the 3D surface: level curves are the slope-0 directions, ∇f is perpendicular to them, following ∇f traces the steepest route to the summit, and from above the gradient field crosses every level curve at a right angle.",
+      "beats": [
+        {
+          "visual": "3D again: camera phi = 65°, theta = -70°, axes origin at about (0, -1.3) on screen so the dome is centred. Axes and blue dome fade in (1.5 s), then the YELLOW P with label and a short RED horizontal arrow at P at 0.4 × ∇f, from (-1.8, -1.2, 1.47) to (-1.44, -0.72, 1.47). Five WHITE level curves are drawn on the surface (Create, 3 s), each a horizontal ellipse at its own height c = 0.5, 1.0, 1.47, 2.0 and 2.5; the one through P (c = 1.47) is thicker. The caption fades in.",
+          "on_screen_text": [
+            "x",
+            "y",
+            "z",
+            "P",
+            "Level curves: walk along one and your height never changes."
+          ],
+          "seconds": 9
+        },
+        {
+          "visual": "A RED curve is drawn on the surface from P to the summit (0, 0, 3) over 4 s, following y = -(10/27)x² for x from -1.8 to 0 with z = f(x, y), while a small YELLOW dot rides along its leading end. It starts in the direction of the red arrow, bends as it climbs, and reaches the summit heading along the x-direction; it crosses each level curve at a right angle. The caption is replaced.",
+          "on_screen_text": [
+            "Keep stepping along $\\nabla f$: the steepest route to the top."
+          ],
+          "seconds": 8
+        },
+        {
+          "visual": "The camera swings to look straight down (phi = 0°, theta = -90°) over 3 s, and the dome's fill opacity drops to 0.3, so the picture becomes a contour map: nested white ellipses around the summit, x to the right, y up, the red path curving from P to the centre. Then eleven more RED arrows grow together (1.5 s). Each is horizontal at its base point's height, with length 0.4 × ∇f(x, y) = 0.4 × (-x/2, -y). Base points on P's level curve (height 1.47): (1.8, 1.2), (-1.8, 1.2), (1.8, -1.2), (2.47, 0), (-2.47, 0), (0, 1.75), (0, -1.75). Base points on the level curve at height 2.5: (1.41, 0), (-1.41, 0), (0, 1), (0, -1). Together with P's arrow that makes 12, every one pointing inward, perpendicular to the ellipse it sits on. The caption is replaced.",
+          "on_screen_text": [
+            "From above, $\\nabla f$ crosses every level curve at a right angle."
+          ],
+          "seconds": 10
+        },
+        {
+          "visual": "The picture holds. The summary formula writes at top centre (y = 3.4, fixed in frame), and the caption is replaced by the final takeaway. Hold to the end.",
+          "on_screen_text": [
+            "D_{\\mathbf u} f = |\\nabla f|\\cos\\theta \\le |\\nabla f|",
+            "So $\\nabla f$ points steepest uphill, with slope $|\\nabla f|$."
+          ],
+          "seconds": 7
+        }
+      ],
+      "must_be_correct": [
+        "Level curve at height c: x²/4 + y²/2 = 3 - c, an ellipse with half-widths 2√(3 - c) along x and √(2(3 - c)) along y: c = 0.5 → 3.16 and 2.24; c = 1.0 → 2.83 and 2.00; c = 1.47 → 2.47 and 1.75; c = 2.0 → 2.00 and 1.41; c = 2.5 → 1.41 and 1.00.",
+        "P lies on the c = 1.47 level curve: 0.81 + 0.72 = 1.53 = 3 - 1.47.",
+        "Steepest-ascent path from P: y = -(10/27)x² for x from -1.8 to 0; it passes (-0.9, -0.3, 2.75) and ends at the summit (0, 0, 3). Its starting direction (slope dy/dx = 4/3) is parallel to ∇f(P) = (0.9, 1.2). It curves and arrives along the x-direction; it is not a straight line to the summit.",
+        "Gradient field ∇f(x, y) = (-x/2, -y). Full vectors at the base points: (-1.8, -1.2) → (0.9, 1.2); (1.8, 1.2) → (-0.9, -1.2); (-1.8, 1.2) → (0.9, -1.2); (1.8, -1.2) → (-0.9, 1.2); (±2.47, 0) → (∓1.24, 0); (0, ±1.75) → (0, ∓1.75); (±1.41, 0) → (∓0.71, 0); (0, ±1) → (0, ∓1). Arrows are drawn at 0.4 × these lengths.",
+        "Heights of the base points: 1.47 on P's level curve, 2.5 on the inner one.",
+        "Every gradient arrow is perpendicular to the level curve through its base point and points toward higher z (inward, toward the summit).",
+        "D_u f = |∇f| cos θ ≤ |∇f|, with equality only when u points along ∇f; the steepest slope equals |∇f| (1.5 at P)."
+      ],
+      "hands_off": "Final frame held: top-down contour map of the hill with five white level ellipses, the red steepest path from P to the summit, 12 red gradient arrows perpendicular to the ellipses, P labelled, the summary formula at top and the final caption. This is the last scene."
+    }
+  ]
+}

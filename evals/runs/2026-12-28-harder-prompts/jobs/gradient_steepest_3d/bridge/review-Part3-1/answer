@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "/home/user/.venvs/shaperotator/bin/python" "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/standin/bridge.py" answer "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/bridge/review-Part3-1" "$@"

@@ -1,0 +1,26 @@
+{
+  "summary": "The scene mostly does its job. The wheel geometry is right in every frame I checked: frame-1 spokes at 30°/102°/174°/246°/318°, the yellow spoke at 330° at frame 2 and 210° at frame 4, and the pattern back in frame-0 orientation at frame 6. The 12° counterclockwise arcs point the right way, the per-second arithmetic is correct, and the final frame matches the hands_off picture. The one real gap is that the opening caption never appears, so the snapshot idea is never stated in words. The final summary formulas are also smaller than the rest of the text.",
+  "issues": [
+    {
+      "image": 3,
+      "severity": "major",
+      "category": "missing_beat",
+      "problem": "Beat 1's caption 'A video is a series of snapshots: 30 every second.' never appears. At t=3.2 s and again at t=7.6 s, just before beat 2's caption replaces it, the bottom of the frame is empty. For the first 8 seconds the only hint that video is a run of snapshots is the small '1 frame every 1/30 s' formula, so a viewer with no narration has nothing that frames the idea the whole scene rests on.",
+      "fix": "In the beat-1 block (between the formula FadeIn around construct:131 and the yellow-spoke change at construct:137), call new_caption(\"A video is a series of snapshots: 30 every second.\") and wait about 3 s so it can be read. Beat 2's new_caption at construct:140 will then replace it as planned."
+    },
+    {
+      "image": 24,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The four per-second lines that end the scene ('Real: 60° × 30 = 1800°/s', '= 5 turns/s forward', 'Seen: 12° × 30 = 360°/s', '= 1 turn/s backward') render noticeably smaller and thinner than the size-26 Text lines they replace. The glyphs are only about 10 px tall at 854x480, and the thin red strokes are hard to read. These are the scene's main numbers and the picture held into the crossfade.",
+      "fix": "Raise the MathTex font_size for these four lines from 28 to about 36, keeping the left edge at x = 0.8 and the y positions 1.6 / 1.0 / 0.0 / -0.6. The longest line still ends well inside the frame, at about x = 4.8."
+    },
+    {
+      "image": 2,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "In '1 frame every 1/30 s', the \\tfrac makes the '1' and '30' tiny, about 7-8 px tall, so the one number the formula exists to show is the hardest part to read.",
+      "fix": "Use \\frac instead of \\tfrac, or write it inline as '1/30', and raise the MathTex font_size to about 36 so the fraction digits are about as tall as the caption text."
+    }
+  ]
+}

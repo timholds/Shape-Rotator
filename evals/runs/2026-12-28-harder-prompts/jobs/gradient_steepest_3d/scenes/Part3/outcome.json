@@ -1,0 +1,113 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/02/render/Part3/Part3.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 44.67,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 44.67,
+   "wall_s": 21.47,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part3/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 44.67,
+   "wall_s": 13.78,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene follows its plan closely: the geometry is accurate (\u2207f = (0.9, 1.2), u at the right angles, the drop to O + (1.26, 0)), the formulas and captions are correct, the cosine graph has the right shape and values, and the final frame holds the picture hands_off describes. The main weakness is the ORANGE shadow, which the whole scene is about. It is drawn underneath the u and \u2207f arrows and lies along them, so at the key moments (u = (1, 0), \u03b8 = \u00b1180\u00b0, \u03b8 = 0) it reads as a slightly thicker arrow, not as a separate orange segment.",
+   "issues": [
+    {
+     "image": 5,
+     "severity": "major",
+     "category": "misleading_visual",
+     "problem": "The ORANGE shadow segment runs exactly along the green u arrow and is drawn beneath it. All the viewer sees is a thin orange edge under the green shaft, so the '0.9' shadow that the caption talks about ('the shadow of \u2207f along u') is hard to pick out, and so is where it ends at the dashed drop line. The same thing happens at \u03b8 = \u00b1180\u00b0 (images 14 and 16), where the shadow under the red \u2207f arrow just makes \u2207f look thicker, so 'covers the whole of \u2207f, counted negative' cannot be seen. It also happens in the final hold (images 21-24), where the 'full-length ORANGE shadow' is a sliver beside the stacked green and red arrows.",
+     "fix": "Raise the shadow above the arrows with set_z_index higher than both arrows. Shift it sideways by about 0.12 units, perpendicular to u's line, on the side of u rotated by -90\u00b0 (so below the line when u = (1, 0)). Do this inside the same always_redraw/updater that recomputes the foot O + 1.4(\u2207f\u00b7u)u, so the offset follows u as it turns. Keep stroke width 10 and extend the dashed drop line to the offset foot. The orange bar then sits as its own visible track next to u and \u2207f in every beat, including the final hold."
+    },
+    {
+     "image": 20,
+     "severity": "minor",
+     "category": "drawing_artifact",
+     "problem": "When the right-angle mark is removed, the '\u03b8' label next to the arc disappears as well. Image 19 has the label and image 20 does not. For the turn from 90\u00b0 to 0, the arc is drawn without its label.",
+     "fix": "In the FadeOut at the start of the last beat, remove only the right-angle mark and leave the \u03b8 label alone. Then let the label shrink or fade together with the arc as u reaches \u03b8 = 0."
+    },
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "misleading_visual",
+     "problem": "u has already landed on \u2207f and the dot is at the peak (0\u00b0, 1.5) with the dashed line at 1.5, but the caption still says '\u03b8 = 90\u00b0: slope 0, walking along a level curve'. Images 21-23, about 3 s, show a caption that contradicts the picture.",
+     "fix": "Fade caption B out when u starts turning from 90\u00b0 toward 0. Or move the swap to 'Largest at \u03b8 = 0: ...' forward so it runs together with the dot's flash at the peak, before the dashed line and the second formula line are drawn."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job. The shadow construction with \u2207f = (0.9, 1.2), u = (1, 0) and the 0.9 projection is drawn to scale. The formula 1.5 cos \u03b8 is correct. The cosine graph is traced correctly as u turns, the shadow flips behind O for |\u03b8| > 90\u00b0, and both landmark captions match the 180\u00b0 and 90\u00b0 states. The final hold matches hands_off exactly: u on \u2207f with a full-length orange shadow, the full curve with the dot at the peak, the dashed 1.5 line, both formula lines and the last caption. The only flaw is minor label crowding while u sweeps past \u2207f.",
+  "issues": [
+   {
+    "image": 14,
+    "severity": "minor",
+    "category": "layout",
+    "problem": "When u passes close to \u2207f during the sweep, the \u03b8 arc is only a sliver and its white '\u03b8' label sits on top of the green u arrow and the orange shadow (image 14, around (213, 237)). The same crowding shows near \u03b8 \u2248 45\u00b0 in image 21, where the 'u' label lands on the top end of the orange bar and the dashed projection line. For those moments the labels sit on the arrows.",
+    "fix": "In the updaters, place the \u03b8 label at a larger radius (about 0.85 instead of just outside the 0.5 arc) along the arc bisector. Fade its opacity to 0 when |\u03b8| < 25\u00b0, since the arc is too small to read there anyway. Offset the 'u' label perpendicular to u, on the side away from \u2207f and the shadow, rather than just past u's tip."
+   }
+  ]
+ },
+ "author_note": "Render 2 (44.7 s, no checker findings) addresses all three notes:\n1. The ORANGE shadow (still stroke 10) now draws above both arrows and is offset 0.13 to u's clockwise side, recomputed every frame. It shows as its own track next to u and \u2207f, and the dashed drop line runs to its offset end.\n2. The \u03b8 label stays when the right-angle mark is removed. It follows the arc as u turns from 90\u00b0 to 0 and fades out as the arc shrinks away.\n3. Caption B fades out with the right-angle mark as u starts turning. 'Largest at \u03b8 = 0 ...' fades in with the flash at the peak, before the dashed 1.5 line and the second formula line.\nThe rest is unchanged from render 1, including the boxed graph with a faint line at slope 0.",
+ "lookups": 3,
+ "wall_s": 1004.2
+}

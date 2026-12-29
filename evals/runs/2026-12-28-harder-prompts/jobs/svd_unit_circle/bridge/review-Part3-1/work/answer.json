@@ -1,0 +1,19 @@
+{
+  "summary": "The scene does its job well. Each factor is boxed in turn with its correct matrix beside it. V^T turns v1 and v2 onto the axes by 63.4 degrees clockwise, Sigma stretches the circle to the upright 3-by-2 ellipse, and U turns it 26.6 degrees counterclockwise exactly onto the dashed outline, with the arrows ending at 3u1 and 2u2. All matrices, angles, arrow endpoints and grid geometry match the plan and the mathematics, and the last frame is the hands-off picture. Only two small polish points remain.",
+  "issues": [
+    {
+      "image": 7,
+      "severity": "minor",
+      "category": "unreadable",
+      "problem": "The 1/sqrt5 prefactor in the sidebar matrices for V^T (and later U) is set as \\tfrac. Its digits are only about 7 px tall, much smaller than the matrix entries and the smallest text on screen. This prefactor is what makes V^T and U rotations, and at 854x480 it is hard to read.",
+      "fix": "In the V^T and U MathTex strings, replace \\tfrac{1}{\\sqrt{5}} with \\frac{1}{\\sqrt{5}}, or put \\displaystyle in front of the fraction, so it renders at full size. The matrices are only about 170 px wide, so they still fit within the sidebar (x 2.2 to 6.9) at size 34."
+    },
+    {
+      "image": 21,
+      "severity": "minor",
+      "category": "drawing_artifact",
+      "problem": "A stray dot of grid line shows inside the sidebar. In image 21 it sits at the caption-band edge near screen (3.2, -2.8), and it stays there in the final frame. In image 11 a similar dot sits at the title-band edge near (4.4, 3.0). In both places the moving grid's line through the origin shows through a hairline seam where the sidebar meets the title or caption band.",
+      "fix": "Make the right sidebar rectangle truly full height (y from -4.1 to 4.1, above the title and caption bands), or make each band overlap its neighbours by about 0.05 units, so that no anti-aliased seam is left at y = 3.0 or y = -2.8 for x > 2.0."
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+ "question": "What does the singular value decomposition of a matrix actually do, geometrically? Show me on a specific 2x2 matrix.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 35.2,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 35.2,
+     "wall_s": 12.06,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. All four beats play in order. Matrix A is correct in the sidebar, and A e1 and A e2 land on (2, -1) and (2, 2) on the ellipse. The 71.6 degree arc runs from A e1 to A e2 over the faint original pair. The ellipse fills plane x of about \u00b12.83 and y of about \u00b12.24. The TEAL half-axis labelled 3 ends at (2.68, 1.34) and the PINK half-axis labelled 2 ends at (-0.89, 1.79), with a right-angle mark between them. The final frame holds exactly the hands_off picture: transformed grid, ellipse, labelled half-axes with the right-angle mark, matrix A, title and last caption.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (35.2 s, checker clean): the bands, both grids, the unit circle, e1/e2 with labels and right-angle mark, and A in the sidebar appear. A is applied (ApplyMatrix, 3 s) to the moving grid and circle, and the arrows and labels follow their tips to (2,-1) and (2,2). The labels then change to Ae1/Ae2. Faint originals and the 71.6\u00b0 arc follow, then the TEAL half-axis \"3\", the PINK half-axis \"2\" and their right-angle mark. All numbers are computed from A in code.\nDifferences: the 71.6\u00b0 label sits at about plane (1.05, 0.32) instead of (0.9, 0.15), so it stays clear of the x-axis and the faint e1 arrow tip.\nThe grids run from -10 to 10 instead of -8 to 8 so they cover the whole frame. The extra lines sit only under the bands, so the visible picture is the same.\nIn each beat the caption changes at the start, so it can be read while the motion plays.",
+   "lookups": 2,
+   "wall_s": 579.8
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 43.53,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 43.53,
+     "wall_s": 27.01,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. v1 and v2 are drawn correctly with their right-angle mark. A carries the circle exactly onto the dashed ellipse and the arrows exactly onto the dimmed half-axis ends at (2.683, 1.342) and (-0.894, 1.789). The sidebar equations A v1 = 3 u1, A v2 = 2 u2 and the u1, u2 definitions are correct and coloured to the legend, and the last frame shown (32.6 s) is the planned start of the sweep, with both dots at the v1 / TEAL tips and the readout at 3.00. The frames stop at 32.6 s, so I could not check the 8 s sweep or the final held picture. The only problem I can see is small fraction text in the sidebar.",
+     "issues": [
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "In the u1 and u2 definition lines (size 28), the \\tfrac{1}{\\sqrt{5}} prefactor renders at script size: the '1' and the 'sqrt 5' are only about 6 to 7 px tall at 854x480, which makes them the hardest text in the scene to read. These lines take up less than half the sidebar's width, so there is room to make them bigger.",
+       "fix": "Render the u1 and u2 lines at size 34, the size the v1/v2 definitions used, keeping them centred at x = 4.55 and at y = 0.0 and y = -0.7. At size 34 they stay well inside the x 2.2 to 6.9 limits. Alternatively, keep size 28 and use \\frac instead of \\tfrac in just these two lines."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (43.5 s, checker clean): the scene opens on the untransformed grids, unit circle, dashed scene-1 ellipse and dimmed half-axes. v1 and v2 grow with their tip labels, the sidebar definitions and a right-angle mark. A is then applied over 3 s: the circle lands on the dashed outline, the arrows land on 3u1 and 2u2 under a new right-angle mark, and the labels follow the tips and become Av1 and Av2.\nBeat 3: each v-definition FadeTransforms into its own equation (1 s each, Av1 = 3u1 and then Av2 = 2u2), while the arrow of the same colour pulses. The u1 and u2 definitions then fade in. The plan asked for one 1 s transform of both lines; I split it so each pulse lines up with its equation.\nBeat 4: the live readout ||Ax|| = DecimalNumber, computed as |A(cos t, sin t)|, runs 3.00 -> 2.00 -> 3.00 -> 2.00 -> 3.00 while the dots go once around (t from 63.43 to 423.43 degrees) and stop back at the start. The white radius line sits just under the arrows, so it is hidden where it overlaps them.\nSmall deviations: both NumberPlanes span plane -10..10 instead of -8..8, so the grid fills the frame under the sidebar too (the visible window looks the same). Arrows use max_stroke_width_to_length_ratio=20 so that short arrows keep stroke 6.",
+   "lookups": 4,
+   "wall_s": 720.8
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 52.33,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 52.33,
+     "wall_s": 21.94,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job well. Each factor is boxed in turn with its correct matrix beside it. V^T turns v1 and v2 onto the axes by 63.4 degrees clockwise, Sigma stretches the circle to the upright 3-by-2 ellipse, and U turns it 26.6 degrees counterclockwise exactly onto the dashed outline, with the arrows ending at 3u1 and 2u2. All matrices, angles, arrow endpoints and grid geometry match the plan and the mathematics, and the last frame is the hands-off picture. Only two small polish points remain.",
+     "issues": [
+      {
+       "image": 7,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The 1/sqrt5 prefactor in the sidebar matrices for V^T (and later U) is set as \\tfrac. Its digits are only about 7 px tall, much smaller than the matrix entries and the smallest text on screen. This prefactor is what makes V^T and U rotations, and at 854x480 it is hard to read.",
+       "fix": "In the V^T and U MathTex strings, replace \\tfrac{1}{\\sqrt{5}} with \\frac{1}{\\sqrt{5}}, or put \\displaystyle in front of the fraction, so it renders at full size. The matrices are only about 170 px wide, so they still fit within the sidebar (x 2.2 to 6.9) at size 34."
+      },
+      {
+       "image": 21,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "A stray dot of grid line shows inside the sidebar. In image 21 it sits at the caption-band edge near screen (3.2, -2.8), and it stays there in the final frame. In image 11 a similar dot sits at the title-band edge near (4.4, 3.0). In both places the moving grid's line through the origin shows through a hairline seam where the sidebar meets the title or caption band.",
+       "fix": "Make the right sidebar rectangle truly full height (y from -4.1 to 4.1, above the title and caption bands), or make each band overlap its neighbours by about 0.05 units, so that no anti-aliased seam is left at y = 3.0 or y = -2.8 for x > 2.0."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 (52.3 s, checker clean): from the untransformed grid, unit circle, v1/v2 arrows and the dashed A-ellipse, the sidebar builds A = U Sigma V^T with a right-to-left order arrow. Then V^T rotates everything 63.4 deg clockwise (a true Rotate, with a curved arrow tracing along), Sigma = diag(3, 2) stretches it (ApplyMatrix, with x3/x2 labels), and U rotates it 26.6 deg counterclockwise onto the dashed outline. The scene ends on 3u1, 2u2, the U box and the U matrix.\nAll matrices and angles are computed in the file and checked with asserts (U Sigma V^T = A; arrows end at (2.683, 1.342) and (-0.894, 1.789)).\nDifferences from the plan: the arrows grow during the stretch by Transform instead of ApplyMatrix, so their tips keep their shape. They stay in sync with the grid. The formula uses \\; instead of \\, between factors so that the yellow box has room around each factor. The angle labels are pushed slightly further out than the plan's \"about\" positions (63.4 deg at about (1.72, 1.06), 26.6 deg at about (1.97, 0.40)) so that they clear the curved arrows and the TEAL arrow. All plane labels sit on 0.7-opacity black backings.",
+   "lookups": 3,
+   "wall_s": 891.8
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 29.07,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 29.07,
+     "wall_s": 14.98,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The redrawn picture is accurate: the grid is transformed by A, the ellipse has half-axes 3 and 2 along u1 and u2, the bright arrows end at 3u1 and 2u2, and the dim v1, v2 arrows sit on the dashed unit circle. The TEAL and PINK axis lines are at the planned endpoints. The three role lines, U^T A V = Sigma = diag(3, 2) and all three captions are mathematically correct and coloured to the legend. The final frame holds exactly the picture `hands_off` describes. The only flaw is a small inconsistency in caption size.",
+     "issues": [
+      {
+       "image": 14,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The three captions come out at clearly different sizes. The first caption ('Rotate, stretch along perpendicular axes, rotate.', image 5) is plain Text and is large. The second and third captions are Tex with inline math and are about two-thirds as tall: compare image 8 and image 14. So the take-away line at the end ('Every matrix has an SVD, though U or V may also flip the plane.') is the smallest caption in the scene, and its U and V are small at 854x480. The jump in size between captions is noticeable.",
+       "fix": "Render all three captions the same way. Either build caption 1 as Tex too, or raise the Tex captions to about font_size 38\u201340 so their letter height matches caption 1. At that size the final caption is about 11.5 units wide, which still fits in the caption band at y = -3.3. Keep the TEAL/PINK colouring of v1, u1, v2, u2."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 opens on scene 3's final plane picture (the grid after A, the ellipse, the TEAL arrow to 3u1 and the PINK arrow to 2u2) and the formula A = U Sigma V^T, then fades in the dashed unit circle, the dim v1 and v2 arrows and the title.\nThe three sidebar role lines appear one per second, and with each one its part of the picture pulses: the dim v arrows, then the ellipse, then the bright arrows. The TEAL and PINK axis lines (from -4u1 to 4u1 and from -2.8u2 to 2.8u2) are then drawn, and the formula changes into U^T A V = Sigma = diag(3, 2) with TransformMatchingTex. The formula pulses before the closing caption and the frame holds for 6 s. All values come from A, U, Sigma and V in code, and an assert checks U Sigma V^T = A. Render: 29.1 s, with no layout defects reported.\nDifferences from the plan: the arrows pulse by growing out from the origin and brightening, not with a plain yellow Indicate. Indicate would turn the arrows yellow and pull them off the origin. The static grid reaches plane x = 10 instead of 8, so it covers the frame under the sidebar. You cannot see the difference.",
+   "lookups": 3,
+   "wall_s": 487.6
+  }
+ ],
+ "title": "What the SVD does: rotate, stretch, rotate",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/video.mp4",
+ "video_s": 158.67,
+ "wall_s": 1621.4,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 25,
+   "calls": 25
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 20,
+   "calls": 20
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

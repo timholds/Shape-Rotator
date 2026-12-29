@@ -1,0 +1,3 @@
+scene.py: ok (74.6s wall)
+  Part2: ok, 40.13s of video, 35 plays, 27 keyframes
+    (1 text mobjects in 3D space were not checked)

@@ -1,0 +1,4 @@
+Part1 (45.2 s, checker clean): title and GREEN T = 2π√(L/g) with L then g indicated; two identical pendulums (rod 2.6, pivots (-3.5, 2.2) and (2.5, 2.2)) rotate to 10° and 20°, with labels and a GREY_A timer at (-0.5, -2.1).
+Both races use RK4 integration of θ'' = -π² sin θ (step 1/600 s) in real time, with the timer driven by the same clock: 10° vs 20° stay in step for 6 s; then B is reset to 90° (label transforms, timer resets) and after 6 s A is near +10° and B near -87°.
+Period labels 2.004 s / 2.361 s, the textbook 2.000 s and the 18% figure are computed from T/T_0 = 1/AGM(1, cos(θ_0/2)); the orange period label is indicated and the final frame holds as hands_off describes.
+No departures from the plan. The L and g glyphs to indicate are picked by position inside the formula (top and bottom of the fraction), since the formula is one MathTex string.

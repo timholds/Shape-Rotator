@@ -1,0 +1,57 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 23.0,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 23.0,
+   "wall_s": 5.0,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The title, the teal car with two 5-spoke wheels drawn in front of the body, the road and its dashes, the YELLOW 'forward' arrow, the captions and the RED counterclockwise arc with 'backwards?' at the front wheel all sit where the plan puts them, in the style guide's colours, and the scene shows no numbers. Each caption replaces the one before rather than stacking, and the last frame holds exactly the picture `hands_off` describes, so scene 2 can crossfade onto it.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Scene 1 (23.0 s, checker clean): the title writes in, the teal car fades in on its road, and from 2.5 s the dashes scroll left (1.5 units/s) while both 5-spoke wheels turn clockwise at 0.5 turns/s, under the YELLOW 'forward' arrow and the first caption.\nAt 8 s the car speeds up: the dashes ramp to 6 units/s and the clockwise spin ramps to 1 turn/s. At 10 s the spin flips to 1 turn/s counterclockwise, then slows to a steady 0.25 turns/s by 12 s. The RED arc arrow (-30\u00b0 to 120\u00b0, tip at 120\u00b0) and 'backwards?' then appear at the front wheel.\nAt 17 s the caption changes to 'The car is fine...'. All motion stops at 21.5 s and the picture holds for 1.5 s, as the hands_off describes.\nOne extra in the final picture: the YELLOW 'forward' arrow stays. No beat removes it, and it supports 'the car is fine'. Every speed is computed from one scene-clock profile, and the wheel never turns more than 24\u00b0 per rendered frame, so the 15 fps render adds no aliasing of its own.",
+ "lookups": 3,
+ "wall_s": 417.9
+}

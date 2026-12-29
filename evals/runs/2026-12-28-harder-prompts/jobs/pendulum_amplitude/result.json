@@ -1,0 +1,324 @@
+{
+ "question": "Is a pendulum's period really independent of how far you swing it? Physics class said so, but it seems too good to be true.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 45.2,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 45.2,
+     "wall_s": 21.65,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The textbook formula is introduced, the 10\u00b0 and 20\u00b0 pendulums stay visibly in step through the 6 s race and end back at their release angles, and the 90\u00b0 pendulum visibly falls behind. Spot checks of the frames match real pendulum motion: at timer 4.0 the 90\u00b0 bob is about 33\u00b0 left of vertical and still moving right, at 4.4 it is about 61\u00b0 right, at 4.8 it is about 88\u00b0 right, and at 6.0 it is about -87\u00b0. The final frame matches the hands_off picture, and every number on screen (2.004 s, 2.361 s, 2.000 s, 18%) is correct.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (45.2 s, checker clean): title and GREEN T = 2\u03c0\u221a(L/g) with L then g indicated; two identical pendulums (rod 2.6, pivots (-3.5, 2.2) and (2.5, 2.2)) rotate to 10\u00b0 and 20\u00b0, with labels and a GREY_A timer at (-0.5, -2.1).\nBoth races use RK4 integration of \u03b8'' = -\u03c0\u00b2 sin \u03b8 (step 1/600 s) in real time, with the timer driven by the same clock: 10\u00b0 vs 20\u00b0 stay in step for 6 s; then B is reset to 90\u00b0 (label transforms, timer resets) and after 6 s A is near +10\u00b0 and B near -87\u00b0.\nPeriod labels 2.004 s / 2.361 s, the textbook 2.000 s and the 18% figure are computed from T/T_0 = 1/AGM(1, cos(\u03b8_0/2)); the orange period label is indicated and the final frame holds as hands_off describes.\nNo departures from the plan. The L and g glyphs to indicate are picked by position inside the formula (top and bottom of the fraction), since the formula is one MathTex string.",
+   "lookups": 0,
+   "wall_s": 408.1
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 47.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 47.4,
+     "wall_s": 23.36,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The force split at 30\u00b0 is drawn to the plan's geometry (bob at (-2.25, 0.36), mg 3.0, tangent 1.5, rod part 2.6). The force graph, the 10\u00b0 readout, the 10\u00b0/20\u00b0 pull readouts (0.17 mg, 0.34 mg) and the formula are all correct. The two-pendulum comparison ends on the picture hands_off asks for. All the issues below are polish.",
+     "issues": [
+      {
+       "image": 15,
+       "severity": "minor",
+       "category": "misleading_visual",
+       "problem": "At 10\u00b0 the RED pull arrow is the right length (about 0.52 units), but Manim's automatic scaling for short arrows has thinned its stroke and shrunk its head. It shows as a faint red sliver whose tip sits on the dashed vertical, much thinner than the same arrow at 30\u00b0 (image 7) and 20\u00b0 (image 18). This beat's point is that the arrow doubles from 10\u00b0 to 20\u00b0, and the 10\u00b0 arrow is hard to see, so the comparison rests almost entirely on the readout.",
+       "fix": "Build the tangent arrow (and its always_redraw/updater version) with a constant look. Use Arrow(start, end, buff=0, stroke_width=6, max_stroke_width_to_length_ratio=100, max_tip_length_to_length_ratio=0.45, tip_length=0.18) so stroke and head stay the same as the length changes with 3.0\u00b7sin \u03b8. Draw it with a higher z_index than the dashed vertical so its head is not lost on the dashed line."
+      },
+      {
+       "image": 11,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The first two captions ('Only the part of gravity along the arc pulls it back: mg sin \u03b8.' and 'For small angles, sin \u03b8 is almost exactly \u03b8 (in radians).') are Tex. They render much smaller than the later Text captions (images 17, 22, 24): about 445 px wide for 55 characters, against about 756 px for 60. The first two are small to read at 854x480, and the caption size visibly jumps partway through the scene.",
+       "fix": "In swap_caption, scale Tex captions so their height matches a Text caption at size 30. For example, set Tex font_size to about 44, or scale_to_fit_height to the height of a reference Text('Ag', font_size=30). Keep them centred at y = -3.3."
+      },
+      {
+       "image": 5,
+       "severity": "minor",
+       "category": "drawing_artifact",
+       "problem": "Partway through splitting the gravity arrow into its two components, the frame shows a wavy red line and three arrowheads bunched beside the 'mg' label. It looks broken for about a second before the clean components appear in image 6.",
+       "fix": "Leave the mg arrow in place and grow the components out of the bob instead of morphing copies of it. Use GrowArrow on the RED tangent arrow and Create (or GrowArrow) on the GREY dashed rod arrow, both starting at the bob, run together over about 1.5 s."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (47.4 s, no layout defects): the shared pendulum at 30\u00b0 with mg split into the GREY dashed rod part (2.6) and the RED pull mg sin \u03b8 (1.5); the force graph with GREEN \u03b8 line, YELLOW sin \u03b8 curve, 0\u201320\u00b0 shading and the 10\u00b0 readout (0.1745 / 0.1736); then the pendulum moves 30\u00b0\u219210\u00b0\u219220\u00b0 with the arrow at 3\u00b7sin \u03b8 and a live readout (0.17 mg \u2192 0.34 mg); then 10\u00b0 (BLUE) and 20\u00b0 (ORANGE) bobs swing together for 4.0 s of RK4 motion (\u03b8'' = \u2212\u03c0\u00b2 sin \u03b8, dt = 1/600) and freeze just short of their release angles; it ends on the YELLOW caption with 'mg sin \u03b8 \u2248 mg \u03b8' indicated.\nDifferences from the plan: the graph's \u03b8 axis label sits just right of the '90\u00b0' tick label, because directly below the axis end it would sit on that label. In 'mg sin \u03b8 \u2248 mg \u03b8' the mg \u03b8 part is GREEN (the style guide's colour for the assumed pull). The 'mg sin \u03b8' label is below-left of the tangent arrow, clear of its tip and of the mg arrow.",
+   "lookups": 1,
+   "wall_s": 536.0
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 58.27,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 58.27,
+     "wall_s": 20.47,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The 90-degree pendulum shows the 4.71-unit GREEN 'assumed' arrow and the 3.0-unit RED real-pull arrow, and the force graph marks the 1.57 vs 1.00 gap with the 64% caption. The period graph's YELLOW curve and live readout hit 1.002, 1.017, 1.180, 1.762 and 2.878 at the right places, with the 0-20 degree shading and the T -> infinity asymptote. Every number checks out against the plan and the mathematics, and the scene ends holding the planned hands-off picture. The only flaw is polish: the captions change size from one to the next.",
+     "issues": [
+      {
+       "image": 8,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "Captions jump in size and width from one to the next. The plain-Text captions ('At 90\u00b0 it's only 64% of the assumed pull, so the swing is slower.', 'Yellow: the exact period...', 'Up to 20\u00b0...', 'At 90\u00b0: 18% longer...') render about 30% taller than the Tex captions ('The textbook formula assumes...', 'At 90\u00b0 that would be 1.57 mg...', 'Released straight up at 180\u00b0...'). The change is obvious going from image 6 to image 8, or from image 23 to image 24. The 64% caption in image 8 is also about 795 px wide and stops about 30 px from each side of the frame, so it looks jammed edge to edge.",
+       "fix": "Make all captions the same cap height. Either scale every Tex caption by about 1.25 (or raise its font_size to about 37), or lower the Text captions' font_size to about 24, so that a capital letter in both kinds measures the same. After building each caption, cap its width with `if cap.width > 12.5: cap.scale_to_fit_width(12.5)` so it keeps at least about 0.85 units from each side of the frame, then place it at y = -3.3."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 (58.3 s, no layout defects): the ORANGE pendulum is held at 90\u00b0. A GREEN arrow shows the assumed pull mg \u03b8 = 1.57 mg (4.71 units) and a RED arrow shows the real pull mg (3.00 units). On the force graph, dots at 1.57 and 1.00 show the gap (64%). The exact T/T_0 = 1/AGM(1, cos(\u03b8_0/2)) curve is then drawn, with the GREEN textbook line, the dashed asymptote at 180\u00b0 and the 0\u00b0\u201320\u00b0 shading.\nA YELLOW dot and a live readout (ValueTracker, computed with the AGM) stop at 10\u00b0, 30\u00b0, 90\u00b0, 150\u00b0 and 175\u00b0 and show 1.002, 1.017, 1.180, 1.762 and 2.878.\nDifference from the plan: the force graph is on screen from the first frame (self.add) instead of being redrawn over 1 s. Scene 2 hands off this graph, so the join is continuous. The title and pendulum fade in during the first second.\nThe x-axis label \u03b8 sits just right of the '90\u00b0' tick label, because a label directly below the axis end would collide with that tick label. The labels '1.57' and '1.00' sit up and to the left of their dots, so the green line and yellow curve do not run through them.",
+   "lookups": 1,
+   "wall_s": 595.6
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 33.13,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 33.13,
+     "wall_s": 8.93,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The GREEN textbook formula becomes the corrected T \u2248 2\u03c0\u221a(L/g)(1 + \u03b8_0\u00b2/16) with the factor in YELLOW. The worked example (0.1745\u00b2/16 \u2248 0.0019 = 0.19%) and both summary lines (within 1% under 20\u00b0, 18% longer at 90\u00b0) are correct, and each caption stays up long enough to read. The final frame holds exactly the hands_off picture. The only thing worth fixing is that the '\u03b8_0 in radians' qualifier is much smaller than everything around it.",
+     "issues": [
+      {
+       "image": 17,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The qualifier '\u03b8_0 in radians' under the formula is by far the smallest text on screen. Its lowercase letters are about 6 px tall, roughly half the height of the caption letters, because a Tex at font_size 26 renders much smaller than the Text captions at 30. A viewer needs this qualifier to see why 10\u00b0 becomes 0.1745 in the worked example, yet it reads like fine print squeezed under a large formula.",
+       "fix": "Raise the label's font_size from 26 to about 34 so it matches the visual size of the other labels. Move it down slightly, to about y = 0.55, so it keeps a gap below the formula's lower edge (about y = 0.87). It still clears the worked example and the 'Under 20\u00b0' line at y = -0.4."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 \"The verdict\" (33.1 s, no layout findings): title, GREEN T = 2\u03c0\u221a(L/g) at (0, 1.6) transforms (TransformMatchingTex, '=' keyed to '\u2248') into T \u2248 2\u03c0\u221a(L/g), then the YELLOW factor (1 + \u03b8_0\u00b2/16) grows from the left on its right; '\u03b8_0 in radians' below it.\nWorked example 10\u00b0 = 0.1745 rad: 0.1745\u00b2/16 \u2248 0.0019 = 0.19% at (0, -0.4), computed in Python and checked against the exact AGM ratio (1.0019); then the two summary lines (within-1% check and the 18% computed from 1/AGM), YELLOW caption, factor indicated, final caption held to the end.\nDifferences from plan: the matched head (T \u2248 2\u03c0\u221a(L/g)) is transformed with TransformMatchingTex and the new factor is animated separately with GrowFromEdge so it visibly \"grows\" on the right; T and \u2248 are kept GREEN with the rest of the original formula. The final caption is WHITE (only beat 3's is specified YELLOW).",
+   "lookups": 1,
+   "wall_s": 206.4
+  }
+ ],
+ "title": "Is a Pendulum's Period Really Independent of Its Swing?",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/video.mp4",
+ "video_s": 182.53,
+ "wall_s": 1236.6,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 16,
+   "calls": 16
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 11,
+   "calls": 11
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

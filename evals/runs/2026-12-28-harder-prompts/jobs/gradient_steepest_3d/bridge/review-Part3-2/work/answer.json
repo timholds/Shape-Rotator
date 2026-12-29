@@ -1,0 +1,12 @@
+{
+  "summary": "The scene does its job. The shadow construction with ∇f = (0.9, 1.2), u = (1, 0) and the 0.9 projection is drawn to scale. The formula 1.5 cos θ is correct. The cosine graph is traced correctly as u turns, the shadow flips behind O for |θ| > 90°, and both landmark captions match the 180° and 90° states. The final hold matches hands_off exactly: u on ∇f with a full-length orange shadow, the full curve with the dot at the peak, the dashed 1.5 line, both formula lines and the last caption. The only flaw is minor label crowding while u sweeps past ∇f.",
+  "issues": [
+    {
+      "image": 14,
+      "severity": "minor",
+      "category": "layout",
+      "problem": "When u passes close to ∇f during the sweep, the θ arc is only a sliver and its white 'θ' label sits on top of the green u arrow and the orange shadow (image 14, around (213, 237)). The same crowding shows near θ ≈ 45° in image 21, where the 'u' label lands on the top end of the orange bar and the dashed projection line. For those moments the labels sit on the arrows.",
+      "fix": "In the updaters, place the θ label at a larger radius (about 0.85 instead of just outside the 0.5 arc) along the arc bisector. Fade its opacity to 0 when |θ| < 25°, since the arc is too small to read there anyway. Offset the 'u' label perpendicular to u, on the side away from ∇f and the shadow, rather than just past u's tip."
+    }
+  ]
+}

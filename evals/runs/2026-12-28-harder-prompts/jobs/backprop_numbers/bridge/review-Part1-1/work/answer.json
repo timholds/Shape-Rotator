@@ -1,0 +1,4 @@
+{
+ "summary": "The scene does its job: the network is drawn at the style-guide coordinates and colours, the weights, input and target are shown, and the forward pass is worked in the panel with correct numbers (z_1 = 1, h_1 = 1, z_2 = 3, h_2 = 3, y-hat = 2*1 + (-1)*3 = -1, L = 1/2(-1 - 1)^2 = 2), with each value appearing in its circle after its line is written. Forward dots move left to right, captions are readable and on screen long enough, and the final frame holds the hands-off picture: every forward value, 'L = 2', 'y = 1', the weight and symbol labels, the title, an empty panel and the closing question about w_1.",
+ "issues": []
+}

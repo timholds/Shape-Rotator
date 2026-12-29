@@ -1,0 +1,65 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 58.27,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 58.27,
+   "wall_s": 20.47,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The 90-degree pendulum shows the 4.71-unit GREEN 'assumed' arrow and the 3.0-unit RED real-pull arrow, and the force graph marks the 1.57 vs 1.00 gap with the 64% caption. The period graph's YELLOW curve and live readout hit 1.002, 1.017, 1.180, 1.762 and 2.878 at the right places, with the 0-20 degree shading and the T -> infinity asymptote. Every number checks out against the plan and the mathematics, and the scene ends holding the planned hands-off picture. The only flaw is polish: the captions change size from one to the next.",
+   "issues": [
+    {
+     "image": 8,
+     "severity": "minor",
+     "category": "layout",
+     "problem": "Captions jump in size and width from one to the next. The plain-Text captions ('At 90\u00b0 it's only 64% of the assumed pull, so the swing is slower.', 'Yellow: the exact period...', 'Up to 20\u00b0...', 'At 90\u00b0: 18% longer...') render about 30% taller than the Tex captions ('The textbook formula assumes...', 'At 90\u00b0 that would be 1.57 mg...', 'Released straight up at 180\u00b0...'). The change is obvious going from image 6 to image 8, or from image 23 to image 24. The 64% caption in image 8 is also about 795 px wide and stops about 30 px from each side of the frame, so it looks jammed edge to edge.",
+     "fix": "Make all captions the same cap height. Either scale every Tex caption by about 1.25 (or raise its font_size to about 37), or lower the Text captions' font_size to about 24, so that a capital letter in both kinds measures the same. After building each caption, cap its width with `if cap.width > 12.5: cap.scale_to_fit_width(12.5)` so it keeps at least about 0.85 units from each side of the frame, then place it at y = -3.3."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (58.3 s, no layout defects): the ORANGE pendulum is held at 90\u00b0. A GREEN arrow shows the assumed pull mg \u03b8 = 1.57 mg (4.71 units) and a RED arrow shows the real pull mg (3.00 units). On the force graph, dots at 1.57 and 1.00 show the gap (64%). The exact T/T_0 = 1/AGM(1, cos(\u03b8_0/2)) curve is then drawn, with the GREEN textbook line, the dashed asymptote at 180\u00b0 and the 0\u00b0\u201320\u00b0 shading.\nA YELLOW dot and a live readout (ValueTracker, computed with the AGM) stop at 10\u00b0, 30\u00b0, 90\u00b0, 150\u00b0 and 175\u00b0 and show 1.002, 1.017, 1.180, 1.762 and 2.878.\nDifference from the plan: the force graph is on screen from the first frame (self.add) instead of being redrawn over 1 s. Scene 2 hands off this graph, so the join is continuous. The title and pendulum fade in during the first second.\nThe x-axis label \u03b8 sits just right of the '90\u00b0' tick label, because a label directly below the axis end would collide with that tick label. The labels '1.57' and '1.00' sit up and to the left of their dots, so the green line and yellow curve do not run through them.",
+ "lookups": 1,
+ "wall_s": 595.6
+}

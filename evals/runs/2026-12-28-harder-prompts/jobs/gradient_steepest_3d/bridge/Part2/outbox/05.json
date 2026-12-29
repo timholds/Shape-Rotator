@@ -1,0 +1,1 @@
+{"type": "tool_use", "name": "lookup_manim", "input": {"name": "ThreeDScene.add_fixed_in_frame_mobjects"}}
