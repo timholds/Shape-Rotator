@@ -1,0 +1,931 @@
+{
+ "jobs": [
+  {
+   "id": "backprop_numbers",
+   "status": "ok",
+   "error": null,
+   "title": "Backprop by hand: the gradient of a first-layer weight",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 59.47,
+     "lookups": 2,
+     "wall_s": 371.5,
+     "planned_s": 59
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 1,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 47.8,
+     "lookups": 2,
+     "wall_s": 673.4,
+     "planned_s": 49
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 54.8,
+     "lookups": 3,
+     "wall_s": 940.1,
+     "planned_s": 56
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 42.73,
+     "lookups": 1,
+     "wall_s": 324.7,
+     "planned_s": 43
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 203.33,
+   "planned_s": 207,
+   "wall_s": 948.6,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 13,
+     "calls": 13
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 10,
+     "calls": 10
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 2,
+     "calls": 2
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "gradient_steepest_3d",
+   "status": "ok",
+   "error": null,
+   "title": "Why the Gradient Points the Steepest Way Uphill",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 3,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 41.2,
+     "lookups": 3,
+     "wall_s": 1020.1,
+     "planned_s": 41
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 3,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 3,
+     "critic_minor": 1,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 40.13,
+     "lookups": 11,
+     "wall_s": 1511.5,
+     "planned_s": 40
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 44.67,
+     "lookups": 3,
+     "wall_s": 1004.2,
+     "planned_s": 44
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 3,
+     "render_errors": 1,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 4,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.4,
+     "lookups": 3,
+     "wall_s": 530.9,
+     "planned_s": 34
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 157.93,
+   "planned_s": 159,
+   "wall_s": 538.0,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 8,
+     "calls": 8
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 7,
+     "calls": 7
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "pagerank_small_web",
+   "status": "ok",
+   "error": null,
+   "title": "How PageRank picks the most important page",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 25.67,
+     "lookups": 0,
+     "wall_s": 319.8,
+     "planned_s": 26
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 45.93,
+     "lookups": 2,
+     "wall_s": 629.6,
+     "planned_s": 48
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 43.4,
+     "lookups": 2,
+     "wall_s": 541.2,
+     "planned_s": 44
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 42.2,
+     "lookups": 1,
+     "wall_s": 543.7,
+     "planned_s": 41
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 155.73,
+   "planned_s": 159,
+   "wall_s": 1474.1,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 18,
+     "calls": 18
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 13,
+     "calls": 13
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "pendulum_amplitude",
+   "status": "ok",
+   "error": null,
+   "title": "Is a Pendulum's Period Really Independent of Its Swing?",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 45.2,
+     "lookups": 0,
+     "wall_s": 408.1,
+     "planned_s": 45
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 3,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 47.4,
+     "lookups": 1,
+     "wall_s": 536.0,
+     "planned_s": 47
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 58.27,
+     "lookups": 1,
+     "wall_s": 595.6,
+     "planned_s": 58
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.13,
+     "lookups": 1,
+     "wall_s": 206.4,
+     "planned_s": 33
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 182.53,
+   "planned_s": 183,
+   "wall_s": 1236.6,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 16,
+     "calls": 16
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 11,
+     "calls": 11
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "svd_unit_circle",
+   "status": "ok",
+   "error": null,
+   "title": "What the SVD does: rotate, stretch, rotate",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 35.2,
+     "lookups": 2,
+     "wall_s": 579.8,
+     "planned_s": 35
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 43.53,
+     "lookups": 4,
+     "wall_s": 720.8,
+     "planned_s": 43
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 52.33,
+     "lookups": 3,
+     "wall_s": 891.8,
+     "planned_s": 52
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 29.07,
+     "lookups": 3,
+     "wall_s": 487.6,
+     "planned_s": 29
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 158.67,
+   "planned_s": 159,
+   "wall_s": 1621.4,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 25,
+     "calls": 25
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 20,
+     "calls": 20
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "wagon_wheel_aliasing",
+   "status": "ok",
+   "error": null,
+   "title": "Why Wheels Spin Backwards on Video",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 23.0,
+     "lookups": 3,
+     "wall_s": 417.9,
+     "planned_s": 23
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 1,
+     "duration_s": 55.53,
+     "lookups": 1,
+     "wall_s": 276.9,
+     "planned_s": 55
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 1,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 38.0,
+     "lookups": 2,
+     "wall_s": 253.9,
+     "planned_s": 38
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 1,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 3,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 56.47,
+     "lookups": 3,
+     "wall_s": 805.2,
+     "planned_s": 56
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 171.47,
+   "planned_s": 172,
+   "wall_s": 812.0,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 30,
+     "calls": 30
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 24,
+     "calls": 24
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 2,
+     "calls": 2
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  }
+ ],
+ "pooled": {
+  "jobs_ok": "6/6",
+  "scenes_ok": "24/24",
+  "first_render_ok": "24/24",
+  "renders_per_scene_median_max": [
+   1.0,
+   3
+  ],
+  "first_ok_render_had_findings": "1/24",
+  "zero_findings_before_critic": "24/24",
+  "zero_findings_final": "24/24",
+  "critic_serious_in_round_1": "6/24",
+  "critic_serious_issues_round_1": 8,
+  "audit_serious_issues": 1,
+  "cost_per_video_usd": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wall_per_video_min": [
+   15.8,
+   9.0,
+   24.6,
+   20.6,
+   27.0,
+   13.5
+  ],
+  "tokens": {
+   "input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "output_tokens": 0
+  },
+  "cost_by_role_usd": {
+   "planner": 0.0,
+   "author": 0.0,
+   "critic": 0.0,
+   "audit": 0.0
+  },
+  "unpriced_calls": 110,
+  "call_errors": 0
+ }
+}

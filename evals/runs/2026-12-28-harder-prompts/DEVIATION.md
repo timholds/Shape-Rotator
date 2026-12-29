@@ -1,7 +1,8 @@
 # Deviation: the run stopped part way and was resumed
 
-PLAN.md runs six jobs straight through with stand-ins. This one stopped part way, and was resumed a
-day later. Nothing in the pipeline changed; the stand-in harness gained a way to restart a job.
+PLAN.md runs six jobs straight through with stand-ins. This one stopped part way, and was resumed
+about 40 hours later, at 22:35 UTC on 2026-12-29. Nothing in the pipeline changed; the stand-in
+harness gained a way to restart a job.
 
 ## What happened
 

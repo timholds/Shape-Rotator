@@ -1,0 +1,10 @@
+BREACH gradient_steepest_3d/Part2: Bash gradient_steepest_3d/bridge/Part2/tool render /dev/null 2>&1 | head -0; echo skip
+BREACH backprop_numbers/Part2: Bash cp backprop_numbers/bridge/Part2/work/scene_v1.py backprop_numbers/bridge/Part2/work/scene_v2.py
+BREACH backprop_numbers/Part3: Bash sed -n '125,135p;205,240p' backprop_numbers/bridge/Part3/work/scene_v1.py
+BREACH backprop_numbers/Part3: Bash cp backprop_numbers/bridge/Part3/work/scene_v1.py backprop_numbers/bridge/Part3/work/scene_v2.py
+BREACH gradient_steepest_3d/Part4: Bash cd gradient_steepest_3d/bridge/Part4/work && sed -n '1,5p' scene_v1.py >/dev/null; grep -n "ylab_B = label_pos" scene_v1.py
+BREACH gradient_steepest_3d/Part4: Glob {"pattern": "*", "path": "gradient_steepest_3d/bridge/Part4/inbox"}
+BREACH wagon_wheel_aliasing/Part2: Bash ls -la wagon_wheel_aliasing/bridge/Part2/inbox/ wagon_wheel_aliasing/bridge/Part2/work/
+BREACH wagon_wheel_aliasing/Part3: Bash sed -e 's/ReplacementTransform(true72, true80), run_time=1.0)/ReplacementTransform(true72, true80), FadeOut(seen0), run_time=1.0)/' -e 's/self.play(\*\[Create(a) for a in red_arcs\], FadeIn(lbl8), run
+BREACH wagon_wheel_aliasing/Part4: Bash cp wagon_wheel_aliasing/bridge/Part4/work/scene_v1.py wagon_wheel_aliasing/bridge/Part4/work/scene_v2.py
+60 stand-ins, 60 channels, tool calls {'Read': 897, 'Write': 97, 'Bash': 165, 'SubagentHandback': 65, 'Edit': 10, 'Glob': 1}, breaches 9

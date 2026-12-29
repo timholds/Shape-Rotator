@@ -113,3 +113,46 @@ Every number on screen checks. Part2's audit reported, as major, that beat 3's c
 it from 18.7 to 23.2 s. The audit's three frames from that beat (17.9, 23.5 and 25.6 s) all fall in the gaps on either
 side, 1.6 s and 2.2 s with no caption, which are the real (minor) fault. Layout: the per-second sums at the end of
 Part2 and the Part3 table rows are small; Part4's tick labels and the km/h number are tiny. No collisions. 4.
+
+## pagerank_small_web: rubric 5.5/6, bonus no, content errors 0, layout 4
+
+Links A → B, D; B → D; C → B; D → A, B, C (7 links, no dangling page). Exact iteration from ¼ each, A / B / C / D:
+round 1 1/12, 11/24, 1/12, 3/8; round 2 1/8, 1/4, 1/8, 1/2; round 3 1/6, 17/48, 1/6, 5/16; round 4 5/48, 17/48,
+5/48, 7/16; round 5 7/48, 29/96, 7/48, 13/32; round 6 13/96, 17/48, 13/96, 3/8; round 20 0.1332, 0.3334, 0.1332,
+0.4001. `reference.pagerank`: undamped 2/15, 1/3, 2/15, 2/5; at d = 0.85, 0.1451, 0.3301, 0.1451, 0.3797. The
+storyboard's must_be_correct lists all of these exactly, and the bar heights (7 × share) follow from them.
+
+| Item | Score | Evidence |
+|---|---|---|
+| R1 a small directed graph, every arrow readable | 1 | 4 pages, 7 arrows; the two-way pairs A ↔ D and B ↔ D are drawn as parallel offset arrows; no arrow runs through a label or another page, and none hides another. The white rings around B (Part1) and D (Part3, Part4) cut through the arrowheads (critic, minor) |
+| R2 the rule, and the damping factor with its value | 1 | Part2 "Each page splits its dots evenly among its outgoing links", the coloured per-sender tally, "New score = the sum of shares sent in by linking pages", PR(p) = Σ PR(q)/L(q) with both symbols defined; Part4 PR(p) = (1 − d)/N + d Σ PR(q)/L(q), "d = 0.85, N = 4" |
+| R3 iterates from an equal start, the right numbers at each step | ½ | Part2 starts at 6 dots each and moves them along the arrows: round 1 gives 2, 11, 2, 9 and round 2 gives 3, 6, 3, 12, with tallies, all right. Rounds 3 to 20 are bars with no numbers (heights right: B above D at round 3, D above at 4, 5, 6), so after round 2 no step's numbers are shown until the settled labels |
+| R4 the steady ranks, right, adding to 1 | 1 | Part3 round 20: 0.13, 0.33, 0.13, 0.40; Part4 damped 0.145, 0.330, 0.145, 0.380 (sum 1.000). The shares are "share of all the dots"; the undamped labels sum to 0.99 by rounding, and the sum is never stated |
+| R5 why the top page is on top, pointing at the graph | 1 | Part1 sets up the naive pick, B with 3 links in; Part2 "Round 2: B hands all 11 dots to D. Now D leads"; Part3 "D beats B: B, the most-linked page, links only to D" with the B → D arrow lit and a ring on D, then "A page is important if important pages link to it" |
+| R6 the random surfer, and damping as a random jump | 1 | Part4: a dot hops A → D → B → D → C → B → D → A → B → D along existing links, each bar flashing when it lands, "Each bar = the share of time the surfer spends there"; then D → C and a dashed leap C → A, "Real PageRank: 15% of the time, jump to any page" |
+| Bonus: what goes wrong without damping, or the matrix form | no | "Jumps keep surfers from getting stuck" is said, not shown: the web has no dangling page and no trap, and there is no matrix |
+
+Every number on screen checks, the surfer's path included (every hop but the marked jump is a link). Layout: the
+rings through the arrowheads; captions run ahead of the action twice ("B has the most" is up for 2 s before any count
+is written; "By round 20 the shares have settled" appears at round 6); D's highlight box dips below the baseline
+(critic, minor). Part4's bar labels are DecimalNumbers at font size 26, whose digits come out 10 px tall at 480p
+against 16 px for Part3's Text labels at the same nominal size, so the labels shrink at the join; render_check's
+tiny_text warning compares nominal font sizes and cannot see it. 4.
+
+## Totals
+
+| job | rubric | bonus | content errors | layout |
+|---|---|---|---|---|
+| svd_unit_circle | 6 | no | 0 | 4 |
+| pendulum_amplitude | 6 | yes | 0 | 4 |
+| gradient_steepest_3d | 5.5 | yes | 0 | 4 |
+| backprop_numbers | 5.5 | yes | 0 | 4 |
+| wagon_wheel_aliasing | 4.5 | yes | 0 | 4 |
+| pagerank_small_web | 5.5 | no | 0 | 4 |
+| **all six** | **33 of 36** | **4 of 6** | **0** | **median 4** |
+
+The 3 points lost are all coverage, not correctness, and each traces to the storyboard. Two ideas were never planned:
+backprop's learning-rate step, and wagon's sampled wave, which its planner ruled out ("No sampling theory or signal
+processing assumed"). Three were planned only in part: the gradient's two views, with no line saying the arrow lives
+in the input plane; wagon's threshold, whose "half a spoke gap" is in must_be_correct but not on screen; and PageRank's
+rounds 3 to 6, planned as bars with "No value labels yet".
