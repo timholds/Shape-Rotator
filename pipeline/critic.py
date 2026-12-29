@@ -60,20 +60,27 @@ class Frame:
 
 def select_frames(result: RenderResult, max_images: int) -> list[Frame]:
     """Keyframes (the state after each play), plus a frame from the middle of each long stretch
-    between two keyframes, if it differs from both (render_check drops repeated keyframes, so a
-    stretch can span several plays and waits)."""
+    between two keyframes, and of the stretch from the last keyframe to the end of the video, if
+    it differs from the keyframes at its ends. render_check drops repeated keyframes, so a stretch
+    can span several plays and waits; and a last play that ends where it began (a full turn, say)
+    leaves no keyframe after it, so without the stretch to the end the critic would never see it."""
     report, scene_dir = result.report, result.scene_dir
     keyframes = [Frame(k["t"], f"after the play at {k['at']}", Image.open(scene_dir / k["file"]).convert("RGB"))
                  for k in report["keyframes"]]
-    stretches = [(a, b) for a, b in zip([None, *keyframes[:-1]], keyframes, strict=True)
-                 if b.t - (a.t if a else 0.0) >= MID_PLAY_MIN_GAP_S]
+    # (start, label for the end, keyframes at the ends) of each stretch, then its end time
+    stretches = [(a.t if a else 0.0, f"t={b.t:.1f}s", [k for k in (a, b) if k], b.t)
+                 for a, b in zip([None, *keyframes[:-1]], keyframes, strict=True)]
+    if result.duration_s:
+        last = keyframes[-1].t if keyframes else 0.0
+        stretches.append((last, f"the end (t={result.duration_s:.1f}s)", keyframes[-1:], result.duration_s))
+    stretches = [s for s in stretches if s[3] - s[0] >= MID_PLAY_MIN_GAP_S]
     middles = []
     if result.video is not None and stretches:
-        images = frames_at(result.video, [((a.t if a else 0.0) + b.t) / 2 for a, b in stretches])
+        images = frames_at(result.video, [(t0 + t1) / 2 for t0, _, _, t1 in stretches])
         # frames_at returns fewer frames than asked for if the video ends early: zip stops there
-        for (t, image), (a, b) in zip(images, stretches, strict=False):
-            if min(changed(image, k.image) for k in (a, b) if k) >= STATIC_CHANGED:
-                middles.append(Frame(t, f"mid-way between t={a.t if a else 0.0:.1f}s and t={b.t:.1f}s", image))
+        for (t, image), (t0, end, ends, _) in zip(images, stretches, strict=False):
+            if not ends or min(changed(image, k.image) for k in ends) >= STATIC_CHANGED:
+                middles.append(Frame(t, f"mid-way between t={t0:.1f}s and {end}", image))
     frames = sorted(keyframes + middles, key=lambda f: f.t)
     if len(frames) > max_images:
         keep = sorted(set(np.linspace(0, len(frames) - 1, max_images).round().astype(int)))

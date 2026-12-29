@@ -86,6 +86,26 @@ def test_frames_are_keyframes_plus_the_middle_of_long_changing_stretches(moving)
     assert len(capped) == 2 and capped[-1].t == frames[-1].t
 
 
+SWEEP = '''from manim import *
+
+
+class Part1(Scene):
+    def construct(self):
+        hand = Arrow(ORIGIN, 3 * RIGHT, buff=0, color=YELLOW)
+        self.play(FadeIn(hand), run_time=1)
+        self.play(Rotate(hand, TAU, about_point=ORIGIN), run_time=4, rate_func=linear)
+'''
+
+
+def test_a_last_play_that_ends_where_it_began_is_still_seen(tmp_path):
+    # the full turn leaves the picture as it was, so render_check keeps no keyframe after it
+    sweep = render(SWEEP, "Part1", tmp_path, index=1)
+    assert sweep.ok and [round(k["t"], 1) for k in sweep.report["keyframes"]] == [1.0]
+    frames = critic.select_frames(sweep, max_images=24)
+    tail = [f for f in frames if f.label.startswith("mid-way between t=1.0s and the end (t=5.0s)")]
+    assert len(tail) == 1 and tail[0].t == pytest.approx(3.0, abs=0.1)  # the arrow points left
+
+
 def test_the_critic_sees_the_plan_the_report_and_numbered_frames(moving, tmp_path, board_dict):
     reply = {"summary": "the words touch", "issues": [
         {"image": 99, "severity": "minor", "category": "layout", "problem": "touching", "fix": "space them"}]}
