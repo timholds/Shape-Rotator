@@ -1,0 +1,4 @@
+scene.py: ok (9.99s wall)
+  Part1: ok, 35.2s of video, 22 plays, 18 keyframes
+    [tiny_text] t=3.0s, after the play at construct:213: 2 MathTex mobjects have font size 26.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 12.4 (< 18): MathTex('\\mathbf{e}_1'), MathTex('\\mathbf{e}_2')
+    [tiny_text] t=18.6s, after the play at construct:260: Tex('$\\mathbf{e}_1$ and $\\mathbf{e}_2$ were p') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 14.3 (< 18)

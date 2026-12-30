@@ -1,0 +1,6 @@
+scene.py: ok (10.58s wall)
+  Part1: ok, 40.13s of video, 46 plays, 31 keyframes
+    [tiny_text] t=5.27s, after the play at construct:76: MathTex('z_i') has font size 26.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 12.4 (< 18)
+    [tiny_text] t=11.27s, after the play at construct:86: MathTex('p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}') has font size 36.0; its smallest glyphs, which TeX set at 5 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 12.2 (< 18)
+    [tiny_text] t=14.27s, after the play at construct:116: 3 MathTex mobjects have font size 28.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 13.3 (< 18): MathTex('p_{\\text{mat}} ='), MathTex('e^{2.0}'), MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')
+    [tiny_text] t=27.33s, after the play at construct:159: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('0'), MathTex('1')

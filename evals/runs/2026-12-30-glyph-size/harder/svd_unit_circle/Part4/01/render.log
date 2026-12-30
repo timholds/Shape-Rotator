@@ -1,0 +1,5 @@
+scene.py: ok (7.44s wall)
+  Part4: ok, 29.07s of video, 18 plays, 11 keyframes
+    [tiny_text] t=2.47s, after the play at construct:170: 3 MathTex mobjects have font size 28.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 13.3 (< 18): MathTex('V:\\ \\text{input directions } \\mathbf{v}_'), MathTex('\\Sigma:\\ \\text{stretches } \\sigma_1 = 3,'), MathTex('U:\\ \\text{output directions } \\mathbf{u}') (as at t=4.47s)
+    [tiny_text] t=13.0s, after the play at construct:179: Tex('In the axes $\\mathbf{v}_1$, $\\mathbf{v}_') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 14.3 (< 18)
+    [tiny_text] t=16.0s, after the play at construct:182: MathTex('U^{\\top} A \\,V = \\Sigma = \\begin{bmatrix') has font size 36.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 17.1 (< 18)

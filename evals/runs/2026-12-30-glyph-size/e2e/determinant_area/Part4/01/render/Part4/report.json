@@ -1,0 +1,571 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 11.98,
+  "check_overhead_s": 1.94,
+  "duration_s": 51.4,
+  "n_plays": 30,
+  "n_keyframes": 15,
+  "n_samples": 63,
+  "max_visible_text": 12,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\hat{\\\\imath}'), MathTex('\\\\hat{\\\\jmath}')",
+      "first_t": 1.0,
+      "first_at": "construct:138",
+      "last_t": 2.93,
+      "worst_t": 1.0,
+      "n_keyframes": 4
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 1,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Zero and negative determinants",
+      "seen": [
+        [
+          1.0,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "\\hat{\\imath}",
+      "seen": [
+        [
+          1.0,
+          2.93
+        ]
+      ]
+    },
+    {
+      "text": "\\hat{\\jmath}",
+      "seen": [
+        [
+          1.0,
+          2.93
+        ]
+      ]
+    },
+    {
+      "text": "M =",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "1",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "0",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "t",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "\\det M = 2t",
+      "seen": [
+        [
+          2.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "t =",
+      "seen": [
+        [
+          5.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "2.0",
+      "seen": [
+        [
+          5.47,
+          15.93
+        ]
+      ]
+    },
+    {
+      "text": "\\det M =",
+      "seen": [
+        [
+          5.47,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "4.0",
+      "seen": [
+        [
+          5.47,
+          15.93
+        ]
+      ]
+    },
+    {
+      "text": "$t$ is the height. At $t = 2$ the area is 4",
+      "seen": [
+        [
+          5.47,
+          8.93
+        ]
+      ]
+    },
+    {
+      "text": "The white arrow turns from green to red: counterclockwise",
+      "seen": [
+        [
+          9.93,
+          14.93
+        ]
+      ]
+    },
+    {
+      "text": "Lower $t$ to 0: the square is squashed onto a line",
+      "seen": [
+        [
+          15.93,
+          23.93
+        ]
+      ]
+    },
+    {
+      "text": "0.0",
+      "seen": [
+        [
+          19.93,
+          23.93
+        ]
+      ]
+    },
+    {
+      "text": "-1.0",
+      "seen": [
+        [
+          25.93,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "-2.0",
+      "seen": [
+        [
+          25.93,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "Past zero the square flips over: $\\det M = -2$",
+      "seen": [
+        [
+          25.93,
+          31.93
+        ]
+      ]
+    },
+    {
+      "text": "Area is still 2; the minus sign records the flip",
+      "seen": [
+        [
+          32.93,
+          38.87
+        ]
+      ]
+    },
+    {
+      "text": "|\\det A| = \\text{the factor by which } A \\text{ scales area}",
+      "seen": [
+        [
+          40.87,
+          50.87
+        ]
+      ]
+    },
+    {
+      "text": "\\det A < 0: \\ A \\text{ flips the plane over}",
+      "seen": [
+        [
+          42.87,
+          50.87
+        ]
+      ]
+    },
+    {
+      "text": "\\det A = 0: \\ A \\text{ squashes the plane onto a line or a point}",
+      "seen": [
+        [
+          44.87,
+          50.87
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:138",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.42,
+            -1.07,
+            -3.341,
+            -0.88
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.684,
+            0.27,
+            -4.57,
+            0.513
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.42,
+            -1.07,
+            -3.341,
+            -0.88
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.684,
+            0.27,
+            -4.57,
+            0.513
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0002.47.png",
+      "t": 2.47,
+      "play": 3,
+      "at": "construct:144",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.42,
+            -1.07,
+            -3.341,
+            -0.88
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.684,
+            0.27,
+            -4.57,
+            0.513
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.42,
+            -1.07,
+            -3.341,
+            -0.88
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.684,
+            0.27,
+            -4.57,
+            0.513
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0004.47.png",
+      "t": 4.47,
+      "play": 5,
+      "at": "construct:146",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0005.47.png",
+      "t": 5.47,
+      "play": 6,
+      "at": "construct:154",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.93.png",
+      "t": 9.93,
+      "play": 8,
+      "at": "construct:166",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0015.93.png",
+      "t": 15.93,
+      "play": 10,
+      "at": "construct:172",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0019.93.png",
+      "t": 19.93,
+      "play": 11,
+      "at": "construct:173",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0025.93.png",
+      "t": 25.93,
+      "play": 13,
+      "at": "construct:178",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0032.93.png",
+      "t": 32.93,
+      "play": 15,
+      "at": "construct:189",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0039.87.png",
+      "t": 39.87,
+      "play": 21,
+      "at": "construct:198",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0040.87.png",
+      "t": 40.87,
+      "play": 22,
+      "at": "construct:211",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0042.87.png",
+      "t": 42.87,
+      "play": 24,
+      "at": "construct:213",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0044.87.png",
+      "t": 44.87,
+      "play": 26,
+      "at": "construct:215",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0046.87.png",
+      "t": 46.87,
+      "play": 28,
+      "at": "construct:217",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0051.40.png",
+      "t": 51.4,
+      "play": 30,
+      "at": "construct:219",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

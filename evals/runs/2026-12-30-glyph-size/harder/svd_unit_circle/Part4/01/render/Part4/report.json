@@ -1,0 +1,875 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 6.64,
+  "check_overhead_s": 1.58,
+  "duration_s": 29.07,
+  "n_plays": 18,
+  "n_keyframes": 11,
+  "n_samples": 31,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "3 MathTex mobjects have font size 28.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 13.3 (< 18): MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_'), MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,'), MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+      "first_t": 2.47,
+      "first_at": "construct:170",
+      "last_t": 29.07,
+      "worst_t": 4.47,
+      "n_keyframes": 16
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 14.3 (< 18)",
+      "first_t": 13.0,
+      "first_at": "construct:179",
+      "last_t": 22.0,
+      "worst_t": 13.0,
+      "n_keyframes": 6
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix') has font size 36.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 17.1 (< 18)",
+      "first_t": 16.0,
+      "first_at": "construct:182",
+      "last_t": 29.07,
+      "worst_t": 16.0,
+      "n_keyframes": 6
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 3,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "A = U \\,\\Sigma\\, V^{\\top}",
+      "seen": [
+        [
+          1.0,
+          14.47
+        ]
+      ]
+    },
+    {
+      "text": "What the SVD says",
+      "seen": [
+        [
+          1.0,
+          29.07
+        ]
+      ]
+    },
+    {
+      "text": "V:\\ \\text{input directions } \\mathbf{v}_1 ,\\ \\mathbf{v}_2",
+      "seen": [
+        [
+          2.47,
+          29.07
+        ]
+      ]
+    },
+    {
+      "text": "\\Sigma:\\ \\text{stretches } \\sigma_1 = 3,\\ \\sigma_2 = 2",
+      "seen": [
+        [
+          3.47,
+          29.07
+        ]
+      ]
+    },
+    {
+      "text": "U:\\ \\text{output directions } \\mathbf{u}_1 ,\\ \\mathbf{u}_2",
+      "seen": [
+        [
+          4.47,
+          29.07
+        ]
+      ]
+    },
+    {
+      "text": "Rotate, stretch along perpendicular axes, rotate.",
+      "seen": [
+        [
+          5.47,
+          11.93
+        ]
+      ]
+    },
+    {
+      "text": "In the axes $\\mathbf{v}_1$, $\\mathbf{v}_2$ and $\\mathbf{u}_1$, $\\mathbf{u}_2$, $A$ is just a stretch.",
+      "seen": [
+        [
+          13.0,
+          22.0
+        ]
+      ]
+    },
+    {
+      "text": "U^{\\top} A \\,V = \\Sigma = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}",
+      "seen": [
+        [
+          16.0,
+          29.07
+        ]
+      ]
+    },
+    {
+      "text": "Every matrix has an SVD, though $U$ or $V$ may also flip the plane.",
+      "seen": [
+        [
+          23.07,
+          29.07
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:167",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.47.png",
+      "t": 2.47,
+      "play": 3,
+      "at": "construct:170",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0003.47.png",
+      "t": 3.47,
+      "play": 4,
+      "at": "construct:171",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0004.47.png",
+      "t": 4.47,
+      "play": 5,
+      "at": "construct:172",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0005.47.png",
+      "t": 5.47,
+      "play": 7,
+      "at": "construct:174",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0012.47.png",
+      "t": 12.47,
+      "play": 9,
+      "at": "construct:178",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0013.00.png",
+      "t": 13.0,
+      "play": 10,
+      "at": "construct:179",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0014.00.png",
+      "t": 14.0,
+      "play": 11,
+      "at": "construct:180",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0016.00.png",
+      "t": 16.0,
+      "play": 13,
+      "at": "construct:182",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "Tex('In the axes $\\\\mathbf{v}_1$, $\\\\mathbf{v}_')",
+          "box": [
+            -3.365,
+            -3.443,
+            3.365,
+            -3.157
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0022.53.png",
+      "t": 22.53,
+      "play": 16,
+      "at": "construct:194",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0023.07.png",
+      "t": 23.07,
+      "play": 17,
+      "at": "construct:195",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        },
+        {
+          "desc": "MathTex('V:\\\\ \\\\text{input directions } \\\\mathbf{v}_')",
+          "box": [
+            2.3,
+            0.971,
+            5.77,
+            1.229
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\Sigma:\\\\ \\\\text{stretches } \\\\sigma_1 = 3,')",
+          "box": [
+            2.3,
+            0.071,
+            5.909,
+            0.329
+          ]
+        },
+        {
+          "desc": "MathTex('U:\\\\ \\\\text{output directions } \\\\mathbf{u}')",
+          "box": [
+            2.3,
+            -0.829,
+            5.959,
+            -0.571
+          ]
+        },
+        {
+          "desc": "MathTex('U^{\\\\top} A \\\\,V = \\\\Sigma = \\\\begin{bmatrix')",
+          "box": [
+            2.81,
+            1.752,
+            6.29,
+            2.648
+          ]
+        }
+      ]
+    }
+  ]
+}

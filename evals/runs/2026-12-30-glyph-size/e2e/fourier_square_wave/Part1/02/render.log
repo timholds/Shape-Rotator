@@ -1,0 +1,5 @@
+scene.py: ok (18.62s wall)
+  Part1: ok, 50.47s of video, 46 plays, 34 keyframes
+    [tiny_text] t=3.0s, after the play at construct:136: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('1'), MathTex('-1')
+    [tiny_text] t=5.53s, after the play at construct:143: MathTex('f(x)') has font size 26.0, which draws like Text at 17.7 (< 18)
+    [tiny_text] t=10.47s, after the play at construct:151: MathTex('S_1(x) = \\frac{4}{\\pi}\\sin x') has font size 36.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 17.1 (< 18)

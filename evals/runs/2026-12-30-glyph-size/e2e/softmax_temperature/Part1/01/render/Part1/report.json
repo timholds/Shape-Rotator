@@ -1,0 +1,2279 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.74,
+  "check_overhead_s": 3.43,
+  "duration_s": 40.13,
+  "n_plays": 46,
+  "n_keyframes": 31,
+  "n_samples": 80,
+  "max_visible_text": 20,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('z_i') has font size 26.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 12.4 (< 18)",
+      "first_t": 5.27,
+      "first_at": "construct:76",
+      "last_t": 39.6,
+      "worst_t": 5.27,
+      "n_keyframes": 41
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}') has font size 36.0; its smallest glyphs, which TeX set at 5 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 12.2 (< 18)",
+      "first_t": 11.27,
+      "first_at": "construct:86",
+      "last_t": 39.6,
+      "worst_t": 11.27,
+      "n_keyframes": 37
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "3 MathTex mobjects have font size 28.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 13.3 (< 18): MathTex('p_{\\\\text{mat}} ='), MathTex('e^{2.0}'), MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+      "first_t": 14.27,
+      "first_at": "construct:116",
+      "last_t": 24.53,
+      "worst_t": 14.27,
+      "n_keyframes": 9
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('0'), MathTex('1')",
+      "first_t": 27.33,
+      "first_at": "construct:159",
+      "last_t": 39.6,
+      "worst_t": 27.33,
+      "n_keyframes": 23
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 4,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "The cat sat on the",
+      "seen": [
+        [
+          1.53,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "mat",
+      "seen": [
+        [
+          4.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "sofa",
+      "seen": [
+        [
+          4.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "floor",
+      "seen": [
+        [
+          4.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "moon",
+      "seen": [
+        [
+          4.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "z_i",
+      "seen": [
+        [
+          5.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "2.0",
+      "seen": [
+        [
+          5.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "1.0",
+      "seen": [
+        [
+          5.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "0.5",
+      "seen": [
+        [
+          5.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "-0.5",
+      "seen": [
+        [
+          5.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "A toy model scores four candidate next words.",
+      "seen": [
+        [
+          6.27,
+          20.0
+        ]
+      ]
+    },
+    {
+      "text": "p_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+      "seen": [
+        [
+          11.27,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "p_{\\text{mat}} =",
+      "seen": [
+        [
+          14.27,
+          24.53
+        ]
+      ]
+    },
+    {
+      "text": "e^{2.0}",
+      "seen": [
+        [
+          14.27,
+          24.53
+        ]
+      ]
+    },
+    {
+      "text": "e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}",
+      "seen": [
+        [
+          14.27,
+          24.53
+        ]
+      ]
+    },
+    {
+      "text": "= \\frac{7.39}{12.36} \\approx 0.60",
+      "seen": [
+        [
+          16.27,
+          24.53
+        ]
+      ]
+    },
+    {
+      "text": "0.60",
+      "seen": [
+        [
+          20.0,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "0.22",
+      "seen": [
+        [
+          20.0,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "0.13",
+      "seen": [
+        [
+          20.0,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "0.05",
+      "seen": [
+        [
+          20.0,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "Softmax turns scores into probabilities that add up to 1.",
+      "seen": [
+        [
+          21.07,
+          24.53
+        ]
+      ]
+    },
+    {
+      "text": "Sampling: drop a random point; the word it hits comes next.",
+      "seen": [
+        [
+          25.8,
+          38.8
+        ]
+      ]
+    },
+    {
+      "text": "0",
+      "seen": [
+        [
+          27.33,
+          39.6
+        ]
+      ]
+    },
+    {
+      "text": "1",
+      "seen": [
+        [
+          27.33,
+          39.6
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.53.png",
+      "t": 1.53,
+      "play": 1,
+      "at": "construct:57",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.07.png",
+      "t": 2.07,
+      "play": 2,
+      "at": "construct:58",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.07.png",
+      "t": 3.07,
+      "play": 3,
+      "at": "construct:61",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0004.27.png",
+      "t": 4.27,
+      "play": 4,
+      "at": "construct:69",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0005.27.png",
+      "t": 5.27,
+      "play": 5,
+      "at": "construct:76",
+      "n_text": 10,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0006.27.png",
+      "t": 6.27,
+      "play": 7,
+      "at": "construct:80",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0011.27.png",
+      "t": 11.27,
+      "play": 9,
+      "at": "construct:86",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0014.27.png",
+      "t": 14.27,
+      "play": 11,
+      "at": "construct:116",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0016.27.png",
+      "t": 16.27,
+      "play": 13,
+      "at": "construct:118",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0019.27.png",
+      "t": 19.27,
+      "play": 15,
+      "at": "construct:128",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0020.00.png",
+      "t": 20.0,
+      "play": 16,
+      "at": "construct:134",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0020.53.png",
+      "t": 20.53,
+      "play": 17,
+      "at": "construct:136",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0021.07.png",
+      "t": 21.07,
+      "play": 18,
+      "at": "construct:138",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('p_{\\\\text{mat}} =')",
+          "box": [
+            1.942,
+            0.381,
+            2.8,
+            0.566
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0}')",
+          "box": [
+            4.298,
+            0.61,
+            4.71,
+            0.869
+          ]
+        },
+        {
+          "desc": "MathTex('e^{2.0} + e^{1.0} + e^{0.5} + e^{-0.5}')",
+          "box": [
+            3.0,
+            0.131,
+            6.008,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0025.27.png",
+      "t": 25.27,
+      "play": 20,
+      "at": "construct:142",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0025.80.png",
+      "t": 25.8,
+      "play": 21,
+      "at": "construct:144",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0026.80.png",
+      "t": 26.8,
+      "play": 22,
+      "at": "construct:158",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0027.33.png",
+      "t": 27.33,
+      "play": 23,
+      "at": "construct:159",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0028.93.png",
+      "t": 28.93,
+      "play": 25,
+      "at": "construct:172",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0029.40.png",
+      "t": 29.4,
+      "play": 26,
+      "at": "construct:176",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0030.67.png",
+      "t": 30.67,
+      "play": 28,
+      "at": "construct:183",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0031.53.png",
+      "t": 31.53,
+      "play": 30,
+      "at": "construct:174",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0032.00.png",
+      "t": 32.0,
+      "play": 31,
+      "at": "construct:175",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/023_t0032.47.png",
+      "t": 32.47,
+      "play": 32,
+      "at": "construct:176",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/024_t0033.73.png",
+      "t": 33.73,
+      "play": 34,
+      "at": "construct:185",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/025_t0034.60.png",
+      "t": 34.6,
+      "play": 36,
+      "at": "construct:174",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/026_t0035.07.png",
+      "t": 35.07,
+      "play": 37,
+      "at": "construct:175",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/027_t0035.53.png",
+      "t": 35.53,
+      "play": 38,
+      "at": "construct:176",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/028_t0036.80.png",
+      "t": 36.8,
+      "play": 40,
+      "at": "construct:185",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/029_t0037.80.png",
+      "t": 37.8,
+      "play": 42,
+      "at": "construct:189",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/030_t0039.33.png",
+      "t": 39.33,
+      "play": 44,
+      "at": "construct:191",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        },
+        {
+          "desc": "MathTex('z_i')",
+          "box": [
+            -6.39,
+            -2.381,
+            -6.21,
+            -2.219
+          ]
+        },
+        {
+          "desc": "MathTex('p_i = \\\\frac{e^{z_i}}{\\\\sum_j e^{z_j}}')",
+          "box": [
+            2.822,
+            1.437,
+            4.778,
+            2.363
+          ]
+        },
+        {
+          "desc": "MathTex('0')",
+          "box": [
+            1.548,
+            -0.536,
+            1.652,
+            -0.364
+          ]
+        },
+        {
+          "desc": "MathTex('1')",
+          "box": [
+            6.559,
+            -0.533,
+            6.641,
+            -0.367
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/031_t0040.13.png",
+      "t": 40.13,
+      "play": 46,
+      "at": "construct:193",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

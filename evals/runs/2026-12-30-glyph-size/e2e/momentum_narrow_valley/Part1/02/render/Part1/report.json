@@ -1,0 +1,1756 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part1/renders/02/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 15.16,
+  "check_overhead_s": 3.97,
+  "duration_s": 50.33,
+  "n_plays": 65,
+  "n_keyframes": 50,
+  "n_samples": 87,
+  "max_visible_text": 6,
+  "defects": [
+    {
+      "kind": "stroke_text",
+      "detail": "the background box of Text('across: 1.9') (made at construct:134) hides 0.81 units of Ellipse (made at construct:77) around x=-3.4, y=0.2",
+      "first_t": 16.2,
+      "first_at": "construct:136",
+      "last_t": 20.07,
+      "worst_t": 16.2,
+      "n_keyframes": 4
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}') has font size 36.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 17.1 (< 18)",
+      "first_t": 5.4,
+      "first_at": "construct:88",
+      "last_t": 49.8,
+      "worst_t": 5.4,
+      "n_keyframes": 60
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('-\\\\eta\\\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)",
+      "first_t": 14.07,
+      "first_at": "construct:121",
+      "last_t": 20.07,
+      "worst_t": 14.07,
+      "n_keyframes": 7
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 2,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Why does momentum get down a narrow valley faster?",
+      "seen": [
+        [
+          1.0,
+          9.27
+        ]
+      ]
+    },
+    {
+      "text": "f(x,y) = \\frac{x^2}{50} + \\frac{y^2}{2}",
+      "seen": [
+        [
+          5.4,
+          10.47
+        ]
+      ]
+    },
+    {
+      "text": "A long, narrow valley: steep walls, gentle floor",
+      "seen": [
+        [
+          6.27,
+          9.27
+        ]
+      ]
+    },
+    {
+      "text": "Plain gradient descent in a narrow valley",
+      "seen": [
+        [
+          10.07,
+          49.8
+        ]
+      ]
+    },
+    {
+      "text": "\\theta_{k+1} = \\theta_k - \\eta\\,\\nabla f(\\theta_k), \\quad \\eta = 1.9",
+      "seen": [
+        [
+          11.47,
+          49.8
+        ]
+      ]
+    },
+    {
+      "text": "-\\eta\\nabla f",
+      "seen": [
+        [
+          14.07,
+          20.07
+        ]
+      ]
+    },
+    {
+      "text": "along: 0.38",
+      "seen": [
+        [
+          16.2,
+          20.07
+        ]
+      ]
+    },
+    {
+      "text": "across: 1.9",
+      "seen": [
+        [
+          16.2,
+          20.07
+        ]
+      ]
+    },
+    {
+      "text": "Downhill points mostly across the valley, not along it",
+      "seen": [
+        [
+          17.07,
+          20.07
+        ]
+      ]
+    },
+    {
+      "text": "step 0",
+      "seen": [
+        [
+          21.2,
+          32.6
+        ]
+      ]
+    },
+    {
+      "text": "distance to minimum: 5.10",
+      "seen": [
+        [
+          21.2,
+          32.6
+        ]
+      ]
+    },
+    {
+      "text": "It zigzags between the walls and creeps along the floor",
+      "seen": [
+        [
+          22.0,
+          32.6
+        ]
+      ]
+    },
+    {
+      "text": "A bigger step, $\\eta = 2.1$, bounces out of the valley",
+      "seen": [
+        [
+          39.0,
+          42.2
+        ]
+      ]
+    },
+    {
+      "text": "Along the floor, each step closes only 7.6% of the gap",
+      "seen": [
+        [
+          43.93,
+          49.8
+        ]
+      ]
+    },
+    {
+      "text": "The steep walls cap the step size below 2",
+      "seen": [
+        [
+          46.8,
+          49.8
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:73",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0004.00.png",
+      "t": 4.0,
+      "play": 3,
+      "at": "construct:81",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.40.png",
+      "t": 4.4,
+      "play": 4,
+      "at": "construct:84",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0005.40.png",
+      "t": 5.4,
+      "play": 5,
+      "at": "construct:88",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        },
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0006.27.png",
+      "t": 6.27,
+      "play": 7,
+      "at": "construct:92",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        },
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0010.07.png",
+      "t": 10.07,
+      "play": 9,
+      "at": "construct:97",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        },
+        {
+          "desc": "MathTex('f(x,y) = \\\\frac{x^2}{50} + \\\\frac{y^2}{2}')",
+          "box": [
+            -3.952,
+            1.987,
+            -1.048,
+            2.813
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0011.47.png",
+      "t": 11.47,
+      "play": 11,
+      "at": "construct:103",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0012.87.png",
+      "t": 12.87,
+      "play": 13,
+      "at": "construct:108",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0013.67.png",
+      "t": 13.67,
+      "play": 14,
+      "at": "construct:113",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0014.07.png",
+      "t": 14.07,
+      "play": 15,
+      "at": "construct:121",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0015.67.png",
+      "t": 15.67,
+      "play": 17,
+      "at": "construct:130",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0016.20.png",
+      "t": 16.2,
+      "play": 18,
+      "at": "construct:136",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "stroke_text",
+        "tiny_text",
+        "tiny_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        },
+        {
+          "desc": "Text('across: 1.9')",
+          "box": [
+            -4.113,
+            -0.127,
+            -2.087,
+            0.227
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        },
+        {
+          "desc": "Text('across: 1.9')",
+          "box": [
+            -4.113,
+            -0.127,
+            -2.087,
+            0.227
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0017.07.png",
+      "t": 17.07,
+      "play": 20,
+      "at": "construct:140",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "stroke_text",
+        "tiny_text",
+        "tiny_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        },
+        {
+          "desc": "Text('across: 1.9')",
+          "box": [
+            -4.113,
+            -0.127,
+            -2.087,
+            0.227
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('-\\\\eta\\\\nabla f')",
+          "box": [
+            -5.814,
+            -0.264,
+            -5.03,
+            0.064
+          ]
+        },
+        {
+          "desc": "Text('across: 1.9')",
+          "box": [
+            -4.113,
+            -0.127,
+            -2.087,
+            0.227
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0020.67.png",
+      "t": 20.67,
+      "play": 22,
+      "at": "construct:144",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0021.20.png",
+      "t": 21.2,
+      "play": 23,
+      "at": "construct:156",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0022.00.png",
+      "t": 22.0,
+      "play": 25,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0022.40.png",
+      "t": 22.4,
+      "play": 26,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0022.80.png",
+      "t": 22.8,
+      "play": 27,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0023.20.png",
+      "t": 23.2,
+      "play": 28,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0023.60.png",
+      "t": 23.6,
+      "play": 29,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0024.00.png",
+      "t": 24.0,
+      "play": 30,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0024.40.png",
+      "t": 24.4,
+      "play": 31,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/023_t0024.80.png",
+      "t": 24.8,
+      "play": 32,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/024_t0025.20.png",
+      "t": 25.2,
+      "play": 33,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/025_t0025.60.png",
+      "t": 25.6,
+      "play": 34,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/026_t0026.00.png",
+      "t": 26.0,
+      "play": 35,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/027_t0026.40.png",
+      "t": 26.4,
+      "play": 36,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/028_t0026.80.png",
+      "t": 26.8,
+      "play": 37,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/029_t0027.20.png",
+      "t": 27.2,
+      "play": 38,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/030_t0027.60.png",
+      "t": 27.6,
+      "play": 39,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/031_t0028.00.png",
+      "t": 28.0,
+      "play": 40,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/032_t0028.40.png",
+      "t": 28.4,
+      "play": 41,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/033_t0028.80.png",
+      "t": 28.8,
+      "play": 42,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/034_t0029.20.png",
+      "t": 29.2,
+      "play": 43,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/035_t0029.60.png",
+      "t": 29.6,
+      "play": 44,
+      "at": "construct:175",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/036_t0033.20.png",
+      "t": 33.2,
+      "play": 46,
+      "at": "construct:181",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/037_t0033.80.png",
+      "t": 33.8,
+      "play": 47,
+      "at": "construct:187",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/038_t0034.60.png",
+      "t": 34.6,
+      "play": 49,
+      "at": "construct:191",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/039_t0035.20.png",
+      "t": 35.2,
+      "play": 50,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/040_t0035.80.png",
+      "t": 35.8,
+      "play": 51,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/041_t0036.40.png",
+      "t": 36.4,
+      "play": 52,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/042_t0037.00.png",
+      "t": 37.0,
+      "play": 53,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/043_t0037.60.png",
+      "t": 37.6,
+      "play": 54,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/044_t0038.20.png",
+      "t": 38.2,
+      "play": 55,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/045_t0039.00.png",
+      "t": 39.0,
+      "play": 57,
+      "at": "construct:204",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/046_t0042.80.png",
+      "t": 42.8,
+      "play": 59,
+      "at": "construct:208",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/047_t0043.40.png",
+      "t": 43.4,
+      "play": 60,
+      "at": "construct:213",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/048_t0043.93.png",
+      "t": 43.93,
+      "play": 61,
+      "at": "construct:218",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/049_t0046.80.png",
+      "t": 46.8,
+      "play": 63,
+      "at": "construct:222",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_{k+1} = \\\\theta_k - \\\\eta\\\\,\\\\nabla f')",
+          "box": [
+            -5.09,
+            2.213,
+            0.09,
+            2.587
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/050_t0050.33.png",
+      "t": 50.33,
+      "play": 65,
+      "at": "construct:225",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

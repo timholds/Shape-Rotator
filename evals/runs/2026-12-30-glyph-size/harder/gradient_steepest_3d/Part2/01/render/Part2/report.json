@@ -1,0 +1,2233 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 54.5,
+  "check_overhead_s": 11.53,
+  "duration_s": 40.13,
+  "n_plays": 35,
+  "n_keyframes": 27,
+  "n_samples": 0,
+  "max_visible_text": 20,
+  "defects": [
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}') extends past the left edge by 0.24 (frame is 14.2 x 8.0 units)",
+      "first_t": 0.4,
+      "first_at": "construct:126",
+      "last_t": 10.33,
+      "worst_t": 0.4,
+      "n_keyframes": 8
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('Zoom in on $P$.') extends past the bottom edge by 0.35 (frame is 14.2 x 8.0 units)",
+      "first_t": 0.4,
+      "first_at": "construct:126",
+      "last_t": 5.73,
+      "worst_t": 0.4,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('Up close, the hill is nearly flat: its t') extends past the bottom edge by 0.38 (frame is 14.2 x 8.0 units)",
+      "first_t": 6.53,
+      "first_at": "construct:141 > swap_caption:63",
+      "last_t": 12.33,
+      "worst_t": 6.53,
+      "n_keyframes": 5
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,') extends past the left edge by 0.24 (frame is 14.2 x 8.0 units)",
+      "first_t": 11.87,
+      "first_at": "construct:152",
+      "last_t": 40.13,
+      "worst_t": 11.87,
+      "n_keyframes": 27
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('One unit in $x$ climbs $0.9$; one unit i') extends past the bottom edge by 0.38 (frame is 14.2 x 8.0 units)",
+      "first_t": 13.13,
+      "first_at": "construct:156 > swap_caption:63",
+      "last_t": 22.6,
+      "worst_t": 13.13,
+      "n_keyframes": 10
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ') extends past the bottom edge by 0.38 (frame is 14.2 x 8.0 units)",
+      "first_t": 23.4,
+      "first_at": "construct:188 > swap_caption:63",
+      "last_t": 35.33,
+      "worst_t": 23.4,
+      "n_keyframes": 10
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\text{rise}') extends past the left edge by 0.24 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:208",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('D_{\\\\mathbf u} f') extends past the left edge by 0.24 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:229",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "Tex('The slope along $\\\\mathbf u$ is the dot p') extends past the bottom edge by 0.38 (frame is 14.2 x 8.0 units)",
+      "first_t": 36.13,
+      "first_at": "construct:239 > swap_caption:63",
+      "last_t": 40.13,
+      "worst_t": 36.13,
+      "n_keyframes": 2
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}') has font size 34.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 16.2 (< 18)",
+      "first_t": 0.4,
+      "first_at": "construct:126",
+      "last_t": 10.33,
+      "worst_t": 0.4,
+      "n_keyframes": 8
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 12.4 (< 18): MathTex('f_x = 0.9'), MathTex('f_y = 1.2')",
+      "first_t": 14.87,
+      "first_at": "construct:166",
+      "last_t": 19.87,
+      "worst_t": 17.4,
+      "n_keyframes": 5
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)') has font size 26.0, which draws like Text at 17.7 (< 18)",
+      "first_t": 22.6,
+      "first_at": "construct:184",
+      "last_t": 40.13,
+      "worst_t": 22.6,
+      "n_keyframes": 15
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "5 SingleStringMathTex mobjects have font size 34.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 16.2 (< 18): SingleStringMathTex('D_{\\\\mathbf u} f'), SingleStringMathTex('f_x'), SingleStringMathTex('\\\\,u_1'), ...",
+      "first_t": 33.13,
+      "first_at": "construct:229",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    }
+  ],
+  "counts": {
+    "text_offframe": 9,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 4,
+    "unchecked_3d_text": 1
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}",
+      "seen": [
+        [
+          0.4,
+          10.33
+        ]
+      ]
+    },
+    {
+      "text": "P",
+      "seen": [
+        [
+          0.4,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "z \\approx 1.47 + 0.9 \\,\\Delta x + 1.2 \\,\\Delta y",
+      "seen": [
+        [
+          11.87,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "f_x = 0.9",
+      "seen": [
+        [
+          14.87,
+          19.87
+        ]
+      ]
+    },
+    {
+      "text": "f_y = 1.2",
+      "seen": [
+        [
+          17.4,
+          19.87
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf u = (0.8,\\ 0.6)",
+      "seen": [
+        [
+          22.6,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\text{rise}",
+      "seen": [
+        [
+          25.93,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "=",
+      "seen": [
+        [
+          25.93,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "0.9",
+      "seen": [
+        [
+          25.93,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "(",
+      "seen": [
+        [
+          25.93,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "0.8",
+      "seen": [
+        [
+          25.93,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": ")",
+      "seen": [
+        [
+          25.93,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "+",
+      "seen": [
+        [
+          27.47,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "1.2",
+      "seen": [
+        [
+          27.47,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "0.6",
+      "seen": [
+        [
+          27.47,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "0.72",
+      "seen": [
+        [
+          28.67,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "1.44",
+      "seen": [
+        [
+          28.67,
+          31.13
+        ]
+      ]
+    },
+    {
+      "text": "D_{\\mathbf u} f",
+      "seen": [
+        [
+          33.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "f_x",
+      "seen": [
+        [
+          33.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\,u_1",
+      "seen": [
+        [
+          33.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "f_y",
+      "seen": [
+        [
+          33.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\,u_2",
+      "seen": [
+        [
+          33.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\nabla f",
+      "seen": [
+        [
+          34.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\cdot",
+      "seen": [
+        [
+          34.13,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf u",
+      "seen": [
+        [
+          34.13,
+          40.13
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0000.40.png",
+      "t": 0.4,
+      "play": 1,
+      "at": "construct:126",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Zoom in on $P$.')",
+          "box": [
+            -1.057,
+            -3.488,
+            1.057,
+            -3.112
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Zoom in on $P$.')",
+          "box": [
+            -1.057,
+            -3.488,
+            1.057,
+            -3.112
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0004.20.png",
+      "t": 4.2,
+      "play": 3,
+      "at": "construct:130",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Zoom in on $P$.')",
+          "box": [
+            -1.057,
+            -3.488,
+            1.057,
+            -3.112
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0005.73.png",
+      "t": 5.73,
+      "play": 4,
+      "at": "construct:138",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Zoom in on $P$.')",
+          "box": [
+            -1.057,
+            -3.488,
+            1.057,
+            -3.112
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0006.13.png",
+      "t": 6.13,
+      "play": 5,
+      "at": "construct:141 > swap_caption:62",
+      "n_text": 1,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0006.53.png",
+      "t": 6.53,
+      "play": 6,
+      "at": "construct:141 > swap_caption:63",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Up close, the hill is nearly flat: its t')",
+          "box": [
+            -3.424,
+            -3.522,
+            3.424,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Up close, the hill is nearly flat: its t')",
+          "box": [
+            -3.424,
+            -3.522,
+            3.424,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0010.33.png",
+      "t": 10.33,
+      "play": 8,
+      "at": "construct:145",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "Tex('Up close, the hill is nearly flat: its t')",
+          "box": [
+            -3.424,
+            -3.522,
+            3.424,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0011.87.png",
+      "t": 11.87,
+      "play": 9,
+      "at": "construct:152",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Up close, the hill is nearly flat: its t')",
+          "box": [
+            -3.424,
+            -3.522,
+            3.424,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Up close, the hill is nearly flat: its t')",
+          "box": [
+            -3.424,
+            -3.522,
+            3.424,
+            -3.078
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0012.73.png",
+      "t": 12.73,
+      "play": 11,
+      "at": "construct:156 > swap_caption:62",
+      "n_text": 1,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0013.13.png",
+      "t": 13.13,
+      "play": 12,
+      "at": "construct:156 > swap_caption:63",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0014.33.png",
+      "t": 14.33,
+      "play": 13,
+      "at": "construct:165",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0014.87.png",
+      "t": 14.87,
+      "play": 14,
+      "at": "construct:166",
+      "n_text": 3,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f_x = 0.9')",
+          "box": [
+            1.095,
+            -0.123,
+            2.122,
+            0.203
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f_x = 0.9')",
+          "box": [
+            1.095,
+            -0.123,
+            2.122,
+            0.203
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0016.87.png",
+      "t": 16.87,
+      "play": 16,
+      "at": "construct:168",
+      "n_text": 3,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f_x = 0.9')",
+          "box": [
+            1.095,
+            -0.123,
+            2.122,
+            0.203
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0017.40.png",
+      "t": 17.4,
+      "play": 17,
+      "at": "construct:169",
+      "n_text": 4,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f_x = 0.9')",
+          "box": [
+            1.095,
+            -0.123,
+            2.122,
+            0.203
+          ]
+        },
+        {
+          "desc": "MathTex('f_y = 1.2')",
+          "box": [
+            -1.145,
+            1.371,
+            -0.126,
+            1.721
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('f_x = 0.9')",
+          "box": [
+            1.095,
+            -0.123,
+            2.122,
+            0.203
+          ]
+        },
+        {
+          "desc": "MathTex('f_y = 1.2')",
+          "box": [
+            -1.145,
+            1.371,
+            -0.126,
+            1.721
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0020.87.png",
+      "t": 20.87,
+      "play": 19,
+      "at": "construct:173",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0022.07.png",
+      "t": 22.07,
+      "play": 20,
+      "at": "construct:183",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0022.60.png",
+      "t": 22.6,
+      "play": 21,
+      "at": "construct:184",
+      "n_text": 3,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('One unit in $x$ climbs $0.9$; one unit i')",
+          "box": [
+            -3.465,
+            -3.522,
+            3.465,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0023.00.png",
+      "t": 23.0,
+      "play": 22,
+      "at": "construct:188 > swap_caption:62",
+      "n_text": 2,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0023.40.png",
+      "t": 23.4,
+      "play": 23,
+      "at": "construct:188 > swap_caption:63",
+      "n_text": 3,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0025.93.png",
+      "t": 25.93,
+      "play": 25,
+      "at": "construct:208",
+      "n_text": 9,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0027.47.png",
+      "t": 27.47,
+      "play": 26,
+      "at": "construct:209",
+      "n_text": 14,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0028.67.png",
+      "t": 28.67,
+      "play": 27,
+      "at": "construct:210",
+      "n_text": 20,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0033.13.png",
+      "t": 33.13,
+      "play": 29,
+      "at": "construct:229",
+      "n_text": 11,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/023_t0034.13.png",
+      "t": 34.13,
+      "play": 30,
+      "at": "construct:230",
+      "n_text": 14,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/024_t0034.73.png",
+      "t": 34.73,
+      "play": 31,
+      "at": "construct:234",
+      "n_text": 14,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/025_t0035.33.png",
+      "t": 35.33,
+      "play": 32,
+      "at": "construct:235",
+      "n_text": 14,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "Tex('Go $0.8$ in $x$, then $0.6$ in $y$: the ')",
+          "box": [
+            -3.601,
+            -3.522,
+            3.601,
+            -3.078
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/026_t0035.73.png",
+      "t": 35.73,
+      "play": 33,
+      "at": "construct:239 > swap_caption:62",
+      "n_text": 13,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/027_t0036.13.png",
+      "t": 36.13,
+      "play": 34,
+      "at": "construct:239 > swap_caption:63",
+      "n_text": 14,
+      "bounds": [
+        -6.3593256363135815,
+        -3.1417092161170976,
+        7.86289658590864,
+        4.858290783882902
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "Tex('The slope along $\\\\mathbf u$ is the dot p')",
+          "box": [
+            -3.105,
+            -3.522,
+            3.105,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "Tex('The slope along $\\\\mathbf u$ is the dot p')",
+          "box": [
+            -3.105,
+            -3.522,
+            3.105,
+            -3.078
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf u = (0.8,\\\\ 0.6)')",
+          "box": [
+            1.337,
+            1.09,
+            3.019,
+            1.44
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3629 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/backprop_numbers/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 10.62,
+  "check_overhead_s": 2.93,
+  "duration_s": 47.8,
+  "n_plays": 28,
+  "n_keyframes": 19,
+  "n_samples": 63,
+  "max_visible_text": 26,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('\\\\hat{y}'), MathTex('y = 1')",
+      "first_t": 1.0,
+      "first_at": "construct:107",
+      "last_t": 47.8,
+      "worst_t": 1.0,
+      "n_keyframes": 28
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "6 MathTex mobjects have font size 26.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 12.4 (< 18): MathTex('h_1'), MathTex('h_2'), MathTex('w_1 = 0.5'), ...",
+      "first_t": 1.0,
+      "first_at": "construct:107",
+      "last_t": 47.8,
+      "worst_t": 1.0,
+      "n_keyframes": 28
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "4 MathTex mobjects have font size 30.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 14.3 (< 18): MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{'), MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = '), MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat'), ...",
+      "first_t": 3.73,
+      "first_at": "construct:113",
+      "last_t": 47.8,
+      "worst_t": 38.53,
+      "n_keyframes": 26
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "Tex('We want the slope of $L$ with respect to') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 14.3 (< 18)",
+      "first_t": 4.27,
+      "first_at": "construct:116",
+      "last_t": 17.07,
+      "worst_t": 4.27,
+      "n_keyframes": 5
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "3 SingleStringMathTex mobjects have font size 30.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \\tfrac), draw like Text at 14.3 (< 18): SingleStringMathTex('w_1'), SingleStringMathTex('z_1'), SingleStringMathTex('h_1')",
+      "first_t": 11.6,
+      "first_at": "construct:164",
+      "last_t": 11.6,
+      "worst_t": 11.6,
+      "n_keyframes": 1
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 5,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "L = 2",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "x",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "h_1",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "h_2",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "\\hat{y}",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "w_1 = 0.5",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "w_2 = 1.5",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "v_1 = 2",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "v_2 = -1",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "y = 1",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "1",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "3",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "-1",
+      "seen": [
+        [
+          1.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "Which path does $w_1$ take to the loss?",
+      "seen": [
+        [
+          2.53,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial L}{\\partial w_1} = \\; ?",
+      "seen": [
+        [
+          3.73,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "We want the slope of $L$ with respect to $w_1$.",
+      "seen": [
+        [
+          4.27,
+          8.07
+        ]
+      ]
+    },
+    {
+      "text": "$w_1$ reaches the loss along a single path.",
+      "seen": [
+        [
+          8.6,
+          17.07
+        ]
+      ]
+    },
+    {
+      "text": "w_1",
+      "seen": [
+        [
+          11.6,
+          11.6
+        ]
+      ]
+    },
+    {
+      "text": "\\to",
+      "seen": [
+        [
+          11.6,
+          11.6
+        ]
+      ]
+    },
+    {
+      "text": "z_1",
+      "seen": [
+        [
+          11.6,
+          11.6
+        ]
+      ]
+    },
+    {
+      "text": "L",
+      "seen": [
+        [
+          11.6,
+          11.6
+        ]
+      ]
+    },
+    {
+      "text": "w_1 \\to z_1 \\to h_1 \\to \\hat{y} \\to L",
+      "seen": [
+        [
+          17.07,
+          17.07
+        ]
+      ]
+    },
+    {
+      "text": "Chain rule: multiply the slopes of the links along the path.",
+      "seen": [
+        [
+          17.67,
+          27.0
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat{y}} \\cdot \\frac{\\partial \\hat{y}}{\\partial h_1} \\cdot ",
+      "seen": [
+        [
+          19.67,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial L}{\\partial \\hat{y}} = \\hat{y} - y",
+      "seen": [
+        [
+          27.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "Each slope needs only the numbers right at that link.",
+      "seen": [
+        [
+          27.53,
+          41.73
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial \\hat{y}}{\\partial h_1} = v_1",
+      "seen": [
+        [
+          31.47,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial h_1}{\\partial z_1} = \\mathrm{ReLU}'(z_1)",
+      "seen": [
+        [
+          35.0,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{\\partial z_1}{\\partial w_1} = x",
+      "seen": [
+        [
+          38.53,
+          47.8
+        ]
+      ]
+    },
+    {
+      "text": "Backprop multiplies them starting at the loss, moving backward.",
+      "seen": [
+        [
+          42.27,
+          47.8
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:107",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0002.53.png",
+      "t": 2.53,
+      "play": 2,
+      "at": "construct:110",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0003.73.png",
+      "t": 3.73,
+      "play": 3,
+      "at": "construct:113",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0004.27.png",
+      "t": 4.27,
+      "play": 4,
+      "at": "construct:116",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        },
+        {
+          "desc": "Tex('We want the slope of $L$ with respect to')",
+          "box": [
+            -2.933,
+            -3.44,
+            2.933,
+            -3.16
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        },
+        {
+          "desc": "Tex('We want the slope of $L$ with respect to')",
+          "box": [
+            -2.933,
+            -3.44,
+            2.933,
+            -3.16
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0008.60.png",
+      "t": 8.6,
+      "play": 6,
+      "at": "construct:121",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        },
+        {
+          "desc": "Tex('$w_1$ reaches the loss along a single pa')",
+          "box": [
+            -2.654,
+            -3.44,
+            2.654,
+            -3.16
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0011.60.png",
+      "t": 11.6,
+      "play": 7,
+      "at": "construct:164",
+      "n_text": 26,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        },
+        {
+          "desc": "Tex('$w_1$ reaches the loss along a single pa')",
+          "box": [
+            -2.654,
+            -3.44,
+            2.654,
+            -3.16
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('w_1')",
+          "box": [
+            2.2,
+            1.427,
+            2.517,
+            1.611
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('z_1')",
+          "box": [
+            3.051,
+            1.427,
+            3.286,
+            1.611
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('h_1')",
+          "box": [
+            3.824,
+            1.427,
+            4.089,
+            1.69
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 \\\\to z_1 \\\\to h_1 \\\\to \\\\hat{y} \\\\to L')",
+          "box": [
+            2.2,
+            1.41,
+            5.458,
+            1.69
+          ]
+        },
+        {
+          "desc": "Tex('$w_1$ reaches the loss along a single pa')",
+          "box": [
+            -2.654,
+            -3.44,
+            2.654,
+            -3.16
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0017.67.png",
+      "t": 17.67,
+      "play": 9,
+      "at": "construct:172",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\; ?')",
+          "box": [
+            2.2,
+            2.153,
+            3.327,
+            2.847
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0019.67.png",
+      "t": 19.67,
+      "play": 10,
+      "at": "construct:184",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0027.00.png",
+      "t": 27.0,
+      "play": 12,
+      "at": "construct:205",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0027.53.png",
+      "t": 27.53,
+      "play": 13,
+      "at": "construct:212",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0030.13.png",
+      "t": 30.13,
+      "play": 15,
+      "at": "construct:216",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0031.47.png",
+      "t": 31.47,
+      "play": 16,
+      "at": "construct:205",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0033.67.png",
+      "t": 33.67,
+      "play": 18,
+      "at": "construct:216",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0035.00.png",
+      "t": 35.0,
+      "play": 19,
+      "at": "construct:205",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0037.20.png",
+      "t": 37.2,
+      "play": 21,
+      "at": "construct:216",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0038.53.png",
+      "t": 38.53,
+      "play": 22,
+      "at": "construct:205",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0040.73.png",
+      "t": 40.73,
+      "play": 24,
+      "at": "construct:216",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0042.27.png",
+      "t": 42.27,
+      "play": 26,
+      "at": "construct:221",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0043.80.png",
+      "t": 43.8,
+      "play": 27,
+      "at": "construct:226",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            -6.067,
+            1.039,
+            -5.933,
+            1.161
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{y}')",
+          "box": [
+            -1.262,
+            0.979,
+            -1.138,
+            1.221
+          ]
+        },
+        {
+          "desc": "MathTex('y = 1')",
+          "box": [
+            0.697,
+            -0.468,
+            1.303,
+            -0.232
+          ]
+        },
+        {
+          "desc": "MathTex('h_1')",
+          "box": [
+            -3.715,
+            2.336,
+            -3.485,
+            2.564
+          ]
+        },
+        {
+          "desc": "MathTex('w_1 = 0.5')",
+          "box": [
+            -5.699,
+            1.44,
+            -4.701,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('v_1 = 2')",
+          "box": [
+            -2.362,
+            1.44,
+            -1.638,
+            1.66
+          ]
+        },
+        {
+          "desc": "MathTex('h_2')",
+          "box": [
+            -3.718,
+            -1.764,
+            -3.482,
+            -1.536
+          ]
+        },
+        {
+          "desc": "MathTex('w_2 = 1.5')",
+          "box": [
+            -5.699,
+            -0.91,
+            -4.701,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('v_2 = -1')",
+          "box": [
+            -2.763,
+            -0.91,
+            -1.837,
+            -0.69
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial L}{\\\\partial w_1} = \\\\frac{')",
+          "box": [
+            2.2,
+            2.145,
+            6.077,
+            2.855
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial \\\\hat{y}}{\\\\partial h_1} = ')",
+          "box": [
+            2.2,
+            0.253,
+            3.408,
+            0.947
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial h_1}{\\\\partial z_1} = \\\\mat')",
+          "box": [
+            2.2,
+            -0.697,
+            4.533,
+            -0.003
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\frac{\\\\partial z_1}{\\\\partial w_1} = x')",
+          "box": [
+            2.2,
+            -1.647,
+            3.362,
+            -0.953
+          ]
+        }
+      ]
+    }
+  ]
+}

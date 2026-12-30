@@ -1,0 +1,6 @@
+scene.py: ok (13.93s wall)
+  Part1: ok, 59.47s of video, 49 plays, 32 keyframes
+    [tiny_text] t=5.53s, after the play at construct:136: 3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('\\hat{y}'), MathTex('y = 1') (as at t=13.73s)
+    [tiny_text] t=5.53s, after the play at construct:136: 6 MathTex mobjects have font size 26.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 12.4 (< 18): MathTex('h_1'), MathTex('h_2'), MathTex('w_1 = 0.5'), ... (as at t=11.73s)
+    [tiny_text] t=22.2s, after the play at construct:197: 4 MathTex mobjects have font size 30.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 14.3 (< 18): MathTex('z_1 = w_1 x = 0.5 \\cdot 2 = 1'), MathTex('h_1 = \\mathrm{ReLU}(z_1) = \\max(0, 1) = '), MathTex('z_2 = w_2 x = 1.5 \\cdot 2 = 3'), ... (as at t=28.93s)
+    [tiny_text] t=53.6s, after the play at construct:261: Tex('How should $w_1$ change to make $L$ smal') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 14.3 (< 18)

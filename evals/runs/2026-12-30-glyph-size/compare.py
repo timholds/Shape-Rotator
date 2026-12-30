@@ -238,8 +238,7 @@ def main() -> int:
     out.append("\n## 7. Script groups for review (G); [same as ...]: the same group in another render of the scene")
     first: dict[tuple, str] = {}
     for i, (name, scene, g, w, _) in enumerate(script, 1):
-        sib = (re.sub(r"/\d\d$", "", name), scene, g.cls, g.size, g.draws_as, tuple(g.names))
-        twin = first.setdefault(sib, f"G{i:02d}")
+        twin = first.setdefault(sibling(name, scene, g), f"G{i:02d}")
         same = "" if twin == f"G{i:02d}" else f" [same as {twin}]"
         out.append(f"  G{i:02d}{same} {name}/{scene} t={w['worst_t']}: {g.detail}")
 
@@ -249,44 +248,66 @@ def main() -> int:
     if args.pages:
         review = HERE / "review"
         review.mkdir(exist_ok=True)
-        for i, (name, scene, g, w, warm) in enumerate(script, 1):
-            group_sheet(warm, HERE / name / "render" / scene, g, w, f"G{i:02d} {name}/{scene}").save(
-                review / f"G{i:02d}.jpg", quality=90)
+        distinct = [(f"G{i:02d}", *s) for i, s in enumerate(script, 1) if first[sibling(s[0], s[1], s[2])] == f"G{i:02d}"]
+        tiles = [group_tile(warm, HERE / name / "render" / scene, g, w, f"{gid} {name}/{scene}")
+                 for gid, name, scene, g, w, warm in distinct]
+        pages: list[list] = [[]]
+        for t in tiles:  # pages short enough to be viewed unscaled, so a 1x crop is seen at its size
+            if pages[-1] and sum(x.height for x in pages[-1]) + t.height > PAGE_HEIGHT:
+                pages.append([])
+            pages[-1].append(t)
+        for p, page in enumerate(pages, 1):
+            stack(page).save(review / f"R{p:02d}.jpg", quality=90)
     return 0
+
+
+def sibling(name: str, scene: str, g: Group) -> tuple:
+    """A group's identity across the renders of one scene, which are judged once: renders 01 and 02 of a part, or the
+    arms of a v2set prompt (v2set/<prompt>/<arm>)."""
+    kind, job, *_ = name.split("/")
+    base = f"{kind}/{job}" if kind == "v2set" else re.sub(r"/\d\d$", "", name)
+    return base, scene, g.cls, g.size, g.draws_as, tuple(g.names)
 
 
 # --------------------------------------------------------------------------- review sheets (measure 7)
 
+PAGE_HEIGHT = 1400  # px: a review page this tall or less is viewed without scaling
 
-def group_sheet(report: dict, scene_dir: Path, g: Group, w: dict, title: str):
-    """A tiny_text warning on its keyframe at 480p, its texts outlined, above a crop of them at up to x3. Where the
-    group's list of names is cut, every text of its class is outlined."""
-    from PIL import Image, ImageDraw
+
+def group_tile(report: dict, scene_dir: Path, g: Group, w: dict, title: str):
+    """One group for review: its first named text at 1x, as a viewer at 854x480 sees it (with a margin of the frame
+    around it), above the same at up to x2 to find its smallest glyphs. The judgement is made on the 1x view."""
+    from PIL import Image
 
     kf = [k for k in report["keyframes"] if k["t"] <= w["worst_t"] + 1e-6][-1]
     img = Image.open(scene_dir / kf["file"]).convert("RGB")
-    boxes = [b for b in kf["boxes"] if (b["desc"].startswith(g.cls + "(") if g.cut else b["desc"] in g.descs)]
-    px = [to_px(b["box"], kf["bounds"], img.size) for b in boxes]
-    tiles = [img]
-    if px:
-        x0, y0 = max(0, min(p[0] for p in px) - 6), max(0, min(p[1] for p in px) - 6)
-        x1, y1 = min(img.width, max(p[2] for p in px) + 6), min(img.height, max(p[3] for p in px) + 6)
-        crop = img.crop((x0, y0, x1, y1))
-        zoom = min(3, img.width / crop.width, 300 / crop.height)
-        tiles.append(crop.resize((round(crop.width * zoom), round(crop.height * zoom)), Image.LANCZOS))
-        draw = ImageDraw.Draw(img)
-        for p in px:  # outlined 3 px outside the box, so the glyphs being judged stay clear
-            draw.rectangle((p[0] - 3, p[1] - 3, p[2] + 3, p[3] + 3), outline=(255, 60, 60), width=1)
-    note = " (names cut: every text of the class outlined)" if g.cut else ""
-    return sheet(textwrap.wrap(f"{title} keyframe t={kf['t']}: {g.detail}{note}", 100), tiles)
+    box = next(b for b in kf["boxes"] if b["desc"] == g.descs[0])
+    x0, y0, x1, y1 = to_px(box["box"], kf["bounds"], img.size)
+    crop = img.crop((max(0, int(x0) - 24), max(0, int(y0) - 12), min(img.width, int(x1) + 24), min(img.height, int(y1) + 12)))
+    zoom = min(2, 1000 / crop.width)
+    big = crop.resize((round(crop.width * zoom), round(crop.height * zoom)), Image.LANCZOS)
+    more = f" (+{g.n - 1} more)" if g.n > 1 else ""
+    return sheet(textwrap.wrap(f"{title} t={kf['t']}: {g.cls} at {g.size}, smallest glyphs {g.pt:g} pt, like Text at "
+                               f"{g.draws_as}: {g.descs[0]}{more}", 120), [crop, big])
+
+
+def stack(tiles: list):
+    from PIL import Image
+
+    page = Image.new("RGB", (max(t.width for t in tiles), sum(t.height for t in tiles)), (30, 30, 30))
+    y = 0
+    for t in tiles:
+        page.paste(t, (0, y))
+        y += t.height
+    return page
 
 
 def sheet(head: list[str], tiles: list):
-    """Tiles one above the other, so the frame is shown at 854x480, as a viewer sees it."""
+    """Tiles one above the other at their own size, under a heading as wide as it needs."""
     from PIL import Image, ImageDraw, ImageFont
 
     font = ImageFont.load_default(size=14)
-    w = max(t.width for t in tiles) + 16
+    w = max([t.width for t in tiles] + [round(font.getlength(line)) for line in head]) + 16
     page = Image.new("RGB", (w, 18 * len(head) + sum(t.height + 6 for t in tiles) + 18), (30, 30, 30))
     draw = ImageDraw.Draw(page)
     y = 6

@@ -1,0 +1,5 @@
+scene.py: ok (16.2s wall)
+  Part1: ok, 50.33s of video, 65 plays, 50 keyframes
+    [stroke_text] t=16.2s, after the play at construct:136: the background box of Text('across: 1.9') (made at construct:134) hides 0.81 units of Ellipse (made at construct:77) around x=-3.4, y=0.2
+    [tiny_text] t=5.4s, after the play at construct:88: MathTex('f(x,y) = \\frac{x^2}{50} + \\frac{y^2}{2}') has font size 36.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 17.1 (< 18)
+    [tiny_text] t=14.07s, after the play at construct:121: MathTex('-\\eta\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)

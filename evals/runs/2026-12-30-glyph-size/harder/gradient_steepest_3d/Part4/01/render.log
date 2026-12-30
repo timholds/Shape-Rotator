@@ -1,0 +1,4 @@
+scene.py: ok (42.6s wall)
+  Part4: ok, 33.4s of video, 21 plays, 15 keyframes
+    [tiny_text] t=28.2s, after the play at construct:307: MathTex('D_{\\mathbf u} f = |\\nabla f| \\cos\\theta ') has font size 34.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 16.2 (< 18)
+    (4 text mobjects in 3D space were not checked)

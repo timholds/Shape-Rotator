@@ -1,0 +1,6 @@
+scene.py: ok (14.4s wall)
+  Part3: ok, 44.67s of video, 32 plays, 27 keyframes
+    [tiny_text] t=1.53s, after the play at construct:228: MathTex('D_{\\mathbf u} f = \\nabla f \\cdot \\mathbf') has font size 34.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 16.2 (< 18)
+    [tiny_text] t=3.13s, after the play at construct:230: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\nabla f = (0.9,\\ 1.2)'), MathTex('\\mathbf u'), MathTex('\\theta'), ... (as at t=17.8s)
+    [tiny_text] t=10.07s, after the play at construct:241: SingleStringMathTex('D_{\\mathbf u} f') has font size 34.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 16.2 (< 18)
+    [tiny_text] t=17.8s, after the play at construct:249: 7 MathTex mobjects have font size 22.0, which draw like Text at 15.0 (< 17, for a number on its own): MathTex('-180^\\circ'), MathTex('-90^\\circ'), MathTex('0^\\circ'), ...

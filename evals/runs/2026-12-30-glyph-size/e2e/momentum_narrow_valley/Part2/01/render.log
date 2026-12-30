@@ -1,0 +1,5 @@
+scene.py: ok (14.83s wall)
+  Part2: ok, 53.27s of video, 80 plays, 46 keyframes
+    [tiny_text] t=5.53s, after the play at construct:133: MathTex('\\beta = 0.5, \\quad \\eta = 1.9, \\quad v_0') has font size 32.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 15.2 (< 18)
+    [tiny_text] t=12.0s, after the play at construct:154: 2 MathTex mobjects have font size 36.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 17.1 (< 18): MathTex('1 + \\tfrac{1}{2} + \\tfrac{1}{4} + \\tfrac'), MathTex('1 - \\tfrac{1}{2} + \\tfrac{1}{4} - \\tfrac') (as at t=40.07s)
+    [tiny_text] t=23.8s, after the play at construct:207 > run_pushes:96: 4 SingleStringMathTex mobjects have font size 36.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 17.1 (< 18): SingleStringMathTex('\\tfrac{1}{2}'), SingleStringMathTex('\\tfrac{1}{4}'), SingleStringMathTex('\\tfrac{1}{8}'), ... (as at t=39.87s)

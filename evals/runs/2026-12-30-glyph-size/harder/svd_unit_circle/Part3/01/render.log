@@ -1,0 +1,6 @@
+scene.py: ok (14.65s wall)
+  Part3: ok, 52.33s of video, 29 plays, 20 keyframes
+    [tiny_text] t=1.0s, after the play at construct:285: 2 MathTex mobjects have font size 26.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 12.4 (< 18): MathTex('\\mathbf{v}_1'), MathTex('\\mathbf{v}_2')
+    [tiny_text] t=3.8s, after the play at construct:288: Tex('Three moves, applied right to left: $V^{') has font size 30.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 14.3 (< 18)
+    [tiny_text] t=11.33s, after the play at construct:295: MathTex('V^{\\top} = \\tfrac{1}{\\sqrt{5}}\\begin{bma') has font size 34.0; its smallest glyphs, which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a \tfrac), draw like Text at 16.2 (< 18)
+    [tiny_text] t=29.2s, after the play at construct:324: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\times 3'), MathTex('\\times 2')
