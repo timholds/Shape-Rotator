@@ -66,8 +66,8 @@ def test_planted_defect_is_found(layout, scene, kind):
 def test_tex_is_measured_as_text_draws_its_smallest_glyph(layout):
     # MathTex at 24 draws its x like Text at 16.3 and its superscript, at 7 pt of 10, like Text at 11.4
     (warning,) = layout[2]["TinyTex"]["warnings"]
-    assert warning["detail"] == ("MathTex('x^2') has font size 24.0; its smallest glyphs, which TeX set at 7 pt of 10 "
-                                 "(script size: a sub- or superscript, or a \\tfrac), draw like Text at 11.4 (< 18)")
+    assert warning["detail"] == ("MathTex('x^2') has font size 24.0; its glyphs that TeX set at 7 pt of 10 (script "
+                                 "size) draw like Text at 11.4 (< 14, for a sub- or superscript)")
 
 
 def test_a_row_of_small_numbers_is_one_warning(layout):
@@ -76,20 +76,25 @@ def test_a_row_of_small_numbers_is_one_warning(layout):
                                         "(< 17, for a number on its own)")
 
 
-def test_scripts_and_small_tex_are_measured_but_degree_signs_and_primes_are_not(layout):
+def test_each_kind_of_small_tex_glyph_is_held_to_its_limit(layout):
+    # not warned: e^{x} at 36 (a script at 17.1, of 14), the degree sign, the prime, and the \tfrac at 40 (19.0)
     details = sorted(w["detail"] for w in layout[2]["TinyScripts"]["warnings"])
     assert details == [
-        "2 MathTex mobjects have font size 36.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a "
-        "sub- or superscript, or a \\tfrac), draw like Text at 17.1 (< 18): MathTex('e^{x}'), MathTex('a^{2} + b^{2}')",
-        "Tex('{\\\\small small} print') has font size 28.0; its smallest glyphs, which TeX set at 9 pt of 10 (a smaller "
-        "TeX size, such as \\small), draw like Text at 17.1 (< 18)"]
+        "MathTex('\\\\tfrac{1}{2}x') has font size 36.0; its glyphs that TeX set at 7 pt of 10 (a fraction or root at "
+        "script size, such as a \\tfrac) draw like Text at 17.1 (< 18)",
+        "MathTex('a^{2} + b^{2}') has font size 28.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like "
+        "Text at 13.3 (< 14, for a sub- or superscript)",
+        "MathTex('e^{z_i}') has font size 36.0; its glyphs that TeX set at 5 pt of 10 (below script size, such as a "
+        "script on a script) draw like Text at 12.2 (< 18)",
+        "Tex('{\\\\small small} print') has font size 28.0; its glyphs that TeX set at 9 pt of 10 (a smaller TeX size, "
+        "such as \\small) draw like Text at 17.1 (< 18)"]
 
 
 def test_a_transformed_formula_is_measured_as_the_glyphs_it_shows(layout):
     (warning,) = layout[2]["TinyAfterTransform"]["warnings"]
     assert warning["detail"].startswith("MathTex('x') has font size ")
-    assert warning["detail"].endswith("which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a "
-                                      "\\tfrac), draw like Text at 16.2 (< 18)")
+    assert warning["detail"].endswith("its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 "
+                                      "(< 14, for a sub- or superscript)")
 
 
 def test_a_number_on_its_own_may_be_smaller(layout):
@@ -197,8 +202,8 @@ def test_concurrent_renders_can_share_the_tex_cache(tmp_path):
     cached = list((tmp_path / "cache" / "shape-rotator" / "tex").iterdir())
     assert any(f.suffix == ".svg" for f in cached)  # new TeX was published for later renders
     assert {f.suffix for f in cached} <= {".svg", ".tex", ".json"}
-    # each formula measured has its glyph fonts saved beside its SVG, so a later render need not compile it again
-    assert {f.name for f in cached if f.suffix == ".json"} <= {f.stem + ".fonts.json" for f in cached if f.suffix == ".svg"}
+    # each formula measured has its glyphs' fonts saved beside its SVG, so a later render need not compile it again
+    assert {f.name for f in cached if f.suffix == ".json"} <= {f.stem + ".glyphs.json" for f in cached if f.suffix == ".svg"}
     assert any(f.suffix == ".json" for f in cached)
 
 

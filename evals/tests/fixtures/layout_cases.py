@@ -36,7 +36,8 @@ class Tiny(Scene):
 
 
 class TinyTex(Scene):
-    """MathTex at 24 draws like Text at about 16 (too small); at 30 like Text at about 20 (fine)."""
+    """MathTex at 24 draws like Text at about 16, and its superscript like Text at about 11 (too small); at 30 like
+    Text at about 20 (fine)."""
 
     def construct(self):
         self.play(FadeIn(MathTex("x^2", font_size=24).shift(2 * LEFT)), FadeIn(MathTex("y = 1", font_size=30).shift(2 * RIGHT)))
@@ -63,26 +64,29 @@ class TinyBehindBackground(Scene):
 
 
 class TinyScripts(Scene):
-    """TeX measured by its smallest glyph. A superscript, which TeX sets at 7 pt of 10, in a formula at 36 draws like
-    Text at 17.1: too small, though the formula's base draws like Text at 24.5; a formula split into parts the same.
-    A \\small word (9 pt) in Tex at 28 draws like Text at 17.1: too small. A degree sign and a prime are small by
-    design; a \\tfrac at 40 draws like Text at 19.0: fine."""
+    """TeX measured glyph by glyph, each kind against its limit. A superscript, which TeX sets at 7 pt of 10, draws
+    like Text at 17.1 in a formula at 36: fine for a script (>= 14). At 28 it draws like 13.3: too small, here in a
+    formula split into parts. A \\tfrac at 36 also draws like 17.1, and a script on a script (5 pt) like 12.2: both
+    too small (< 18), as is a \\small word (9 pt) in Tex at 28. A degree sign and a prime are small by design; a
+    \\tfrac at 40 draws like Text at 19.0: fine."""
 
     def construct(self):
-        texts = VGroup(MathTex("e^{x}", font_size=36), MathTex("a^{2}", "+", "b^{2}", font_size=36),
-                       Tex(r"{\small small} print", font_size=28), MathTex(r"36^\circ", font_size=30),
+        left = VGroup(MathTex("e^{x}", font_size=36), MathTex("a^{2}", "+", "b^{2}", font_size=28),
+                      MathTex(r"\tfrac{1}{2}x", font_size=36), MathTex("e^{z_i}", font_size=36))
+        right = VGroup(Tex(r"{\small small} print", font_size=28), MathTex(r"36^\circ", font_size=30),
                        MathTex("f'(x)", font_size=30), MathTex(r"\tfrac{1}{2}", font_size=40))
-        self.play(FadeIn(texts.arrange(DOWN, buff=0.35)))
+        columns = VGroup(left.arrange(DOWN, buff=0.4), right.arrange(DOWN, buff=0.4))
+        self.play(FadeIn(columns.arrange(RIGHT, buff=2.0)))
 
 
 class TinyAfterTransform(Scene):
-    """A plain Transform leaves the source mobject showing the target's glyphs: after x becomes x_{i} at 34, the
-    subscript draws like Text at 16.2, too small."""
+    """A plain Transform leaves the source mobject showing the target's glyphs: after x becomes x_{i} at 28, the
+    subscript draws like Text at 13.3, too small."""
 
     def construct(self):
-        x = MathTex("x", font_size=34)
+        x = MathTex("x", font_size=28)
         self.play(FadeIn(x))
-        self.play(Transform(x, MathTex("x_{i}", font_size=34)))
+        self.play(Transform(x, MathTex("x_{i}", font_size=28)))
 
 
 class LoneNumbers(Scene):

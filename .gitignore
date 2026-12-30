@@ -23,3 +23,5 @@ evals/runs/2026-12-28-harder-prompts/jobs/*/bridge/*/inbox/*.png
 evals/runs/2026-12-30-text-timeline-tex-size/**/contact_sheet.png
 # smallest-glyph and lone-number re-check: the contact sheets repeat the original runs' own; review/ holds the evidence
 evals/runs/2026-12-30-glyph-size/**/contact_sheet.png
+# script-kind limits re-check: the contact sheets repeat the original runs' own; the review is the glyph-size run's
+evals/runs/2026-12-30-script-kinds/**/contact_sheet.png

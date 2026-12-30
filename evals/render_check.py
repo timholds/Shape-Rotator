@@ -23,10 +23,11 @@ successful render does not rule out:
                   updater taking over on a play's first frame, or a move made between two plays
   tiny_text       text drawn smaller than Text at MIN_FONT_SIZE (warning, not a defect). Sizes are
                   compared as Text draws them: MathTex, Tex and numbers draw smaller at the same
-                  font_size (TEX_SCALE). TeX is measured by its smallest glyph, at the size TeX set
-                  it (read from the DVI), so a sub- or superscript or a \\tfrac counts at 0.7 of the
-                  formula. A number on its own (a tick label, a value) is held to MIN_NUMBER_SIZE.
-                  One warning covers a class at one size.
+                  font_size (TEX_SCALE). TeX is measured glyph by glyph, at the size TeX set each
+                  (read from the DVI): a sub- or superscript draws at 0.7 of the formula and is held
+                  to MIN_SCRIPT_SIZE; a fraction set at script size (a \\tfrac) and a script on a
+                  script are held to MIN_FONT_SIZE like the rest. A number on its own (a tick label,
+                  a value) is held to MIN_NUMBER_SIZE. One warning covers a class at one size.
 
 Draw order is the camera's: z_index first, then the order of the scene's mobject list. (Manim
 redraws the mobjects a play moves on top of a still image of the rest, but what it redraws is a
@@ -104,7 +105,19 @@ TEX_SCALE = 0.68
 # number (a tick label, a value), but not a number inside a formula. Set from the tiny_text review in
 # evals/runs/2026-12-30-text-timeline-tex-size, where such numbers drawn as Text at 17.7 read easily.
 MIN_NUMBER_SIZE = 17
+# A plain sub- or superscript reads at a smaller size than the line it sits on: an index or a mark beside a
+# full-size base. That does not hold for the digits of a fraction set at script size (a \tfrac, or a \frac in
+# running text or a matrix), or for a script on a script: those are held to MIN_FONT_SIZE. Set from the review in
+# evals/runs/2026-12-30-glyph-size: plain scripts drawn like Text at 14.3 and above all read, and at 13.3 some
+# did not; script-size fractions and scripts on scripts read small at every size seen, up to 17.1.
+MIN_SCRIPT_SIZE = 14
 TEX_NORMAL_PT = 10  # the TeX template's normal size: a glyph TeX set at 7 pt draws at 0.7 of the font_size
+# TeX sets a script at about 0.7 of the normal size, and a script on a script at 0.5. Between 0.75 and the
+# normal size are the smaller text sizes (\small, \footnotesize).
+SCRIPT_RATIO = (0.65, 0.75)
+# Fonts TeX uses at one size whatever the size of the math around them: the extension font, which holds the big
+# delimiters, root signs and operators. Such a glyph says nothing about the size of the box it is in.
+ONE_SIZE_FONTS = ("cmex",)
 # TeX glyphs that are small by design and never misread: the degree ring (\circ) and the prime, both in cmsy
 SMALL_BY_DESIGN = {("cmsy", 14), ("cmsy", 48)}
 # A keyframe repeats the previous one if fewer than this fraction of pixels changed visibly.
@@ -230,10 +243,12 @@ class TextBox:
     x1: float
     y1: float
     font_size: float | None
-    draws_as: float | None = None  # the font size at which Text would draw this (its smallest glyph) as tall
+    draws_as: float | None = None  # the font size at which Text would draw this as tall. For TeX, that is the
+                                   # glyph smallest against its limit; pt and kind are that glyph's
     cls: str = ""                  # the mobject's class name
-    pt: float | None = None        # for TeX: the size TeX set that smallest glyph at (TEX_NORMAL_PT is normal)
+    pt: float | None = None        # for TeX: the size TeX set that glyph at (TEX_NORMAL_PT is normal)
     lone_number: bool = False      # a number on its own, held to MIN_NUMBER_SIZE
+    kind: str | None = None        # for TeX: what that glyph is (_glyph_kind); None at normal size
 
     @property
     def area(self) -> float:
@@ -621,18 +636,24 @@ def _seed_tex_cache(shared: Path, private: Path) -> None:
     therefore works in a private dir and shares only finished SVGs.
     """
     for f in shared.iterdir():
-        if f.suffix in (".svg", ".tex", ".json") and not f.stem.endswith("_"):
+        if _in_tex_cache(f):
             try:
                 os.link(f, private / f.name)
             except OSError:  # another filesystem, or no hard links
                 shutil.copy2(f, private / f.name)
 
 
+def _in_tex_cache(f: Path) -> bool:
+    """Whether a file of a tex dir belongs in the shared cache: a finished SVG, its .tex or its glyph sidecar.
+    Not ManimCE's scratch copies (<hash>_.svg), nor sidecars of an earlier form (.fonts.json)."""
+    return (f.suffix in (".svg", ".tex") or f.name.endswith(GLYPHS_SUFFIX)) and not f.stem.endswith("_")
+
+
 def _publish_tex_cache(private: Path, shared: Path) -> None:
-    """Add this render's new SVGs (with their .tex and .fonts.json) to the shared cache, each atomically."""
+    """Add this render's new SVGs (with their .tex and .glyphs.json) to the shared cache, each atomically."""
     for f in private.iterdir():
         target = shared / f.name
-        if f.suffix not in (".svg", ".tex", ".json") or f.stem.endswith("_") or target.exists():
+        if not _in_tex_cache(f) or target.exists():
             continue
         tmp = shared / f".{f.name}.{os.getpid()}.tmp"
         try:
@@ -738,19 +759,20 @@ def _text_box(mob) -> TextBox:
     x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
     x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
     size = _font_size(mob)
-    draws_as, pt = _draws_as(mob, size)
+    draws_as, pt, kind = _draws_as(mob, size)
     return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), size, draws_as,
-                   type(mob).__name__, pt, _lone_number(mob))
+                   type(mob).__name__, pt, _lone_number(mob), kind)
 
 
-def _draws_as(mob, size: float | None) -> tuple[float | None, float | None]:
-    """The font size at which Text would draw MOB's smallest glyph as tall (see TEX_SCALE), and for TeX the
-    size TeX set that glyph at. TeX glyphs are measured one by one (_glyph_size); where any is not known, the
-    mobject's own font_size also counts, so the measure is never laxer than the mobject's size."""
+def _draws_as(mob, size: float | None) -> tuple[float | None, float | None, str | None]:
+    """The font size at which Text would draw MOB as tall (see TEX_SCALE). For TeX that is the glyph smallest
+    against the limit of its kind, with the size TeX set that glyph at and its kind (_glyph_kind). TeX glyphs
+    are measured one by one (_glyph_size); where any is not known, the mobject's own font_size also counts, so
+    the measure is never laxer than the mobject's size."""
     from manim import BackgroundRectangle, DecimalNumber, SingleStringMathTex
 
     if not isinstance(mob, (SingleStringMathTex, DecimalNumber)):
-        return size, None
+        return size, None, None
     sized, complete = [], True
     for g in mob.family_members_with_points():
         if getattr(g, "_rc_tex", None) == _RULE or isinstance(g, BackgroundRectangle):
@@ -761,8 +783,13 @@ def _draws_as(mob, size: float | None) -> tuple[float | None, float | None]:
         elif glyph is not _EXEMPT:
             sized.append(glyph)
     if not complete and size is not None:
-        sized.append((round(size * TEX_SCALE, 1), None))
-    return min(sized, key=lambda s: s[0]) if sized else (None, None)
+        sized.append((round(size * TEX_SCALE, 1), None, None))
+    return min(sized, key=lambda s: s[0] / _min_size(s[2])) if sized else (None, None, None)
+
+
+def _min_size(kind: str | None) -> float:
+    """The size, as Text draws it, that a glyph of KIND (_glyph_kind) must reach."""
+    return MIN_SCRIPT_SIZE if kind == "script" else MIN_FONT_SIZE
 
 
 _NUMBER = re.compile(r"[-+−]?((\d{1,3}(,\d{3})+|\d+)(\.\d*)?|\.\d+)(\^\\circ|°|%)?")
@@ -830,36 +857,58 @@ def _glyph_share(mob) -> float:
 #
 # ManimCE scales a formula's SVG as a whole, so a glyph TeX set at 7 pt (a superscript, a \tfrac) draws at 0.7 of
 # the formula's font_size. dvisvgm names each glyph g<font>-<code>, but not the font or its size; those are in the
-# DVI. A glyph is tagged, as its mobject is made, with its SVG, font index and code, its size per font_size point
-# then, and its number of points. The tag survives copies and the split of a MathTex into parts; a Transform hands
-# each member the tag of the shape it ends up holding (_retag). A tag whose glyph has since changed shape another
-# way (become) is detected, mostly, by its point count or proportions, and that glyph is measured as unknown. The
-# fonts are read from the DVI when a glyph is first measured, and saved beside the SVG (<hash>.fonts.json) for the
-# shared TeX cache.
+# DVI, as is the box each glyph is set in. A glyph is tagged, as its mobject is made, with its SVG, its place in
+# it, font index and code, its size per font_size point then, and its number of points. The tag survives copies
+# and the split of a MathTex into parts; a Transform hands each member the tag of the shape it ends up holding
+# (_retag). A tag whose glyph has since changed shape another way (become) is detected, mostly, by its point count
+# or proportions, and that glyph is measured as unknown. The DVI is read when a glyph is first measured, and what
+# it says is saved beside the SVG (<hash>.glyphs.json) for the shared TeX cache.
 
-_SVG_FONTS: dict[str, dict[int, tuple[str, float]] | None] = {}  # SVG path -> {font index: (family, pt)}
-_SVG_COMPILER: dict[str, tuple[str, str]] = {}                   # SVG path -> (TeX compiler, output format)
-_TEX_UNREAD: set[str] = set()                                    # SVGs whose fonts could not be read
-_EXEMPT = (float("inf"), None)                                    # a glyph small by design (SMALL_BY_DESIGN)
+GLYPHS_SUFFIX = ".glyphs.json"  # the sidecar of an SVG
+_USE = re.compile(r"<use\b[^>]*?href=['\"]#g(\d+)-(\d+)['\"]")  # a glyph in a dvisvgm SVG: font index and code
+
+
+@dataclass(frozen=True)
+class SvgGlyphs:
+    """What the DVI says of the glyphs of one TeX SVG."""
+    fonts: dict[int, tuple[str, float]]  # font index -> (font family, size in pt)
+    uses: tuple[tuple[int, int], ...]    # (font index, code) of each glyph, in the SVG's order
+    stacked: frozenset[int]              # the places, in that order, of the stacked glyphs (_dvi_chars)
+
+
+_SVG_GLYPHS: dict[str, SvgGlyphs | None] = {}   # SVG path -> its glyphs, or None if they could not be read
+_SVG_COMPILER: dict[str, tuple[str, str]] = {}  # SVG path -> (TeX compiler, output format)
+_TEX_UNREAD: set[str] = set()                   # SVGs whose glyphs could not all be read
+_EXEMPT = (float("inf"), None, None)            # a glyph small by design (SMALL_BY_DESIGN)
 _RULE = "rule"  # the tag of a TeX member that is not a glyph: a fraction bar or the bar of a root
 # DVI opcodes that only move or mark, and how many argument bytes each takes
-_DVI_SKIP = {132: 8, 137: 8, 138: 0, 139: 44, 140: 0, 141: 0, 142: 0,
+_DVI_SKIP = {138: 0, 139: 44, 140: 0,
              **{op: op - 142 for op in range(143, 147)}, **{op: op - 147 for op in range(147, 152)},
              **{op: op - 152 for op in range(152, 157)}, **{op: op - 156 for op in range(157, 161)},
              **{op: op - 161 for op in range(161, 166)}, **{op: op - 166 for op in range(166, 171)}}
+_KIND_WHY = {"script": "script size",
+             "fraction": "a fraction or root at script size, such as a \\tfrac",
+             "nested": "below script size, such as a script on a script",
+             "sized": "a smaller TeX size, such as \\small"}
 
 
 def _tag_glyphs(mob) -> None:
-    """Tag each member of a TeX mobject just made (see above): a glyph with its font and size, a rule as _RULE."""
+    """Tag each member of a TeX mobject just made (see above): a glyph with its place among the SVG's glyphs, its
+    font and its size, a rule as _RULE."""
     svg = getattr(mob, "file_name", None)
     if svg is None or not mob.height > 0:  # an empty formula, such as \quad: no glyphs, and no font_size
         return
     size, template = float(mob.font_size), mob.tex_template
     key = str(svg)
     _SVG_COMPILER.setdefault(key, (template.tex_compiler, template.output_format))
+    place = 0
     for g in mob.family_members_with_points():
         m = re.fullmatch(r"g(\d+)-(\d+)", str(getattr(getattr(g, "path_obj", None), "id", None)))
-        g._rc_tex = (key, int(m[1]), int(m[2]), g.width / size, g.height / size, len(g.points)) if m else _RULE
+        if m is None:
+            g._rc_tex = _RULE
+            continue
+        g._rc_tex = (key, place, int(m[1]), int(m[2]), g.width / size, g.height / size, len(g.points))
+        place += 1
 
 
 def _retag(transform) -> None:
@@ -874,22 +923,24 @@ def _retag(transform) -> None:
                 tag = getattr(ref, "_rc_tex", None)
                 break
         if isinstance(tag, tuple):
-            tag = (*tag[:5], len(m.points))
+            tag = (*tag[:-1], len(m.points))
         if tag is not None or hasattr(m, "_rc_tex"):
             m._rc_tex = tag
 
 
 def _glyph_size(g):
-    """(the font size at which Text would draw glyph G as tall, the size TeX set it at), _EXEMPT for a glyph small
-    by design, or None if not known: untagged, its fonts unreadable, or reshaped since it was tagged (given another
-    glyph's points by become, or stretched or turned, so that its width and height no longer scale alike)."""
+    """(the font size at which Text would draw glyph G as tall, the size TeX set it at, its kind), _EXEMPT for a
+    glyph small by design, or None if not known: untagged, its SVG unreadable, or reshaped since it was tagged
+    (given another glyph's points by become, or stretched or turned, so that its width and height no longer
+    scale alike)."""
     tag = getattr(g, "_rc_tex", None)
     if not isinstance(tag, tuple):
         return None
-    key, index, code, ref_w, ref_h, n_points = tag
+    key, place, index, code, ref_w, ref_h, n_points = tag
     if len(g.points) != n_points:
         return None
-    font = (_svg_fonts(key) or {}).get(index)
+    glyphs = _svg_glyphs(key)
+    font = glyphs.fonts.get(index) if glyphs else None
     if font is None:
         return None
     family, pt = font
@@ -899,22 +950,48 @@ def _glyph_size(g):
     if not scales or min(scales) <= 0 or max(scales) > 1.1 * min(scales):
         return None
     font_size = sum(scales) / len(scales)
-    return round(float(font_size * pt / TEX_NORMAL_PT * TEX_SCALE), 1), pt
+    if glyphs.uses[place:place + 1] == ((index, code),):
+        stacked = place in glyphs.stacked
+    else:  # the mobject's glyphs are not in the SVG's order: held to the stricter limit, and counted as unread
+        stacked = True
+        _TEX_UNREAD.add(key)
+    return round(float(font_size * pt / TEX_NORMAL_PT * TEX_SCALE), 1), pt, _glyph_kind(pt, stacked)
 
 
-def _svg_fonts(key: str) -> dict[int, tuple[str, float]] | None:
-    """{font index: (font family, size in pt)} for the glyphs of one TeX SVG, or None if they cannot be read.
-    From the sidecar if there is one; else from the DVI, kept from the compile (config.no_latex_cleanup) or made
-    again from the .tex for an SVG that came from the cache. Read once per SVG; a failure is not retried."""
-    if key in _SVG_FONTS:
-        return _SVG_FONTS[key]
-    _SVG_FONTS[key] = None
+def _glyph_kind(pt: float, stacked: bool) -> str | None:
+    """What a TeX glyph set at PT is, for the limit it is held to (_min_size) and the words of the warning:
+      None        at the normal size or above;
+      "sized"     at a smaller text size (\\small);
+      "fraction"  at script size or below, and stacked (_dvi_chars): a \\tfrac, a \\frac in running text or a
+                  matrix, a root in a script;
+      "nested"    below script size: a script on a script;
+      "script"    a plain sub- or superscript, the one kind held to MIN_SCRIPT_SIZE."""
+    ratio = pt / TEX_NORMAL_PT
+    if ratio >= 1:
+        return None
+    if ratio > SCRIPT_RATIO[1]:
+        return "sized"
+    if stacked:
+        return "fraction"
+    return "script" if ratio >= SCRIPT_RATIO[0] else "nested"
+
+
+def _svg_glyphs(key: str) -> SvgGlyphs | None:
+    """The fonts and stacking of the glyphs of one TeX SVG, or None if they cannot be read. From the sidecar if
+    there is one; else from the DVI, kept from the compile (config.no_latex_cleanup) or made again from the .tex
+    for an SVG that came from the cache. Read once per SVG; a failure is not retried."""
+    if key in _SVG_GLYPHS:
+        return _SVG_GLYPHS[key]
+    _SVG_GLYPHS[key] = None
     svg = Path(key)
-    side = svg.with_name(svg.stem + ".fonts.json")
-    tmp = None
+    side = svg.with_name(svg.stem + GLYPHS_SUFFIX)
+    glyphs, tmp = None, None
     try:
+        uses = tuple((int(index), int(code)) for index, code in _USE.findall(svg.read_text()))
         if side.exists():
-            fonts = {int(k): (v[0], float(v[1])) for k, v in json.loads(side.read_text()).items()}
+            saved = json.loads(side.read_text())
+            fonts = {int(k): (v[0], float(v[1])) for k, v in saved["fonts"].items()}
+            glyphs = SvgGlyphs(fonts, uses, frozenset(int(place) for place in saved["stacked"]))
         else:
             dvi = svg.with_suffix(".dvi")
             compiler, fmt = _SVG_COMPILER.get(key, ("latex", ".dvi"))
@@ -925,42 +1002,57 @@ def _svg_fonts(key: str) -> dict[int, tuple[str, float]] | None:
                 command = make_tex_compilation_command(compiler, fmt, svg.with_suffix(".tex"), tmp)
                 subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=True)
                 dvi = tmp / dvi.name
-            fonts = _glyph_fonts(svg.read_text(), dvi.read_bytes())
-            if fonts is not None:
+            read = _glyph_fonts(uses, dvi.read_bytes())
+            if read is not None:
+                fonts, stacked = read
                 part = side.with_name(f".{side.name}.{os.getpid()}.tmp")
-                part.write_text(json.dumps({str(k): list(v) for k, v in fonts.items()}))
+                part.write_text(json.dumps({"fonts": {str(k): list(v) for k, v in fonts.items()},
+                                            "stacked": sorted(stacked)}))
                 os.replace(part, side)
-    except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
-        fonts = None
+                glyphs = SvgGlyphs(fonts, uses, frozenset(stacked))
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, subprocess.SubprocessError):
+        glyphs = None
     finally:
         if tmp is not None:
             shutil.rmtree(tmp, ignore_errors=True)
-    if fonts is None:
+    if glyphs is None:
         _TEX_UNREAD.add(key)
-    _SVG_FONTS[key] = fonts
-    return fonts
+    _SVG_GLYPHS[key] = glyphs
+    return glyphs
 
 
-def _glyph_fonts(svg_text: str, dvi: bytes) -> dict[int, tuple[str, float]] | None:
-    """Pair the SVG's glyphs, in document order, with the characters the DVI typesets, in order: dvisvgm writes
-    them so. A character with no glyph is skipped. None unless every SVG font index meets a single DVI font."""
-    chars, fonts, j = _dvi_chars(dvi), {}, 0
-    for index, code in re.findall(r"<use\b[^>]*?href=['\"]#g(\d+)-(\d+)['\"]", svg_text):
-        while j < len(chars) and chars[j][2] != int(code):
+def _glyph_fonts(uses, dvi: bytes) -> tuple[dict[int, tuple[str, float]], set[int]] | None:
+    """Pair the SVG's glyphs (USES: font index and code, in document order) with the characters the DVI typesets,
+    in order: dvisvgm writes them so. A character with no glyph is skipped. Gives {font index: (font family, size
+    in pt)} and the places in USES of the stacked glyphs, or None unless every font index meets a single DVI
+    font."""
+    chars, fonts, stacked, j = _dvi_chars(dvi), {}, set(), 0
+    for place, (index, code) in enumerate(uses):
+        while j < len(chars) and chars[j][2] != code:
             j += 1
         if j == len(chars):
             return None
         font = (re.sub(r"\d+$", "", chars[j][0]), round(chars[j][1], 2))
-        if fonts.setdefault(int(index), font) != font:
+        if fonts.setdefault(index, font) != font:
             return None
+        if chars[j][3]:
+            stacked.add(place)
         j += 1
-    return fonts
+    return fonts, stacked
 
 
-def _dvi_chars(data: bytes) -> list[tuple[str, float, int]]:
-    """(font name, size in pt, code) of every character a DVI file typesets, in order."""
+def _dvi_chars(data: bytes) -> list[tuple[str, float, int, bool]]:
+    """(font name, size in pt, code, stacked) of every character a DVI file typesets, in order.
+
+    A character is stacked if a box that holds it, at any depth, has a rule of its own and nothing at more than
+    script size. TeX builds a fraction as one box of numerator, bar and denominator, and a root as one box of
+    bar and radicand; each box is a push ... pop in the DVI. So the digits of a \\tfrac are stacked, and an index
+    inside a display \\frac is not: its box also holds the full-size letters. ONE_SIZE_FONTS do not count as
+    full size."""
     fonts: dict[int, tuple[str, float]] = {}
-    chars: list[tuple[int, int]] = []
+    chars: list[tuple[int, int, tuple[int, ...]]] = []  # font, code, the boxes it is in
+    ruled: set[int] = set()                             # the boxes with a rule of their own
+    boxes, n_boxes = [0], 1
     font, i, pt_per_unit = -1, 0, 1 / 65536
 
     def take(k: int) -> int:
@@ -971,9 +1063,17 @@ def _dvi_chars(data: bytes) -> list[tuple[str, float, int]]:
     while i < len(data):
         op = take(1)
         if op <= 127:
-            chars.append((font, op))
+            chars.append((font, op, tuple(boxes)))
         elif 128 <= op <= 136 and op != 132:  # set1-4, put1-4
-            chars.append((font, take(op - 127 if op <= 131 else op - 132)))
+            chars.append((font, take(op - 127 if op <= 131 else op - 132), tuple(boxes)))
+        elif op in (132, 137):  # a rule: height and width
+            i += 8
+            ruled.add(boxes[-1])
+        elif op == 141:  # push: a box opens
+            boxes.append(n_boxes)
+            n_boxes += 1
+        elif op == 142:  # pop: it closes
+            boxes.pop()
         elif op in _DVI_SKIP:
             i += _DVI_SKIP[op]
         elif 171 <= op <= 234:
@@ -1001,7 +1101,13 @@ def _dvi_chars(data: bytes) -> list[tuple[str, float, int]]:
             break
         else:
             raise ValueError(f"DVI opcode {op} at byte {i - 1}")
-    return [(*fonts[f], code) for f, code in chars]
+    full_size = set()  # the ruled boxes that hold a character above script size
+    for f, _, inside in chars:
+        name, pt = fonts[f]
+        if pt > SCRIPT_RATIO[1] * TEX_NORMAL_PT and not name.startswith(ONE_SIZE_FONTS):
+            full_size.update(ruled.intersection(inside))
+    stacked = ruled - full_size
+    return [(*fonts[f], code, not stacked.isdisjoint(inside)) for f, code, inside in chars]
 
 
 def _frame_bounds(scene) -> list[float]:
@@ -1038,9 +1144,9 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
             found.append(Finding("text_offframe", ("text_offframe", b.desc),
                                  f"{b.desc} extends past {' and '.join(past)} (frame is "
                                  f"{fx1 - fx0:.1f} x {fy1 - fy0:.1f} units)", [b]))
-        if b.draws_as is not None and b.draws_as < (MIN_NUMBER_SIZE if b.lone_number else MIN_FONT_SIZE):
-            small.setdefault((b.cls, b.font_size, b.draws_as), []).append(b)
-    found += [_tiny_text(cls, size, group) for (cls, size, _), group in small.items()]
+        if b.draws_as is not None and b.draws_as < (MIN_NUMBER_SIZE if b.lone_number else _min_size(b.kind)):
+            small.setdefault((b.cls, b.font_size, b.draws_as, b.kind), []).append(b)
+    found += [_tiny_text(cls, size, group) for (cls, size, *_), group in small.items()]
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             iw = min(a.x1, b.x1) - max(a.x0, b.x0)
@@ -1059,16 +1165,19 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
 
 
 def _tiny_text(cls: str, size: float | None, group: list[TextBox]) -> Finding:
-    """One warning for all the text of one class at one size that draws as small: a row of small tick labels is
-    one fault. Its score is the count, so the detail kept is the keyframe with the most of them."""
-    n, draws_as, pt = len(group), group[0].draws_as, group[0].pt
-    limit = f"< {MIN_NUMBER_SIZE}, for a number on its own" if all(b.lone_number for b in group) else \
-        f"< {MIN_FONT_SIZE}"
-    if pt is not None and pt < TEX_NORMAL_PT:
-        why = "script size: a sub- or superscript, or a \\tfrac" if pt <= 0.75 * TEX_NORMAL_PT else \
-            "a smaller TeX size, such as \\small"
-        like = (f"; {'its' if n == 1 else 'their'} smallest glyphs, which TeX set at {pt:g} pt of "
-                f"{TEX_NORMAL_PT} ({why}), draw like Text at {draws_as}")
+    """One warning for all the text of one class at one size that draws as small, and for TeX of one kind of
+    small glyph: a row of small tick labels is one fault. Its score is the count, so the detail kept is the
+    keyframe with the most of them."""
+    n, draws_as, pt, kind = len(group), group[0].draws_as, group[0].pt, group[0].kind
+    if all(b.lone_number for b in group):
+        limit = f"< {MIN_NUMBER_SIZE}, for a number on its own"
+    elif kind == "script":
+        limit = f"< {MIN_SCRIPT_SIZE}, for a sub- or superscript"
+    else:
+        limit = f"< {MIN_FONT_SIZE}"
+    if kind is not None:
+        like = (f"; {'its' if n == 1 else 'their'} glyphs that TeX set at {pt:g} pt of {TEX_NORMAL_PT} "
+                f"({_KIND_WHY[kind]}) draw like Text at {draws_as}")
     else:
         like = "" if draws_as == size else f", which draw{'s' if n == 1 else ''} like Text at {draws_as}"
     if n == 1:
@@ -1076,7 +1185,7 @@ def _tiny_text(cls: str, size: float | None, group: list[TextBox]) -> Finding:
     else:
         names = ", ".join(b.desc for b in group[:3]) + (", ..." if n > 3 else "")
         detail = f"{n} {cls} mobjects have font size {size}{like} ({limit}): {names}"
-    return Finding("tiny_text", ("tiny_text", cls, size, draws_as), detail, group, score=n)
+    return Finding("tiny_text", ("tiny_text", cls, size, draws_as, kind), detail, group, score=n)
 
 
 def _box_json(b: TextBox) -> dict:
