@@ -51,3 +51,54 @@ prompts:
     notes: >-
       The prompt file only says a PDF was pasted into context; the paper text is not
       in the repo, so this entry is not runnable until that context is added.
+
+  # Four framings of one question, "do all matrices have eigenvalues?", from least
+  # to most guided, so results can be compared across how much the prompt gives away.
+  # Asked by Tim 2026-12-30; prompt wordings and rubrics proposed by Claude.
+  - id: eigenvalues_open_question
+    prompt: Do all matrices have eigenvalues?
+    rubric:
+      - Answers no, only square matrices do, without the prompt having said so
+      - Gives the reason (Av and v must live in the same space), not just the rule
+      - Does not claim or imply that every square matrix has real eigenvalues
+    notes: >-
+      Deliberately bare: it tests whether the model finds the
+      right answer and a visual for it unaided.
+
+  - id: eigenvalues_why_square
+    prompt: >-
+      Do all matrices have eigenvalues? No, only square matrices do. Explain why:
+      what does the equation Av = λv require of the input and output spaces of A,
+      and what goes wrong when A is not square?
+    rubric:
+      - Shows an m x n matrix taking vectors in R^n to vectors in R^m
+      - Shows that λv stays in R^n, so Av = λv can only hold when m = n
+      - Connects this to the algebra, where A - λI and det(A - λI) are undefined for non-square A
+      - Does not claim or imply that every square matrix has real eigenvalues
+
+  - id: eigenvalues_nonsquare_example
+    prompt: >-
+      Use the 3x2 matrix A = [[1, 0], [1, 1], [0, 1]] to show why a non-square matrix
+      has no eigenvalues. Animate A sending vectors from the 2D plane to 3D space, and
+      try to find a vector v where Av is a scaled copy of v. Then contrast it with the
+      square matrix [[2, 1], [1, 2]], where such vectors exist.
+    rubric:
+      - Shows the input plane and the 3D output space as two separate spaces
+      - Maps v = (x, y) correctly to Av = (x, x + y, y)
+      - Makes clear that Av and λv cannot be compared, rather than that the search was unlucky
+      - Shows the square matrix's eigenvectors (1, 1) and (1, -1) staying on their lines, scaled by 3 and 1
+    notes: >-
+      Drawing the input plane inside R^3 is a choice of embedding, not part of A. A video
+      that does this and then compares directions is making a weaker, misleading argument.
+
+  - id: eigenvalues_square_but_not_real
+    prompt: >-
+      Only square matrices can have eigenvalues, but does every square matrix have
+      them? Explain why non-square matrices are ruled out, then use a 90 degree
+      rotation of the plane to show that a real square matrix can have no real
+      eigenvalues even though it always has complex ones.
+    rubric:
+      - Rules out non-square matrices because Av and v live in different spaces
+      - Shows the rotation turning every nonzero real vector off its own line
+      - Derives λ^2 + 1 = 0 and the complex eigenvalues i and -i
+      - States that every (nonempty) square matrix has at least one complex eigenvalue
