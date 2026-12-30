@@ -2,7 +2,7 @@
 
 from manim import (
     DOWN, LEFT, ORIGIN, RIGHT, UP, Axes, Create, DecimalNumber, FadeIn, FadeOut, Matrix, MathTex,
-    MovingCameraScene, Scene, Text, ThreeDScene, VGroup, Write,
+    MovingCameraScene, Scene, Text, ThreeDAxes, ThreeDScene, VGroup, Write,
 )
 
 
@@ -50,6 +50,18 @@ class TinyNumbers(Scene):
         self.play(FadeIn(row.arrange(RIGHT, buff=1.0)))
 
 
+class TinyBehindBackground(Scene):
+    """Labels on background rectangles: MathTex at 24 is too small (like Text at 16.3), Text at 26 is not. The
+    rectangle makes both taller, and ManimCE's font_size grows with the height."""
+
+    def construct(self):
+        small = MathTex("v", font_size=24).shift(2 * LEFT)
+        small.add_background_rectangle(opacity=0.8, buff=0.04)
+        fine = Text("fine", font_size=26).shift(2 * RIGHT)
+        fine.add_background_rectangle(opacity=0.8, buff=0.04)
+        self.play(FadeIn(small), FadeIn(fine))
+
+
 class Captions(Scene):
     """A caption that comes and goes, one that stays, and one drawn below the frame, which is never on screen."""
 
@@ -91,3 +103,15 @@ class ThreeDMovedCentre(ThreeDScene):
         caption = Text("shifted caption", font_size=36).to_edge(LEFT)
         self.add_fixed_in_frame_mobjects(caption)
         self.play(FadeIn(caption))
+
+
+class ThreeDCentreMovedLater(ThreeDScene):
+    """The frame centre moves 1.5 to the right after the first frame. ManimCE draws text fixed in the frame with the
+    transform it made at the first frame, so the caption stays where it was (no defect); the axes do move."""
+
+    def construct(self):
+        self.add(ThreeDAxes())
+        caption = Text("still on screen", font_size=36).to_edge(LEFT)
+        self.add_fixed_in_frame_mobjects(caption)
+        self.play(FadeIn(caption))
+        self.move_camera(frame_center=[1.5, 0, 0], run_time=0.5)

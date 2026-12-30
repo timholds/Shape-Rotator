@@ -35,8 +35,8 @@ def layout(tmp_path_factory):
 def test_every_scene_renders_in_source_order(layout):
     _, _, reports = layout
     assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
-        "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "Captions", "ZoomedOut", "ThreeD",
-        "ThreeDMovedCentre"]
+        "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "TinyBehindBackground", "Captions",
+        "ZoomedOut", "ThreeD", "ThreeDMovedCentre", "ThreeDCentreMovedLater"]
     for r in reports.values():
         assert r["status"] == "ok" and r["video"] and r["n_keyframes"] >= 1
 
@@ -51,7 +51,8 @@ def test_clean_layout_has_no_findings(layout):
 
 @pytest.mark.parametrize("scene,kind", [("Overlap", "text_overlap"), ("OffFrame", "text_offframe"),
                                         ("Tiny", "tiny_text"), ("TinyTex", "tiny_text"),
-                                        ("TinyNumbers", "tiny_text"), ("ThreeD", "text_offframe"),
+                                        ("TinyNumbers", "tiny_text"), ("TinyBehindBackground", "tiny_text"),
+                                        ("ThreeD", "text_offframe"),
                                         ("ThreeDMovedCentre", "text_offframe")])
 def test_planted_defect_is_found(layout, scene, kind):
     counts = layout[2][scene]["counts"]
@@ -68,6 +69,12 @@ def test_tex_is_measured_as_text_draws_it(layout):
 def test_a_row_of_small_numbers_is_one_warning(layout):
     (warning,) = layout[2]["TinyNumbers"]["warnings"]
     assert warning["detail"].startswith("4 DecimalNumber mobjects have font size 20.0, which draw like Text at 13.6")
+
+
+def test_a_background_rectangle_does_not_make_text_bigger(layout):
+    # ManimCE's font_size grows with the height, and the rectangle adds padding: measure the glyphs alone
+    (warning,) = layout[2]["TinyBehindBackground"]["warnings"]
+    assert warning["detail"] == "MathTex('v') has font size 24.0, which draws like Text at 16.3 (< 18)"
 
 
 def test_tex_scale_is_what_manim_draws(tmp_path):
@@ -96,6 +103,14 @@ def test_frame_bounds_follow_a_moved_3d_frame_centre(layout):
     finding = layout[2]["ThreeDMovedCentre"]["defects"][0]
     assert finding["kind"] == "text_offframe" and "past the left edge by" in finding["detail"]
     assert layout[2]["ThreeDMovedCentre"]["keyframes"][-1]["bounds"][0] == pytest.approx(-7.111 + 1.5, abs=1e-3)
+
+
+def test_a_3d_frame_centre_moved_later_does_not_move_fixed_text(layout):
+    # the transform is fixed at the first frame: the bounds stay put, so the caption is not reported off-frame
+    report = layout[2]["ThreeDCentreMovedLater"]
+    assert report["n_keyframes"] == 2 and report["counts"]["text_offframe"] == 0
+    assert report["keyframes"][-1]["bounds"][0] == pytest.approx(-7.111, abs=1e-3)
+    assert [e["seen"] for e in report["text_timeline"] if e["text"] == "still on screen"] == [[[1.0, 1.53]]]
 
 
 def test_small_change_in_a_sparse_frame_is_a_new_keyframe(layout):

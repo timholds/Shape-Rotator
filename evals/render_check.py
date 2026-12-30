@@ -40,9 +40,10 @@ only at keyframes: mid-motion, they are usually the motion itself.
 
 Text in a ThreeDScene that is not fixed in frame is counted as `unchecked_3d_text`
 instead of being checked: where it lands on screen depends on the camera projection. Text fixed
-in frame is checked against a frame around the camera's frame_center, which the scene can move
-(set_camera_orientation(frame_center=...)): that shifts fixed text on screen too. The other
-geometry checks are skipped in a ThreeDScene.
+in frame is checked against a frame around the camera's frame_center as of the first frame
+(set_camera_orientation(frame_center=...) before it shifts fixed text on screen too). ManimCE's 3D
+camera keeps the drawing transform it made then, so a frame_center moved later (move_camera)
+shifts 3D objects but not fixed text. The other geometry checks are skipped in a ThreeDScene.
 
 Output, per scene, under OUT/<SceneName>/:
   report.json        status, timings, defects, warnings, per-keyframe stats, and the text timeline:
@@ -738,9 +739,20 @@ def _font_size(mob) -> float | None:
     if getattr(mob, "initial_height", 1) == 0:
         return None
     try:
-        return round(float(mob.font_size), 1)
+        return round(float(mob.font_size) * _glyph_share(mob), 1)
     except (AttributeError, ZeroDivisionError):
         return None
+
+
+def _glyph_share(mob) -> float:
+    """The share of MOB's height that is its glyphs. ManimCE derives font_size from the mobject's height, and
+    add_background_rectangle adds a padded rectangle as a submobject, so a label at 26 reads as 33 or more."""
+    from manim import BackgroundRectangle
+
+    glyphs = [s for s in mob.submobjects if not isinstance(s, BackgroundRectangle)]
+    if len(glyphs) == len(mob.submobjects) or not glyphs or mob.height <= 0:
+        return 1.0
+    return (max(g.get_top()[1] for g in glyphs) - min(g.get_bottom()[1] for g in glyphs)) / mob.height
 
 
 def _frame_bounds(scene) -> list[float]:
@@ -755,6 +767,13 @@ def _frame_bounds(scene) -> list[float]:
     else:  # Camera and ThreeDCamera: a fixed size around frame_center, which a ThreeDScene can move
         cx, cy = getattr(camera, "frame_center", (0.0, 0.0))[:2]
         w, h = config.frame_width, config.frame_height
+        cached, pixels = getattr(camera, "get_cached_cairo_context", None), getattr(camera, "pixel_array", None)
+        ctx = cached(pixels) if cached is not None and pixels is not None else None
+        if ctx is not None:
+            # Cairo keeps the transform it was made with at the first frame (only MovingCamera remakes it), so
+            # a frame_center moved later shifts projected 3D objects but not text fixed in the frame
+            m = ctx.get_matrix()
+            cx, cy = (camera.pixel_width / 2 - m.x0) / m.xx, (m.y0 - camera.pixel_height / 2) / -m.yy
     return [float(cx - w / 2), float(cy - h / 2), float(cx + w / 2), float(cy + h / 2)]
 
 
