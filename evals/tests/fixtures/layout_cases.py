@@ -2,7 +2,7 @@
 
 from manim import (
     DOWN, LEFT, ORIGIN, RIGHT, UP, Axes, Create, DecimalNumber, FadeIn, FadeOut, Matrix, MathTex,
-    MovingCameraScene, Scene, Text, ThreeDAxes, ThreeDScene, VGroup, Write,
+    MovingCameraScene, Scene, Tex, Text, ThreeDAxes, ThreeDScene, Transform, VGroup, Write,
 )
 
 
@@ -60,6 +60,39 @@ class TinyBehindBackground(Scene):
         fine = Text("fine", font_size=26).shift(2 * RIGHT)
         fine.add_background_rectangle(opacity=0.8, buff=0.04)
         self.play(FadeIn(small), FadeIn(fine))
+
+
+class TinyScripts(Scene):
+    """TeX measured by its smallest glyph. A superscript, which TeX sets at 7 pt of 10, in a formula at 36 draws like
+    Text at 17.1: too small, though the formula's base draws like Text at 24.5; a formula split into parts the same.
+    A \\small word (9 pt) in Tex at 28 draws like Text at 17.1: too small. A degree sign and a prime are small by
+    design; a \\tfrac at 40 draws like Text at 19.0: fine."""
+
+    def construct(self):
+        texts = VGroup(MathTex("e^{x}", font_size=36), MathTex("a^{2}", "+", "b^{2}", font_size=36),
+                       Tex(r"{\small small} print", font_size=28), MathTex(r"36^\circ", font_size=30),
+                       MathTex("f'(x)", font_size=30), MathTex(r"\tfrac{1}{2}", font_size=40))
+        self.play(FadeIn(texts.arrange(DOWN, buff=0.35)))
+
+
+class TinyAfterTransform(Scene):
+    """A plain Transform leaves the source mobject showing the target's glyphs: after x becomes x_{i} at 34, the
+    subscript draws like Text at 16.2, too small."""
+
+    def construct(self):
+        x = MathTex("x", font_size=34)
+        self.play(FadeIn(x))
+        self.play(Transform(x, MathTex("x_{i}", font_size=34)))
+
+
+class LoneNumbers(Scene):
+    """A number on its own reads at a smaller size: at 26 a DecimalNumber or a MathTex number draws like Text at 17.7,
+    which is fine for a number (>= 17) but not for a letter (< 18); a Text number at 16 is too small."""
+
+    def construct(self):
+        row = VGroup(DecimalNumber(2.5, num_decimal_places=1, font_size=26), MathTex("0.5", font_size=26),
+                     MathTex(r"-90^\circ", font_size=26), MathTex("x", font_size=26), Text("12", font_size=16))
+        self.play(FadeIn(row.arrange(RIGHT, buff=1.0)))
 
 
 class Captions(Scene):

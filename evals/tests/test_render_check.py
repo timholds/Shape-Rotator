@@ -35,8 +35,11 @@ def layout(tmp_path_factory):
 def test_every_scene_renders_in_source_order(layout):
     _, _, reports = layout
     assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
-        "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "TinyBehindBackground", "Captions",
-        "ZoomedOut", "ThreeD", "ThreeDMovedCentre", "ThreeDCentreMovedLater"]
+        "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "TinyBehindBackground", "TinyScripts",
+        "TinyAfterTransform", "LoneNumbers", "Captions", "ZoomedOut", "ThreeD", "ThreeDMovedCentre",
+        "ThreeDCentreMovedLater"]
+    for r in reports.values():
+        assert r["checker_errors"] == [] and r["tex_unread"] == 0
     for r in reports.values():
         assert r["status"] == "ok" and r["video"] and r["n_keyframes"] >= 1
 
@@ -60,15 +63,40 @@ def test_planted_defect_is_found(layout, scene, kind):
     assert sum(counts[k] for k in ("text_offframe", "text_overlap", "tiny_text")) == 1
 
 
-def test_tex_is_measured_as_text_draws_it(layout):
-    # MathTex at 24 draws a digit as tall as Text at 16.3: below 18, though 24 is not; MathTex at 30 passes
+def test_tex_is_measured_as_text_draws_its_smallest_glyph(layout):
+    # MathTex at 24 draws its x like Text at 16.3 and its superscript, at 7 pt of 10, like Text at 11.4
     (warning,) = layout[2]["TinyTex"]["warnings"]
-    assert warning["detail"] == "MathTex('x^2') has font size 24.0, which draws like Text at 16.3 (< 18)"
+    assert warning["detail"] == ("MathTex('x^2') has font size 24.0; its smallest glyphs, which TeX set at 7 pt of 10 "
+                                 "(script size: a sub- or superscript, or a \\tfrac), draw like Text at 11.4 (< 18)")
 
 
 def test_a_row_of_small_numbers_is_one_warning(layout):
     (warning,) = layout[2]["TinyNumbers"]["warnings"]
-    assert warning["detail"].startswith("4 DecimalNumber mobjects have font size 20.0, which draw like Text at 13.6")
+    assert warning["detail"].startswith("4 DecimalNumber mobjects have font size 20.0, which draw like Text at 13.6 "
+                                        "(< 17, for a number on its own)")
+
+
+def test_scripts_and_small_tex_are_measured_but_degree_signs_and_primes_are_not(layout):
+    details = sorted(w["detail"] for w in layout[2]["TinyScripts"]["warnings"])
+    assert details == [
+        "2 MathTex mobjects have font size 36.0; their smallest glyphs, which TeX set at 7 pt of 10 (script size: a "
+        "sub- or superscript, or a \\tfrac), draw like Text at 17.1 (< 18): MathTex('e^{x}'), MathTex('a^{2} + b^{2}')",
+        "Tex('{\\\\small small} print') has font size 28.0; its smallest glyphs, which TeX set at 9 pt of 10 (a smaller "
+        "TeX size, such as \\small), draw like Text at 17.1 (< 18)"]
+
+
+def test_a_transformed_formula_is_measured_as_the_glyphs_it_shows(layout):
+    (warning,) = layout[2]["TinyAfterTransform"]["warnings"]
+    assert warning["detail"].startswith("MathTex('x') has font size ")
+    assert warning["detail"].endswith("which TeX set at 7 pt of 10 (script size: a sub- or superscript, or a "
+                                      "\\tfrac), draw like Text at 16.2 (< 18)")
+
+
+def test_a_number_on_its_own_may_be_smaller(layout):
+    # at 26, the numbers draw like Text at 17.7, which passes for a number (17) but not for the x (18)
+    details = sorted(w["detail"] for w in layout[2]["LoneNumbers"]["warnings"])
+    assert details == ["MathTex('x') has font size 26.0, which draws like Text at 17.7 (< 18)",
+                       "Text('12') has font size 16.0 (< 17, for a number on its own)"]
 
 
 def test_a_background_rectangle_does_not_make_text_bigger(layout):
@@ -168,7 +196,10 @@ def test_concurrent_renders_can_share_the_tex_cache(tmp_path):
     assert [p.returncode for p in procs] == [0] * 4, "\n".join(outputs)
     cached = list((tmp_path / "cache" / "shape-rotator" / "tex").iterdir())
     assert any(f.suffix == ".svg" for f in cached)  # new TeX was published for later renders
-    assert {f.suffix for f in cached} <= {".svg", ".tex"}
+    assert {f.suffix for f in cached} <= {".svg", ".tex", ".json"}
+    # each formula measured has its glyph fonts saved beside its SVG, so a later render need not compile it again
+    assert {f.name for f in cached if f.suffix == ".json"} <= {f.stem + ".fonts.json" for f in cached if f.suffix == ".svg"}
+    assert any(f.suffix == ".json" for f in cached)
 
 
 def test_timeout_is_reported(tmp_path):

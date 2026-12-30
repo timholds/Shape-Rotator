@@ -21,9 +21,12 @@ successful render does not rule out:
                   in places)
   jump            a visible mobject moves JUMP_UNITS or more at once without being animated: an
                   updater taking over on a play's first frame, or a move made between two plays
-  tiny_text       text drawn smaller than Text at MIN_FONT_SIZE (warning, not a defect). Font sizes
-                  are compared as Text draws them: MathTex, Tex and numbers draw smaller at the
-                  same font_size (TEX_SCALE). One warning covers a class at one size.
+  tiny_text       text drawn smaller than Text at MIN_FONT_SIZE (warning, not a defect). Sizes are
+                  compared as Text draws them: MathTex, Tex and numbers draw smaller at the same
+                  font_size (TEX_SCALE). TeX is measured by its smallest glyph, at the size TeX set
+                  it (read from the DVI), so a sub- or superscript or a \\tfrac counts at 0.7 of the
+                  formula. A number on its own (a tick label, a value) is held to MIN_NUMBER_SIZE.
+                  One warning covers a class at one size.
 
 Draw order is the camera's: z_index first, then the order of the scene's mobject list. (Manim
 redraws the mobjects a play moves on top of a still image of the rest, but what it redraws is a
@@ -75,6 +78,7 @@ import inspect
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -96,6 +100,13 @@ MIN_FONT_SIZE = 18  # as Text draws it: below this a digit is under about 11 px 
 # draw a digit 0.68 as tall as Text (measured on ManimCE 0.19; a test re-measures it). Their sizes are scaled
 # by this before they are compared with MIN_FONT_SIZE.
 TEX_SCALE = 0.68
+# A number on its own reads at a smaller size than words or formulas: a DecimalNumber, or a text that is only a
+# number (a tick label, a value), but not a number inside a formula. Set from the tiny_text review in
+# evals/runs/2026-12-30-text-timeline-tex-size, where such numbers drawn as Text at 17.7 read easily.
+MIN_NUMBER_SIZE = 17
+TEX_NORMAL_PT = 10  # the TeX template's normal size: a glyph TeX set at 7 pt draws at 0.7 of the font_size
+# TeX glyphs that are small by design and never misread: the degree ring (\circ) and the prime, both in cmsy
+SMALL_BY_DESIGN = {("cmsy", 14), ("cmsy", 48)}
 # A keyframe repeats the previous one if fewer than this fraction of pixels changed visibly.
 # Counted rather than averaged: a small label appearing in a mostly empty frame barely moves the mean.
 DUPLICATE_FRAME_CHANGED = 1e-4
@@ -219,8 +230,10 @@ class TextBox:
     x1: float
     y1: float
     font_size: float | None
-    draws_as: float | None = None  # the font size at which Text would draw this as tall
+    draws_as: float | None = None  # the font size at which Text would draw this (its smallest glyph) as tall
     cls: str = ""                  # the mobject's class name
+    pt: float | None = None        # for TeX: the size TeX set that smallest glyph at (TEX_NORMAL_PT is normal)
+    lone_number: bool = False      # a number on its own, held to MIN_NUMBER_SIZE
 
     @property
     def area(self) -> float:
@@ -460,11 +473,13 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
     import logging
 
     import numpy as np
-    from manim import Mobject, Scene, config, tempconfig
+    from manim import Mobject, Scene, SingleStringMathTex, Transform, config, tempconfig
 
     original_play = Scene.play
     original_update_to_time = Scene.update_to_time
     original_mobject_init = Mobject.__init__
+    original_tex_init = SingleStringMathTex.__init__
+    original_transform_finish = Transform.finish
 
     def play(self, *args, **kwargs):
         at = _call_site(sys._getframe(1), scene_file)
@@ -485,9 +500,31 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         # where the scene file made this mobject, so a finding can point at the line; copies keep it
         self._rc_site = _innermost_site(sys._getframe(1), scene_file)
 
+    def checked(tag):  # run a tagging step; it is check overhead, and its failure a checker error, not the scene's
+        start = time.monotonic()
+        try:
+            tag()
+        except Exception as exc:  # an untagged glyph is measured by its mobject's font_size instead
+            if _RECORDER is not None:
+                _RECORDER._checker_error(exc)
+        if _RECORDER is not None:
+            _RECORDER.overhead_s += time.monotonic() - start
+
+    @functools.wraps(original_tex_init)
+    def tex_init(self, *args, **kwargs):
+        original_tex_init(self, *args, **kwargs)
+        checked(lambda: _tag_glyphs(self))
+
+    @functools.wraps(original_transform_finish)
+    def transform_finish(self):
+        original_transform_finish(self)
+        checked(lambda: _retag(self))
+
     Scene.play = play
     Scene.update_to_time = update_to_time
     Mobject.__init__ = mobject_init
+    SingleStringMathTex.__init__ = tex_init
+    Transform.finish = transform_finish
     logging.getLogger("manim").setLevel(logging.WARNING)
 
     module = _load_module(scene_file)
@@ -515,6 +552,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         report = {"scene": cls.__name__, "order": order, "file": str(scene_file), "quality": quality,
                   "status": "ok", "error": None, "video": None}
         start = time.monotonic()
+        unread_before = len(_TEX_UNREAD)
         try:
             with tempconfig({}):
                 config.renderer = "cairo"
@@ -522,6 +560,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
                 config.media_dir = str(media)
                 config.tex_dir = str(tex_dir)
                 config.disable_caching = True
+                config.no_latex_cleanup = True  # keep each new formula's DVI: it says what size TeX set each glyph
                 config.write_to_movie = True
                 config.preview = False
                 config.progress_bar = "none"
@@ -560,6 +599,8 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
             "unchecked_3d_text": len(rec.unchecked_3d),
         }
         report["checker_errors"] = rec.checker_errors
+        # formulas first measured in this scene whose glyph sizes could not be read (each is read once per process)
+        report["tex_unread"] = len(_TEX_UNREAD) - unread_before
         report["text_timeline"] = [{"text": text, "seen": runs} for text, runs in rec.text_timeline.items()]
         report["keyframes"] = rec.keyframes
         if rec.keyframes:
@@ -580,7 +621,7 @@ def _seed_tex_cache(shared: Path, private: Path) -> None:
     therefore works in a private dir and shares only finished SVGs.
     """
     for f in shared.iterdir():
-        if f.suffix in (".svg", ".tex") and not f.stem.endswith("_"):
+        if f.suffix in (".svg", ".tex", ".json") and not f.stem.endswith("_"):
             try:
                 os.link(f, private / f.name)
             except OSError:  # another filesystem, or no hard links
@@ -588,10 +629,10 @@ def _seed_tex_cache(shared: Path, private: Path) -> None:
 
 
 def _publish_tex_cache(private: Path, shared: Path) -> None:
-    """Add this render's new SVGs (and their .tex) to the shared cache, each atomically."""
+    """Add this render's new SVGs (with their .tex and .fonts.json) to the shared cache, each atomically."""
     for f in private.iterdir():
         target = shared / f.name
-        if f.suffix not in (".svg", ".tex") or f.stem.endswith("_") or target.exists():
+        if f.suffix not in (".svg", ".tex", ".json") or f.stem.endswith("_") or target.exists():
             continue
         tmp = shared / f".{f.name}.{os.getpid()}.tmp"
         try:
@@ -697,19 +738,49 @@ def _text_box(mob) -> TextBox:
     x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
     x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
     size = _font_size(mob)
-    return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), size, _draws_as(mob, size),
-                   type(mob).__name__)
+    draws_as, pt = _draws_as(mob, size)
+    return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), size, draws_as,
+                   type(mob).__name__, pt, _lone_number(mob))
 
 
-def _draws_as(mob, size: float | None) -> float | None:
-    """The font size at which Text would draw MOB as tall (see TEX_SCALE)."""
+def _draws_as(mob, size: float | None) -> tuple[float | None, float | None]:
+    """The font size at which Text would draw MOB's smallest glyph as tall (see TEX_SCALE), and for TeX the
+    size TeX set that glyph at. TeX glyphs are measured one by one (_glyph_size); where any is not known, the
+    mobject's own font_size also counts, so the measure is never laxer than the mobject's size."""
+    from manim import BackgroundRectangle, DecimalNumber, SingleStringMathTex
+
+    if not isinstance(mob, (SingleStringMathTex, DecimalNumber)):
+        return size, None
+    sized, complete = [], True
+    for g in mob.family_members_with_points():
+        if getattr(g, "_rc_tex", None) == _RULE or isinstance(g, BackgroundRectangle):
+            continue
+        glyph = _glyph_size(g)
+        if glyph is None:
+            complete = False
+        elif glyph is not _EXEMPT:
+            sized.append(glyph)
+    if not complete and size is not None:
+        sized.append((round(size * TEX_SCALE, 1), None))
+    return min(sized, key=lambda s: s[0]) if sized else (None, None)
+
+
+_NUMBER = re.compile(r"[-+−]?((\d{1,3}(,\d{3})+|\d+)(\.\d*)?|\.\d+)(\^\\circ|°|%)?")
+
+
+def _lone_number(mob) -> bool:
+    """A number on its own: a DecimalNumber, or a text that is only a number, with a sign, a degree sign or a
+    percent sign at most. Not a part of a formula (a SingleStringMathTex made by splitting a MathTex)."""
     from manim import DecimalNumber, SingleStringMathTex
 
-    if size is None:
-        return None
-    if isinstance(mob, (SingleStringMathTex, DecimalNumber)):
-        return round(size * TEX_SCALE, 1)
-    return size
+    if isinstance(mob, DecimalNumber):
+        return True
+    return type(mob) is not SingleStringMathTex and _is_number_text(_shown_text(mob))
+
+
+def _is_number_text(text: str) -> bool:
+    """Whether TEXT, as written in Text or TeX, is only a number: 3, -0.5, 1,000, 90^{\\circ}, 50\\%, $12$."""
+    return bool(_NUMBER.fullmatch(re.sub(r"[\s${}]|\\[,;:!]|\\(?=%)", "", text)))
 
 
 def _shown_text(mob) -> str:
@@ -755,6 +826,184 @@ def _glyph_share(mob) -> float:
     return (max(g.get_top()[1] for g in glyphs) - min(g.get_bottom()[1] for g in glyphs)) / mob.height
 
 
+# --------------------------------------------------------------------------- TeX glyph sizes
+#
+# ManimCE scales a formula's SVG as a whole, so a glyph TeX set at 7 pt (a superscript, a \tfrac) draws at 0.7 of
+# the formula's font_size. dvisvgm names each glyph g<font>-<code>, but not the font or its size; those are in the
+# DVI. A glyph is tagged, as its mobject is made, with its SVG, font index and code, its size per font_size point
+# then, and its number of points. The tag survives copies and the split of a MathTex into parts; a Transform hands
+# each member the tag of the shape it ends up holding (_retag). A tag whose glyph has since changed shape another
+# way (become) is detected, mostly, by its point count or proportions, and that glyph is measured as unknown. The
+# fonts are read from the DVI when a glyph is first measured, and saved beside the SVG (<hash>.fonts.json) for the
+# shared TeX cache.
+
+_SVG_FONTS: dict[str, dict[int, tuple[str, float]] | None] = {}  # SVG path -> {font index: (family, pt)}
+_SVG_COMPILER: dict[str, tuple[str, str]] = {}                   # SVG path -> (TeX compiler, output format)
+_TEX_UNREAD: set[str] = set()                                    # SVGs whose fonts could not be read
+_EXEMPT = (float("inf"), None)                                    # a glyph small by design (SMALL_BY_DESIGN)
+_RULE = "rule"  # the tag of a TeX member that is not a glyph: a fraction bar or the bar of a root
+# DVI opcodes that only move or mark, and how many argument bytes each takes
+_DVI_SKIP = {132: 8, 137: 8, 138: 0, 139: 44, 140: 0, 141: 0, 142: 0,
+             **{op: op - 142 for op in range(143, 147)}, **{op: op - 147 for op in range(147, 152)},
+             **{op: op - 152 for op in range(152, 157)}, **{op: op - 156 for op in range(157, 161)},
+             **{op: op - 161 for op in range(161, 166)}, **{op: op - 166 for op in range(166, 171)}}
+
+
+def _tag_glyphs(mob) -> None:
+    """Tag each member of a TeX mobject just made (see above): a glyph with its font and size, a rule as _RULE."""
+    svg = getattr(mob, "file_name", None)
+    if svg is None or not mob.height > 0:  # an empty formula, such as \quad: no glyphs, and no font_size
+        return
+    size, template = float(mob.font_size), mob.tex_template
+    key = str(svg)
+    _SVG_COMPILER.setdefault(key, (template.tex_compiler, template.output_format))
+    for g in mob.family_members_with_points():
+        m = re.fullmatch(r"g(\d+)-(\d+)", str(getattr(getattr(g, "path_obj", None), "id", None)))
+        g._rc_tex = (key, int(m[1]), int(m[2]), g.width / size, g.height / size, len(g.points)) if m else _RULE
+
+
+def _retag(transform) -> None:
+    """After a Transform, give each member of its mobject the tag of the shape it holds now: its target's, or its
+    own if the animation ended where it started (TransformFromCopy, a there-and-back rate function)."""
+    import numpy as np
+
+    for m, start, end in transform.get_all_families_zipped():
+        tag = None
+        for ref in (end, start):
+            if ref.points.shape == m.points.shape and np.allclose(ref.points, m.points, atol=1e-6):
+                tag = getattr(ref, "_rc_tex", None)
+                break
+        if isinstance(tag, tuple):
+            tag = (*tag[:5], len(m.points))
+        if tag is not None or hasattr(m, "_rc_tex"):
+            m._rc_tex = tag
+
+
+def _glyph_size(g):
+    """(the font size at which Text would draw glyph G as tall, the size TeX set it at), _EXEMPT for a glyph small
+    by design, or None if not known: untagged, its fonts unreadable, or reshaped since it was tagged (given another
+    glyph's points by become, or stretched or turned, so that its width and height no longer scale alike)."""
+    tag = getattr(g, "_rc_tex", None)
+    if not isinstance(tag, tuple):
+        return None
+    key, index, code, ref_w, ref_h, n_points = tag
+    if len(g.points) != n_points:
+        return None
+    font = (_svg_fonts(key) or {}).get(index)
+    if font is None:
+        return None
+    family, pt = font
+    if (family, code) in SMALL_BY_DESIGN:
+        return _EXEMPT
+    scales = [d / r for d, r in ((g.width, ref_w), (g.height, ref_h)) if r > 1e-6]
+    if not scales or min(scales) <= 0 or max(scales) > 1.1 * min(scales):
+        return None
+    font_size = sum(scales) / len(scales)
+    return round(float(font_size * pt / TEX_NORMAL_PT * TEX_SCALE), 1), pt
+
+
+def _svg_fonts(key: str) -> dict[int, tuple[str, float]] | None:
+    """{font index: (font family, size in pt)} for the glyphs of one TeX SVG, or None if they cannot be read.
+    From the sidecar if there is one; else from the DVI, kept from the compile (config.no_latex_cleanup) or made
+    again from the .tex for an SVG that came from the cache. Read once per SVG; a failure is not retried."""
+    if key in _SVG_FONTS:
+        return _SVG_FONTS[key]
+    _SVG_FONTS[key] = None
+    svg = Path(key)
+    side = svg.with_name(svg.stem + ".fonts.json")
+    tmp = None
+    try:
+        if side.exists():
+            fonts = {int(k): (v[0], float(v[1])) for k, v in json.loads(side.read_text()).items()}
+        else:
+            dvi = svg.with_suffix(".dvi")
+            compiler, fmt = _SVG_COMPILER.get(key, ("latex", ".dvi"))
+            if not dvi.exists() and fmt == ".dvi" and svg.with_suffix(".tex").exists():
+                from manim.utils.tex_file_writing import make_tex_compilation_command
+
+                tmp = Path(tempfile.mkdtemp(prefix="render_check_dvi_"))
+                command = make_tex_compilation_command(compiler, fmt, svg.with_suffix(".tex"), tmp)
+                subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=True)
+                dvi = tmp / dvi.name
+            fonts = _glyph_fonts(svg.read_text(), dvi.read_bytes())
+            if fonts is not None:
+                part = side.with_name(f".{side.name}.{os.getpid()}.tmp")
+                part.write_text(json.dumps({str(k): list(v) for k, v in fonts.items()}))
+                os.replace(part, side)
+    except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
+        fonts = None
+    finally:
+        if tmp is not None:
+            shutil.rmtree(tmp, ignore_errors=True)
+    if fonts is None:
+        _TEX_UNREAD.add(key)
+    _SVG_FONTS[key] = fonts
+    return fonts
+
+
+def _glyph_fonts(svg_text: str, dvi: bytes) -> dict[int, tuple[str, float]] | None:
+    """Pair the SVG's glyphs, in document order, with the characters the DVI typesets, in order: dvisvgm writes
+    them so. A character with no glyph is skipped. None unless every SVG font index meets a single DVI font."""
+    chars, fonts, j = _dvi_chars(dvi), {}, 0
+    for index, code in re.findall(r"<use\b[^>]*?href=['\"]#g(\d+)-(\d+)['\"]", svg_text):
+        while j < len(chars) and chars[j][2] != int(code):
+            j += 1
+        if j == len(chars):
+            return None
+        font = (re.sub(r"\d+$", "", chars[j][0]), round(chars[j][1], 2))
+        if fonts.setdefault(int(index), font) != font:
+            return None
+        j += 1
+    return fonts
+
+
+def _dvi_chars(data: bytes) -> list[tuple[str, float, int]]:
+    """(font name, size in pt, code) of every character a DVI file typesets, in order."""
+    fonts: dict[int, tuple[str, float]] = {}
+    chars: list[tuple[int, int]] = []
+    font, i, pt_per_unit = -1, 0, 1 / 65536
+
+    def take(k: int) -> int:
+        nonlocal i
+        i += k
+        return int.from_bytes(data[i - k:i], "big")
+
+    while i < len(data):
+        op = take(1)
+        if op <= 127:
+            chars.append((font, op))
+        elif 128 <= op <= 136 and op != 132:  # set1-4, put1-4
+            chars.append((font, take(op - 127 if op <= 131 else op - 132)))
+        elif op in _DVI_SKIP:
+            i += _DVI_SKIP[op]
+        elif 171 <= op <= 234:
+            font = op - 171
+        elif 235 <= op <= 238:
+            font = take(op - 234)
+        elif 239 <= op <= 242:  # a special
+            n = take(op - 238)
+            i += n
+        elif 243 <= op <= 246:  # a font definition
+            k = take(op - 242)
+            take(4)
+            scaled = take(4)
+            take(4)
+            area, length = take(1), take(1)
+            fonts[k] = (data[i + area:i + area + length].decode("latin-1"), scaled * pt_per_unit)
+            i += area + length
+        elif op == 247:  # preamble: the unit is num/den of 1e-7 m, a point is 3514.598e-7 m
+            take(1)
+            num, den, mag = take(4), take(4), take(4)
+            pt_per_unit = num / den / 3514.598 * mag / 1000
+            n = take(1)  # not i += take(1): that reads i before take moves it
+            i += n
+        elif op == 248:  # postamble: everything typeset is before it
+            break
+        else:
+            raise ValueError(f"DVI opcode {op} at byte {i - 1}")
+    return [(*fonts[f], code) for f, code in chars]
+
+
 def _frame_bounds(scene) -> list[float]:
     """[x0, y0, x1, y1] of what the camera sees, in scene units."""
     from manim import config
@@ -781,7 +1030,7 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
     fx0, fy0, fx1, fy1 = bounds
     tol = 0.02
     found = []
-    small: dict[tuple[str, float], list[TextBox]] = {}
+    small: dict[tuple[str, float | None, float], list[TextBox]] = {}
     for b in boxes:
         over = {"left": fx0 - b.x0, "bottom": fy0 - b.y0, "right": b.x1 - fx1, "top": b.y1 - fy1}
         past = [f"the {edge} edge by {d:.2f}" for edge, d in over.items() if d > tol]
@@ -789,9 +1038,9 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
             found.append(Finding("text_offframe", ("text_offframe", b.desc),
                                  f"{b.desc} extends past {' and '.join(past)} (frame is "
                                  f"{fx1 - fx0:.1f} x {fy1 - fy0:.1f} units)", [b]))
-        if b.draws_as is not None and b.draws_as < MIN_FONT_SIZE:
-            small.setdefault((b.cls, b.font_size), []).append(b)
-    found += [_tiny_text(cls, size, group) for (cls, size), group in small.items()]
+        if b.draws_as is not None and b.draws_as < (MIN_NUMBER_SIZE if b.lone_number else MIN_FONT_SIZE):
+            small.setdefault((b.cls, b.font_size, b.draws_as), []).append(b)
+    found += [_tiny_text(cls, size, group) for (cls, size, _), group in small.items()]
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             iw = min(a.x1, b.x1) - max(a.x0, b.x0)
@@ -809,17 +1058,25 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
     return found
 
 
-def _tiny_text(cls: str, size: float, group: list[TextBox]) -> Finding:
-    """One warning for all the text of one class at one size: a row of small tick labels is one fault.
-    Its score is the count, so the detail kept is the keyframe with the most of them."""
-    n, draws_as = len(group), group[0].draws_as
-    like = "" if draws_as == size else f", which draw{'s' if n == 1 else ''} like Text at {draws_as}"
+def _tiny_text(cls: str, size: float | None, group: list[TextBox]) -> Finding:
+    """One warning for all the text of one class at one size that draws as small: a row of small tick labels is
+    one fault. Its score is the count, so the detail kept is the keyframe with the most of them."""
+    n, draws_as, pt = len(group), group[0].draws_as, group[0].pt
+    limit = f"< {MIN_NUMBER_SIZE}, for a number on its own" if all(b.lone_number for b in group) else \
+        f"< {MIN_FONT_SIZE}"
+    if pt is not None and pt < TEX_NORMAL_PT:
+        why = "script size: a sub- or superscript, or a \\tfrac" if pt <= 0.75 * TEX_NORMAL_PT else \
+            "a smaller TeX size, such as \\small"
+        like = (f"; {'its' if n == 1 else 'their'} smallest glyphs, which TeX set at {pt:g} pt of "
+                f"{TEX_NORMAL_PT} ({why}), draw like Text at {draws_as}")
+    else:
+        like = "" if draws_as == size else f", which draw{'s' if n == 1 else ''} like Text at {draws_as}"
     if n == 1:
-        detail = f"{group[0].desc} has font size {size}{like} (< {MIN_FONT_SIZE})"
+        detail = f"{group[0].desc} has font size {size}{like} ({limit})"
     else:
         names = ", ".join(b.desc for b in group[:3]) + (", ..." if n > 3 else "")
-        detail = f"{n} {cls} mobjects have font size {size}{like} (< {MIN_FONT_SIZE}): {names}"
-    return Finding("tiny_text", ("tiny_text", cls, size), detail, group, score=n)
+        detail = f"{n} {cls} mobjects have font size {size}{like} ({limit}): {names}"
+    return Finding("tiny_text", ("tiny_text", cls, size, draws_as), detail, group, score=n)
 
 
 def _box_json(b: TextBox) -> dict:
