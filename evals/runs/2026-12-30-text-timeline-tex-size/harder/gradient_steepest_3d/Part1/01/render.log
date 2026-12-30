@@ -1,0 +1,5 @@
+scene.py: ok (44.04s wall)
+  Part1: ok, 41.2s of video, 25 plays, 19 keyframes
+    [tiny_text] t=12.93s, after the play at construct:191: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')
+    [tiny_text] t=35.2s, after the play at construct:247: MathTex('\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)
+    (4 text mobjects in 3D space were not checked)

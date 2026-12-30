@@ -1,0 +1,492 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 14.5,
+  "check_overhead_s": 2.68,
+  "duration_s": 43.53,
+  "n_plays": 26,
+  "n_keyframes": 20,
+  "n_samples": 73,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "text_timeline": [
+    {
+      "text": "Two directions that stay perpendicular",
+      "seen": [
+        [
+          1.0,
+          43.53
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{v}_1",
+      "seen": [
+        [
+          2.8,
+          13.67
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{v}_1 = \\tfrac{1}{\\sqrt{5}}(1,\\ 2)",
+      "seen": [
+        [
+          2.8,
+          20.73
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{v}_2",
+      "seen": [
+        [
+          4.6,
+          13.67
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{v}_2 = \\tfrac{1}{\\sqrt{5}}(-2,\\ 1)",
+      "seen": [
+        [
+          4.6,
+          21.73
+        ]
+      ]
+    },
+    {
+      "text": "Try a different perpendicular pair of unit vectors: $\\mathbf{v}_1$ and $\\mathbf{v}_2$.",
+      "seen": [
+        [
+          5.67,
+          14.67
+        ]
+      ]
+    },
+    {
+      "text": "A\\mathbf{v}_1",
+      "seen": [
+        [
+          14.67,
+          20.2
+        ]
+      ]
+    },
+    {
+      "text": "A\\mathbf{v}_2",
+      "seen": [
+        [
+          14.67,
+          20.2
+        ]
+      ]
+    },
+    {
+      "text": "They stay perpendicular, and land exactly on the ellipse's axes.",
+      "seen": [
+        [
+          15.73,
+          23.53
+        ]
+      ]
+    },
+    {
+      "text": "A \\mathbf{v}_1 = 3\\, \\mathbf{u}_1",
+      "seen": [
+        [
+          21.73,
+          43.53
+        ]
+      ]
+    },
+    {
+      "text": "A \\mathbf{v}_2 = 2\\, \\mathbf{u}_2",
+      "seen": [
+        [
+          22.73,
+          43.53
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{u}_1 = \\tfrac{1}{\\sqrt{5}}(2,\\ 1)",
+      "seen": [
+        [
+          23.53,
+          31.07
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{u}_2 = \\tfrac{1}{\\sqrt{5}}(-1,\\ 2)",
+      "seen": [
+        [
+          23.53,
+          31.07
+        ]
+      ]
+    },
+    {
+      "text": "The stretch factors $\\sigma_1 = 3$ and $\\sigma_2 = 2$ are the singular values.",
+      "seen": [
+        [
+          24.6,
+          31.07
+        ]
+      ]
+    },
+    {
+      "text": "\\lVert A\\mathbf{x} \\rVert =",
+      "seen": [
+        [
+          32.6,
+          43.53
+        ]
+      ]
+    },
+    {
+      "text": "3.00",
+      "seen": [
+        [
+          32.6,
+          43.53
+        ]
+      ]
+    },
+    {
+      "text": "As unit $\\mathbf{x}$ circles, $\\lVert A\\mathbf{x} \\rVert$ swings between $\\sigma_2 = 2$ and $\\sigma_1 = 3$.",
+      "seen": [
+        [
+          32.6,
+          43.53
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:189",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.00.png",
+      "t": 2.0,
+      "play": 2,
+      "at": "construct:190",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.80.png",
+      "t": 2.8,
+      "play": 3,
+      "at": "construct:191",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0003.80.png",
+      "t": 3.8,
+      "play": 4,
+      "at": "construct:192",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0004.60.png",
+      "t": 4.6,
+      "play": 5,
+      "at": "construct:193",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0005.13.png",
+      "t": 5.13,
+      "play": 6,
+      "at": "construct:194",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0005.67.png",
+      "t": 5.67,
+      "play": 7,
+      "at": "construct:195",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0010.67.png",
+      "t": 10.67,
+      "play": 9,
+      "at": "construct:211",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0013.67.png",
+      "t": 13.67,
+      "play": 10,
+      "at": "construct:218",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0014.67.png",
+      "t": 14.67,
+      "play": 11,
+      "at": "construct:242",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0015.20.png",
+      "t": 15.2,
+      "play": 12,
+      "at": "construct:248",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0015.73.png",
+      "t": 15.73,
+      "play": 13,
+      "at": "construct:249",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0020.73.png",
+      "t": 20.73,
+      "play": 15,
+      "at": "construct:282",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0021.73.png",
+      "t": 21.73,
+      "play": 16,
+      "at": "construct:283",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0022.73.png",
+      "t": 22.73,
+      "play": 17,
+      "at": "construct:288",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0023.53.png",
+      "t": 23.53,
+      "play": 18,
+      "at": "construct:293",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0024.07.png",
+      "t": 24.07,
+      "play": 19,
+      "at": "construct:294",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0024.60.png",
+      "t": 24.6,
+      "play": 20,
+      "at": "construct:295",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0031.60.png",
+      "t": 31.6,
+      "play": 22,
+      "at": "construct:349",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0032.60.png",
+      "t": 32.6,
+      "play": 23,
+      "at": "construct:350",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

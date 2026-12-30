@@ -1,0 +1,3 @@
+scene.py: ok (7.49s wall)
+  Part4: ok, 33.13s of video, 20 plays, 13 keyframes
+    [tiny_text] t=6.07s, after the play at construct:78: MathTex('\\theta_0 \\text{ in radians}') has font size 26.0, which draws like Text at 17.7 (< 18)

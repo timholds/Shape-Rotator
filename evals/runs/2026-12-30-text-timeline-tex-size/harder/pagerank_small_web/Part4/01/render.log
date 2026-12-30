@@ -1,0 +1,3 @@
+scene.py: ok (12.84s wall)
+  Part4: ok, 42.2s of video, 42 plays, 24 keyframes
+    [tiny_text] t=1.53s, after the play at construct:175: 4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.133333), DecimalNumber(0.333333), DecimalNumber(0.133333), ...

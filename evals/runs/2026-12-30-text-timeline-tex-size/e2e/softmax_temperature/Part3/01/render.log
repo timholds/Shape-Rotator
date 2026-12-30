@@ -1,0 +1,5 @@
+scene.py: ok (42.61s wall)
+  Part3: ok, 34.8s of video, 23 plays, 14 keyframes
+    [tiny_text] t=1.2s, after the play at construct:168: 8 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.422761), DecimalNumber(0.256418), DecimalNumber(0.199698), ...
+    [tiny_text] t=1.2s, after the play at construct:168: MathTex('z_i/ T') has font size 26.0, which draws like Text at 17.7 (< 18)
+    [tiny_text] t=2.67s, after the play at construct:170: 4 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0.1'), MathTex('1'), MathTex('10'), ... (as at t=21.47s)

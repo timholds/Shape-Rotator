@@ -19,3 +19,5 @@ evals/runs/2026-12-26-e2e-pipeline/jobs/*/bridge/*/inbox/*.png
 # text_gap re-check: the contact sheets repeat the reference runs' own (same scenes); review/ holds the evidence
 evals/runs/2026-12-28-text-gap/**/contact_sheet.png
 evals/runs/2026-12-28-harder-prompts/jobs/*/bridge/*/inbox/*.png
+# text timeline and TeX size re-check: the contact sheets repeat the original runs' own; review/ holds the evidence
+evals/runs/2026-12-30-text-timeline-tex-size/**/contact_sheet.png

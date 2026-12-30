@@ -1,0 +1,2356 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part2/renders/03/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 66.88,
+  "check_overhead_s": 13.9,
+  "duration_s": 40.13,
+  "n_plays": 35,
+  "n_keyframes": 27,
+  "n_samples": 0,
+  "max_visible_text": 21,
+  "defects": [
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}') extends past the top edge by 1.44 (frame is 14.2 x 8.0 units)",
+      "first_t": 4.2,
+      "first_at": "construct:158",
+      "last_t": 10.33,
+      "worst_t": 4.2,
+      "n_keyframes": 6
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,') extends past the top edge by 1.22 (frame is 14.2 x 8.0 units)",
+      "first_t": 11.87,
+      "first_at": "construct:189",
+      "last_t": 40.13,
+      "worst_t": 11.87,
+      "n_keyframes": 27
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\text{rise}') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('=') extends past the top edge by 0.40 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 40.13,
+      "worst_t": 25.93,
+      "n_keyframes": 22
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('0.9') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('(') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('0.8') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex(')') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 25.93,
+      "first_at": "construct:248",
+      "last_t": 31.13,
+      "worst_t": 25.93,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('+') extends past the top edge by 0.48 (frame is 14.2 x 8.0 units)",
+      "first_t": 27.47,
+      "first_at": "construct:249",
+      "last_t": 40.13,
+      "worst_t": 27.47,
+      "n_keyframes": 12
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('1.2') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 27.47,
+      "first_at": "construct:249",
+      "last_t": 31.13,
+      "worst_t": 27.47,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('0.6') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 27.47,
+      "first_at": "construct:249",
+      "last_t": 31.13,
+      "worst_t": 27.47,
+      "n_keyframes": 3
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('0.72') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 28.67,
+      "first_at": "construct:250",
+      "last_t": 31.13,
+      "worst_t": 28.67,
+      "n_keyframes": 4
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('1.44') extends past the top edge by 0.51 (frame is 14.2 x 8.0 units)",
+      "first_t": 28.67,
+      "first_at": "construct:250",
+      "last_t": 31.13,
+      "worst_t": 28.67,
+      "n_keyframes": 2
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('D_{\\\\mathbf u} f') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:269",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('f_x') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:269",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\,u_1') extends past the top edge by 0.44 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:269",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('f_y') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:269",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\,u_2') extends past the top edge by 0.44 (frame is 14.2 x 8.0 units)",
+      "first_t": 33.13,
+      "first_at": "construct:269",
+      "last_t": 40.13,
+      "worst_t": 33.13,
+      "n_keyframes": 7
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\nabla f') extends past the top edge by 0.53 (frame is 14.2 x 8.0 units)",
+      "first_t": 34.13,
+      "first_at": "construct:270",
+      "last_t": 40.13,
+      "worst_t": 34.13,
+      "n_keyframes": 6
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\cdot') extends past the top edge by 0.39 (frame is 14.2 x 8.0 units)",
+      "first_t": 34.13,
+      "first_at": "construct:270",
+      "last_t": 40.13,
+      "worst_t": 34.13,
+      "n_keyframes": 6
+    },
+    {
+      "kind": "text_offframe",
+      "detail": "SingleStringMathTex('\\\\mathbf u') extends past the top edge by 0.44 (frame is 14.2 x 8.0 units)",
+      "first_t": 34.13,
+      "first_at": "construct:270",
+      "last_t": 40.13,
+      "worst_t": 34.13,
+      "n_keyframes": 6
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 21,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 1
+  },
+  "checker_errors": [],
+  "text_timeline": [
+    {
+      "text": "f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}",
+      "seen": [
+        [
+          0.4,
+          1.2
+        ]
+      ]
+    },
+    {
+      "text": "Zoom in on $P$.",
+      "seen": [
+        [
+          0.4,
+          5.73
+        ]
+      ]
+    },
+    {
+      "text": "P",
+      "seen": [
+        [
+          0.4,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "Up close, the hill is nearly flat: its tangent plane.",
+      "seen": [
+        [
+          6.53,
+          12.33
+        ]
+      ]
+    },
+    {
+      "text": "One unit in $x$ climbs $0.9$; one unit in $y$ climbs $1.2$.",
+      "seen": [
+        [
+          13.13,
+          22.6
+        ]
+      ]
+    },
+    {
+      "text": "f_x = 0.9",
+      "seen": [
+        [
+          14.87,
+          19.87
+        ]
+      ]
+    },
+    {
+      "text": "f_y = 1.2",
+      "seen": [
+        [
+          17.4,
+          19.87
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf u = (0.8,\\ 0.6)",
+      "seen": [
+        [
+          22.6,
+          40.13
+        ]
+      ]
+    },
+    {
+      "text": "Go $0.8$ in $x$, then $0.6$ in $y$: the same rise as along $\\mathbf u$.",
+      "seen": [
+        [
+          23.4,
+          35.33
+        ]
+      ]
+    },
+    {
+      "text": "The slope along $\\mathbf u$ is the dot product $\\nabla f \\cdot \\mathbf u$.",
+      "seen": [
+        [
+          36.13,
+          40.13
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0000.40.png",
+      "t": 0.4,
+      "play": 1,
+      "at": "construct:154",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0004.20.png",
+      "t": 4.2,
+      "play": 3,
+      "at": "construct:158",
+      "n_text": 2,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0005.73.png",
+      "t": 5.73,
+      "play": 4,
+      "at": "construct:175",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0006.13.png",
+      "t": 6.13,
+      "play": 5,
+      "at": "construct:178 > swap_caption:69",
+      "n_text": 2,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0006.53.png",
+      "t": 6.53,
+      "play": 6,
+      "at": "construct:178 > swap_caption:70",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        },
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0010.33.png",
+      "t": 10.33,
+      "play": 8,
+      "at": "construct:182",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('f(x, y) = 3 - \\\\frac{x^2}{4} - \\\\frac{y^2}')",
+          "box": [
+            -6.6,
+            2.914,
+            -3.249,
+            3.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0011.87.png",
+      "t": 11.87,
+      "play": 9,
+      "at": "construct:189",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0012.73.png",
+      "t": 12.73,
+      "play": 11,
+      "at": "construct:193 > swap_caption:69",
+      "n_text": 2,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0013.13.png",
+      "t": 13.13,
+      "play": 12,
+      "at": "construct:193 > swap_caption:70",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0014.33.png",
+      "t": 14.33,
+      "play": 13,
+      "at": "construct:204",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0014.87.png",
+      "t": 14.87,
+      "play": 14,
+      "at": "construct:205",
+      "n_text": 4,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0016.87.png",
+      "t": 16.87,
+      "play": 16,
+      "at": "construct:207",
+      "n_text": 4,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0017.40.png",
+      "t": 17.4,
+      "play": 17,
+      "at": "construct:208",
+      "n_text": 5,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0020.87.png",
+      "t": 20.87,
+      "play": 19,
+      "at": "construct:212",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0022.07.png",
+      "t": 22.07,
+      "play": 20,
+      "at": "construct:223",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0022.60.png",
+      "t": 22.6,
+      "play": 21,
+      "at": "construct:224",
+      "n_text": 4,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0023.00.png",
+      "t": 23.0,
+      "play": 22,
+      "at": "construct:228 > swap_caption:69",
+      "n_text": 3,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0023.40.png",
+      "t": 23.4,
+      "play": 23,
+      "at": "construct:228 > swap_caption:70",
+      "n_text": 4,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0025.93.png",
+      "t": 25.93,
+      "play": 25,
+      "at": "construct:248",
+      "n_text": 10,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.96,
+            2.559,
+            -5.725,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.9')",
+          "box": [
+            -5.593,
+            2.504,
+            -5.172,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -5.121,
+            2.424,
+            -5.04,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.8')",
+          "box": [
+            -5.005,
+            2.504,
+            -4.583,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -4.548,
+            2.424,
+            -4.466,
+            2.776
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0027.47.png",
+      "t": 27.47,
+      "play": 26,
+      "at": "construct:249",
+      "n_text": 15,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.96,
+            2.559,
+            -5.725,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.9')",
+          "box": [
+            -5.593,
+            2.504,
+            -5.172,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -5.121,
+            2.424,
+            -5.04,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.8')",
+          "box": [
+            -5.005,
+            2.504,
+            -4.583,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -4.548,
+            2.424,
+            -4.466,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.333,
+            2.483,
+            -4.098,
+            2.717
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.2')",
+          "box": [
+            -3.968,
+            2.512,
+            -3.567,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -3.514,
+            2.424,
+            -3.432,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.6')",
+          "box": [
+            -3.398,
+            2.504,
+            -2.976,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -2.941,
+            2.424,
+            -2.859,
+            2.776
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0028.67.png",
+      "t": 28.67,
+      "play": 27,
+      "at": "construct:250",
+      "n_text": 21,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.96,
+            2.559,
+            -5.725,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.9')",
+          "box": [
+            -5.593,
+            2.504,
+            -5.172,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -5.121,
+            2.424,
+            -5.04,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.8')",
+          "box": [
+            -5.005,
+            2.504,
+            -4.583,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -4.548,
+            2.424,
+            -4.466,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.333,
+            2.483,
+            -4.098,
+            2.717
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.2')",
+          "box": [
+            -3.968,
+            2.512,
+            -3.567,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -3.514,
+            2.424,
+            -3.432,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.6')",
+          "box": [
+            -3.398,
+            2.504,
+            -2.976,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -2.941,
+            2.424,
+            -2.859,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -2.706,
+            2.559,
+            -2.471,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.72')",
+          "box": [
+            -2.339,
+            2.504,
+            -1.744,
+            2.75
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -1.628,
+            2.483,
+            -1.393,
+            2.717
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.72')",
+          "box": [
+            -1.281,
+            2.504,
+            -0.685,
+            2.75
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -0.55,
+            2.559,
+            -0.315,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.44')",
+          "box": [
+            -0.166,
+            2.512,
+            0.42,
+            2.751
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\text{rise}')",
+          "box": [
+            -6.6,
+            2.508,
+            -6.088,
+            2.748
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.96,
+            2.559,
+            -5.725,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.9')",
+          "box": [
+            -5.593,
+            2.504,
+            -5.172,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -5.121,
+            2.424,
+            -5.04,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.8')",
+          "box": [
+            -5.005,
+            2.504,
+            -4.583,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -4.548,
+            2.424,
+            -4.466,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.333,
+            2.483,
+            -4.098,
+            2.717
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.2')",
+          "box": [
+            -3.968,
+            2.512,
+            -3.567,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('(')",
+          "box": [
+            -3.514,
+            2.424,
+            -3.432,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.6')",
+          "box": [
+            -3.398,
+            2.504,
+            -2.976,
+            2.747
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex(')')",
+          "box": [
+            -2.941,
+            2.424,
+            -2.859,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -2.706,
+            2.559,
+            -2.471,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.72')",
+          "box": [
+            -2.339,
+            2.504,
+            -1.744,
+            2.75
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -1.628,
+            2.483,
+            -1.393,
+            2.717
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('0.72')",
+          "box": [
+            -1.281,
+            2.504,
+            -0.685,
+            2.75
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -0.55,
+            2.559,
+            -0.315,
+            2.641
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('1.44')",
+          "box": [
+            -0.166,
+            2.512,
+            0.42,
+            2.751
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0033.13.png",
+      "t": 33.13,
+      "play": 29,
+      "at": "construct:269",
+      "n_text": 12,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/023_t0034.13.png",
+      "t": 34.13,
+      "play": 30,
+      "at": "construct:270",
+      "n_text": 15,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/024_t0034.73.png",
+      "t": 34.73,
+      "play": 31,
+      "at": "construct:274",
+      "n_text": 15,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/025_t0035.33.png",
+      "t": 35.33,
+      "play": 32,
+      "at": "construct:275",
+      "n_text": 15,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/026_t0035.73.png",
+      "t": 35.73,
+      "play": 33,
+      "at": "construct:279 > swap_caption:69",
+      "n_text": 14,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/027_t0036.13.png",
+      "t": 36.13,
+      "play": 34,
+      "at": "construct:279 > swap_caption:70",
+      "n_text": 15,
+      "bounds": [
+        -9.36289658590864,
+        -5.758290783882902,
+        4.8593256363135815,
+        2.2417092161170977
+      ],
+      "findings": [
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe",
+        "text_offframe"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        },
+        {
+          "desc": "MathTex('z \\\\approx 1.47 + 0.9 \\\\,\\\\Delta x + 1.2 \\\\,')",
+          "box": [
+            -6.6,
+            3.138,
+            -2.493,
+            3.462
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('D_{\\\\mathbf u} f')",
+          "box": [
+            -6.6,
+            2.455,
+            -5.932,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -5.798,
+            2.574,
+            -5.564,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_x')",
+          "box": [
+            -5.427,
+            2.455,
+            -5.129,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_1')",
+          "box": [
+            -5.026,
+            2.474,
+            -4.718,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('+')",
+          "box": [
+            -4.578,
+            2.498,
+            -4.343,
+            2.733
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('f_y')",
+          "box": [
+            -4.226,
+            2.424,
+            -3.934,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\,u_2')",
+          "box": [
+            -3.834,
+            2.474,
+            -3.517,
+            2.683
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('=')",
+          "box": [
+            -3.366,
+            2.574,
+            -3.131,
+            2.657
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\nabla f')",
+          "box": [
+            -2.997,
+            2.455,
+            -2.524,
+            2.776
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\cdot')",
+          "box": [
+            -2.4,
+            2.597,
+            -2.362,
+            2.634
+          ]
+        },
+        {
+          "desc": "SingleStringMathTex('\\\\mathbf u')",
+          "box": [
+            -2.238,
+            2.525,
+            -2.037,
+            2.686
+          ]
+        }
+      ]
+    }
+  ]
+}

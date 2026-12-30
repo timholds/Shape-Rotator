@@ -1,0 +1,5 @@
+scene.py: ok (17.62s wall)
+  Part3: ok, 54.8s of video, 43 plays, 31 keyframes
+    [tiny_text] t=1.0s, after the play at construct:253: 10 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ... (as at t=13.2s)
+    [tiny_text] t=5.33s, after the play at construct:259: 4 SingleStringMathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): SingleStringMathTex('-2'), SingleStringMathTex('-4'), SingleStringMathTex('-8'), ... (as at t=36.13s)
+    [tiny_text] t=26.53s, after the play at construct:297: MathTex('\\frac{\\partial L}{\\partial z_1} = (-4) \\') has font size 25.3, which draws like Text at 17.2 (< 18)

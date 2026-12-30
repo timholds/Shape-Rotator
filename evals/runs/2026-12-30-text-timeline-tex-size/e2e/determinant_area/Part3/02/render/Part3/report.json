@@ -1,0 +1,479 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part3/renders/02/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 7.67,
+  "check_overhead_s": 1.45,
+  "duration_s": 34.47,
+  "n_plays": 23,
+  "n_keyframes": 16,
+  "n_samples": 51,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\hat{\\\\imath}'), MathTex('\\\\hat{\\\\jmath}')",
+      "first_t": 1.0,
+      "first_at": "construct:152",
+      "last_t": 7.0,
+      "worst_t": 1.0,
+      "n_keyframes": 4
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 1,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "text_timeline": [
+    {
+      "text": "Every area scales by 5",
+      "seen": [
+        [
+          1.0,
+          34.47
+        ]
+      ]
+    },
+    {
+      "text": "\\hat{\\imath}",
+      "seen": [
+        [
+          1.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "text": "\\hat{\\jmath}",
+      "seen": [
+        [
+          1.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "text": "A = \\begin{bmatrix} 3 & 1 \\\\ 1 & 2 \\end{bmatrix}",
+      "seen": [
+        [
+          2.0,
+          27.47
+        ]
+      ]
+    },
+    {
+      "text": "\\det A = 5",
+      "seen": [
+        [
+          2.0,
+          27.47
+        ]
+      ]
+    },
+    {
+      "text": "Cut the unit square into 16 small squares",
+      "seen": [
+        [
+          2.53,
+          9.53
+        ]
+      ]
+    },
+    {
+      "text": "Each small square becomes a tile 5 times bigger",
+      "seen": [
+        [
+          10.07,
+          16.07
+        ]
+      ]
+    },
+    {
+      "text": "\\dfrac{1}{16} \\;\\to\\; \\dfrac{5}{16}",
+      "seen": [
+        [
+          12.6,
+          17.07
+        ]
+      ]
+    },
+    {
+      "text": "Curved shapes too: every area is multiplied by 5",
+      "seen": [
+        [
+          17.07,
+          27.47
+        ]
+      ]
+    },
+    {
+      "text": "\\pi (0.5)^2 \\approx 0.785",
+      "seen": [
+        [
+          18.07,
+          27.47
+        ]
+      ]
+    },
+    {
+      "text": "5 \\times 0.785 \\approx 3.93",
+      "seen": [
+        [
+          23.0,
+          27.47
+        ]
+      ]
+    },
+    {
+      "text": "\\det A = \\text{the factor by which } A \\text{ scales every area}",
+      "seen": [
+        [
+          30.0,
+          34.47
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:152",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.4,
+            -2.09,
+            -3.321,
+            -1.9
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.764,
+            -0.72,
+            -4.65,
+            -0.477
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0002.00.png",
+      "t": 2.0,
+      "play": 2,
+      "at": "construct:162",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.4,
+            -2.09,
+            -3.321,
+            -1.9
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.764,
+            -0.72,
+            -4.65,
+            -0.477
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0002.53.png",
+      "t": 2.53,
+      "play": 3,
+      "at": "construct:163",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.4,
+            -2.09,
+            -3.321,
+            -1.9
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.764,
+            -0.72,
+            -4.65,
+            -0.477
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\imath}')",
+          "box": [
+            -3.4,
+            -2.09,
+            -3.321,
+            -1.9
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\hat{\\\\jmath}')",
+          "box": [
+            -4.764,
+            -0.72,
+            -4.65,
+            -0.477
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0007.53.png",
+      "t": 7.53,
+      "play": 5,
+      "at": "construct:167",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.53.png",
+      "t": 9.53,
+      "play": 6,
+      "at": "construct:168",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.07.png",
+      "t": 10.07,
+      "play": 7,
+      "at": "construct:174",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.60.png",
+      "t": 11.6,
+      "play": 9,
+      "at": "construct:177",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0012.60.png",
+      "t": 12.6,
+      "play": 10,
+      "at": "construct:182",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0016.07.png",
+      "t": 16.07,
+      "play": 12,
+      "at": "construct:186",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0017.07.png",
+      "t": 17.07,
+      "play": 13,
+      "at": "construct:197",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0018.07.png",
+      "t": 18.07,
+      "play": 14,
+      "at": "construct:204",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0021.53.png",
+      "t": 21.53,
+      "play": 16,
+      "at": "construct:206",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0023.00.png",
+      "t": 23.0,
+      "play": 18,
+      "at": "construct:214",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0028.47.png",
+      "t": 28.47,
+      "play": 20,
+      "at": "construct:218",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0030.00.png",
+      "t": 30.0,
+      "play": 21,
+      "at": "construct:230",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0031.00.png",
+      "t": 31.0,
+      "play": 22,
+      "at": "construct:231",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

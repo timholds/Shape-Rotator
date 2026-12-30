@@ -135,7 +135,8 @@ storyboard's must_be_correct lists all of these exactly, and the bar heights (7 
 Every number on screen checks, the surfer's path included (every hop but the marked jump is a link). Layout: the
 rings through the arrowheads; captions run ahead of the action twice ("B has the most" is up for 2 s before any count
 is written; "By round 20 the shares have settled" appears at round 6); D's highlight box dips below the baseline
-(critic, minor). Part4's bar labels are DecimalNumbers at font size 26, whose digits come out 10 px tall at 480p
+(critic, minor). Part4's bar labels are DecimalNumbers at font size 26, whose digits come out 11 px tall at 480p
+(corrected on 2026-12-30 from 10 px; measured 11.1 px)
 against 16 px for Part3's Text labels at the same nominal size, so the labels shrink at the join; render_check's
 tiny_text warning compares nominal font sizes and cannot see it. 4.
 

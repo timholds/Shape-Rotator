@@ -1,0 +1,708 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.81,
+  "check_overhead_s": 2.7,
+  "duration_s": 40.27,
+  "n_plays": 40,
+  "n_keyframes": 29,
+  "n_samples": 66,
+  "max_visible_text": 22,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "text_timeline": [
+    {
+      "text": "Adding a third die",
+      "seen": [
+        [
+          1.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "3",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "4",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "5",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "6",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "7",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "8",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "9",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "10",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "11",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "12",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "13",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "14",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "15",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "16",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "17",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "18",
+      "seen": [
+        [
+          2.2,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "2 dice",
+      "seen": [
+        [
+          4.27,
+          31.87
+        ]
+      ]
+    },
+    {
+      "text": "Two dice: number of ways to make each sum.",
+      "seen": [
+        [
+          4.8,
+          8.67
+        ]
+      ]
+    },
+    {
+      "text": "Third die shows 1: every sum goes up by 1.",
+      "seen": [
+        [
+          9.4,
+          11.87
+        ]
+      ]
+    },
+    {
+      "text": "Each face adds the same triangle, shifted one step further.",
+      "seen": [
+        [
+          13.4,
+          22.47
+        ]
+      ]
+    },
+    {
+      "text": "Middle sums collect from all six copies. Edge sums, from one.",
+      "seen": [
+        [
+          23.8,
+          35.0
+        ]
+      ]
+    },
+    {
+      "text": "3 dice",
+      "seen": [
+        [
+          32.87,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "27",
+      "seen": [
+        [
+          33.47,
+          39.73
+        ]
+      ]
+    },
+    {
+      "text": "Three dice: 216 rolls, and the sharp peak has rounded off.",
+      "seen": [
+        [
+          35.73,
+          39.73
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:120",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.20.png",
+      "t": 2.2,
+      "play": 2,
+      "at": "construct:129",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.73.png",
+      "t": 3.73,
+      "play": 3,
+      "at": "construct:134",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0004.27.png",
+      "t": 4.27,
+      "play": 4,
+      "at": "construct:139",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0004.80.png",
+      "t": 4.8,
+      "play": 5,
+      "at": "construct:141",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0007.67.png",
+      "t": 7.67,
+      "play": 7,
+      "at": "construct:147",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0008.67.png",
+      "t": 8.67,
+      "play": 8,
+      "at": "construct:148",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0009.00.png",
+      "t": 9.0,
+      "play": 9,
+      "at": "construct:152",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0009.40.png",
+      "t": 9.4,
+      "play": 10,
+      "at": "construct:154",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0012.27.png",
+      "t": 12.27,
+      "play": 12,
+      "at": "construct:177",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0013.40.png",
+      "t": 13.4,
+      "play": 13,
+      "at": "construct:183",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0014.27.png",
+      "t": 14.27,
+      "play": 15,
+      "at": "construct:177",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0015.40.png",
+      "t": 15.4,
+      "play": 16,
+      "at": "construct:183",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0016.27.png",
+      "t": 16.27,
+      "play": 18,
+      "at": "construct:177",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0017.40.png",
+      "t": 17.4,
+      "play": 19,
+      "at": "construct:183",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0018.27.png",
+      "t": 18.27,
+      "play": 21,
+      "at": "construct:177",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0019.40.png",
+      "t": 19.4,
+      "play": 22,
+      "at": "construct:183",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0020.27.png",
+      "t": 20.27,
+      "play": 24,
+      "at": "construct:177",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0021.40.png",
+      "t": 21.4,
+      "play": 25,
+      "at": "construct:183",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0022.80.png",
+      "t": 22.8,
+      "play": 28,
+      "at": "construct:195",
+      "n_text": 19,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0023.80.png",
+      "t": 23.8,
+      "play": 29,
+      "at": "construct:197",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0026.80.png",
+      "t": 26.8,
+      "play": 31,
+      "at": "construct:199",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0031.87.png",
+      "t": 31.87,
+      "play": 33,
+      "at": "construct:203",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0032.87.png",
+      "t": 32.87,
+      "play": 34,
+      "at": "construct:217",
+      "n_text": 20,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0033.47.png",
+      "t": 33.47,
+      "play": 35,
+      "at": "construct:227",
+      "n_text": 22,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0035.00.png",
+      "t": 35.0,
+      "play": 36,
+      "at": "construct:232",
+      "n_text": 22,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0035.33.png",
+      "t": 35.33,
+      "play": 37,
+      "at": "construct:234",
+      "n_text": 21,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0035.73.png",
+      "t": 35.73,
+      "play": 38,
+      "at": "construct:236",
+      "n_text": 22,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/029_t0040.27.png",
+      "t": 40.27,
+      "play": 40,
+      "at": "construct:239",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

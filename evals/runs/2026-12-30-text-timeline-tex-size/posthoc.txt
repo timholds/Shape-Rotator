@@ -1,0 +1,51 @@
+## Post hoc: the checker with both fixes, against this run
+scene reports whose defects or timeline differ: 3
+  harder/gradient_steepest_3d/Part2/01/Part2: defects -2 +8; timeline texts changed 7 of 30
+    'Go $0.8$ in $x$, then $0.6$ in $y$: the same rise as along $': [[23.4, 35.33]] -> None
+    'One unit in $x$ climbs $0.9$; one unit in $y$ climbs $1.2$.': [[13.13, 22.6]] -> None
+    'The slope along $\\mathbf u$ is the dot product $\\nabla f \\cd': [[36.13, 40.13]] -> None
+    'Up close, the hill is nearly flat: its tangent plane.': [[6.53, 12.33]] -> None
+    'Zoom in on $P$.': [[4.2, 5.73]] -> None
+    'f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}': [[0.4, 1.2]] -> [[0.4, 10.33]]
+    'z \\approx 1.47 + 0.9 \\,\\Delta x + 1.2 \\,\\Delta y': None -> [[11.87, 40.13]]
+  harder/gradient_steepest_3d/Part2/02/Part2: defects -2 +8; timeline texts changed 7 of 30
+    'Go $0.8$ in $x$, then $0.6$ in $y$: the same rise as along $': [[23.4, 35.33]] -> None
+    'One unit in $x$ climbs $0.9$; one unit in $y$ climbs $1.2$.': [[13.13, 22.6]] -> None
+    'The slope along $\\mathbf u$ is the dot product $\\nabla f \\cd': [[36.13, 40.13]] -> None
+    'Up close, the hill is nearly flat: its tangent plane.': [[6.53, 12.33]] -> None
+    'Zoom in on $P$.': [[4.2, 5.73]] -> None
+    'f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}': [[0.4, 1.2]] -> [[0.4, 10.33]]
+    'z \\approx 1.47 + 0.9 \\,\\Delta x + 1.2 \\,\\Delta y': None -> [[11.87, 40.13]]
+  harder/gradient_steepest_3d/Part2/03/Part2: defects -21 +0; timeline texts changed 21 of 30
+    '(': None -> [[25.93, 31.13]]
+    ')': None -> [[25.93, 31.13]]
+    '+': None -> [[27.47, 40.13]]
+    '0.6': None -> [[27.47, 31.13]]
+    '0.72': None -> [[28.67, 31.13]]
+    '0.8': None -> [[25.93, 31.13]]
+    '0.9': None -> [[25.93, 31.13]]
+    '1.2': None -> [[27.47, 31.13]]
+    '1.44': None -> [[28.67, 31.13]]
+    '=': None -> [[25.93, 40.13]]
+    'D_{\\mathbf u} f': None -> [[33.13, 40.13]]
+    '\\,u_1': None -> [[33.13, 40.13]]
+    '\\,u_2': None -> [[33.13, 40.13]]
+    '\\cdot': None -> [[34.13, 40.13]]
+    '\\mathbf u': None -> [[34.13, 40.13]]
+    '\\nabla f': None -> [[34.13, 40.13]]
+    '\\text{rise}': None -> [[25.93, 31.13]]
+    'f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}': [[0.4, 1.2]] -> [[0.4, 10.33]]
+    'f_x': None -> [[33.13, 40.13]]
+    'f_y': None -> [[33.13, 40.13]]
+    'z \\approx 1.47 + 0.9 \\,\\Delta x + 1.2 \\,\\Delta y': None -> [[11.87, 40.13]]
+groups added or changed: 10 in 10 renders
+  P01 e2e/momentum_narrow_valley/Part1/01/Part1: 0 -> 1 texts: MathTex('-\\eta\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)
+  P02 e2e/momentum_narrow_valley/Part1/02/Part1: 0 -> 1 texts: MathTex('-\\eta\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)
+  P03 harder/backprop_numbers/Part3/01/Part3: 10 -> 11 texts: 11 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  P04 harder/backprop_numbers/Part3/02/Part3: 10 -> 11 texts: 11 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  P05 harder/gradient_steepest_3d/Part1/01/Part1: 1 -> 2 texts: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\mathbf u'), MathTex('\\nabla f')
+  P06 harder/gradient_steepest_3d/Part2/01/Part2: 0 -> 2 texts: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('f_x = 0.9'), MathTex('f_y = 1.2')
+  P07 harder/gradient_steepest_3d/Part2/02/Part2: 0 -> 3 texts: 3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('f_x = 0.9'), MathTex('f_y = 1.2'), MathTex('P')
+  P08 harder/gradient_steepest_3d/Part2/03/Part2: 0 -> 3 texts: 3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('f_x = 0.9'), MathTex('f_y = 1.2'), MathTex('P')
+  P09 harder/svd_unit_circle/Part2/01/Part2: 0 -> 2 texts: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\mathbf{v}_1'), MathTex('\\mathbf{v}_2')
+  P10 harder/svd_unit_circle/Part3/01/Part3: 0 -> 2 texts: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\mathbf{v}_1'), MathTex('\\mathbf{v}_2')

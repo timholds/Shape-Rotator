@@ -1,0 +1,149 @@
+## 1. Recall on the two false claims
+FOUND harder/wagon_wheel_aliasing/Part2/01: 'A video is a series of snapshots: 30 every second.' seen [[4.0, 7.0]], on screen 3.7-7.3 s
+FOUND harder/wagon_wheel_aliasing/Part2/02: 'But real spokes all look alike, so which is which?' seen [[18.93, 23.13]], on screen 18.7-23.2 s
+
+## 2. Defect parity, checker errors, overhead
+scene reports: 94; defect differences: 0; checker errors: 0 (reference 0)
+median overhead: 18.8% (reference 18.3%)
+
+## 3-4. tiny_text: reference warnings kept, new groups explained
+reference warnings with no group now: 0
+renders with a tiny_text warning: reference 0, new 39 of 94
+new groups: 62; outside the TeX 18-26.4 band: 0
+  G01 v2set/mse_vs_mae/A/NormsOfResiduals t=18.07: Tex('The outlier barely moves $L_1$, pulls $L') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G02 v2set/mse_vs_mae/B/NormsOfResiduals t=18.07: Tex('The outlier barely moves $L_1$, pulls $L') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G03 v2set/mse_vs_mae/B2/NormsOfResiduals t=8.6: MathTex('r = (+0.26,\\ +0.13,\\ -0.20,\\ -0.33,\\ -0.') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G04 e2e/bayes_medical_test/Part4/01/Part4 t=24.8: 11 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0\\%'), MathTex('10\\%'), MathTex('20\\%'), ...
+  G05 e2e/bayes_medical_test/Part4/01/Part4 t=2.0: Tex('$D$ = has the disease \\quad $H$ = health') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G06 e2e/bayes_medical_test/Part4/02/Part4 t=24.8: 11 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0\\%'), MathTex('10\\%'), MathTex('20\\%'), ...
+  G07 e2e/bayes_medical_test/Part4/02/Part4 t=2.0: Tex('$D$ = has the disease \\quad $H$ = health') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G08 e2e/bayes_medical_test/Part4/03/Part4 t=24.8: 11 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0\\%'), MathTex('10\\%'), MathTex('20\\%'), ...
+  G09 e2e/bayes_medical_test/Part4/03/Part4 t=2.0: Tex('$D$ = has the disease \\quad $H$ = health') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G10 e2e/determinant_area/Part1/01/Part1 t=2.0: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\hat{\\imath}'), MathTex('\\hat{\\jmath}')
+  G11 e2e/determinant_area/Part2/01/Part2 t=1.0: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\hat{\\imath}'), MathTex('\\hat{\\jmath}')
+  G12 e2e/determinant_area/Part3/01/Part3 t=1.0: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\hat{\\imath}'), MathTex('\\hat{\\jmath}')
+  G13 e2e/determinant_area/Part3/02/Part3 t=1.0: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\hat{\\imath}'), MathTex('\\hat{\\jmath}')
+  G14 e2e/determinant_area/Part4/01/Part4 t=1.0: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\hat{\\imath}'), MathTex('\\hat{\\jmath}')
+  G15 e2e/dice_bell_curve/Part1/01/Part1 t=2.6: MathTex('\\frac{1}{6}') has font size 24.0, which draws like Text at 16.3 (< 18)
+  G16 e2e/fourier_square_wave/Part1/01/Part1 t=3.0: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('1'), MathTex('-1')
+  G17 e2e/fourier_square_wave/Part1/01/Part1 t=5.53: MathTex('f(x)') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G18 e2e/fourier_square_wave/Part1/02/Part1 t=3.0: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('1'), MathTex('-1')
+  G19 e2e/fourier_square_wave/Part1/02/Part1 t=5.53: MathTex('f(x)') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G20 e2e/fourier_square_wave/Part2/01/Part2 t=12.53: 7 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('1'), MathTex('-1'), MathTex('-0.5'), ...
+  G21 e2e/fourier_square_wave/Part3/01/Part3 t=2.6: 5 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('1'), MathTex('-1'), MathTex('-0.5'), ...
+  G22 e2e/fourier_square_wave/Part4/01/Part4 t=1.0: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('1'), MathTex('-1')
+  G23 e2e/momentum_narrow_valley/Part4/01/Part4 t=16.67: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\propto \\kappa'), MathTex('\\propto \\sqrt{\\kappa}')
+  G24 e2e/softmax_temperature/Part1/01/Part1 t=20.0: 4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.597695), DecimalNumber(0.21988), DecimalNumber(0.133364), ...
+  G25 e2e/softmax_temperature/Part1/01/Part1 t=27.33: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0'), MathTex('1')
+  G26 e2e/softmax_temperature/Part1/01/Part1 t=5.27: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('z_i'), MathTex('2.0'), MathTex('1.0'), ...
+  G27 e2e/softmax_temperature/Part2/01/Part2 t=2.53: 4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.597695), DecimalNumber(0.21988), DecimalNumber(0.133364), ...
+  G28 e2e/softmax_temperature/Part2/01/Part2 t=2.53: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('2.0'), MathTex('1.0'), MathTex('0.5'), ...
+  G29 e2e/softmax_temperature/Part2/02/Part2 t=2.53: 4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.597695), DecimalNumber(0.21988), DecimalNumber(0.133364), ...
+  G30 e2e/softmax_temperature/Part2/02/Part2 t=2.53: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('2.0'), MathTex('1.0'), MathTex('0.5'), ...
+  G31 e2e/softmax_temperature/Part3/01/Part3 t=1.2: 8 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.422761), DecimalNumber(0.256418), DecimalNumber(0.199698), ...
+  G32 e2e/softmax_temperature/Part3/01/Part3 t=21.47: 4 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0.1'), MathTex('1'), MathTex('10'), ...
+  G33 e2e/softmax_temperature/Part3/01/Part3 t=1.2: MathTex('z_i/ T') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G34 e2e/softmax_temperature/Part4/01/Part4 t=4.67: 2 SingleStringMathTex mobjects have font size 25.1, which draw like Text at 17.1 (< 18): SingleStringMathTex('2.0'), SingleStringMathTex('1.0')
+  G35 e2e/softmax_temperature/Part4/01/Part4 t=6.07: 3 SingleStringMathTex mobjects have font size 25.2, which draw like Text at 17.1 (< 18): SingleStringMathTex(')/'), SingleStringMathTex('T}'), SingleStringMathTex('T}')
+  G36 harder/backprop_numbers/Part1/01/Part1 t=13.73: 9 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G37 harder/backprop_numbers/Part2/01/Part2 t=1.0: 9 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G38 harder/backprop_numbers/Part2/02/Part2 t=1.0: 9 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G39 harder/backprop_numbers/Part3/01/Part3 t=26.53: MathTex('\\frac{\\partial L}{\\partial z_1} = (-4) \\') has font size 25.3, which draws like Text at 17.2 (< 18)
+  G40 harder/backprop_numbers/Part3/01/Part3 t=13.2: 10 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G41 harder/backprop_numbers/Part3/01/Part3 t=36.13: 4 SingleStringMathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): SingleStringMathTex('-2'), SingleStringMathTex('-4'), SingleStringMathTex('-8'), ...
+  G42 harder/backprop_numbers/Part3/02/Part3 t=27.4: MathTex('\\frac{\\partial L}{\\partial z_1} = (-4) \\') has font size 25.3, which draws like Text at 17.2 (< 18)
+  G43 harder/backprop_numbers/Part3/02/Part3 t=14.07: 10 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G44 harder/backprop_numbers/Part3/02/Part3 t=15.67: 2 SingleStringMathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): SingleStringMathTex('-2'), SingleStringMathTex('-4')
+  G45 harder/backprop_numbers/Part4/01/Part4 t=34.6: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('\\partial L / \\partial z_1 \\,=\\, -4'), MathTex('=\\, 2')
+  G46 harder/backprop_numbers/Part4/01/Part4 t=33.2: MathTex('\\frac{\\partial L}{\\partial w_1} = (\\hat{') has font size 25.4, which draws like Text at 17.3 (< 18)
+  G47 harder/backprop_numbers/Part4/01/Part4 t=20.87: 14 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...
+  G48 harder/gradient_steepest_3d/Part1/01/Part1 t=12.93: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')
+  G49 harder/gradient_steepest_3d/Part1/01/Part1 t=35.2: MathTex('\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G50 harder/gradient_steepest_3d/Part3/01/Part3 t=17.8: 7 MathTex mobjects have font size 22.0, which draw like Text at 15.0 (< 18): MathTex('-180^\\circ'), MathTex('-90^\\circ'), MathTex('0^\\circ'), ...
+  G51 harder/gradient_steepest_3d/Part3/01/Part3 t=17.8: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\nabla f = (0.9,\\ 1.2)'), MathTex('\\mathbf u'), MathTex('\\theta'), ...
+  G52 harder/gradient_steepest_3d/Part3/02/Part3 t=17.8: 7 MathTex mobjects have font size 22.0, which draw like Text at 15.0 (< 18): MathTex('-180^\\circ'), MathTex('-90^\\circ'), MathTex('0^\\circ'), ...
+  G53 harder/gradient_steepest_3d/Part3/02/Part3 t=17.8: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\nabla f = (0.9,\\ 1.2)'), MathTex('\\mathbf u'), MathTex('\\theta'), ...
+  G54 harder/pagerank_small_web/Part4/01/Part4 t=1.53: 4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.133333), DecimalNumber(0.333333), DecimalNumber(0.133333), ...
+  G55 harder/pendulum_amplitude/Part2/01/Part2 t=12.87: 6 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('30^\\circ'), MathTex('60^\\circ'), MathTex('90^\\circ'), ...
+  G56 harder/pendulum_amplitude/Part2/01/Part2 t=18.53: 6 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\theta'), MathTex('mg\\sin\\theta'), MathTex('\\theta'), ...
+  G57 harder/pendulum_amplitude/Part3/01/Part3 t=23.6: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0^\\circ'), MathTex('30^\\circ'), MathTex('60^\\circ'), ...
+  G58 harder/pendulum_amplitude/Part3/01/Part3 t=15.2: 8 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\theta'), MathTex('\\theta'), MathTex('\\sin\\theta'), ...
+  G59 harder/pendulum_amplitude/Part4/01/Part4 t=6.07: MathTex('\\theta_0 \\text{ in radians}') has font size 26.0, which draws like Text at 17.7 (< 18)
+  G60 harder/svd_unit_circle/Part1/01/Part1 t=20.13: 3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('A\\mathbf{e}_1'), MathTex('A\\mathbf{e}_2'), MathTex('71.6^\\circ')
+  G61 harder/wagon_wheel_aliasing/Part4/01/Part4 t=38.13: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0^\\circ'), MathTex('36^\\circ'), MathTex('72^\\circ'), ...
+  G62 harder/wagon_wheel_aliasing/Part4/02/Part4 t=38.13: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0^\\circ'), MathTex('36^\\circ'), MathTex('72^\\circ'), ...
+
+## 5. Timeline size
+texts per scene report: median 19, max 48; cut at 120: 0
+characters added to the critic's message: median 951, max 2163
+
+## 6. Critic small-text complaints (judge each against the warnings listed)
+* e2e/determinant_area/Part3/01 (critic, minor): The panel line '1/16 -> 5/16' is set with \tfrac at font size 34. Its digits are only about 6 to 7 px tall, much smaller than 'det A = 5' just above it. At 854x480 the denominators '16' are hard to make out.
+    reference warnings: []
+    new warnings:       ["2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\hat{\\\\imath}'), MathTex('\\\\hat{\\\\jmath}')"]
+* e2e/dice_bell_curve/Part1/01 (critic, minor): The 1/6 tick label on the 'chance' axis is the smallest text on screen. Its digits are only about 9-10 px tall with a hairline fraction bar, clearly smaller than the 1-6 tick labels below. It is the only place the chance value 1/6 appears in this beat, and it takes a squint to read.
+    reference warnings: []
+    new warnings:       ["MathTex('\\\\frac{1}{6}') has font size 24.0, which draws like Text at 16.3 (< 18)"]
+* e2e/momentum_narrow_valley/Part1/02 (critic, minor): The caption 'A bigger step, eta = 2.1, bounces out of the valley' is drawn in the Tex font at about two-thirds the size of every other caption (about 8 px per character against about 13 px). At 854x480 it is small and thin, and it does not look like the other captions.
+    reference warnings: []
+    new warnings:       []
+* e2e/momentum_narrow_valley/Part1/02 (critic, minor): The YELLOW '-eta grad f' label next to the arrow is tiny, about 10 px tall, much smaller than the 'along: 0.38' and 'across: 1.9' labels beside it. The eta and nabla glyphs are hard to make out.
+    reference warnings: []
+    new warnings:       []
+* e2e/momentum_narrow_valley/Part2/01 (critic, minor): The \tfrac coefficients in the two panel sums (1/2, 1/4, 1/8 and the result 2/3) come out as digits about 8 px tall at 854x480, smaller than the size-26 labels and much smaller than the 1 and = 2 beside them. The '= 2/3' result in particular is the smallest text in the right panel. The same tiny fractions appear in the unrolled sum in image 5.
+    reference warnings: []
+    new warnings:       []
+* e2e/momentum_narrow_valley/Part3/01 (critic, minor): The first caption ('Same start, same step size η = 1.9; momentum adds β = 0.5', rendered with Tex) is noticeably smaller and thinner than the other two captions, which are plain Text: its letters are only about 70% as wide (roughly 9 px against 12 to 13 px per character). This is the caption that carries the key values η = 1.9 and β = 0.5, so it is the hardest one to read at 854x480, and the jump in size between captions looks inconsistent.
+    reference warnings: []
+    new warnings:       []
+* e2e/momentum_narrow_valley/Part4/01 (critic, minor): The second-line labels '∝ κ' and '∝ √κ' are much smaller than the 'plain GD' and 'tuned momentum' lines above them, roughly 8 px tall at 854x480. The √ is hard to make out, especially in GREEN. These labels state each bar's scaling law, so they should be easy to read.
+    reference warnings: []
+    new warnings:       ["2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\propto \\\\kappa'), MathTex('\\\\propto \\\\sqrt{\\\\kappa}')"]
+* e2e/momentum_narrow_valley/Part4/01 (critic, minor): The Tex caption 'Tune β to the valley: steps grow like √κ, not κ' comes out noticeably smaller and thinner than the plain-Text captions before and after it (compare images 6 and 17). It is harder to read and looks out of place.
+    reference warnings: []
+    new warnings:       ["2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\propto \\\\kappa'), MathTex('\\\\propto \\\\sqrt{\\\\kappa}')"]
+* e2e/softmax_temperature/Part1/01 (critic, minor): In the worked example p_mat = e^{2.0}/(e^{2.0}+e^{1.0}+e^{0.5}+e^{-0.5}), the exponents are the smallest text in the scene, only about 7 px tall. They carry the scores and the word colours, and the dim purple e^{-0.5} is hard to make out. The line spans only about 4.1 of the panel's 5.4 units, so there is room to make it bigger.
+    reference warnings: []
+    new warnings:       ["5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('z_i'), MathTex('2.0'), MathTex('1.0'), ...", '4 DecimalNumber mobjects have font size 26.0, which draw like Text at 17.7 (< 18): DecimalNumber(0.597695), DecimalNumber(0.21988), DecimalNumber(0.133364), ...', "2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0'), MathTex('1')"]
+* harder/backprop_numbers/Part3/01 (critic, minor): The orange tag 'dL/dw_1 = -8' above the w_1 label is the scene's headline result and the one object handed to scene 4. But its \tfrac makes the 'dL' and 'dw_1' glyphs only about 6 px tall at 854x480, so the viewer can barely tell which derivative the -8 belongs to.
+    reference warnings: []
+    new warnings:       ["10 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('h_1'), MathTex('h_2'), ...", "4 SingleStringMathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): SingleStringMathTex('-2'), SingleStringMathTex('-4'), SingleStringMathTex('-8'), ...", "MathTex('\\\\frac{\\\\partial L}{\\\\partial z_1} = (-4) \\\\') has font size 25.3, which draws like Text at 17.2 (< 18)"]
+* harder/gradient_steepest_3d/Part1/01 (critic, minor): The 'y' axis label sits on the face of the dome, just right of the summit at screen (434, 238). It is a small GREY_A letter on the light-blue checkerboard and is hard to pick out. It looks more like a mark on the surface than an axis label, because the end of the y-axis is hidden behind the dome.
+    reference warnings: []
+    new warnings:       ["2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')", "MathTex('\\\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)"]
+* harder/gradient_steepest_3d/Part1/01 (critic, minor): In formula line 2, the \tfrac{x}{2} is set at script size. At 854x480 the teal x and 2 are only a few pixels tall and much smaller than the rest of the line, so '-x/2' is the hardest part of the formula to read.
+    reference warnings: []
+    new warnings:       ["2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')", "MathTex('\\\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)"]
+* harder/gradient_steepest_3d/Part2/02 (critic, major): The label 'f_x = 0.9' near the tip of the TEAL arrow comes out as dark, muddy text on a dark box, with the dome's grid lines running through it. At this size it is hard to read. The PINK 'f_y = 1.2' label beside it is bright and clear, so the TEAL label looks shaded or occluded as a 3D object rather than drawn on top.
+    reference warnings: []
+    new warnings:       []
+* harder/pendulum_amplitude/Part2/01 (critic, minor): The first two captions ('Only the part of gravity along the arc pulls it back: mg sin θ.' and 'For small angles, sin θ is almost exactly θ (in radians).') are Tex. They render much smaller than the later Text captions (images 17, 22, 24): about 445 px wide for 55 characters, against about 756 px for 60. The first two are small to read at 854x480, and the caption size visibly jumps partway through the scene.
+    reference warnings: []
+    new warnings:       ["6 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\theta'), MathTex('mg\\\\sin\\\\theta'), MathTex('\\\\theta'), ...", "6 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('30^\\\\circ'), MathTex('60^\\\\circ'), MathTex('90^\\\\circ'), ..."]
+* harder/pendulum_amplitude/Part4/01 (critic, minor): The qualifier 'θ_0 in radians' under the formula is by far the smallest text on screen. Its lowercase letters are about 6 px tall, roughly half the height of the caption letters, because a Tex at font_size 26 renders much smaller than the Text captions at 30. A viewer needs this qualifier to see why 10° becomes 0.1745 in the worked example, yet it reads like fine print squeezed under a large formula.
+    reference warnings: []
+    new warnings:       ["MathTex('\\\\theta_0 \\\\text{ in radians}') has font size 26.0, which draws like Text at 17.7 (< 18)"]
+* harder/svd_unit_circle/Part2/01 (critic, minor): In the u1 and u2 definition lines (size 28), the \tfrac{1}{\sqrt{5}} prefactor renders at script size: the '1' and the 'sqrt 5' are only about 6 to 7 px tall at 854x480, which makes them the hardest text in the scene to read. These lines take up less than half the sidebar's width, so there is room to make them bigger.
+    reference warnings: []
+    new warnings:       []
+* harder/svd_unit_circle/Part3/01 (critic, minor): The 1/sqrt5 prefactor in the sidebar matrices for V^T (and later U) is set as \tfrac. Its digits are only about 7 px tall, much smaller than the matrix entries and the smallest text on screen. This prefactor is what makes V^T and U rotations, and at 854x480 it is hard to read.
+    reference warnings: []
+    new warnings:       []
+* harder/svd_unit_circle/Part4/01 (critic, minor): The three captions come out at clearly different sizes. The first caption ('Rotate, stretch along perpendicular axes, rotate.', image 5) is plain Text and is large. The second and third captions are Tex with inline math and are about two-thirds as tall: compare image 8 and image 14. So the take-away line at the end ('Every matrix has an SVD, though U or V may also flip the plane.') is the smallest caption in the scene, and its U and V are small at 854x480. The jump in size between captions is noticeable.
+    reference warnings: []
+    new warnings:       []
+* harder/wagon_wheel_aliasing/Part2/01 (critic, minor): The four per-second lines that end the scene ('Real: 60° × 30 = 1800°/s', '= 5 turns/s forward', 'Seen: 12° × 30 = 360°/s', '= 1 turn/s backward') render noticeably smaller and thinner than the size-26 Text lines they replace. The glyphs are only about 10 px tall at 854x480, and the thin red strokes are hard to read. These are the scene's main numbers and the picture held into the crossfade.
+    reference warnings: []
+    new warnings:       []
+* harder/wagon_wheel_aliasing/Part2/01 (critic, minor): In '1 frame every 1/30 s', the \tfrac makes the '1' and '30' tiny, about 7-8 px tall, so the one number the formula exists to show is the hardest part to read.
+    reference warnings: []
+    new warnings:       []
+* harder/wagon_wheel_aliasing/Part3/01 (critic, minor): The rule 'seen = true − (nearest multiple of 72°)' and the four table rows (MathTex at size 30) are visibly smaller than the caption and smaller than the size-26 Text readouts earlier in the same column. The thin green lowercase 'nearest multiple of 72°' is especially small at 854x480. This is the scene's main takeaway, and it has the least legible text in the frame, though the right column has empty space to spare.
+    reference warnings: []
+    new warnings:       []
+* harder/wagon_wheel_aliasing/Part4/02 (critic, minor): In the readout 'car speed ≈ 36 km/h', the number is a LaTeX DecimalNumber that is clearly smaller than the surrounding words and in a different font. The figure that matters most (22, 43, 86, 36) is the hardest part of the readout to read, and it looks like a leftover glyph rather than part of the sentence.
+    reference warnings: []
+    new warnings:       ["10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0^\\\\circ'), MathTex('36^\\\\circ'), MathTex('72^\\\\circ'), ..."]
+* harder/wagon_wheel_aliasing/Part4/02 (critic, minor): The tick labels ('0°' to '144°', '+36°', '0°', '−36°') and especially the YELLOW '60°' and '132°' labels on the final picture are tiny, only about 8 px tall at 854x480 and noticeably smaller than the size-24 'on video' label. The 60°/132° labels mark the two speeds the whole ending is about, and they are barely legible.
+    reference warnings: []
+    new warnings:       ["10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0^\\\\circ'), MathTex('36^\\\\circ'), MathTex('72^\\\\circ'), ..."]

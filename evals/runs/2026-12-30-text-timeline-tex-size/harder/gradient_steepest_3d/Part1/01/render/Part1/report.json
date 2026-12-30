@@ -1,0 +1,861 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/gradient_steepest_3d/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 42.93,
+  "check_overhead_s": 9.72,
+  "duration_s": 41.2,
+  "n_plays": 25,
+  "n_keyframes": 19,
+  "n_samples": 0,
+  "max_visible_text": 9,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')",
+      "first_t": 12.93,
+      "first_at": "construct:191",
+      "last_t": 41.2,
+      "worst_t": 12.93,
+      "n_keyframes": 16
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('\\\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)",
+      "first_t": 35.2,
+      "first_at": "construct:247",
+      "last_t": 41.2,
+      "worst_t": 35.2,
+      "n_keyframes": 3
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 2,
+    "unchecked_3d_text": 4
+  },
+  "checker_errors": [],
+  "text_timeline": [
+    {
+      "text": "Why does the gradient point the steepest way uphill?",
+      "seen": [
+        [
+          1.53,
+          10.07
+        ]
+      ]
+    },
+    {
+      "text": "x",
+      "seen": [
+        [
+          4.07,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "y",
+      "seen": [
+        [
+          4.07,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "z",
+      "seen": [
+        [
+          4.07,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "P",
+      "seen": [
+        [
+          5.0,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "You stand at $P$ on a hill whose height is $z = f(x, y)$.",
+      "seen": [
+        [
+          5.4,
+          10.07
+        ]
+      ]
+    },
+    {
+      "text": "f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}{2}",
+      "seen": [
+        [
+          11.6,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "P = (-1.8,\\ -1.2)",
+      "seen": [
+        [
+          12.33,
+          34.67
+        ]
+      ]
+    },
+    {
+      "text": "Walk away from $P$ in direction $\\mathbf u$. How steep is it?",
+      "seen": [
+        [
+          12.93,
+          17.13
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf u",
+      "seen": [
+        [
+          14.13,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "\\text{slope} =",
+      "seen": [
+        [
+          14.67,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "0.90",
+      "seen": [
+        [
+          14.67,
+          27.13
+        ]
+      ]
+    },
+    {
+      "text": "Every direction has its own slope: up, down, or level.",
+      "seen": [
+        [
+          17.93,
+          29.13
+        ]
+      ]
+    },
+    {
+      "text": "1.50",
+      "seen": [
+        [
+          29.13,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "Steepest climb: slope $1.50$, at $53.13^\\circ$ from the $x$-axis.",
+      "seen": [
+        [
+          29.93,
+          34.67
+        ]
+      ]
+    },
+    {
+      "text": "\\nabla f",
+      "seen": [
+        [
+          35.2,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "\\nabla f = \\big( -\\tfrac{x}{2} ,\\ -y \\big) = ( 0.9 ,\\ 1.2 ) \\text{ at } P",
+      "seen": [
+        [
+          36.4,
+          41.2
+        ]
+      ]
+    },
+    {
+      "text": "The gradient points exactly that way. Why?",
+      "seen": [
+        [
+          36.4,
+          41.2
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.53.png",
+      "t": 1.53,
+      "play": 1,
+      "at": "construct:99",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0004.07.png",
+      "t": 4.07,
+      "play": 2,
+      "at": "construct:100",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.60.png",
+      "t": 4.6,
+      "play": 3,
+      "at": "construct:105",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0005.00.png",
+      "t": 5.0,
+      "play": 4,
+      "at": "construct:106",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0005.40.png",
+      "t": 5.4,
+      "play": 5,
+      "at": "construct:108",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.60.png",
+      "t": 10.6,
+      "play": 7,
+      "at": "construct:187",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.60.png",
+      "t": 11.6,
+      "play": 8,
+      "at": "construct:188",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0012.33.png",
+      "t": 12.33,
+      "play": 9,
+      "at": "construct:189",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0012.93.png",
+      "t": 12.93,
+      "play": 10,
+      "at": "construct:191",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0014.13.png",
+      "t": 14.13,
+      "play": 11,
+      "at": "construct:192",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0014.67.png",
+      "t": 14.67,
+      "play": 12,
+      "at": "construct:196",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0017.53.png",
+      "t": 17.53,
+      "play": 14,
+      "at": "construct:224",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0017.93.png",
+      "t": 17.93,
+      "play": 15,
+      "at": "construct:226",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0029.13.png",
+      "t": 29.13,
+      "play": 18,
+      "at": "construct:231",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0029.53.png",
+      "t": 29.53,
+      "play": 19,
+      "at": "construct:232",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0029.93.png",
+      "t": 29.93,
+      "play": 20,
+      "at": "construct:234",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0034.67.png",
+      "t": 34.67,
+      "play": 22,
+      "at": "construct:246",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0035.20.png",
+      "t": 35.2,
+      "play": 23,
+      "at": "construct:247",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\nabla f')",
+          "box": [
+            6.17,
+            3.04,
+            6.531,
+            3.286
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0036.40.png",
+      "t": 36.4,
+      "play": 24,
+      "at": "construct:249",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\nabla f')",
+          "box": [
+            6.17,
+            3.04,
+            6.531,
+            3.286
+          ]
+        },
+        {
+          "desc": "MathTex('x')",
+          "box": [
+            6.52,
+            1.844,
+            6.644,
+            1.956
+          ]
+        },
+        {
+          "desc": "MathTex('y')",
+          "box": [
+            5.243,
+            3.1,
+            5.357,
+            3.261
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\nabla f')",
+          "box": [
+            6.17,
+            3.04,
+            6.531,
+            3.286
+          ]
+        }
+      ]
+    }
+  ]
+}

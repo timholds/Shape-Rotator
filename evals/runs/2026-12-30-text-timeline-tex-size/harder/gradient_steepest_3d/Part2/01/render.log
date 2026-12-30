@@ -1,0 +1,6 @@
+scene.py: ok (64.16s wall)
+  Part2: ok, 40.13s of video, 35 plays, 27 keyframes
+    [text_offframe] t=0.4s, after the play at construct:126: MathTex('f(x, y) = 3 - \\frac{x^2}{4} - \\frac{y^2}') extends past the left edge by 0.24 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=0.4s, after the play at construct:126: Tex('Zoom in on $P$.') extends past the bottom edge by 0.35 (frame is 14.2 x 8.0 units)
+    [text_offframe] t=11.87s, after the play at construct:152: MathTex('z \\approx 1.47 + 0.9 \\,\\Delta x + 1.2 \\,') extends past the top edge by 0.36 (frame is 14.2 x 8.0 units)
+    (1 text mobjects in 3D space were not checked)

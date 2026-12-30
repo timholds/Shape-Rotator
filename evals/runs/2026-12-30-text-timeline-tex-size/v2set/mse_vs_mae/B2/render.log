@@ -1,0 +1,3 @@
+scene.py: ok (33.6s wall)
+  NormsOfResiduals: ok, 76.67s of video, 47 plays, 37 keyframes
+    [tiny_text] t=8.6s, after the play at construct:33 > regression:66: MathTex('r = (+0.26,\\ +0.13,\\ -0.20,\\ -0.33,\\ -0.') has font size 26.0, which draws like Text at 17.7 (< 18)

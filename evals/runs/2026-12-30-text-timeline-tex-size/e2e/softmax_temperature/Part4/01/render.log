@@ -1,0 +1,4 @@
+scene.py: ok (15.36s wall)
+  Part4: ok, 48.2s of video, 58 plays, 38 keyframes
+    [tiny_text] t=4.67s, after the play at construct:184: 2 SingleStringMathTex mobjects have font size 25.1, which draw like Text at 17.1 (< 18): SingleStringMathTex('2.0'), SingleStringMathTex('1.0')
+    [tiny_text] t=4.67s, after the play at construct:184: 3 SingleStringMathTex mobjects have font size 25.2, which draw like Text at 17.1 (< 18): SingleStringMathTex(')/'), SingleStringMathTex('T}'), SingleStringMathTex('T}') (as at t=6.07s)

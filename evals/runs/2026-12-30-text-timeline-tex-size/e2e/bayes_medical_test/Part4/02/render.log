@@ -1,0 +1,4 @@
+scene.py: ok (17.7s wall)
+  Part4: ok, 49.33s of video, 31 plays, 21 keyframes
+    [tiny_text] t=2.0s, after the play at construct:173: Tex('$D$ = has the disease \\quad $H$ = health') has font size 26.0, which draws like Text at 17.7 (< 18)
+    [tiny_text] t=24.8s, after the play at construct:243: 11 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('0\\%'), MathTex('10\\%'), MathTex('20\\%'), ...

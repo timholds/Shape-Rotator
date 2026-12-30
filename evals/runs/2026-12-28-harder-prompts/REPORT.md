@@ -23,9 +23,10 @@ The run exposed three things to fix:
 1. The critic cannot tell "absent" from "not sampled". Its two false serious claims came from that, and one cost a
    revision round.
 2. render_check was blind to text cut off at the edge of a 3D scene whose camera frame centre had moved. This was fixed
-   after the run (7c3116f), and the fixed checker now reports it on the render where it happened.
+   after the run (7c3116f), and the fixed checker now reports it on the render where it happened. (Corrected on
+   2026-12-30: 7c3116f fixed this only for a centre moved before the first frame. See finding 4.)
 3. render_check's tiny-text warning compares nominal font sizes. At the same nominal size, `MathTex` and
-   `DecimalNumber` digits come out about 60% as tall as `Text`, so small LaTeX labels go unreported.
+   `DecimalNumber` digits come out about two thirds as tall as `Text` (0.68), so small LaTeX labels go unreported.
 
 The fixed ending rule works: no scene ends on an empty frame, against 17 of 24 in the first run.
 
@@ -137,12 +138,18 @@ arrowheads, and its captions run ahead of the action.
 - *After the run.* 7c3116f makes the frame follow the camera's centre. Re-run on the first render, the fixed checker
   reports 3 `text_offframe` findings: the formula past the left edge, a caption past the bottom and a formula past the
   top.
+- *Corrected on 2026-12-30.* The formula past the top was false, and four later captions below the frame were missed.
+  Cairo keeps drawing text fixed in the frame where the first frame put it, so a later `move_camera(frame_center=...)`
+  does not move that text, but 7c3116f moved the checker's frame with it. Measured against the frame as drawn, the first
+  render has 9 findings: four parts of the formula lines past the left edge, and all five captions past the bottom.
+  See `2026-12-30-text-timeline-tex-size/REPORT.md`.
 
 A second blind spot showed up in grading. The `tiny_text` warning compares nominal font sizes with `MIN_FONT_SIZE`
 (18), but LaTeX and `Text` at the same size do not render at the same height. PageRank's Part4 bar labels are
-`DecimalNumber`s at size 26, whose digits are 10 px tall at 480p. Part3's are `Text` at size 26 and 16 px tall, so the
+`DecimalNumber`s at size 26, whose digits are 11 px tall at 480p. Part3's are `Text` at size 26 and 16 px tall, so the
 labels visibly shrink at the join. The pendulum's `Tex` captions show the same effect. Measuring the rendered glyph
-height instead would make the warning mean what it says.
+height instead would make the warning mean what it says. (Corrected on 2026-12-30: this paragraph and finding 3 first
+said 10 px and 60%, from an estimate. Measured: 11.1 px against 16.4 px for a digit at size 26, a ratio of 0.68.)
 
 **5. The ending fix works.** No final scene ends on an empty frame (first run: 17 of 24). Each scene holds its
 `hands_off` picture, and the assembler's 0.5 s crossfade into the next scene's redrawn picture does not show.

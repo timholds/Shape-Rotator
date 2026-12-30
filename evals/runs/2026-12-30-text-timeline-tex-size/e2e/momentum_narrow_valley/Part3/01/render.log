@@ -1,0 +1,3 @@
+scene.py: ok (15.73s wall)
+  Part3: ok, 31.33s of video, 21 plays, 15 keyframes
+    [text_gap] t=21.47s, after the play at construct:235: Text('distance to minimum') and Text('momentum: 0.09 at step 20') overlap by 0.12 along 0.28 units of facing edge (minimum gap 0.05): they read as one block
