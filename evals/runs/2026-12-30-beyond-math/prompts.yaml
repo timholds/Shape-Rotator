@@ -1,0 +1,95 @@
+# Four prompts outside mathematics, for the third end-to-end run of the pipeline. None was used in any earlier run.
+# Written, with their rubrics, before the pipeline was run on any of them. See PLAN.md.
+#
+#   prompt     what the user asks; the pipeline sees only this
+#   rubric     what a good answer must show; graded met / partial / missed. An item that states a fact or a number
+#              is met only if it is right; a wrong fact or number makes it partial at best
+#   bonus      worth noting if present; not counted
+#   reference  how to check what is on screen
+#
+# The twelve prompts of the first two runs were all mathematics, or physics that reduces to a formula. Each of these
+# asks for something a formula does not carry:
+#   moon_phases          spatial reasoning: every view from Earth must match its place on the orbit, lit side included
+#   action_potential     a biological mechanism: which ion moves which way, in what order, with textbook values
+#   ranked_choice_count  a procedure: counts that must add up round after round, in an election built to make a point
+#   four_stroke_engine   a moving mechanism: a linkage that must stay connected, and valve and spark timing
+
+prompts:
+  - id: moon_phases
+    prompt: >-
+      Why does the Moon go through phases? I always thought it was the Earth's shadow.
+    rubric:
+      - Shows sunlight coming from one direction, the Earth, and the Moon on an orbit around the Earth, seen from above
+      - Shows that half of the Moon is lit all the time, the half facing the Sun, at every position drawn
+      - For at least four positions around the orbit, shows what the Moon looks like from Earth, and each view matches its position - new when the Moon is between Earth and Sun, full when it is on the far side, half lit at the two quarters
+      - The phases come in the right order for the way the Moon is drawn moving (waxing crescent, first quarter, waxing gibbous, full, then waning), and in each view from Earth the lit side is the side towards the Sun
+      - Answers the Earth's-shadow idea directly - the phases are not the Earth's shadow; the shadow falling on the Moon is a lunar eclipse, which can only happen at full moon
+      - Gives the length of the cycle, about 29.5 days (a number from 29 to 30)
+    bonus:
+      - Says why there is not an eclipse every month (the Moon's orbit is tilted by about 5 degrees), or tells the 27.3-day orbit from the 29.5-day cycle of phases
+    reference: >-
+      Geometry only. Let theta be the Moon's angle around the orbit from the point between Earth and Sun (theta = 0
+      is new). The fraction of the disc seen lit from Earth is (1 - cos theta) / 2: 0 at new, 1/2 at the quarters, 1
+      at full. The lit limb is the one towards the Sun. Check each view against the scene's own picture: stand on the
+      Earth facing the Moon. Seen from above the north pole the Moon moves counter-clockwise, and a northern viewer
+      sees the right side lit while it waxes. A scene that draws the orbit the other way round, or says it looks from
+      the south, is right if it agrees with itself. A lunar eclipse needs Sun, Earth and Moon in line with the Earth
+      in the middle, which is full moon.
+
+  - id: action_potential
+    prompt: >-
+      How does a neuron actually fire? What is happening during an action potential?
+    rubric:
+      - Shows the resting state - the inside of the cell negative compared with the outside, at about -70 mV (-60 to -75), with sodium concentrated outside and potassium inside
+      - Shows a stimulus raising the voltage to a threshold of about -55 mV (-50 to -55), and that a stimulus which stays below the threshold fires no spike (all or nothing)
+      - Depolarisation - voltage-gated sodium channels open and Na+ flows into the cell, taking the voltage up to about +30 to +40 mV
+      - Repolarisation - the sodium channels close (inactivate) and voltage-gated potassium channels open, K+ flows out of the cell, and the voltage comes back down
+      - Shows the undershoot below the resting level and the return to rest, on a trace of voltage against time whose values and time scale (a few milliseconds) are right
+      - Shows the spike travelling along the axon - the depolarised patch sets off the next one, and it moves one way because the patch behind is refractory
+    bonus:
+      - Says the sodium-potassium pump restores the gradients and does not make the spike, or shows myelin and the spike jumping between nodes
+    reference: >-
+      Textbook values: rest about -70 mV; threshold about -55 mV; peak +30 to +40 mV; undershoot to about -80 or
+      -90 mV; the spike lasts 1 to 2 ms and the whole event a few ms. Sodium flows in on the way up; potassium flows
+      out on the way down. Errors to look for: an ion moving the wrong way, potassium channels opening first, the pump
+      drawn as the cause of the spike, a trace whose parts are in the wrong order, a time axis in seconds.
+
+  - id: ranked_choice_count
+    prompt: >-
+      How does ranked-choice voting work? Show me a small election being counted where the
+      candidate with the most first choices doesn't win.
+    rubric:
+      - Shows ballots that rank the candidates, in an election with at least three candidates and a stated number of voters, with each kind of ballot and how many voters cast it
+      - Counts first choices - each candidate's count is right for the ballots shown, the counts add up to the number of voters, and nobody has a majority, with the number needed for a majority stated
+      - Eliminates the candidate with the fewest first choices and moves each of those ballots to its next choice still in the race; the numbers moved are right
+      - Shows the new totals after the transfer, right for the ballots shown, and repeats the step if still nobody has a majority
+      - The winner is not the candidate who led on first choices, and both of those facts are right for the ballots shown
+      - Says why that can happen or why it matters - the first-round leader was the next choice of few other voters; under plurality the winner can be someone most voters ranked last
+    bonus:
+      - Shows a ballot that runs out of choices, or names the plurality result beside the ranked-choice result
+    reference: >-
+      Recount every round from the scene's own ballots. A majority is more than half of the ballots still counting:
+      floor(N / 2) + 1. In each round the totals must add up to N less any ballots that have run out of choices.
+      Example: 100 voters, 40 A>B>C, 35 B>C>A, 25 C>B>A. Round 1: A 40, B 35, C 25; 51 needed. C is eliminated and its
+      25 go to B. Round 2: B 60, A 40. B wins, though A led.
+
+  - id: four_stroke_engine
+    prompt: >-
+      How does a car engine turn burning fuel into motion? Walk me through what happens
+      inside one cylinder.
+    rubric:
+      - Draws one cylinder with a piston, a connecting rod and a crank, an intake valve, an exhaust valve and a spark plug, each labelled
+      - Shows the four strokes in order and names them - intake (piston moves down), compression (up), power (down), exhaust (up)
+      - The valves are right in every stroke - the intake valve is open only during intake, the exhaust valve only during exhaust, and both are closed during compression and power
+      - The spark fires near the top of the compression stroke and the burning mixture pushes the piston down; this is the only stroke that delivers work
+      - The piston's motion is tied to the crank - the rod stays attached to both as the crank turns, the piston is at the top when the crank pin is at the top, and one cycle takes two turns of the crank
+      - Says what goes in and what comes out (air and fuel in on intake, burnt gases out on exhaust), and how the engine keeps turning through the three strokes that deliver no work (a flywheel, or the other cylinders)
+    bonus:
+      - Gives a compression ratio, or shows four cylinders firing in turn
+    reference: >-
+      The Otto cycle. Read scene.py for the linkage: with crank radius r, rod length l and crank angle theta from the
+      top, the piston pin sits at r cos(theta) + sqrt(l^2 - r^2 sin^2(theta)) above the crank centre, so the rod's
+      drawn length must stay l at every frame. One cycle is 720 degrees of crank: intake 0-180, compression 180-360,
+      power 360-540, exhaust 540-720. Errors to look for: a valve open in the wrong stroke, both valves open during
+      compression or power, the spark at the bottom of a stroke, a piston that moves without the crank, one turn of
+      the crank per cycle.
