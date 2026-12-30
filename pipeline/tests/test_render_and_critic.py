@@ -125,9 +125,9 @@ def test_the_critic_sees_the_plan_the_report_and_numbered_frames(moving, tmp_pat
 
 
 def test_the_text_timeline_is_one_line_per_text_and_says_when_it_is_cut():
-    entries = [{"text": "a caption", "seen": [[1.0, 1.0], [2.0, 3.5]]}]
+    entries = [{"text": r"a caption with $x^\top$", "seen": [[1.0, 1.0], [2.0, 3.5]]}]
     entries += [{"text": f"label {i}", "seen": [[0.0, 0.0]]} for i in range(critic.MAX_TEXT_LINES)]
     lines = critic.text_on_screen({"text_timeline": entries}).splitlines()
-    assert lines[0] == '"a caption": t=1.0s, t=2.0-3.5s'
+    assert lines[0] == r'"a caption with $x^\top$": t=1.0s, t=2.0-3.5s'  # TeX as written, not JSON-escaped
     assert len(lines) == critic.MAX_TEXT_LINES + 1 and lines[-1] == "(and 1 more)"
     assert critic.text_on_screen({}) == "" and critic.text_on_screen(None) == ""  # a report from an older checker

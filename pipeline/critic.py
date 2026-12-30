@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import base64
 import io
-import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -123,7 +122,7 @@ def text_on_screen(report: dict | None) -> str:
     lines = []
     for entry in entries[:MAX_TEXT_LINES]:
         spans = ", ".join(f"t={a:.1f}s" if b == a else f"t={a:.1f}-{b:.1f}s" for a, b in entry["seen"])
-        lines.append(f"{json.dumps(entry['text'], ensure_ascii=False)}: {spans}")
+        lines.append(f'"{entry["text"]}": {spans}')  # one line already; TeX stays as written, not JSON-escaped
     if len(entries) > MAX_TEXT_LINES:
         lines.append(f"(and {len(entries) - MAX_TEXT_LINES} more)")
     return "\n".join(lines)
