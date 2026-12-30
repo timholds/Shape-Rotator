@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -26,6 +27,7 @@ from .storyboard import PROMPTS, Storyboard, output_schema
 MID_PLAY_MIN_GAP_S = 2.0   # a play at least this long gets a frame from its middle too
 STATIC_CHANGED = 0.002     # a middle frame that differs from both neighbours by less is a wait: dropped
 CHANGED_PIXEL_DELTA = 16
+MAX_TEXT_LINES = 120       # lines of the text timeline in the message; a longer one is cut, and says so
 
 
 class Issue(BaseModel):
@@ -114,6 +116,19 @@ def changed(a: Image.Image, b: Image.Image) -> float:
     return float((np.abs(x - y).max(axis=-1) > CHANGED_PIXEL_DELTA).mean())
 
 
+def text_on_screen(report: dict | None) -> str:
+    """render_check's text timeline, one line per text: the times (ends of plays) it was seen on screen.
+    The frames are a sample, so a caption can come and go between two of them; this says it was there."""
+    entries = (report or {}).get("text_timeline") or []
+    lines = []
+    for entry in entries[:MAX_TEXT_LINES]:
+        spans = ", ".join(f"t={a:.1f}s" if b == a else f"t={a:.1f}-{b:.1f}s" for a, b in entry["seen"])
+        lines.append(f"{json.dumps(entry['text'], ensure_ascii=False)}: {spans}")
+    if len(entries) > MAX_TEXT_LINES:
+        lines.append(f"(and {len(entries) - MAX_TEXT_LINES} more)")
+    return "\n".join(lines)
+
+
 def _png_b64(image: Image.Image) -> str:
     buf = io.BytesIO()
     image.save(buf, format="PNG", optimize=True)
@@ -128,12 +143,14 @@ def review(llm: LLM, cfg: PipelineConfig, board: Storyboard, index: int, result:
            *, tag: str) -> tuple[Critique, list[Frame]]:
     frames = select_frames(result, cfg.max_critic_images)
     plan = board.scenes[index - 1]
+    texts = text_on_screen(result.report)
     content: list[dict] = [{"type": "text", "text": (
         f"<video>\ntitle: {board.title}\naudience: {board.audience}\nbig idea: {board.big_idea}\n"
         f"style guide: {board.style_guide}\n</video>\n\n"
         f"<scene number=\"{index}\" of=\"{len(board.scenes)}\">\n{plan.model_dump_json(indent=1)}\n</scene>\n\n"
         f"<layout_checker_report>\n{result.summary}\n</layout_checker_report>\n\n"
-        f"The render is {result.duration_s:.1f}s long. {len(frames)} frames follow, in order.")}]
+        + (f"<text_on_screen>\n{texts}\n</text_on_screen>\n\n" if texts else "")
+        + f"The render is {result.duration_s:.1f}s long. {len(frames)} frames follow, in order.")}]
     for n, frame in enumerate(frames, 1):
         content.append({"type": "text", "text": f"Image {n}: t={frame.t:.1f}s, {frame.label}"})
         content.append({"type": "image", "source": {"type": "base64", "media_type": "image/png",

@@ -5,6 +5,7 @@ Run from the repo root:  python -m pytest evals/tests -q
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -34,7 +35,8 @@ def layout(tmp_path_factory):
 def test_every_scene_renders_in_source_order(layout):
     _, _, reports = layout
     assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
-        "Clean", "Overlap", "OffFrame", "Tiny", "ZoomedOut", "ThreeD", "ThreeDMovedCentre"]
+        "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "Captions", "ZoomedOut", "ThreeD",
+        "ThreeDMovedCentre"]
     for r in reports.values():
         assert r["status"] == "ok" and r["video"] and r["n_keyframes"] >= 1
 
@@ -48,12 +50,41 @@ def test_clean_layout_has_no_findings(layout):
 
 
 @pytest.mark.parametrize("scene,kind", [("Overlap", "text_overlap"), ("OffFrame", "text_offframe"),
-                                        ("Tiny", "tiny_text"), ("ThreeD", "text_offframe"),
+                                        ("Tiny", "tiny_text"), ("TinyTex", "tiny_text"),
+                                        ("TinyNumbers", "tiny_text"), ("ThreeD", "text_offframe"),
                                         ("ThreeDMovedCentre", "text_offframe")])
 def test_planted_defect_is_found(layout, scene, kind):
     counts = layout[2][scene]["counts"]
     assert counts[kind] == 1
     assert sum(counts[k] for k in ("text_offframe", "text_overlap", "tiny_text")) == 1
+
+
+def test_tex_is_measured_as_text_draws_it(layout):
+    # MathTex at 24 draws a digit as tall as Text at 16.3: below 18, though 24 is not; MathTex at 30 passes
+    (warning,) = layout[2]["TinyTex"]["warnings"]
+    assert warning["detail"] == "MathTex('x^2') has font size 24.0, which draws like Text at 16.3 (< 18)"
+
+
+def test_a_row_of_small_numbers_is_one_warning(layout):
+    (warning,) = layout[2]["TinyNumbers"]["warnings"]
+    assert warning["detail"].startswith("4 DecimalNumber mobjects have font size 20.0, which draw like Text at 13.6")
+
+
+def test_tex_scale_is_what_manim_draws(tmp_path):
+    # TEX_SCALE is a measured constant: re-measure it, so a ManimCE or TeX upgrade that changes it fails here
+    scale = float(re.search(r"^TEX_SCALE = ([0-9.]+)", TOOL.read_text(), re.M).group(1))
+    code = "from manim import MathTex, Text; print(MathTex('0').height / Text('0').height)"
+    (tmp_path / "media").mkdir()  # ManimCE writes TeX to media/Tex, and makes only the last folder
+    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, capture_output=True, text=True, timeout=120)
+    assert float(out.stdout.strip().splitlines()[-1]) == pytest.approx(scale, abs=0.02)
+
+
+def test_the_text_timeline_says_when_each_text_was_on_screen(layout):
+    # plays end at t = 1 (first in), 2 (wait), 3 (first out), 4 (second in), 5 (wait)
+    report = layout[2]["Captions"]
+    seen = {e["text"]: e["seen"] for e in report["text_timeline"]}
+    assert seen == {"first caption": [[1.0, 2.0]], "second caption": [[4.0, 5.0]]}  # not the one below the frame
+    assert report["counts"]["text_offframe"] == 1
 
 
 def test_frame_bounds_follow_a_moving_camera(layout):

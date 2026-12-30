@@ -118,6 +118,16 @@ def test_the_critic_sees_the_plan_the_report_and_numbered_frames(moving, tmp_pat
     images = [b for b in content if b["type"] == "image"]
     assert len(images) == len(frames) and images[0]["source"]["media_type"] == "image/png"
     assert "[text_gap]" in content[0]["text"] and "First word" in content[0]["text"]
+    assert '<text_on_screen>\n"Hello": t=' in content[0]["text"]  # the scene's last play brings in its words
     assert content[1]["text"].startswith("Image 1: t=")
     notes = critic.notes_for_author(critique, frames, 1, 2)
     assert "(no frame given)" in notes and "renders left: 2" in notes
+
+
+def test_the_text_timeline_is_one_line_per_text_and_says_when_it_is_cut():
+    entries = [{"text": "a caption", "seen": [[1.0, 1.0], [2.0, 3.5]]}]
+    entries += [{"text": f"label {i}", "seen": [[0.0, 0.0]]} for i in range(critic.MAX_TEXT_LINES)]
+    lines = critic.text_on_screen({"text_timeline": entries}).splitlines()
+    assert lines[0] == '"a caption": t=1.0s, t=2.0-3.5s'
+    assert len(lines) == critic.MAX_TEXT_LINES + 1 and lines[-1] == "(and 1 more)"
+    assert critic.text_on_screen({}) == "" and critic.text_on_screen(None) == ""  # a report from an older checker

@@ -21,7 +21,9 @@ successful render does not rule out:
                   in places)
   jump            a visible mobject moves JUMP_UNITS or more at once without being animated: an
                   updater taking over on a play's first frame, or a move made between two plays
-  tiny_text       a text mobject's font size is below MIN_FONT_SIZE (warning, not a defect)
+  tiny_text       text drawn smaller than Text at MIN_FONT_SIZE (warning, not a defect). Font sizes
+                  are compared as Text draws them: MathTex, Tex and numbers draw smaller at the
+                  same font_size (TEX_SCALE). One warning covers a class at one size.
 
 Draw order is the camera's: z_index first, then the order of the scene's mobject list. (Manim
 redraws the mobjects a play moves on top of a still image of the rest, but what it redraws is a
@@ -43,7 +45,9 @@ in frame is checked against a frame around the camera's frame_center, which the 
 geometry checks are skipped in a ThreeDScene.
 
 Output, per scene, under OUT/<SceneName>/:
-  report.json        status, timings, defects, warnings, per-keyframe stats
+  report.json        status, timings, defects, warnings, per-keyframe stats, and the text timeline:
+                     every text on screen (its centre in the frame) at the end of a play, with the
+                     times it was seen
   keyframes/*.png    the frame after each play / wait (consecutive duplicates dropped)
   contact_sheet.png  keyframes in a grid, timestamped, defect boxes drawn in red
   <SceneName>.mp4    the rendered video
@@ -86,7 +90,11 @@ except ImportError:  # run as a script; the child runs with -I, which leaves its
     import layout_checks as lc
 
 OVERLAP_FRACTION = 0.10
-MIN_FONT_SIZE = 18
+MIN_FONT_SIZE = 18  # as Text draws it: below this a digit is under about 11 px tall at 480p
+# Font sizes are not comparable across classes: at the same font_size, MathTex, Tex, DecimalNumber and Integer
+# draw a digit 0.68 as tall as Text (measured on ManimCE 0.19; a test re-measures it). Their sizes are scaled
+# by this before they are compared with MIN_FONT_SIZE.
+TEX_SCALE = 0.68
 # A keyframe repeats the previous one if fewer than this fraction of pixels changed visibly.
 # Counted rather than averaged: a small label appearing in a mostly empty frame barely moves the mean.
 DUPLICATE_FRAME_CHANGED = 1e-4
@@ -108,6 +116,7 @@ PLANE_UNCOVERED = 0.01   # share of the frame a plane that once filled it may le
 PLANE_FILLS = 0.005      # a plane leaving at most this share empty at a keyframe fills the frame
 SAMPLES_PER_S = 3        # samples between keyframes, per second of video
 VISIBLE_OPACITY = 0.05
+TIMELINE_TEXT_CHARS = 120  # a text in the timeline is cut to this length
 V2_KINDS = ("text_gap", "stroke_text", "shape_offframe", "plane_gap", "jump")
 
 
@@ -209,6 +218,8 @@ class TextBox:
     x1: float
     y1: float
     font_size: float | None
+    draws_as: float | None = None  # the font size at which Text would draw this as tall
+    cls: str = ""                  # the mobject's class name
 
     @property
     def area(self) -> float:
@@ -237,7 +248,9 @@ class Recorder:
     unchecked_3d: set[int] = field(default_factory=set)
     overhead_s: float = 0.0
     checker_errors: list[dict] = field(default_factory=list)
+    text_timeline: dict[str, list[list[float]]] = field(default_factory=dict)  # text -> [[first t, last t], ...]
     _last_frame: object = None
+    _text_on_screen: set[str] = field(default_factory=set)
     _scores: dict[tuple, float] = field(default_factory=dict)
     _three_d: bool | None = None
     _play_at: str = ""
@@ -308,9 +321,11 @@ class Recorder:
         t = round(float(scene.renderer.time), 2)
         self.last_t = t
         bounds = _frame_bounds(scene)
-        boxes = self._text_boxes(scene)
+        texts = list(_text_mobjects(scene))
+        boxes = self._text_boxes(scene, texts)
         found = _check_layout(boxes, bounds)
         try:
+            self._note_text(scene, texts, bounds, t)
             if not self._is_3d(scene):
                 found += self._keyframe_geometry(scene, boxes, bounds)
                 self._confirm_excursions(scene, bounds)
@@ -338,11 +353,34 @@ class Recorder:
             self._last_frame = frame
         self.overhead_s += time.monotonic() - start
 
-    def _text_boxes(self, scene) -> list[TextBox]:
+    def _note_text(self, scene, texts: list, bounds: list[float], t: float) -> None:
+        """The text timeline: when each text was on screen, as seen at the end of each play. The critic sees only
+        some frames, so a caption can come and go between two of them; this says whether it was there. A text
+        counts if the centre of its box is in the frame (about half of it shows): text drawn below the frame is
+        not on screen, whatever it says. Text in 3D space counts wherever it is: its place on screen is unknown."""
+        fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
+        is_3d, (x0, y0, x1, y1) = self._is_3d(scene), bounds
+
+        def on_screen(mob) -> bool:
+            if is_3d and mob not in fixed:
+                return True
+            cx, cy = mob.get_center()[:2]
+            return x0 <= cx <= x1 and y0 <= cy <= y1
+
+        shown = list(dict.fromkeys(_shown_text(m) for m in texts if on_screen(m)))
+        for text in shown:
+            runs = self.text_timeline.setdefault(text, [])
+            if text in self._text_on_screen:
+                runs[-1][1] = t
+            else:
+                runs.append([t, t])
+        self._text_on_screen = set(shown)
+
+    def _text_boxes(self, scene, texts: list) -> list[TextBox]:
         fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
         is_3d = self._is_3d(scene)
         boxes = []
-        for mob in _text_mobjects(scene):
+        for mob in texts:
             if is_3d and mob not in fixed:
                 self.unchecked_3d.add(id(mob))
                 continue
@@ -521,6 +559,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
             "unchecked_3d_text": len(rec.unchecked_3d),
         }
         report["checker_errors"] = rec.checker_errors
+        report["text_timeline"] = [{"text": text, "seen": runs} for text, runs in rec.text_timeline.items()]
         report["keyframes"] = rec.keyframes
         if rec.keyframes:
             _contact_sheet(rec.keyframes, scene_out)
@@ -656,7 +695,32 @@ def _is_visible(mob) -> bool:
 def _text_box(mob) -> TextBox:
     x0, y0 = mob.get_critical_point((-1, -1, 0))[:2]
     x1, y1 = mob.get_critical_point((1, 1, 0))[:2]
-    return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), _font_size(mob))
+    size = _font_size(mob)
+    return TextBox(_describe(mob), float(x0), float(y0), float(x1), float(y1), size, _draws_as(mob, size),
+                   type(mob).__name__)
+
+
+def _draws_as(mob, size: float | None) -> float | None:
+    """The font size at which Text would draw MOB as tall (see TEX_SCALE)."""
+    from manim import DecimalNumber, SingleStringMathTex
+
+    if size is None:
+        return None
+    if isinstance(mob, (SingleStringMathTex, DecimalNumber)):
+        return round(size * TEX_SCALE, 1)
+    return size
+
+
+def _shown_text(mob) -> str:
+    """What a viewer reads: a Text's string, a formula's TeX, a number as drawn."""
+    for attr in ("original_text", "tex_string"):  # Text.text has its whitespace stripped
+        value = getattr(mob, attr, None)
+        if isinstance(value, str):
+            return " ".join(value.split())[:TIMELINE_TEXT_CHARS]
+    if hasattr(mob, "get_value"):
+        places = getattr(mob, "num_decimal_places", None)
+        return f"{mob.get_value():.{places}f}" if isinstance(places, int) else f"{mob.get_value():g}"
+    return type(mob).__name__
 
 
 def _describe(mob) -> str:
@@ -698,6 +762,7 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
     fx0, fy0, fx1, fy1 = bounds
     tol = 0.02
     found = []
+    small: dict[tuple[str, float], list[TextBox]] = {}
     for b in boxes:
         over = {"left": fx0 - b.x0, "bottom": fy0 - b.y0, "right": b.x1 - fx1, "top": b.y1 - fy1}
         past = [f"the {edge} edge by {d:.2f}" for edge, d in over.items() if d > tol]
@@ -705,9 +770,9 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
             found.append(Finding("text_offframe", ("text_offframe", b.desc),
                                  f"{b.desc} extends past {' and '.join(past)} (frame is "
                                  f"{fx1 - fx0:.1f} x {fy1 - fy0:.1f} units)", [b]))
-        if b.font_size is not None and b.font_size < MIN_FONT_SIZE:
-            found.append(Finding("tiny_text", ("tiny_text", b.desc),
-                                 f"{b.desc} has font size {b.font_size} (< {MIN_FONT_SIZE})", [b]))
+        if b.draws_as is not None and b.draws_as < MIN_FONT_SIZE:
+            small.setdefault((b.cls, b.font_size), []).append(b)
+    found += [_tiny_text(cls, size, group) for (cls, size), group in small.items()]
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             iw = min(a.x1, b.x1) - max(a.x0, b.x0)
@@ -723,6 +788,19 @@ def _check_layout(boxes: list[TextBox], bounds: list[float]) -> list[Finding]:
                                      f"{pair[0]} overlaps {pair[1]} ({frac:.0%} of the smaller box, "
                                      f"around x={cx:.1f}, y={cy:.1f})", [a, b]))
     return found
+
+
+def _tiny_text(cls: str, size: float, group: list[TextBox]) -> Finding:
+    """One warning for all the text of one class at one size: a row of small tick labels is one fault.
+    Its score is the count, so the detail kept is the keyframe with the most of them."""
+    n, draws_as = len(group), group[0].draws_as
+    like = "" if draws_as == size else f", which draw{'s' if n == 1 else ''} like Text at {draws_as}"
+    if n == 1:
+        detail = f"{group[0].desc} has font size {size}{like} (< {MIN_FONT_SIZE})"
+    else:
+        names = ", ".join(b.desc for b in group[:3]) + (", ..." if n > 3 else "")
+        detail = f"{n} {cls} mobjects have font size {size}{like} (< {MIN_FONT_SIZE}): {names}"
+    return Finding("tiny_text", ("tiny_text", cls, size), detail, group, score=n)
 
 
 def _box_json(b: TextBox) -> dict:
