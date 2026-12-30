@@ -1,0 +1,7 @@
+scene.py: ok (43.58s wall)
+  NormsOfResiduals: ok, 76.67s of video, 47 plays, 37 keyframes
+    [stroke_text] t=55.6s, after the play at construct:36 > perpendicular:187: Square (made at <lambda>:175) is drawn over MathTex('\\hat y_1') (made at perpendicular:163), crossing its glyphs for 0.11 units around x=-1.3, y=-2.0: it comes later in the draw order
+    [stroke_text] t=68.67s, after the play at construct:36 > perpendicular:187: Square (made at <lambda>:179) is drawn over MathTex('\\hat y_1') (made at perpendicular:163), crossing its glyphs for 0.20 units around x=-1.4, y=-2.0: it comes later in the draw order
+    [tiny_text] t=10.6s, after the play at construct:33 > regression:71: 2 MathTex mobjects have font size 32.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 15.2 (< 18): MathTex('\\text{MAE} = \\tfrac1n \\|r\\|_1 = \\tfrac1n'), MathTex('\\text{MSE} = \\tfrac1n \\|r\\|_2^2 = \\tfrac') (as at t=12.6s)
+    [tiny_text] t=17.07s, after the play at construct:33 > regression:86: 3 MathTex mobjects have font size 28.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript): MathTex('\\text{best }L_1'), MathTex('\\text{best }L_2'), MathTex('\\text{best }L_\\infty')
+    [tiny_text] t=18.07s, after the play at construct:33 > regression:87: Tex('The outlier barely moves $L_1$, pulls $L') has font size 28.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript)

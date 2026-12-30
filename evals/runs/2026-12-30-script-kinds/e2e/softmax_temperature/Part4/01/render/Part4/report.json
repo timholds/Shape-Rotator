@@ -1,0 +1,871 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 15.91,
+  "check_overhead_s": 4.39,
+  "duration_s": 48.2,
+  "n_plays": 58,
+  "n_keyframes": 38,
+  "n_samples": 96,
+  "max_visible_text": 18,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Why: T divides every gap between scores",
+      "seen": [
+        [
+          1.2,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{p_{\\text{mat}}}{p_{\\text{sofa}}}",
+      "seen": [
+        [
+          3.0,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "=",
+      "seen": [
+        [
+          3.0,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "\\frac{e^{2.0/T}}{e^{1.0/T}}",
+      "seen": [
+        [
+          3.0,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "e^{(",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "2.0",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "-",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "1.0",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": ")/",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "T}",
+      "seen": [
+        [
+          4.67,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "=\\,",
+      "seen": [
+        [
+          6.07,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "e^{1/",
+      "seen": [
+        [
+          6.07,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "T = 0.5 {:} \\quad e^{1/ 0.5} = e^{2} \\approx 7.39",
+      "seen": [
+        [
+          8.33,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "T = 1 {:} \\quad e^{1/ 1} = e^{1} \\approx 2.72",
+      "seen": [
+        [
+          10.47,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "T = 2 {:} \\quad e^{1/ 2} = e^{0.5} \\approx 1.65",
+      "seen": [
+        [
+          12.6,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "Only the gaps between scores matter, and T divides every gap.",
+      "seen": [
+        [
+          14.27,
+          17.67
+        ]
+      ]
+    },
+    {
+      "text": "Same random draws, two temperatures",
+      "seen": [
+        [
+          18.67,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "T = 0.5",
+      "seen": [
+        [
+          20.07,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "T = 2",
+      "seen": [
+        [
+          20.07,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "mat",
+      "seen": [
+        [
+          22.07,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "sofa",
+      "seen": [
+        [
+          24.33,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "floor",
+      "seen": [
+        [
+          26.6,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "moon",
+      "seen": [
+        [
+          28.87,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "Low T repeats \u201cmat\u201d; high T explores, even \u201cmoon\u201d.",
+      "seen": [
+        [
+          32.4,
+          35.6
+        ]
+      ]
+    },
+    {
+      "text": "In short",
+      "seen": [
+        [
+          36.6,
+          47.67
+        ]
+      ]
+    },
+    {
+      "text": "T < 1: sharper, safer, more repetitive",
+      "seen": [
+        [
+          37.8,
+          47.67
+        ]
+      ]
+    },
+    {
+      "text": "T = 1: the model's own probabilities",
+      "seen": [
+        [
+          40.27,
+          47.67
+        ]
+      ]
+    },
+    {
+      "text": "T > 1: flatter, more varied, more odd picks",
+      "seen": [
+        [
+          42.73,
+          47.67
+        ]
+      ]
+    },
+    {
+      "text": "Temperature sets how peaked the choice is, never the ranking.",
+      "seen": [
+        [
+          44.6,
+          47.67
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:148",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 3,
+      "at": "construct:182",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.67.png",
+      "t": 4.67,
+      "play": 5,
+      "at": "construct:184",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0006.07.png",
+      "t": 6.07,
+      "play": 7,
+      "at": "construct:186",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0006.87.png",
+      "t": 6.87,
+      "play": 9,
+      "at": "construct:189",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0008.33.png",
+      "t": 8.33,
+      "play": 11,
+      "at": "construct:210",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0009.07.png",
+      "t": 9.07,
+      "play": 12,
+      "at": "construct:213",
+      "n_text": 15,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0010.47.png",
+      "t": 10.47,
+      "play": 14,
+      "at": "construct:210",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0011.20.png",
+      "t": 11.2,
+      "play": 15,
+      "at": "construct:213",
+      "n_text": 16,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0012.60.png",
+      "t": 12.6,
+      "play": 17,
+      "at": "construct:210",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0013.33.png",
+      "t": 13.33,
+      "play": 18,
+      "at": "construct:213",
+      "n_text": 17,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0014.27.png",
+      "t": 14.27,
+      "play": 20,
+      "at": "construct:220",
+      "n_text": 18,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0018.67.png",
+      "t": 18.67,
+      "play": 22,
+      "at": "construct:225",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0019.47.png",
+      "t": 19.47,
+      "play": 23,
+      "at": "construct:239",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0020.07.png",
+      "t": 20.07,
+      "play": 24,
+      "at": "construct:240",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0021.13.png",
+      "t": 21.13,
+      "play": 26,
+      "at": "construct:252",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0022.07.png",
+      "t": 22.07,
+      "play": 27,
+      "at": "construct:253",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0022.80.png",
+      "t": 22.8,
+      "play": 29,
+      "at": "construct:261",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0023.40.png",
+      "t": 23.4,
+      "play": 30,
+      "at": "construct:252",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0024.33.png",
+      "t": 24.33,
+      "play": 31,
+      "at": "construct:253",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0025.07.png",
+      "t": 25.07,
+      "play": 33,
+      "at": "construct:261",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0025.67.png",
+      "t": 25.67,
+      "play": 34,
+      "at": "construct:252",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0026.60.png",
+      "t": 26.6,
+      "play": 35,
+      "at": "construct:253",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0027.33.png",
+      "t": 27.33,
+      "play": 37,
+      "at": "construct:261",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0027.93.png",
+      "t": 27.93,
+      "play": 38,
+      "at": "construct:252",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0028.87.png",
+      "t": 28.87,
+      "play": 39,
+      "at": "construct:253",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0029.60.png",
+      "t": 29.6,
+      "play": 41,
+      "at": "construct:261",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0030.20.png",
+      "t": 30.2,
+      "play": 42,
+      "at": "construct:252",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/029_t0031.13.png",
+      "t": 31.13,
+      "play": 43,
+      "at": "construct:253",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/030_t0031.87.png",
+      "t": 31.87,
+      "play": 45,
+      "at": "construct:261",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/031_t0032.40.png",
+      "t": 32.4,
+      "play": 46,
+      "at": "construct:267",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/032_t0036.60.png",
+      "t": 36.6,
+      "play": 48,
+      "at": "construct:272",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/033_t0037.80.png",
+      "t": 37.8,
+      "play": 49,
+      "at": "construct:289",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/034_t0040.27.png",
+      "t": 40.27,
+      "play": 51,
+      "at": "construct:289",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/035_t0042.73.png",
+      "t": 42.73,
+      "play": 53,
+      "at": "construct:289",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/036_t0044.60.png",
+      "t": 44.6,
+      "play": 55,
+      "at": "construct:294",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/037_t0045.20.png",
+      "t": 45.2,
+      "play": 56,
+      "at": "construct:295",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/038_t0048.20.png",
+      "t": 48.2,
+      "play": 58,
+      "at": "construct:298",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

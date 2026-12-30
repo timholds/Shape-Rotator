@@ -1,0 +1,5 @@
+scene.py: ok (22.31s wall)
+  Part3: ok, 52.33s of video, 29 plays, 20 keyframes
+    [tiny_text] t=1.0s, after the play at construct:285: 2 MathTex mobjects have font size 26.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript): MathTex('\\mathbf{v}_1'), MathTex('\\mathbf{v}_2')
+    [tiny_text] t=11.33s, after the play at construct:295: MathTex('V^{\\top} = \\tfrac{1}{\\sqrt{5}}\\begin{bma') has font size 34.0; its glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 16.2 (< 18)
+    [tiny_text] t=29.2s, after the play at construct:324: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\times 3'), MathTex('\\times 2')

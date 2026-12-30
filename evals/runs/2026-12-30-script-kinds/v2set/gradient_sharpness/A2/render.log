@@ -1,0 +1,5 @@
+scene.py: ok (21.15s wall)
+  GradientSharpness: ok, 50.47s of video, 34 plays, 27 keyframes
+    [stroke_text] t=15.0s, after the play at construct:22 > two_dimensions:76: ParametricFunction (made at two_dimensions:64) runs through MathTex('\\lambda_{\\min} = 1') (made at two_dimensions:75) for 0.11 units around x=-0.4, y=1.2 (the text has no background box)
+    [tiny_text] t=6.0s, after the play at construct:21 > one_dimension:47: 2 MathTex mobjects have font size 32.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 15.2 (< 18): MathTex("L(w) = \\tfrac{8}{2} w^2,\\quad L''(w) = 8"), MathTex("L(w) = \\tfrac{1}{2} w^2,\\quad L''(w) = 1") (as at t=9.0s)
+    [tiny_text] t=24.47s, after the play at construct:22 > two_dimensions:97: Tex('along eigenvector $i$: multiply by $1 - ') has font size 28.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript)

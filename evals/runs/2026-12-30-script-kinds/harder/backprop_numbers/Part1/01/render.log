@@ -1,0 +1,5 @@
+scene.py: ok (17.54s wall)
+  Part1: ok, 59.47s of video, 49 plays, 32 keyframes
+    [tiny_text] t=5.53s, after the play at construct:136: 3 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('x'), MathTex('\\hat{y}'), MathTex('y = 1') (as at t=13.73s)
+    [tiny_text] t=5.53s, after the play at construct:136: 6 MathTex mobjects have font size 26.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript): MathTex('h_1'), MathTex('h_2'), MathTex('w_1 = 0.5'), ... (as at t=11.73s)
+    [tiny_text] t=46.27s, after the play at construct:252: 2 MathTex mobjects have font size 30.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 14.3 (< 18): MathTex('L = \\tfrac{1}{2}(\\hat{y} - y)^2'), MathTex('= \\tfrac{1}{2}(-1 - 1)^2 = 2') (as at t=48.27s)

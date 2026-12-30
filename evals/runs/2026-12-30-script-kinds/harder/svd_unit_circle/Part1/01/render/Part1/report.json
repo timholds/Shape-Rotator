@@ -1,0 +1,725 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 14.91,
+  "check_overhead_s": 2.93,
+  "duration_s": 35.2,
+  "n_plays": 22,
+  "n_keyframes": 18,
+  "n_samples": 48,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript): MathTex('\\\\mathbf{e}_1'), MathTex('\\\\mathbf{e}_2')",
+      "first_t": 3.0,
+      "first_at": "construct:213",
+      "last_t": 26.13,
+      "worst_t": 3.0,
+      "n_keyframes": 14
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 1,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "What does a matrix do to a circle?",
+      "seen": [
+        [
+          1.0,
+          35.2
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{e}_1",
+      "seen": [
+        [
+          3.0,
+          12.07
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{e}_2",
+      "seen": [
+        [
+          3.0,
+          12.07
+        ]
+      ]
+    },
+    {
+      "text": "A = \\begin{bmatrix} 2 & 2 \\\\ -1 & 2 \\end{bmatrix}",
+      "seen": [
+        [
+          4.0,
+          35.2
+        ]
+      ]
+    },
+    {
+      "text": "Start with the unit circle and one specific matrix, $A$.",
+      "seen": [
+        [
+          4.53,
+          8.0
+        ]
+      ]
+    },
+    {
+      "text": "$A$ turns the unit circle into a tilted ellipse.",
+      "seen": [
+        [
+          9.07,
+          17.07
+        ]
+      ]
+    },
+    {
+      "text": "A\\mathbf{e}_1",
+      "seen": [
+        [
+          12.87,
+          26.13
+        ]
+      ]
+    },
+    {
+      "text": "A\\mathbf{e}_2",
+      "seen": [
+        [
+          12.87,
+          26.13
+        ]
+      ]
+    },
+    {
+      "text": "$\\mathbf{e}_1$ and $\\mathbf{e}_2$ were perpendicular; their images are $71.6^\\circ$ apart.",
+      "seen": [
+        [
+          18.6,
+          26.13
+        ]
+      ]
+    },
+    {
+      "text": "71.6^\\circ",
+      "seen": [
+        [
+          20.13,
+          26.13
+        ]
+      ]
+    },
+    {
+      "text": "Its long half-axis has length 3, its short half-axis length 2.",
+      "seen": [
+        [
+          27.2,
+          35.2
+        ]
+      ]
+    },
+    {
+      "text": "3",
+      "seen": [
+        [
+          28.2,
+          35.2
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          29.2,
+          35.2
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:183",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.00.png",
+      "t": 2.0,
+      "play": 2,
+      "at": "construct:187",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.00.png",
+      "t": 3.0,
+      "play": 3,
+      "at": "construct:213",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0004.00.png",
+      "t": 4.0,
+      "play": 4,
+      "at": "construct:221",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0004.53.png",
+      "t": 4.53,
+      "play": 5,
+      "at": "construct:224",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0008.53.png",
+      "t": 8.53,
+      "play": 7,
+      "at": "construct:229",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0009.07.png",
+      "t": 9.07,
+      "play": 8,
+      "at": "construct:230",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            -0.71,
+            -0.281,
+            -0.487,
+            -0.119
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            -2.114,
+            1.09,
+            -1.886,
+            1.253
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0012.07.png",
+      "t": 12.07,
+      "play": 9,
+      "at": "construct:231",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{e}_1')",
+          "box": [
+            0.282,
+            -1.478,
+            0.505,
+            -1.315
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{e}_2')",
+          "box": [
+            0.2,
+            2.033,
+            0.429,
+            2.196
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0012.87.png",
+      "t": 12.87,
+      "play": 10,
+      "at": "construct:244",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0018.07.png",
+      "t": 18.07,
+      "play": 12,
+      "at": "construct:259",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0018.60.png",
+      "t": 18.6,
+      "play": 13,
+      "at": "construct:260",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0019.60.png",
+      "t": 19.6,
+      "play": 14,
+      "at": "construct:270",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0020.13.png",
+      "t": 20.13,
+      "play": 15,
+      "at": "construct:271",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_1')",
+          "box": [
+            0.276,
+            -1.561,
+            0.7,
+            -1.327
+          ]
+        },
+        {
+          "desc": "MathTex('A\\\\mathbf{e}_2')",
+          "box": [
+            0.168,
+            2.066,
+            0.598,
+            2.3
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0026.67.png",
+      "t": 26.67,
+      "play": 17,
+      "at": "construct:281",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0027.20.png",
+      "t": 27.2,
+      "play": 18,
+      "at": "construct:287",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0028.20.png",
+      "t": 28.2,
+      "play": 19,
+      "at": "construct:299",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0029.20.png",
+      "t": 29.2,
+      "play": 20,
+      "at": "construct:300",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0029.73.png",
+      "t": 29.73,
+      "play": 21,
+      "at": "construct:303",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

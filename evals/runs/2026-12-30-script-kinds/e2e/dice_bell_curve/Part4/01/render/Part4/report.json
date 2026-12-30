@@ -1,0 +1,554 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.88,
+  "check_overhead_s": 1.83,
+  "duration_s": 38.53,
+  "n_plays": 28,
+  "n_keyframes": 19,
+  "n_samples": 60,
+  "max_visible_text": 7,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Not just fair dice",
+      "seen": [
+        [
+          1.53,
+          38.0
+        ]
+      ]
+    },
+    {
+      "text": "1 die",
+      "seen": [
+        [
+          3.53,
+          10.13
+        ]
+      ]
+    },
+    {
+      "text": "1",
+      "seen": [
+        [
+          5.07,
+          10.13
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          5.07,
+          12.13
+        ]
+      ]
+    },
+    {
+      "text": "3",
+      "seen": [
+        [
+          5.07,
+          10.13
+        ],
+        [
+          13.33,
+          14.13
+        ]
+      ]
+    },
+    {
+      "text": "A lopsided die: faces 1, 1, 1, 2, 2, 3.",
+      "seen": [
+        [
+          5.67,
+          9.07
+        ]
+      ]
+    },
+    {
+      "text": "Add up more and more of them.",
+      "seen": [
+        [
+          10.13,
+          18.33
+        ]
+      ]
+    },
+    {
+      "text": "6",
+      "seen": [
+        [
+          11.33,
+          12.13
+        ]
+      ]
+    },
+    {
+      "text": "2 dice",
+      "seen": [
+        [
+          11.33,
+          12.13
+        ]
+      ]
+    },
+    {
+      "text": "9",
+      "seen": [
+        [
+          13.33,
+          14.13
+        ]
+      ]
+    },
+    {
+      "text": "3 dice",
+      "seen": [
+        [
+          13.33,
+          14.13
+        ]
+      ]
+    },
+    {
+      "text": "5",
+      "seen": [
+        [
+          15.33,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "15",
+      "seen": [
+        [
+          15.33,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "5 dice",
+      "seen": [
+        [
+          15.33,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "20",
+      "seen": [
+        [
+          17.33,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "30",
+      "seen": [
+        [
+          17.33,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "40",
+      "seen": [
+        [
+          17.33,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "50",
+      "seen": [
+        [
+          17.33,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "20 dice",
+      "seen": [
+        [
+          17.33,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "Lopsided start, yet the total is bell-shaped.",
+      "seen": [
+        [
+          21.93,
+          25.4
+        ]
+      ]
+    },
+    {
+      "text": "Central Limit Theorem",
+      "seen": [
+        [
+          27.93,
+          38.0
+        ]
+      ]
+    },
+    {
+      "text": "Add up many independent random amounts,",
+      "seen": [
+        [
+          29.93,
+          38.0
+        ]
+      ]
+    },
+    {
+      "text": "and the total is close to a bell curve.",
+      "seen": [
+        [
+          29.93,
+          38.0
+        ]
+      ]
+    },
+    {
+      "text": "Extreme totals need every roll to agree;",
+      "seen": [
+        [
+          33.53,
+          38.0
+        ]
+      ]
+    },
+    {
+      "text": "middle totals have many ways.",
+      "seen": [
+        [
+          33.53,
+          38.0
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.53.png",
+      "t": 1.53,
+      "play": 1,
+      "at": "construct:137",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.73.png",
+      "t": 2.73,
+      "play": 2,
+      "at": "construct:142",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.53.png",
+      "t": 3.53,
+      "play": 3,
+      "at": "construct:148",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0005.07.png",
+      "t": 5.07,
+      "play": 4,
+      "at": "construct:152",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0005.67.png",
+      "t": 5.67,
+      "play": 5,
+      "at": "construct:157",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0009.60.png",
+      "t": 9.6,
+      "play": 7,
+      "at": "construct:161",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0010.13.png",
+      "t": 10.13,
+      "play": 8,
+      "at": "construct:163",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0011.33.png",
+      "t": 11.33,
+      "play": 9,
+      "at": "construct:170",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0013.33.png",
+      "t": 13.33,
+      "play": 11,
+      "at": "construct:170",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0015.33.png",
+      "t": 15.33,
+      "play": 13,
+      "at": "construct:170",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0017.33.png",
+      "t": 17.33,
+      "play": 15,
+      "at": "construct:170",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0018.87.png",
+      "t": 18.87,
+      "play": 17,
+      "at": "construct:191",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0021.40.png",
+      "t": 21.4,
+      "play": 18,
+      "at": "construct:192",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0021.93.png",
+      "t": 21.93,
+      "play": 19,
+      "at": "construct:194",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0026.40.png",
+      "t": 26.4,
+      "play": 21,
+      "at": "construct:198",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0027.93.png",
+      "t": 27.93,
+      "play": 22,
+      "at": "construct:203",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0029.93.png",
+      "t": 29.93,
+      "play": 24,
+      "at": "construct:210",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0033.53.png",
+      "t": 33.53,
+      "play": 26,
+      "at": "construct:215",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0038.53.png",
+      "t": 38.53,
+      "play": 28,
+      "at": "construct:219",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

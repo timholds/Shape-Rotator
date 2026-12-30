@@ -1,0 +1,6 @@
+scene.py: ok (44.97s wall)
+  NormsOfResiduals: ok, 76.67s of video, 47 plays, 37 keyframes
+    [tiny_text] t=8.6s, after the play at construct:33 > regression:66: MathTex('r = (+0.26,\\ +0.13,\\ -0.20,\\ -0.33,\\ -0.') has font size 26.0, which draws like Text at 17.7 (< 18)
+    [tiny_text] t=10.6s, after the play at construct:33 > regression:68: 2 MathTex mobjects have font size 32.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 15.2 (< 18): MathTex('\\text{MAE} = \\tfrac1n \\|r\\|_1 = \\tfrac1n'), MathTex('\\text{MSE} = \\tfrac1n \\|r\\|_2^2 = \\tfrac') (as at t=12.6s)
+    [tiny_text] t=17.07s, after the play at construct:33 > regression:80: 3 MathTex mobjects have font size 28.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript): MathTex('\\text{best }L_1'), MathTex('\\text{best }L_2'), MathTex('\\text{best }L_\\infty')
+    [tiny_text] t=18.07s, after the play at construct:33 > regression:81: Tex('The outlier barely moves $L_1$, pulls $L') has font size 28.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript)

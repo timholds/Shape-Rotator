@@ -1,0 +1,6 @@
+scene.py: ok (22.01s wall)
+  GradientSharpness: ok, 50.47s of video, 34 plays, 27 keyframes
+    [stroke_text] t=47.47s, after the play at construct:22 > two_dimensions:114: the background box of Tex('The sharpest direction sets the largest ') (made at two_dimensions:110) hides 1.44 units of Axes (made at two_dimensions:53) around x=-2.3, y=-3.4
+    [stroke_text] t=47.47s, after the play at construct:22 > two_dimensions:114: the background box of Tex('The sharpest direction sets the largest ') (made at two_dimensions:110) hides 0.13 units of ParametricFunction (made at two_dimensions:64) around x=-3.6, y=-2.7
+    [tiny_text] t=6.0s, after the play at construct:21 > one_dimension:47: 2 MathTex mobjects have font size 32.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 15.2 (< 18): MathTex("L(w) = \\tfrac{8}{2} w^2,\\quad L''(w) = 8"), MathTex("L(w) = \\tfrac{1}{2} w^2,\\quad L''(w) = 1") (as at t=9.0s)
+    [tiny_text] t=24.47s, after the play at construct:22 > two_dimensions:94: Tex('along eigenvector $i$: multiply by $1 - ') has font size 28.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 13.3 (< 14, for a sub- or superscript)

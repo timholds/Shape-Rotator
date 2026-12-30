@@ -1,0 +1,361 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part4/renders/02/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.51,
+  "check_overhead_s": 1.75,
+  "duration_s": 30.07,
+  "n_plays": 22,
+  "n_keyframes": 13,
+  "n_samples": 44,
+  "max_visible_text": 9,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Why momentum wins",
+      "seen": [
+        [
+          1.0,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "Steady pushes along the floor add up: big strides",
+      "seen": [
+        [
+          2.8,
+          11.0
+        ]
+      ]
+    },
+    {
+      "text": "Flipping pushes across the valley cancel: no bouncing out",
+      "seen": [
+        [
+          6.13,
+          11.0
+        ]
+      ]
+    },
+    {
+      "text": "Plain gradient descent only feels the current push",
+      "seen": [
+        [
+          8.33,
+          11.0
+        ]
+      ]
+    },
+    {
+      "text": "\\kappa = \\frac{\\text{curvature across}}{\\text{curvature along}} =",
+      "seen": [
+        [
+          14.27,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "25",
+      "seen": [
+        [
+          14.27,
+          19.47
+        ]
+      ]
+    },
+    {
+      "text": "steps needed",
+      "seen": [
+        [
+          15.67,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "plain GD",
+      "seen": [
+        [
+          16.67,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "\\propto \\kappa",
+      "seen": [
+        [
+          16.67,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "tuned momentum",
+      "seen": [
+        [
+          16.67,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "\\propto \\sqrt{\\kappa}",
+      "seen": [
+        [
+          16.67,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "Tune $\\beta$ to the valley: steps grow like $\\sqrt{\\kappa}$, not $\\kappa$",
+      "seen": [
+        [
+          17.87,
+          24.47
+        ]
+      ]
+    },
+    {
+      "text": "100",
+      "seen": [
+        [
+          23.47,
+          30.07
+        ]
+      ]
+    },
+    {
+      "text": "The narrower the valley, the bigger momentum's win",
+      "seen": [
+        [
+          25.27,
+          30.07
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:64",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.80.png",
+      "t": 2.8,
+      "play": 3,
+      "at": "construct:84",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0006.13.png",
+      "t": 6.13,
+      "play": 5,
+      "at": "construct:86",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0008.33.png",
+      "t": 8.33,
+      "play": 7,
+      "at": "construct:90",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0011.53.png",
+      "t": 11.53,
+      "play": 9,
+      "at": "construct:94",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0013.07.png",
+      "t": 13.07,
+      "play": 10,
+      "at": "construct:118",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0014.27.png",
+      "t": 14.27,
+      "play": 11,
+      "at": "construct:120",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0015.67.png",
+      "t": 15.67,
+      "play": 13,
+      "at": "construct:157",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0016.67.png",
+      "t": 16.67,
+      "play": 14,
+      "at": "construct:158",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0017.87.png",
+      "t": 17.87,
+      "play": 16,
+      "at": "construct:166",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0023.47.png",
+      "t": 23.47,
+      "play": 18,
+      "at": "construct:182",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0024.87.png",
+      "t": 24.87,
+      "play": 20,
+      "at": "construct:189",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0025.27.png",
+      "t": 25.27,
+      "play": 21,
+      "at": "construct:190",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 19.46,
+  "check_overhead_s": 2.62,
+  "duration_s": 45.2,
+  "n_plays": 28,
+  "n_keyframes": 20,
+  "n_samples": 74,
+  "max_visible_text": 7,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Does swing size change the period?",
+      "seen": [
+        [
+          1.0,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "T = 2\\pi\\sqrt{\\frac{L}{g}}",
+      "seen": [
+        [
+          2.53,
+          8.0
+        ]
+      ]
+    },
+    {
+      "text": "The textbook period depends only on length L and gravity g.",
+      "seen": [
+        [
+          3.53,
+          8.0
+        ]
+      ]
+    },
+    {
+      "text": "Two identical pendulums: only the release angle differs.",
+      "seen": [
+        [
+          9.53,
+          15.07
+        ]
+      ]
+    },
+    {
+      "text": "released at 10\u00b0",
+      "seen": [
+        [
+          11.87,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "released at 20\u00b0",
+      "seen": [
+        [
+          11.87,
+          23.4
+        ]
+      ]
+    },
+    {
+      "text": "t = 0.0 s",
+      "seen": [
+        [
+          11.87,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "10\u00b0 and 20\u00b0: still in step after 3 periods (6 s).",
+      "seen": [
+        [
+          15.8,
+          23.07
+        ]
+      ]
+    },
+    {
+      "text": "released at 90\u00b0",
+      "seen": [
+        [
+          24.4,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "Now release the second one from 90\u00b0.",
+      "seen": [
+        [
+          24.73,
+          32.13
+        ]
+      ]
+    },
+    {
+      "text": "After 6 s they swing on opposite sides.",
+      "seen": [
+        [
+          32.93,
+          38.93
+        ]
+      ]
+    },
+    {
+      "text": "period 2.004 s",
+      "seen": [
+        [
+          37.93,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "period 2.361 s",
+      "seen": [
+        [
+          37.93,
+          45.2
+        ]
+      ]
+    },
+    {
+      "text": "Textbook value: 2.000 s. The 90\u00b0 swing takes 18% longer.",
+      "seen": [
+        [
+          39.6,
+          45.2
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:139",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.53.png",
+      "t": 2.53,
+      "play": 2,
+      "at": "construct:140",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.53.png",
+      "t": 3.53,
+      "play": 3,
+      "at": "construct:141",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0008.53.png",
+      "t": 8.53,
+      "play": 6,
+      "at": "construct:150",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.53.png",
+      "t": 9.53,
+      "play": 7,
+      "at": "construct:151",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0011.07.png",
+      "t": 11.07,
+      "play": 8,
+      "at": "construct:157",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.87.png",
+      "t": 11.87,
+      "play": 9,
+      "at": "construct:176",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0015.40.png",
+      "t": 15.4,
+      "play": 11,
+      "at": "construct:181",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0015.80.png",
+      "t": 15.8,
+      "play": 12,
+      "at": "construct:184",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0021.40.png",
+      "t": 21.4,
+      "play": 13,
+      "at": "construct:185",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0023.40.png",
+      "t": 23.4,
+      "play": 15,
+      "at": "construct:193",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0024.40.png",
+      "t": 24.4,
+      "play": 16,
+      "at": "construct:195",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0024.73.png",
+      "t": 24.73,
+      "play": 17,
+      "at": "construct:201",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0032.13.png",
+      "t": 32.13,
+      "play": 19,
+      "at": "construct:208",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0032.53.png",
+      "t": 32.53,
+      "play": 20,
+      "at": "construct:209",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0032.93.png",
+      "t": 32.93,
+      "play": 21,
+      "at": "construct:210",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0034.13.png",
+      "t": 34.13,
+      "play": 22,
+      "at": "construct:211",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0037.93.png",
+      "t": 37.93,
+      "play": 24,
+      "at": "construct:220",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0039.27.png",
+      "t": 39.27,
+      "play": 26,
+      "at": "construct:222",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0039.60.png",
+      "t": 39.6,
+      "play": 27,
+      "at": "construct:223",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

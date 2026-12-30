@@ -1,0 +1,497 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-26-e2e-pipeline/jobs/momentum_narrow_valley/scenes/Part3/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 17.09,
+  "check_overhead_s": 2.24,
+  "duration_s": 31.33,
+  "n_plays": 21,
+  "n_keyframes": 15,
+  "n_samples": 61,
+  "max_visible_text": 6,
+  "defects": [
+    {
+      "kind": "text_gap",
+      "detail": "Text('distance to minimum') and Text('momentum: 0.09 at step 20') overlap by 0.12 along 0.28 units of facing edge (minimum gap 0.05): they read as one block",
+      "first_t": 21.47,
+      "first_at": "construct:235",
+      "last_t": 30.8,
+      "worst_t": 21.47,
+      "n_keyframes": 7
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 1,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "The race",
+      "seen": [
+        [
+          0.8,
+          30.8
+        ]
+      ]
+    },
+    {
+      "text": "step 0",
+      "seen": [
+        [
+          3.93,
+          30.8
+        ]
+      ]
+    },
+    {
+      "text": "distance to minimum",
+      "seen": [
+        [
+          3.93,
+          30.8
+        ]
+      ]
+    },
+    {
+      "text": "plain GD: 5.10",
+      "seen": [
+        [
+          3.93,
+          30.8
+        ]
+      ]
+    },
+    {
+      "text": "momentum: 5.10",
+      "seen": [
+        [
+          3.93,
+          20.87
+        ]
+      ]
+    },
+    {
+      "text": "Same start, same step size $\\eta = 1.9$; momentum adds $\\beta = 0.5$",
+      "seen": [
+        [
+          4.93,
+          10.47
+        ]
+      ]
+    },
+    {
+      "text": "Momentum's side-to-side swings die out; it slides down the floor",
+      "seen": [
+        [
+          11.27,
+          27.0
+        ]
+      ]
+    },
+    {
+      "text": "momentum: 0.09 at step 20",
+      "seen": [
+        [
+          21.47,
+          30.8
+        ]
+      ]
+    },
+    {
+      "text": "Plain GD needs 51 steps to get as close",
+      "seen": [
+        [
+          27.8,
+          30.8
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0000.80.png",
+      "t": 0.8,
+      "play": 1,
+      "at": "construct:156",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.33.png",
+      "t": 2.33,
+      "play": 2,
+      "at": "construct:164",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.73.png",
+      "t": 2.73,
+      "play": 3,
+      "at": "construct:169",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0003.33.png",
+      "t": 3.33,
+      "play": 4,
+      "at": "construct:173",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0003.93.png",
+      "t": 3.93,
+      "play": 5,
+      "at": "construct:200",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0004.93.png",
+      "t": 4.93,
+      "play": 7,
+      "at": "construct:209",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0010.47.png",
+      "t": 10.47,
+      "play": 9,
+      "at": "construct:220 > run_to:217",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0010.87.png",
+      "t": 10.87,
+      "play": 10,
+      "at": "construct:221 > run_to:217",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0011.27.png",
+      "t": 11.27,
+      "play": 11,
+      "at": "construct:223 > run_to:217",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0018.40.png",
+      "t": 18.4,
+      "play": 12,
+      "at": "construct:224 > run_to:217",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0021.47.png",
+      "t": 21.47,
+      "play": 14,
+      "at": "construct:235",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        },
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0026.53.png",
+      "t": 26.53,
+      "play": 16,
+      "at": "construct:244 > run_to:217",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        },
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0027.40.png",
+      "t": 27.4,
+      "play": 18,
+      "at": "construct:247",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0027.80.png",
+      "t": 27.8,
+      "play": 19,
+      "at": "construct:249",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "text_gap",
+        "text_gap"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        },
+        {
+          "desc": "Text('distance to minimum')",
+          "box": [
+            -1.914,
+            -2.34,
+            1.914,
+            -2.06
+          ]
+        },
+        {
+          "desc": "Text('momentum: 0.09 at step 20')",
+          "box": [
+            1.794,
+            -2.371,
+            6.806,
+            -2.029
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0031.33.png",
+      "t": 31.33,
+      "play": 21,
+      "at": "construct:252",
+      "n_text": 0,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

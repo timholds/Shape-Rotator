@@ -1,0 +1,521 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.93,
+  "check_overhead_s": 1.96,
+  "duration_s": 33.13,
+  "n_plays": 20,
+  "n_keyframes": 13,
+  "n_samples": 36,
+  "max_visible_text": 7,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('\\\\theta_0 \\\\text{ in radians}') has font size 26.0; its glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript)",
+      "first_t": 6.07,
+      "first_at": "construct:78",
+      "last_t": 33.13,
+      "worst_t": 6.07,
+      "n_keyframes": 15
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 1,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "The verdict",
+      "seen": [
+        [
+          1.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "T = 2\\pi \\sqrt{\\frac{L}{g}}",
+      "seen": [
+        [
+          2.53,
+          3.0
+        ]
+      ]
+    },
+    {
+      "text": "T \\approx 2\\pi \\sqrt{\\frac{L}{g}}",
+      "seen": [
+        [
+          4.33,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "\\left(1 + \\frac{\\theta_0^2}{16}\\right)",
+      "seen": [
+        [
+          5.33,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "\\theta_0 \\text{ in radians}",
+      "seen": [
+        [
+          6.07,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Add the first correction: the period grows with the swing angle squared.",
+      "seen": [
+        [
+          6.4,
+          12.07
+        ]
+      ]
+    },
+    {
+      "text": "10^\\circ = 0.1745\\text{ rad}:\\quad \\frac{0.1745^2}{16} \\approx 0.0019 = 0.19\\%",
+      "seen": [
+        [
+          12.07,
+          18.07
+        ]
+      ]
+    },
+    {
+      "text": "At 10\u00b0, the period is only 0.19% longer than the textbook value.",
+      "seen": [
+        [
+          12.4,
+          21.6
+        ]
+      ]
+    },
+    {
+      "text": "Under 20\u00b0: within 1% of the textbook period",
+      "seen": [
+        [
+          19.4,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "At 90\u00b0: 18% longer",
+      "seen": [
+        [
+          21.6,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Not exactly independent of the swing, but nearly, when it's small.",
+      "seen": [
+        [
+          21.93,
+          28.33
+        ]
+      ]
+    },
+    {
+      "text": "Physics class's fine print: the formula is for small swings.",
+      "seen": [
+        [
+          28.67,
+          33.13
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:55",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.53.png",
+      "t": 2.53,
+      "play": 2,
+      "at": "construct:59",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.33.png",
+      "t": 4.33,
+      "play": 4,
+      "at": "construct:70",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0005.33.png",
+      "t": 5.33,
+      "play": 5,
+      "at": "construct:72",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0006.07.png",
+      "t": 6.07,
+      "play": 6,
+      "at": "construct:78",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0006.40.png",
+      "t": 6.4,
+      "play": 7,
+      "at": "construct:82",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0012.07.png",
+      "t": 12.07,
+      "play": 9,
+      "at": "construct:94",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0012.40.png",
+      "t": 12.4,
+      "play": 10,
+      "at": "construct:98",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0018.60.png",
+      "t": 18.6,
+      "play": 12,
+      "at": "construct:108",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0019.40.png",
+      "t": 19.4,
+      "play": 13,
+      "at": "construct:109",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0021.60.png",
+      "t": 21.6,
+      "play": 15,
+      "at": "construct:111",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0021.93.png",
+      "t": 21.93,
+      "play": 16,
+      "at": "construct:115",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0028.67.png",
+      "t": 28.67,
+      "play": 19,
+      "at": "construct:123",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\theta_0 \\\\text{ in radians}')",
+          "box": [
+            -0.744,
+            0.368,
+            0.744,
+            0.603
+          ]
+        }
+      ]
+    }
+  ]
+}

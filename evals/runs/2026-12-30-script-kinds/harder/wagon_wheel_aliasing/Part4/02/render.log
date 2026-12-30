@@ -1,0 +1,3 @@
+scene.py: ok (35.42s wall)
+  Part4: ok, 56.47s of video, 32 plays, 29 keyframes
+    [tiny_text] t=2.53s, after the play at construct:235: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('0^\\circ'), MathTex('36^\\circ'), MathTex('72^\\circ'), ... (as at t=38.13s)

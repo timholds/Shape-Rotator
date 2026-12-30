@@ -1,0 +1,910 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part3/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 20.99,
+  "check_overhead_s": 4.41,
+  "duration_s": 52.33,
+  "n_plays": 29,
+  "n_keyframes": 20,
+  "n_samples": 71,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript): MathTex('\\\\mathbf{v}_1'), MathTex('\\\\mathbf{v}_2')",
+      "first_t": 1.0,
+      "first_at": "construct:285",
+      "last_t": 52.33,
+      "worst_t": 1.0,
+      "n_keyframes": 8
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma') has font size 34.0; its glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \\tfrac) draw like Text at 16.2 (< 18)",
+      "first_t": 11.33,
+      "first_at": "construct:295",
+      "last_t": 52.33,
+      "worst_t": 11.33,
+      "n_keyframes": 16
+    },
+    {
+      "kind": "tiny_text",
+      "detail": "2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\\\times 3'), MathTex('\\\\times 2')",
+      "first_t": 29.2,
+      "first_at": "construct:324",
+      "last_t": 33.2,
+      "worst_t": 29.2,
+      "n_keyframes": 2
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 3,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "\\mathbf{v}_1",
+      "seen": [
+        [
+          1.0,
+          9.07
+        ]
+      ]
+    },
+    {
+      "text": "\\mathbf{v}_2",
+      "seen": [
+        [
+          1.0,
+          9.07
+        ]
+      ]
+    },
+    {
+      "text": "Rotate, stretch, rotate",
+      "seen": [
+        [
+          1.0,
+          52.33
+        ]
+      ]
+    },
+    {
+      "text": "A = U \\;\\Sigma \\;V^{\\top}",
+      "seen": [
+        [
+          2.53,
+          52.33
+        ]
+      ]
+    },
+    {
+      "text": "Three moves, applied right to left: $V^{\\top}$, then $\\Sigma$, then $U$.",
+      "seen": [
+        [
+          3.8,
+          9.07
+        ]
+      ]
+    },
+    {
+      "text": "Step 1: $V^{\\top}$ rotates $63.4^\\circ$ clockwise, taking $\\mathbf{v}_1$, $\\mathbf{v}_2$ onto the axes.",
+      "seen": [
+        [
+          10.13,
+          22.13
+        ]
+      ]
+    },
+    {
+      "text": "V^{\\top} = \\tfrac{1}{\\sqrt{5}}\\begin{bmatrix} 1 & 2 \\\\ -2 & 1 \\end{bmatrix}",
+      "seen": [
+        [
+          11.33,
+          22.67
+        ]
+      ]
+    },
+    {
+      "text": "63.4^\\circ",
+      "seen": [
+        [
+          17.87,
+          22.13
+        ]
+      ]
+    },
+    {
+      "text": "\\Sigma = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}",
+      "seen": [
+        [
+          23.67,
+          33.73
+        ]
+      ]
+    },
+    {
+      "text": "Step 2: $\\Sigma$ stretches the $x$-direction by 3 and the $y$-direction by 2.",
+      "seen": [
+        [
+          24.2,
+          33.2
+        ]
+      ]
+    },
+    {
+      "text": "\\times 3",
+      "seen": [
+        [
+          29.2,
+          33.2
+        ]
+      ]
+    },
+    {
+      "text": "\\times 2",
+      "seen": [
+        [
+          29.2,
+          33.2
+        ]
+      ]
+    },
+    {
+      "text": "U = \\tfrac{1}{\\sqrt{5}}\\begin{bmatrix} 2 & -1 \\\\ 1 & 2 \\end{bmatrix}",
+      "seen": [
+        [
+          34.73,
+          52.33
+        ]
+      ]
+    },
+    {
+      "text": "Step 3: $U$ rotates $26.6^\\circ$ counterclockwise, onto $\\mathbf{u}_1$ and $\\mathbf{u}_2$.",
+      "seen": [
+        [
+          35.27,
+          45.27
+        ]
+      ]
+    },
+    {
+      "text": "26.6^\\circ",
+      "seen": [
+        [
+          41.27,
+          45.27
+        ]
+      ]
+    },
+    {
+      "text": "3\\mathbf{u}_1",
+      "seen": [
+        [
+          46.53,
+          52.33
+        ]
+      ]
+    },
+    {
+      "text": "2\\mathbf{u}_2",
+      "seen": [
+        [
+          46.53,
+          52.33
+        ]
+      ]
+    },
+    {
+      "text": "Rotate, stretch, rotate: exactly what $A$ does in one step.",
+      "seen": [
+        [
+          46.53,
+          52.33
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:285",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{v}_1')",
+          "box": [
+            -1.572,
+            0.872,
+            -1.226,
+            1.132
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_2')",
+          "box": [
+            -3.398,
+            0.281,
+            -3.045,
+            0.541
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0002.53.png",
+      "t": 2.53,
+      "play": 2,
+      "at": "construct:286",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{v}_1')",
+          "box": [
+            -1.572,
+            0.872,
+            -1.226,
+            1.132
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_2')",
+          "box": [
+            -3.398,
+            0.281,
+            -3.045,
+            0.541
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0003.27.png",
+      "t": 3.27,
+      "play": 3,
+      "at": "construct:287",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{v}_1')",
+          "box": [
+            -1.572,
+            0.872,
+            -1.226,
+            1.132
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_2')",
+          "box": [
+            -3.398,
+            0.281,
+            -3.045,
+            0.541
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0003.80.png",
+      "t": 3.8,
+      "play": 4,
+      "at": "construct:288",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\mathbf{v}_1')",
+          "box": [
+            -1.572,
+            0.872,
+            -1.226,
+            1.132
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_2')",
+          "box": [
+            -3.398,
+            0.281,
+            -3.045,
+            0.541
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_1')",
+          "box": [
+            -1.572,
+            0.872,
+            -1.226,
+            1.132
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\mathbf{v}_2')",
+          "box": [
+            -3.398,
+            0.281,
+            -3.045,
+            0.541
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0009.60.png",
+      "t": 9.6,
+      "play": 6,
+      "at": "construct:292",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.13.png",
+      "t": 10.13,
+      "play": 7,
+      "at": "construct:293",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.33.png",
+      "t": 11.33,
+      "play": 8,
+      "at": "construct:295",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0017.33.png",
+      "t": 17.33,
+      "play": 10,
+      "at": "construct:298",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0017.87.png",
+      "t": 17.87,
+      "play": 11,
+      "at": "construct:307",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0022.67.png",
+      "t": 22.67,
+      "play": 13,
+      "at": "construct:311",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('V^{\\\\top} = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bma')",
+          "box": [
+            3.173,
+            -0.123,
+            5.927,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0023.67.png",
+      "t": 23.67,
+      "play": 14,
+      "at": "construct:312",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0024.20.png",
+      "t": 24.2,
+      "play": 15,
+      "at": "construct:314",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0029.20.png",
+      "t": 29.2,
+      "play": 17,
+      "at": "construct:324",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('\\\\times 3')",
+          "box": [
+            -0.697,
+            -0.636,
+            -0.303,
+            -0.35
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\times 2')",
+          "box": [
+            -2.541,
+            0.66,
+            -2.15,
+            0.94
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\times 3')",
+          "box": [
+            -0.697,
+            -0.636,
+            -0.303,
+            -0.35
+          ]
+        },
+        {
+          "desc": "MathTex('\\\\times 2')",
+          "box": [
+            -2.541,
+            0.66,
+            -2.15,
+            0.94
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0033.73.png",
+      "t": 33.73,
+      "play": 19,
+      "at": "construct:336",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0034.73.png",
+      "t": 34.73,
+      "play": 20,
+      "at": "construct:337",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0035.27.png",
+      "t": 35.27,
+      "play": 21,
+      "at": "construct:339",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0040.73.png",
+      "t": 40.73,
+      "play": 23,
+      "at": "construct:342",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0041.27.png",
+      "t": 41.27,
+      "play": 24,
+      "at": "construct:351",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0045.80.png",
+      "t": 45.8,
+      "play": 26,
+      "at": "construct:355",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0046.53.png",
+      "t": 46.53,
+      "play": 27,
+      "at": "construct:358",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('3\\\\mathbf{u}_1')",
+          "box": [
+            0.833,
+            1.178,
+            1.318,
+            1.498
+          ]
+        },
+        {
+          "desc": "MathTex('2\\\\mathbf{u}_2')",
+          "box": [
+            -3.319,
+            1.789,
+            -2.83,
+            2.109
+          ]
+        },
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('3\\\\mathbf{u}_1')",
+          "box": [
+            0.833,
+            1.178,
+            1.318,
+            1.498
+          ]
+        },
+        {
+          "desc": "MathTex('2\\\\mathbf{u}_2')",
+          "box": [
+            -3.319,
+            1.789,
+            -2.83,
+            2.109
+          ]
+        },
+        {
+          "desc": "MathTex('U = \\\\tfrac{1}{\\\\sqrt{5}}\\\\begin{bmatrix} 2')",
+          "box": [
+            3.297,
+            -0.123,
+            5.803,
+            0.723
+          ]
+        },
+        {
+          "desc": "MathTex('3\\\\mathbf{u}_1')",
+          "box": [
+            0.833,
+            1.178,
+            1.318,
+            1.498
+          ]
+        },
+        {
+          "desc": "MathTex('2\\\\mathbf{u}_2')",
+          "box": [
+            -3.319,
+            1.789,
+            -2.83,
+            2.109
+          ]
+        }
+      ]
+    }
+  ]
+}
