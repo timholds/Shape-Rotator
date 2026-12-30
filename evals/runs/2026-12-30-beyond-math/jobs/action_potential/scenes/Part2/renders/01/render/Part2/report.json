@@ -1,0 +1,1432 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 22.84,
+  "check_overhead_s": 3.65,
+  "duration_s": 58.0,
+  "n_plays": 41,
+  "n_keyframes": 27,
+  "n_samples": 79,
+  "max_visible_text": 11,
+  "defects": [],
+  "warnings": [
+    {
+      "kind": "tiny_text",
+      "detail": "2 Tex mobjects have font size 26.6; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.7 (< 14, for a sub- or superscript): Tex('Na$^+$ channel'), Tex('K$^+$ channel')",
+      "first_t": 1.2,
+      "first_at": "construct:197",
+      "last_t": 58.0,
+      "worst_t": 1.2,
+      "n_keyframes": 41
+    }
+  ],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 1,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Na$^+$ channel",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "K$^+$ channel",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "outside",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "inside",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "$-70$ mV",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "$+40$ mV",
+      "seen": [
+        [
+          1.2,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "At rest both channels are shut\\\\and the voltage holds at $-70$ mV.",
+      "seen": [
+        [
+          2.73,
+          8.53
+        ]
+      ]
+    },
+    {
+      "text": "Inputs from other cells nudge the voltage\\\\up to threshold: $-55$ mV.",
+      "seen": [
+        [
+          9.67,
+          16.4
+        ]
+      ]
+    },
+    {
+      "text": "threshold",
+      "seen": [
+        [
+          9.67,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "+",
+      "seen": [
+        [
+          11.2,
+          16.4
+        ]
+      ]
+    },
+    {
+      "text": "Na$^+$ channels snap open. Na$^+$ floods in\\\\and the voltage shoots to $+40$ mV.",
+      "seen": [
+        [
+          17.33,
+          26.2
+        ]
+      ]
+    },
+    {
+      "text": "Within a millisecond the Na$^+$ channels\\\\plug themselves shut.",
+      "seen": [
+        [
+          27.13,
+          32.67
+        ]
+      ]
+    },
+    {
+      "text": "Slower K$^+$ channels open. K$^+$ flows out\\\\and the voltage falls back.",
+      "seen": [
+        [
+          33.6,
+          41.8
+        ]
+      ]
+    },
+    {
+      "text": "K$^+$ channels close late: the voltage dips\\\\to $-80$ mV, then settles at $-70$ mV.",
+      "seen": [
+        [
+          42.73,
+          50.87
+        ]
+      ]
+    },
+    {
+      "text": "One action potential: Na$^+$ in, then K$^+$ out,\\\\all in about 2 milliseconds.",
+      "seen": [
+        [
+          51.8,
+          58.0
+        ]
+      ]
+    },
+    {
+      "text": "$\\approx 2$ ms",
+      "seen": [
+        [
+          52.6,
+          58.0
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:197",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/002_t0002.73.png",
+      "t": 2.73,
+      "play": 2,
+      "at": "construct:198",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/003_t0008.93.png",
+      "t": 8.93,
+      "play": 4,
+      "at": "construct:202",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/004_t0009.67.png",
+      "t": 9.67,
+      "play": 5,
+      "at": "construct:204",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/005_t0011.20.png",
+      "t": 11.2,
+      "play": 6,
+      "at": "construct:212",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0016.80.png",
+      "t": 16.8,
+      "play": 9,
+      "at": "construct:217",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0017.33.png",
+      "t": 17.33,
+      "play": 10,
+      "at": "construct:220",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0017.93.png",
+      "t": 17.93,
+      "play": 12,
+      "at": "construct:222",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0020.67.png",
+      "t": 20.67,
+      "play": 13,
+      "at": "construct:232",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0026.60.png",
+      "t": 26.6,
+      "play": 16,
+      "at": "construct:237",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0027.13.png",
+      "t": 27.13,
+      "play": 17,
+      "at": "construct:239",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0028.33.png",
+      "t": 28.33,
+      "play": 19,
+      "at": "construct:241",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0029.27.png",
+      "t": 29.27,
+      "play": 20,
+      "at": "construct:243",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0030.47.png",
+      "t": 30.47,
+      "play": 22,
+      "at": "construct:245",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0033.07.png",
+      "t": 33.07,
+      "play": 24,
+      "at": "construct:253",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0033.60.png",
+      "t": 33.6,
+      "play": 25,
+      "at": "construct:256",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0034.47.png",
+      "t": 34.47,
+      "play": 27,
+      "at": "construct:258",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0037.20.png",
+      "t": 37.2,
+      "play": 28,
+      "at": "construct:263",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0042.20.png",
+      "t": 42.2,
+      "play": 30,
+      "at": "construct:267",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0042.73.png",
+      "t": 42.73,
+      "play": 31,
+      "at": "construct:270",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0044.27.png",
+      "t": 44.27,
+      "play": 32,
+      "at": "construct:271",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0045.00.png",
+      "t": 45.0,
+      "play": 33,
+      "at": "construct:276",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/023_t0045.73.png",
+      "t": 45.73,
+      "play": 34,
+      "at": "construct:277",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/024_t0046.47.png",
+      "t": 46.47,
+      "play": 35,
+      "at": "construct:283",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/025_t0051.27.png",
+      "t": 51.27,
+      "play": 37,
+      "at": "construct:290",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/026_t0051.80.png",
+      "t": 51.8,
+      "play": 38,
+      "at": "construct:293",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/027_t0052.60.png",
+      "t": 52.6,
+      "play": 39,
+      "at": "construct:300",
+      "n_text": 9,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "tiny_text",
+        "tiny_text",
+        "tiny_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('Na$^+$ channel')",
+          "box": [
+            -6.72,
+            0.288,
+            -5.2,
+            0.512
+          ]
+        },
+        {
+          "desc": "Tex('K$^+$ channel')",
+          "box": [
+            -2.2,
+            0.288,
+            -0.811,
+            0.512
+          ]
+        }
+      ]
+    }
+  ]
+}

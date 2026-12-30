@@ -1,0 +1,19 @@
+{
+ "summary": "The scene does its job. In every sampled frame the engine pose, gas colour and strip marker agree (about 293 degrees over Compression at 8.3 s, spark with orange gas and a full-length red arrow exactly at the Compression/Power edge at 29.2 s), the Power box alone is lit, the brace label and both number claims are correct, and the scene ends holding the hands_off picture: title, engine mid power stroke with crank arm to the right, orange gas, red push arrow, green rotation arrow, the four-line chain in the right order and colours, and the last caption. Only two small polish points remain.",
+ "issues": [
+  {
+   "image": 3,
+   "severity": "minor",
+   "category": "layout",
+   "problem": "The four stroke labels sit under the boxes instead of inside them, and 'Compression' at this size is wider than its box (about 2.2 units against 1.8), so it overhangs under the Intake and Power boxes. The gaps to 'Intake' and 'Power' are only about 10 px, the width of a word space, so the row reads as one run of text 'Intake Compression Power' and then 'Exhaust'.",
+   "fix": "Keep the labels centred under their boxes but drop all four to font_size 20, so 'Compression' is about as wide as its own box (1.8 units) and the gaps between neighbouring labels open up to roughly 0.4 units. If they are to go inside the boxes as planned, scale each label with scale_to_fit_width(1.6) capped at size 24 and use the same resulting size for all four."
+  },
+  {
+   "image": 10,
+   "severity": "minor",
+   "category": "pacing",
+   "problem": "The two-line caption 'A heavy flywheel and the other cylinders carry it through the rest.' is fully on screen only from 21.8 s to 25.8 s, about 4 s. It is the longest caption in the scene and the only place the flywheel idea is given, yet every other caption gets 5 s or more, and the caption area is empty for the 4 s before it (17.0 s to 21.1 s).",
+   "fix": "Fade this caption in right after the brace label appears (about t = 18.6 s), together with the rotation arrow and crank-disc pulse, instead of after them, or lengthen the wait after it from 4 s to 6 s, so it is readable for at least 6 s."
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "question": "How does ranked-choice voting work? Show me a small election being counted where the candidate with the most first choices doesn't win.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 26.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 26.4,
+     "wall_s": 5.61,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The title, the three chip-and-name labels (A = Ana = blue, B = Ben = orange, C = Cal = green, no counts), the blank ballot with 1st/2nd/3rd, the fill-in as C, B, A and the white outline on the 1st-choice C all appear in order, each caption stays up long enough to read (about 5 s, 7.5 s and 7.5 s), and nothing overlaps or looks broken. It ends holding the hands-off picture: title, compact C, B, A ballot at (0, 0.9) with the white outline on C, the three labels along the bottom and the caption 'A ballot counts for its 1st choice. The rest are backups.'",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (26.4s, checker clean): title \"Ranked-choice voting\", then the Ana/Ben/Cal chips and names pop in left to right at y = -2.4 with no counts, and the caption \"A small election: 3 candidates, 9 voters.\"\nA big blank ballot (6.0 x 1.5) fades in at (0, 0.9) with \"1st / 2nd / 3rd\" above it; one voter fills it C (green), B (orange), A (blue), each matching chip pulsing as its slot fills.\nA white outline (width 8) is drawn on the 1st-choice C square, the caption becomes \"A ballot counts for its 1st choice. The rest are backups.\", and after the pause the rank labels fade and the ballot shrinks x0.4 to the compact 2.4 x 0.6 card (card stroke 2, outline 4), held to the end.\nDifferences from the plan: the chip pulse is a plain scale-up-and-back (x1.3) instead of Indicate, because Indicate recolours to YELLOW, which the style guide reserves for the majority line and winner; each caption swap is fade-out then fade-in rather than a crossfade, so two captions never overlap.",
+   "lookups": 1,
+   "wall_s": 269.4
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 35.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 35.0,
+     "wall_s": 9.93,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The 3 x 3 grid matches the plan ballot for ballot, the ballots sort into stacks of 4, 3 and 2 with matching counts, the yellow majority line sits just above Ana's fourth ballot, 9/2 = 4.5 turns into '5 to win', and the count 4 flashes red under 'Ana has only 4. No winner yet.'; the last frame is exactly the hands-off picture. The groups are sorted in the order Cal, Ben, Ana instead of the plan's Ana, Ben, Cal, but the result, the counts and the ending are the same and a viewer loses nothing, so I do not list it as a problem.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (35.0 s, checker clean): the 3 x 3 grid of nine ballots fades in over the 0-count column labels, the ballots slide into three stacks while the counts tick to Ana 4, Ben 3, Cal 2, Ana's stack pulses, the yellow majority line draws at y = 1.02 with 9/2 = 4.5 turning into \"5 to win\", and Ana's 4 flashes red under \"Ana has only 4. No winner yet.\"\nDiffers from the plan: the groups are sorted Cal, then Ben, then Ana (not Ana, Ben, Cal). With the plan's coordinates Ana's slot 4 lands on the B,C,A ballot still at grid (-2.8, 0.9) and Ben's slot 3 lands on the C,B,A ballot at (0, 0); Cal-Ben-Ana is the only group order in which no ballot rests on another. It ends on Ana's 4, which leads into the next caption.\nThe pulses keep the candidate colours: Ana's stack and count scale to 1.1 and back instead of Indicate's yellow tint, and the majority line pulses by stroke width (3 to 7 to 3) because scaling a 13.2-wide line would leave the frame.\nThe dashed line uses DashedLine's default dash length, the literal reading of the style guide, so it should match scene 3's redraw.",
+   "lookups": 2,
+   "wall_s": 509.5
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 1,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 41.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 1,
+     "ends_empty": false,
+     "duration_s": 41.0,
+     "wall_s": 10.0,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 1,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. Every beat of the plan is recognisable in the frames and every checked fact is right: the counts start at 4, 3, 2; Cal's label is greyed and struck out; the C square greys in the correct position on all nine ballots; the white outline hops to the B square on Cal's two C,B,A ballots, which then land in slots 4 and 5 of Ben's column while the counts tick 3-4-5 and 2-1-0; and only Ben's fifth ballot sits above the '5 to win' line. It ends holding the hands-off picture (Ben's five in the yellow rectangle with WINNER and a yellow 5, Ana's four, Cal's empty column with count 0, the line, and the caption 'Round 2: Ben 5, Ana 4. Ben wins.'), with captions readable and on screen long enough; the checker's one flag is the planned strike-through line over 'Cal', not a fault.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 (41.0s) follows the six beats: the round-1 picture (stacks 4/3/2, counts, majority line, \"5 to win\") under the new title; Cal's stack pulses and his label is greyed and struck out; the C square greys on all nine ballots; the white outline on Cal's two C,B,A ballots hops to B and they arc one at a time to slots 4 and 5 of Ben's column while the counts tick 3-4-5 and 2-1-0; the two arrivals pulse; Ben's 5 turns yellow, the yellow box and WINNER appear, final caption held 5s.\nDifferences from the plan: the picture carried over from scene 2 is on screen from the first frame (self.add) instead of fading in from black, so the crossfade join is seamless; only the title and caption fade in.\nPulses are a there-and-back scale (1.15) rather than Indicate, which would flash the ballots yellow, a colour reserved for the majority line and winner. The ballots travel on an upward arc so they do not slide across Ben's stack. Cal's count turns GREY_B when it reaches 0, to match scene 4's opening picture.\nOne checker finding left on purpose: stroke_text for the grey line through the name \"Cal\" - that strike-out is what the plan asks for.",
+   "lookups": 2,
+   "wall_s": 431.3
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 1,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 37.93,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 1,
+     "ends_empty": false,
+     "duration_s": 37.93,
+     "wall_s": 8.44,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 1,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The final count is correct (Ana 4, Ben 5 in yellow, Cal struck out with 0), the grey C squares fade away without anything moving, the two head-to-head labels sit over the right stacks in the right colours, and the three steps and the yellow closing caption are correct, readable and held to the end as the hand-off picture. Only two small points of polish: the head-to-head caption arrives late and is short-lived, and the frame blinks to full black between the two titles.",
+     "issues": [
+      {
+       "image": 7,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The round-1 caption 'Ana led round 1 with only 4 of 9 ballots.' stays on screen through the whole head-to-head comparison (C squares gone at 7.6s, 'Ana above Ben' at 9.2s, 'Ben above Ana' at 12.7s) and only leaves at 13.9s, so for about 6 seconds the caption talks about round 1 while the picture is about something else. The caption that carries this beat's point, 'Head to head, 5 of 9 voters prefer Ben.', is then fully on screen only from 14.9s to 18.7s (3.8s), which is enough to read it but leaves little time to look back up and check the 5 against the 4.",
+       "fix": "Swap the caption earlier: fade out 'Ana led round 1...' in the same play that fades out the majority line and the C squares (about t=6.6s), and fade in 'Head to head, 5 of 9 voters prefer Ben.' as soon as 'Ben above Ana' has landed (about t=12.7s, dropping the 1.2s wait before the swap). Then add about 2 seconds to the wait before the fade-out at construct:171, so the caption holds for 6 seconds or more with both labels and both counts visible."
+      },
+      {
+       "image": 11,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "At 19.7s the frame is completely black: the old title 'Why did the round-1 leader lose?' has faded out together with the stacks, and the new title has not started to appear. In the middle of the scene this reads as if the video had ended, before 'Ranked-choice voting in three steps' fades in by 20.5s.",
+       "fix": "Keep a title on screen through the change. Leave the old title out of the FadeOut group at construct:171 and instead crossfade it into the new title in that same play, for example FadeOut(old_title) and FadeIn(new_title) together, or ReplacementTransform(old_title, new_title), both at y = 3.4, so the frame is never empty."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 (37.9 s) redraws the final count (Ana 4 A,B,C ballots; Ben 5 = three B,C,A + two C,B,A, outline on each B; Cal greyed, struck out, 0; yellow line with \"5 to win\"), then fades the line, Cal's label and every grey C square, tags the stacks \"Ana above Ben\" / \"Ben above Ana\" while the A squares pulse together and the B squares pulse bottom to top, and shows \"Head to head, 5 of 9 voters prefer Ben.\"\nIt then clears to the new title, brings in the three numbered steps left-aligned at x = -5.0 (y = 1.5, 0.5, -0.5) and ends holding the yellow caption \"Leading round 1 is not enough. You need more than half.\"\nCounts, majority (5) and each ballot's column are computed from the election in code; all on-screen text is as written in the plan.\nOne checker finding left on purpose: the GREY_B strike line crosses the name \"Cal\" (t = 1.0-7.6 s). The plan asks for Cal's label \"greyed and struck out\", matching scene 3's end picture, so the line through the name is the intended picture.\nSmall choices: the pulses are plain scale-up-and-back (factor 1.3) with the white outline, not Indicate, so squares keep their candidate colours and yellow stays reserved; the old title fades out with the stacks before the new title fades in.",
+   "lookups": 0,
+   "wall_s": 353.4
+  }
+ ],
+ "title": "Ranked-choice voting: counting a nine-ballot election",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/video.mp4",
+ "video_s": 138.87,
+ "wall_s": 974.6,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 18,
+   "calls": 18
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 13,
+   "calls": 13
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "question": "How does a car engine turn burning fuel into motion? Walk me through what happens inside one cylinder.",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part1/renders/02/render/Part1/Part1.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 41.13,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 40.6,
+     "wall_s": 9.69,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part1/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 41.13,
+     "wall_s": 9.53,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job: the engine is drawn as the style guide specifies, the piston, rod and crank positions match the formula at every pose shown (60, about 80, 180 and 0 degrees), all seven labels point at the right parts in the right colours, both valves stay closed with no gas, and it ends holding the hands-off picture (piston at top, rotation arrow, stroke arrow, title and last caption). The one real concern is the timing of the caption for the turning beat, which the frames and the text list show only after the two turns have finished, and then for about 1.2 s.",
+     "issues": [
+      {
+       "image": 12,
+       "severity": "major",
+       "category": "pacing",
+       "problem": "The caption 'The piston goes up and down. The crankshaft goes round.' is the sentence that states the point of the scene, and it is not on screen when the crank starts to turn: the frame at 16.7 s (rotation arrow in, motion about to start) has no caption at all. It is first shown complete at 23.7 s (image 13), when the two turns are already over and the engine is standing still again, and the text list has it only from 23.7 s to 24.9 s; by 25.3 s (image 14) it is gone. That is about 1.2 s for ten words. The frames do not show how it comes in during the 7 s turn, but it shares that play, so at best it is fading in while the viewer is watching the motion, and at worst the whole turn runs uncaptioned (no caption is on screen from 15.5 s on).",
+       "fix": "Bring the caption in fully before the motion: after the rotation arrow fades in, add a separate self.play(FadeIn(caption3), run_time=0.5), and only then start the 7 s theta animation from 60 to 780, so the caption is fully readable for the whole turn. If it must share the play with the theta animation, give the FadeIn its own short run_time (for example theta.animate(run_time=7, rate_func=linear).set_value(780) together with FadeIn(caption3, run_time=0.6)) instead of passing run_time=7 to the whole play, which stretches the fade over the full 7 s. Keep the 1.2 s hold after the motion stops, then swap to the valves caption as now."
+      }
+     ]
+    }
+   ],
+   "audit": {
+    "render": 2,
+    "summary": "The scene does its job. The engine is drawn where and how the style guide says, the four part labels and the three valve/spark-plug labels point at the right parts in the right colours, and the measured poses match the mechanism (piston pin at y = 0.56 at 60 degrees, rod length 2.0 in every sampled frame, crank pin moving clockwise, piston top face at -0.1 at the bottom and 1.3 at the top, matching the ends of the stroke arrow). Each caption replaces the last and stays up 4 s or more, and the scene ends holding the hand-off picture: title, engine at the top position with valves closed and no gas, green rotation arrow, white stroke arrow and the stroke caption.",
+    "issues": []
+   },
+   "author_note": "Fixed the reviewer's major note: 'The piston goes up and down. The crankshaft goes round.' now fades in on its own (0.5 s) after the rotation arrow and before the crank moves, so it is fully on screen for the whole 7 s, two-turn run and the 1.2 s hold after it; the theta animation is now a play by itself. (In render 1 the caption shared that play with its own 0.8 s fade, so it was not stretched over 7 s, but it did come in while the motion was starting.)\nNothing else changed. Render 2: 41.1 s, checker clean; still ends on the hand-off picture with the piston at the top.\nStanding differences from the plan, as before: valve pulses swell about the valve seat instead of a plain Indicate, so a closed valve never looks open; the crank pin is a GREEN dot on top of the rod end; leader dots are white with a thin black rim; the spark-plug leader has no end dot.",
+   "lookups": 2,
+   "wall_s": 844.2
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 33.13,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 33.13,
+     "wall_s": 10.57,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. Intake is shown correctly (piston down, left blue valve dipped open with a downward blue arrow, exhaust valve shut, gauge at 1, gas growing to 1.6 tall), compression is shown correctly (both valves shut, piston up past a nine-tick ruler, gas shrinking to a dense 0.2 strip, gauge climbing to 15 with a fill of about 1.08), and the crank arm ends pointing straight up after one full turn. It ends holding the hands-off picture: ruler with '8' and '1', gauge at 15, 'Stroke 2 of 4 / Compression' with square 1 dim and square 2 lit, and the caption 'One-eighth the space, about 15 times the pressure.'; captions are each on screen long enough to read and nothing is crowded or broken.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (33.1 s, rendered clean, no checker findings): the style-guide engine, gauge and stroke card fade in at theta = 0; theta runs 0 to 180 (intake valve dips 0.3*sin, BLUE flow arrow, gas grows 0.2 to 1.6, gauge stays 1), the card switches to \"Stroke 2 of 4 / Compression\", the 9-tick ruler and \"8\" appear, then theta runs 180 to 360 (gas opacity 0.45 to 0.95, p = (1.6/h)^1.3 counting 1 to 15), and \"1\", the strip pulse, the 15 pulse and the last caption close the scene on the hands_off picture.\nEvery moving part, the gauge fill and its number are computed from theta with the storyboard's formulas; the gas stays BLUE and unlit at 360.\nSmall differences from the plan: the flow arrow fades in over lift 0.05 to 0.10 instead of popping on at 0.05; \"(atmospheres)\" is nudged down only if it would sit closer than 0.12 to \"pressure\"; the gauge fill at the end is 0.072*14.93 = 1.075 tall (number shows 15), not 1.08.\nUnspecified details I chose: finished squares get a GREY_D outline; the strip \"pulse\" is a brief brightening (no scaling, so it stays inside the walls); the 15 pulse is a 1.5x Indicate in light red.",
+   "lookups": 0,
+   "wall_s": 600.3
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 42.53,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 42.53,
+     "wall_s": 11.67,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. Every beat is recognisable and the checked values match the plan: spark pose at the top with both valves shut, gas BLUE to ORANGE, gauge 15 to a full 50, then 24, 6 at 450 degrees with the crank arm horizontal to the right, 3 at the bottom, 1 during exhaust; the RED push arrow points down, shrinks with the pressure and is gone after the power stroke; the exhaust valve (right) dips and the brown arrow points up out of the port while the intake valve stays shut. It ends holding the hand-off picture (theta = 720, thin burnt-gas strip, rotation arrow, gauge 1, 'Stroke 4 of 4 / Exhaust' with square 4 lit, caption 'Back at the start, ready for fresh mix.'). Only one small timing note.",
+     "issues": [
+      {
+       "image": 4,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The caption 'The spark lights the mix. Pressure jumps.' has only just finished fading in at t=5.7s (gas still BLUE, gauge 15), and the number list shows the jump from 15 to 50 happening between t=6.5s and t=6.9s. So the 0.4 s spark flash, the key event of the video, fires about 0.8 s after the caption arrives, while a viewer's eyes are still on the bottom of the frame reading it; they are likely to look up and find the gas already orange and the gauge already full.",
+       "fix": "After the caption replacement at t=5.7s, wait about 1.5-2 s before playing the spark/colour/gauge jump, and shorten the hold on '50' afterwards (now 6.9s to 10.5s) by the same amount so the beat stays about 5 s long."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 (42.5 s, rendered clean, checker reported nothing): engine at 360 degrees with gauge at 15 and the \"Stroke 3 of 4 / Power\" card fade in; the spark star flashes for 0.4 s while the gas turns BLUE to ORANGE and the gauge jumps 15 to 50; the RED push arrow and \"push\" label ride the piston down through 450 (gauge 6) to 540 (gauge 3) with the GREEN rotation arrow added at 450; the gas turns #B08968, the gauge drops to 1, the card switches to \"Stroke 4 of 4 / Exhaust\"; the exhaust valve dips and the piston pushes the gas out up to 720; it ends on the hand-off picture with \"Back at the start, ready for fresh mix.\"\nEverything is computed from theta (W_y, h, p = 50*(0.2/h)^1.3, arrow length 0.5 + 0.02p, gauge fill 0.072p, lift 0.3|sin theta|), with separate before/after-spark and power/exhaust switches.\nSmall choices where the plan was silent: in beat 2 the new caption comes up just before the spark so the flash is not missed; captions and card text fade out before the replacement fades in rather than crossfading; the exhaust flow arrow fades over lift 0.05 to 0.10 instead of popping; finished stroke squares keep a GREY_D outline; the green crank-pin dot is drawn over the rod's white end dot.",
+   "lookups": 6,
+   "wall_s": 676.8
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 45.4,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 45.4,
+     "wall_s": 12.09,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. In every sampled frame the engine pose, gas colour and strip marker agree (about 293 degrees over Compression at 8.3 s, spark with orange gas and a full-length red arrow exactly at the Compression/Power edge at 29.2 s), the Power box alone is lit, the brace label and both number claims are correct, and the scene ends holding the hands_off picture: title, engine mid power stroke with crank arm to the right, orange gas, red push arrow, green rotation arrow, the four-line chain in the right order and colours, and the last caption. Only two small polish points remain.",
+     "issues": [
+      {
+       "image": 3,
+       "severity": "minor",
+       "category": "layout",
+       "problem": "The four stroke labels sit under the boxes instead of inside them, and 'Compression' at this size is wider than its box (about 2.2 units against 1.8), so it overhangs under the Intake and Power boxes. The gaps to 'Intake' and 'Power' are only about 10 px, the width of a word space, so the row reads as one run of text 'Intake Compression Power' and then 'Exhaust'.",
+       "fix": "Keep the labels centred under their boxes but drop all four to font_size 20, so 'Compression' is about as wide as its own box (1.8 units) and the gaps between neighbouring labels open up to roughly 0.4 units. If they are to go inside the boxes as planned, scale each label with scale_to_fit_width(1.6) capped at size 24 and use the same resulting size for all four."
+      },
+      {
+       "image": 10,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The two-line caption 'A heavy flywheel and the other cylinders carry it through the rest.' is fully on screen only from 21.8 s to 25.8 s, about 4 s. It is the longest caption in the scene and the only place the flywheel idea is given, yet every other caption gets 5 s or more, and the caption area is empty for the 4 s before it (17.0 s to 21.1 s).",
+       "fix": "Fade this caption in right after the brace label appears (about t = 18.6 s), together with the rotation arrow and crank-disc pulse, instead of after them, or lengthen the wait after it from 4 s to 6 s, so it is readable for at least 6 s."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 (45.4 s, checker clean): title and the style-guide engine fade in at theta = 0 with the four-box stroke strip and marker; one full cycle runs 0-720 in 8 s (valves, gas colours, spark at 360, RED push arrow and the Power box lighting to 0.7 only in the power stroke), then the brace \"4 strokes = 2 turns of the crankshaft\", rotation arrow and crank pulse, three more cycles (720-2880 in 6 s), and finally the strip clears, the engine stops at 3330 (= 4x720 + 450, mid power stroke) and the four-line chain plus the last caption are held 5 s.\nDiffers from plan: the stroke names sit just under their boxes, not inside - \"Compression\" is wider than a 1.8-unit box at any size of 20 or more; so the brace and its label sit lower (label near y = -0.4 instead of 0.1). Box edges and marker maths are unchanged.\nThe marker's return at the start of beat 3 is a quick 0.6 s slide back to x = -0.6 rather than an instant jump; in the fast cycles it wraps instantly as theta mod 720 dictates.\nThe flywheel caption is set on two lines (too wide for one), and the Power box ramps to 0.7 over the first 45 degrees of the power stroke, then stays lit as the beat says.\nThe final caption fades in once the chain is complete (not during the run) so the four chain lines can be read first.",
+   "lookups": 3,
+   "wall_s": 864.4
+  }
+ ],
+ "title": "How a car engine turns burning fuel into motion",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/video.mp4",
+ "video_s": 160.73,
+ "wall_s": 2186.2,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 27,
+   "calls": 27
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 21,
+   "calls": 21
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

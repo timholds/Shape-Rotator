@@ -1,0 +1,342 @@
+{
+ "action_potential": [
+  {
+   "scene": "Part1",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The caption 'Pumps keep Na+ crowded outside and K+ crowded inside.' is fully on screen only from t=13.3s to t=17.2s, about 3.9 s, and the 'Na+' and 'K+' dot labels pop in 0.6 s into that. In that time the viewer has to read two lines and also check them against 31 dots on both sides of the band, which is the main point of the beat. It is the shortest-lived of the four captions, and the beat runs about 7.7 s against the 9 s planned."
+    }
+   ]
+  },
+  {
+   "scene": "Part2",
+   "status": "ok",
+   "renders": 2,
+   "first_render_ok": true,
+   "final_render": 2,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [
+    "2 Tex mobjects have font size 26.6; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.7 (< 14, for a sub- or superscript): Tex('Na$^+$ channel'), Tex('K$^+$ channel')"
+   ],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 2,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The Na+ influx and the upstroke, the main event of the scene, run from t=17.9s to t=20.7s, starting about 0.6 s after the two-line caption has finished fading in (t=17.3s). A viewer who reads the caption first looks up to find the four orange dots already inside and the trace already at +40 mV. Then nothing changes from t=20.7s to t=26.6s: this frame is identical to image 8. Beat 5 has the same pattern: caption in at t=33.6s, K+ out and the fall finished by t=37.2s, then a still frame until t=42.2s (image 17 is identical to image 16)."
+    }
+   ]
+  },
+  {
+   "scene": "Part3",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part4",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "unreadable",
+     "claims_absence": false,
+     "problem": "The three small yellow '+' marks that stand for the charge spreading sideways are drawn in yellow on top of the yellow firing patch for the first part of their trip, so they can barely be seen there: at t=10.0s two of them are faint ghosts inside patch 0 and the third is just a smudge on the patch boundary. The viewer does not see charge leaving the firing patch, only three small marks turning up in patch 1."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The marks' journey is over almost as soon as the caption that explains it has appeared. The two-line caption 'Incoming charge spreads sideways and tips the next patch past threshold.' is on screen from t=8.9s, the marks are already in place in patch 1 at t=11.1s, and by t=12.9s (image 8) patch 1 has fired and the marks are gone. A viewer reading the two lines misses the slide, and the arrived marks are not held before the patch fires. Then nothing changes from t=12.9s to t=16.9s."
+    }
+   ]
+  }
+ ],
+ "four_stroke_engine": [
+  {
+   "scene": "Part1",
+   "status": "ok",
+   "renders": 2,
+   "first_render_ok": true,
+   "final_render": 2,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "major",
+     "category": "pacing",
+     "claims_absence": true,
+     "problem": "The caption 'The piston goes up and down. The crankshaft goes round.' is the sentence that states the point of the scene, and it is not on screen when the crank starts to turn: the frame at 16.7 s (rotation arrow in, motion about to start) has no caption at all. It is first shown complete at 23.7 s (image 13), when the two turns are already over and the engine is standing still again, and the text list has it only from 23.7 s to 24.9 s; by 25.3 s (image 14) it is gone. That is about 1.2 s for ten words. The frames do not show how it comes in during the 7 s turn, but it shares that play, so at best it is fading in while the viewer is watching the motion, and at worst the whole turn runs uncaptioned (no caption is on screen from 15.5 s on)."
+    }
+   ]
+  },
+  {
+   "scene": "Part2",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part3",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The caption 'The spark lights the mix. Pressure jumps.' has only just finished fading in at t=5.7s (gas still BLUE, gauge 15), and the number list shows the jump from 15 to 50 happening between t=6.5s and t=6.9s. So the 0.4 s spark flash, the key event of the video, fires about 0.8 s after the caption arrives, while a viewer's eyes are still on the bottom of the frame reading it; they are likely to look up and find the gas already orange and the gauge already full."
+    }
+   ]
+  },
+  {
+   "scene": "Part4",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "layout",
+     "claims_absence": false,
+     "problem": "The four stroke labels sit under the boxes instead of inside them, and 'Compression' at this size is wider than its box (about 2.2 units against 1.8), so it overhangs under the Intake and Power boxes. The gaps to 'Intake' and 'Power' are only about 10 px, the width of a word space, so the row reads as one run of text 'Intake Compression Power' and then 'Exhaust'."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The two-line caption 'A heavy flywheel and the other cylinders carry it through the rest.' is fully on screen only from 21.8 s to 25.8 s, about 4 s. It is the longest caption in the scene and the only place the flywheel idea is given, yet every other caption gets 5 s or more, and the caption area is empty for the 4 s before it (17.0 s to 21.1 s)."
+    }
+   ]
+  }
+ ],
+ "moon_phases": [
+  {
+   "scene": "Part1",
+   "status": "ok",
+   "renders": 2,
+   "first_render_ok": true,
+   "final_render": 2,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "major",
+     "category": "misleading_visual",
+     "claims_absence": false,
+     "problem": "The shadow band runs to the right at the same height as the inset and stops only about 0.6 units (36 px) short of the 'Seen from Earth' crescent, whose dark part faces the band and is almost the same grey as it. From about 18.7 s to 24.5 s that crescent is the only Moon on screen, so the picture reads as 'Earth's shadow reaches the Moon and darkens it', the very belief the scene sets out to refute. It is still so in image 21, where the caption says 'Nowhere near the shadow' while the biggest Moon on screen sits at the shadow's tip. The label 'Earth's shadow' also fills the band end to end: its last letter stops about 3 px from the band's right edge and its first letter starts just past the orbit's dashes."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The closing caption 'Nowhere near the shadow. So what makes the crescent?' is fully in at 34.1 s, and the shadow band, its label, the sight lines and the angle arc start to fade at about 35.7 s and are gone by 37.3 s. The viewer gets about 1.6 s to read a nine-word caption and check it against the shadow before the shadow disappears."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "other",
+     "claims_absence": false,
+     "problem": "The TEAL sight line from Earth to the Moon is hard to pick out: it is only about 1 unit (60 px) long, thin and pale, a handful of short dashes that look much like the grey orbit dashes next to it. The white 45 degree arc then seems to hang off the yellow line alone, so the 'angle between Sun and Moon' is less clear than it should be."
+    }
+   ]
+  },
+  {
+   "scene": "Part2",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "unreadable",
+     "claims_absence": false,
+     "problem": "The dashed sight line from Earth to the Moon is hair-thin (about one pixel) and only five short dashes long. At this size its teal colour reads as a pale grey-green, close to the grey dashed orbit beside it, so it is easy to miss and the colour link to the much bolder teal arc ('the half that faces us') is weak."
+    }
+   ]
+  },
+  {
+   "scene": "Part3",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part4",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": true,
+     "problem": "Each caption is up for only about 4 seconds (5.4-9.0s, 12.8-16.8s, 20.7-24.7s, 30.2-34.7s) and the caption line is then empty for 4 to 5.5 seconds while the next part of the picture is drawn (images 6-8, 11-12, 14-17). Here the Moon has swung into the shadow and turned coppery with no text at the bottom at all: the previous caption left at 24.7s and the next one does not arrive until 30.2s. With no narration, about 13 of the 45 seconds have no explanation on screen, and each ten-word caption gets a brisk single read."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "layout",
+     "claims_absence": false,
+     "problem": "The labels 'orbit tilted about 5\u00b0' and 'full Moon' sit almost end to end, about 19 px apart and stepped by one line of height, so they read as one staggered phrase, 'orbit tilted about 5\u00b0 full Moon', and the tilt label crowds the Moon rather than sitting over the middle of the dashed line it describes."
+    }
+   ]
+  }
+ ],
+ "ranked_choice_count": [
+  {
+   "scene": "Part1",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part2",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 0,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part3",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 1,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": []
+  },
+  {
+   "scene": "Part4",
+   "status": "ok",
+   "renders": 1,
+   "first_render_ok": true,
+   "final_render": 1,
+   "final_defects": 1,
+   "final_ends_empty": false,
+   "tiny_text_first": [],
+   "tiny_text_final": [],
+   "issues": [
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "The round-1 caption 'Ana led round 1 with only 4 of 9 ballots.' stays on screen through the whole head-to-head comparison (C squares gone at 7.6s, 'Ana above Ben' at 9.2s, 'Ben above Ana' at 12.7s) and only leaves at 13.9s, so for about 6 seconds the caption talks about round 1 while the picture is about something else. The caption that carries this beat's point, 'Head to head, 5 of 9 voters prefer Ben.', is then fully on screen only from 14.9s to 18.7s (3.8s), which is enough to read it but leaves little time to look back up and check the 5 against the 4."
+    },
+    {
+     "review": "round 1",
+     "render": 1,
+     "severity": "minor",
+     "category": "pacing",
+     "claims_absence": false,
+     "problem": "At 19.7s the frame is completely black: the old title 'Why did the round-1 leader lose?' has faded out together with the stacks, and the new title has not started to appear. In the middle of the scene this reads as if the video had ended, before 'Ranked-choice voting in three steps' fades in by 20.5s."
+    }
+   ]
+  }
+ ]
+}

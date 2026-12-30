@@ -1,0 +1,65 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 42.53,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 42.53,
+   "wall_s": 11.67,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Every beat is recognisable and the checked values match the plan: spark pose at the top with both valves shut, gas BLUE to ORANGE, gauge 15 to a full 50, then 24, 6 at 450 degrees with the crank arm horizontal to the right, 3 at the bottom, 1 during exhaust; the RED push arrow points down, shrinks with the pressure and is gone after the power stroke; the exhaust valve (right) dips and the brown arrow points up out of the port while the intake valve stays shut. It ends holding the hand-off picture (theta = 720, thin burnt-gas strip, rotation arrow, gauge 1, 'Stroke 4 of 4 / Exhaust' with square 4 lit, caption 'Back at the start, ready for fresh mix.'). Only one small timing note.",
+   "issues": [
+    {
+     "image": 4,
+     "severity": "minor",
+     "category": "pacing",
+     "problem": "The caption 'The spark lights the mix. Pressure jumps.' has only just finished fading in at t=5.7s (gas still BLUE, gauge 15), and the number list shows the jump from 15 to 50 happening between t=6.5s and t=6.9s. So the 0.4 s spark flash, the key event of the video, fires about 0.8 s after the caption arrives, while a viewer's eyes are still on the bottom of the frame reading it; they are likely to look up and find the gas already orange and the gauge already full.",
+     "fix": "After the caption replacement at t=5.7s, wait about 1.5-2 s before playing the spark/colour/gauge jump, and shorten the hold on '50' afterwards (now 6.9s to 10.5s) by the same amount so the beat stays about 5 s long."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (42.5 s, rendered clean, checker reported nothing): engine at 360 degrees with gauge at 15 and the \"Stroke 3 of 4 / Power\" card fade in; the spark star flashes for 0.4 s while the gas turns BLUE to ORANGE and the gauge jumps 15 to 50; the RED push arrow and \"push\" label ride the piston down through 450 (gauge 6) to 540 (gauge 3) with the GREEN rotation arrow added at 450; the gas turns #B08968, the gauge drops to 1, the card switches to \"Stroke 4 of 4 / Exhaust\"; the exhaust valve dips and the piston pushes the gas out up to 720; it ends on the hand-off picture with \"Back at the start, ready for fresh mix.\"\nEverything is computed from theta (W_y, h, p = 50*(0.2/h)^1.3, arrow length 0.5 + 0.02p, gauge fill 0.072p, lift 0.3|sin theta|), with separate before/after-spark and power/exhaust switches.\nSmall choices where the plan was silent: in beat 2 the new caption comes up just before the spark so the flash is not missed; captions and card text fade out before the replacement fades in rather than crossfading; the exhaust flow arrow fades over lift 0.05 to 0.10 instead of popping; finished stroke squares keep a GREY_D outline; the green crank-pin dot is drawn over the rod's white end dot.",
+ "lookups": 6,
+ "wall_s": 676.8
+}

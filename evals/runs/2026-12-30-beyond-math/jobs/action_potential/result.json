@@ -1,0 +1,339 @@
+{
+ "question": "How does a neuron actually fire? What is happening during an action potential?",
+ "status": "ok",
+ "error": null,
+ "scenes": [
+  {
+   "index": 1,
+   "name": "Part1",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 33.53,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part1/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 33.53,
+     "wall_s": 18.53,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. All four beats are recognisable and correct: the spike runs left to right along the axon twice, the patch shows 14 orange + 1 blue outside and 14 blue + 2 orange inside, exactly two K+ dots go up through the leak gap, the + marks sit above the band and the - marks below, the voltmeter reads -70 mV in yellow, and both gated channels are shut with the plug hanging free. It ends holding the hands_off picture (band with gap, closed channels and labels, 14 orange + 3 blue outside, 12 blue + 2 orange inside, charge marks, voltmeter, 'outside'/'inside', yellow last caption); the only thing worth changing is that the second caption is on screen rather briefly.",
+     "issues": [
+      {
+       "image": 12,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The caption 'Pumps keep Na+ crowded outside and K+ crowded inside.' is fully on screen only from t=13.3s to t=17.2s, about 3.9 s, and the 'Na+' and 'K+' dot labels pop in 0.6 s into that. In that time the viewer has to read two lines and also check them against 31 dots on both sides of the band, which is the main point of the beat. It is the shortest-lived of the four captions, and the beat runs about 7.7 s against the 9 s planned.",
+       "fix": "Lengthen the wait that follows the fade-in of the 'Na+' / 'K+' dot labels (the hold between t=13.9s and t=17.2s) by about 1.5 to 2 s, so the caption stays up for roughly 5.5 to 6 s before the leak-gap beat replaces it."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part1 (33.5 s, checker clean): title + white neuron with a yellow spike running twice left-to-right down the axon; a square on the axon grows into the membrane band (x -6.6 to 2.2) with 14 orange/1 blue dots outside and 14 blue/2 orange inside, Na+ and K+ dot labels; two K+ dots leak up through the gap at x = 0.9 while + marks appear above and - marks below the band, and the voltmeter reads -70 mV; then the closed Na+ (with hanging plug) and K+ channels fade in with their in-band labels and the yellow final caption. Ends holding 14 orange + 3 blue outside, 12 blue + 2 orange inside.\nDifferences from the plan: the channel \"Indicate\" is a scale-only pulse (1.15x, there and back) so the channels never flash yellow, which the style guide reserves for voltage.\nIon positions are a fixed hand-checked scatter rather than a seeded random draw, so every dot is provably clear of the band, labels, charge marks, channels and the leak path.\nThe leak gap has thin GREY_B side edges so it reads as an opening in the band; the plug's ball is centred on the end of its 0.3 line (bottom at y = -0.52).",
+   "lookups": 0,
+   "wall_s": 714.5
+  },
+  {
+   "index": 2,
+   "name": "Part2",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part2/renders/02/render/Part2/Part2.mp4",
+   "final_render": 2,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 58.0,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part2/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 58.0,
+     "wall_s": 23.78,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 1,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    },
+    {
+     "index": 2,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part2/renders/02",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 58.0,
+     "wall_s": 16.97,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 2,
+     "summary": "The scene does its job. The patch and the graph move together through all seven beats: the nudge to threshold at -55 mV, four Na+ in while the trace rises to +40 mV, the plug, four K+ out while it falls to -70 mV, the dip to -80 mV, the reset of both channels, and the 2 ms bracket from t = 1.5 ms to t = 3.5 ms. Trace keypoints, ion counts (10 orange + 6 blue outside, 10 blue + 6 orange inside), colours and the final held picture all match the plan; the only thing worth touching is that the motion in the two key beats starts almost as soon as the caption appears and is followed by a long still hold.",
+     "issues": [
+      {
+       "image": 9,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The Na+ influx and the upstroke, the main event of the scene, run from t=17.9s to t=20.7s, starting about 0.6 s after the two-line caption has finished fading in (t=17.3s). A viewer who reads the caption first looks up to find the four orange dots already inside and the trace already at +40 mV. Then nothing changes from t=20.7s to t=26.6s: this frame is identical to image 8. Beat 5 has the same pattern: caption in at t=33.6s, K+ out and the fall finished by t=37.2s, then a still frame until t=42.2s (image 17 is identical to image 16).",
+       "fix": "In beats 3 and 5, add a wait of about 1.5 s after the caption has faded in and before the channel's pillars slide apart, and shorten the wait at the end of the beat by the same amount, so the beats stay 10 s and 9 s long. Leave the dot trips (0.5 s apart, 1.2 s each) and the trace timing as they are."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part2 (58.0 s, checker clean): membrane patch on the left and voltage graph on the right run together through all seven beats: rest at -70 mV, '+' charges nudge the trace to the -55 mV threshold, Na+ channel opens and 4 Na+ go in while the trace rises to +40 mV, the plug swings into the pore and a fifth Na+ is turned back, K+ channel opens and 4 K+ go out while the trace falls, dip to -80 mV as the K+ channel closes late, Na+ channel closes then unplugs, trace settles at -70 mV, then the 2 ms bracket (t = 1.5 to 3.5 ms) and the YELLOW caption. Trace is computed from the plan's keypoints with cosine easing; final counts are 10 Na+ + 6 K+ outside, 10 K+ + 6 Na+ inside.\nDiffers from plan: the Na+ channel stands at x = -4.45, not -4.6 (so its paths use x = -4.45). At size 30 'Na$^+$ channel' is 1.72 wide and does not fit in the band left of a channel at -4.6; shrinking it to fit made its superscript too small (checker: tiny_text). Its label's right edge is 0.55 left of the channel centre; the K+ label starts about 0.54 right of its channel (not 0.6) to stay inside the band's right end.\nDiffers from plan: the three '+' marks slide in from x = -6.7, not -6.9, to stay 0.3 inside the frame edge; ion dots are placed by hand (fixed, at least 0.45 apart) rather than by a seeded random draw.\nPlug detail: the tether hangs from the right pillar's foot 0.04 left of its centre line so that a 0.3 tether reaches the pore mouth; when the Na+ pillars close the plug rides in with the pillar, tucked against the pillar feet, and then swings down to hang as in beat 1.\nThe 'flash' of the threshold line is a stroke-width pulse; the trace's flash is a brief pulse to white and back to YELLOW.",
+   "lookups": 4,
+   "wall_s": 1216.4
+  },
+  {
+   "index": 3,
+   "name": "Part3",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 35.93,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part3/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 35.93,
+     "wall_s": 16.5,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The graph sits where the plan puts it, the weak bump tops out at -62 mV clearly below the green threshold line, and the two spikes pass through the planned keypoints (peaks at +40 mV at t = 5.0 and 10.3 ms, dips to -80 mV, faster climb for the stronger push) with the three stimulus arrows growing 0.35 / 0.7 / 1.05 and the dashed yellow line joining the equal peaks. The clockwise loop Na+ channels open -> Na+ flows in -> voltage rises reads correctly with the right colours, every caption is on screen long enough to read, and the scene ends holding the hand-off picture with the yellow caption.",
+     "issues": []
+    }
+   ],
+   "audit": null,
+   "author_note": "Part3 \"All or nothing\" renders at 35.9 s with no checker findings: the voltage graph on the left (0-14 ms, -90 to +50 mV) shows the weak bump to -62 mV, then two identical standard spikes (+40 mV peak, -80 mV dip) set off by growing stimulus arrows (0.35, 0.7, 1.05), joined by a dashed yellow line at +40 mV; then the clockwise Na+ loop on the right with a yellow flash round it twice and the yellow key-insight caption, held 4 s.\nAll trace keypoints are computed from the storyboard's values; between keypoints the trace uses monotone cubic pieces (not cosine easing) with fixed slopes at threshold and at -70 on the way down, so both spikes are exactly the same from the threshold crossing onward and never pass +40 or -80.\nDifferences from the plan: the loop arrow from 'Na+ flows in' to 'voltage rises' curves underneath the two labels (bottom to bottom) instead of running straight between them, because the gap between them is under 1 unit and would leave no room for an arrow with 0.3 clearance at each end.\n'Na+ flows in' is nudged left only if its right edge would come within 0.36 of the frame edge; the final caption appears once the loop is complete, just before the flash, since it refers to \"this loop\".",
+   "lookups": 5,
+   "wall_s": 648.3
+  },
+  {
+   "index": 4,
+   "name": "Part4",
+   "status": "ok",
+   "error": null,
+   "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part4/renders/01/render/Part4/Part4.mp4",
+   "final_render": 1,
+   "final_findings": 0,
+   "final_ends_empty": false,
+   "final_counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "duration_s": 40.8,
+   "renders": [
+    {
+     "index": 1,
+     "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part4/renders/01",
+     "ok": true,
+     "rendered": true,
+     "n_findings": 0,
+     "ends_empty": false,
+     "duration_s": 40.8,
+     "wall_s": 20.13,
+     "counts": {
+      "text_offframe": 0,
+      "text_overlap": 0,
+      "text_gap": 0,
+      "stroke_text": 0,
+      "shape_offframe": 0,
+      "plane_gap": 0,
+      "jump": 0,
+      "tiny_text": 0,
+      "unchecked_3d_text": 0
+     },
+     "error": null
+    }
+   ],
+   "critiques": [
+    {
+     "render": 1,
+     "summary": "The scene does its job. The wave runs only left to right, with one YELLOW '+' firing patch (ORANGE arrows in) and the BLUE-tinted '-' recovering patch (BLUE arrows out) always immediately behind it; the blocked arrow points left from patch 4 into patch 3; the yellow is equally bright in patch 7 as in patch 0; and the scene ends holding the hand-off picture (patch 4 firing, patch 3 recovering, six resting, both legend entries, both end labels, the yellow key caption with Na+ orange and K+ blue). The only weak spot is the 'charge spreads sideways' moment in beat 2: the three small '+' marks are faint and gone quickly, so the one picture that explains why the spike moves is easy to miss.",
+     "issues": [
+      {
+       "image": 6,
+       "severity": "minor",
+       "category": "unreadable",
+       "problem": "The three small yellow '+' marks that stand for the charge spreading sideways are drawn in yellow on top of the yellow firing patch for the first part of their trip, so they can barely be seen there: at t=10.0s two of them are faint ghosts inside patch 0 and the third is just a smudge on the patch boundary. The viewer does not see charge leaving the firing patch, only three small marks turning up in patch 1.",
+       "fix": "Keep the marks YELLOW and size 30 but give each a black outline behind it so it reads on the yellow fill and is unchanged on black, e.g. mark.set_stroke(BLACK, width=4, background=True) on the three MathTex('+') marks, and make sure they are added above the patch fill (set_z_index higher than the fill). If they still look thin, thicken the yellow itself with a stroke width of about 1.5."
+      },
+      {
+       "image": 7,
+       "severity": "minor",
+       "category": "pacing",
+       "problem": "The marks' journey is over almost as soon as the caption that explains it has appeared. The two-line caption 'Incoming charge spreads sideways and tips the next patch past threshold.' is on screen from t=8.9s, the marks are already in place in patch 1 at t=11.1s, and by t=12.9s (image 8) patch 1 has fired and the marks are gone. A viewer reading the two lines misses the slide, and the arrived marks are not held before the patch fires. Then nothing changes from t=12.9s to t=16.9s.",
+       "fix": "Move about 2 s of the still stretch at the end of the beat to the front: after the caption fades in, self.wait(1.2) before starting the 1.5 s slide of the three '+' marks, then self.wait(0.8) with the marks resting in patch 1 before the 0.8 s step that fires patch 1 and fades them. Shorten the final wait of the beat by the same 2 s so the beat stays at about 9 s."
+      }
+     ]
+    }
+   ],
+   "audit": null,
+   "author_note": "Part4 renders cleanly (40.8 s against the 41 s asked; the layout checker reported no defects) and follows the five beats in order.\nIt shows the axon as a tube of 8 patches: patch 0 fires (YELLOW 0.7, black '+', ORANGE arrows in), three yellow '+' marks drift into patch 1, and the wave steps right with a BLUE-tinted recovering patch (BLUE arrows out) always just behind it. The blocked white arrow with a RED cross points from patch 4 back into patch 3. The wave then runs to patch 7 and off the end, and a second spike runs to the final picture: patch 4 firing, patch 3 recovering, six resting, both legend entries, end labels and the YELLOW caption.\nSmall choices the plan left open: the '+' marks start just right of patch 0's sign and fade in over the first part of their slide, so they never sit on the sign or the arrow tips; the legend squares use the same fill opacities as the patches (0.7 and 0.35) with a thin outline; the patch separators have stroke width 3.\nTwo-line captions are scaled down by up to about 5% where needed to stay inside the y = -3.8 to -2.8 band.",
+   "lookups": 2,
+   "wall_s": 551.0
+  }
+ ],
+ "title": "How a Neuron Fires: The Action Potential",
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/video.mp4",
+ "video_s": 166.8,
+ "wall_s": 2012.1,
+ "usage": {
+  "total": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 25,
+   "calls": 25
+  },
+  "author": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 20,
+   "calls": 20
+  },
+  "critic": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 4,
+   "calls": 4
+  },
+  "audit": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 0,
+   "calls": 0
+  },
+  "planner": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cost_usd": 0.0,
+   "unpriced_calls": 1,
+   "calls": 1
+  }
+ }
+}

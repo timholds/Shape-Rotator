@@ -1,0 +1,57 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 1,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 1,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 41.0,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 1,
+   "ends_empty": false,
+   "duration_s": 41.0,
+   "wall_s": 10.0,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Every beat of the plan is recognisable in the frames and every checked fact is right: the counts start at 4, 3, 2; Cal's label is greyed and struck out; the C square greys in the correct position on all nine ballots; the white outline hops to the B square on Cal's two C,B,A ballots, which then land in slots 4 and 5 of Ben's column while the counts tick 3-4-5 and 2-1-0; and only Ben's fifth ballot sits above the '5 to win' line. It ends holding the hands-off picture (Ben's five in the yellow rectangle with WINNER and a yellow 5, Ana's four, Cal's empty column with count 0, the line, and the caption 'Round 2: Ben 5, Ana 4. Ben wins.'), with captions readable and on screen long enough; the checker's one flag is the planned strike-through line over 'Cal', not a fault.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (41.0s) follows the six beats: the round-1 picture (stacks 4/3/2, counts, majority line, \"5 to win\") under the new title; Cal's stack pulses and his label is greyed and struck out; the C square greys on all nine ballots; the white outline on Cal's two C,B,A ballots hops to B and they arc one at a time to slots 4 and 5 of Ben's column while the counts tick 3-4-5 and 2-1-0; the two arrivals pulse; Ben's 5 turns yellow, the yellow box and WINNER appear, final caption held 5s.\nDifferences from the plan: the picture carried over from scene 2 is on screen from the first frame (self.add) instead of fading in from black, so the crossfade join is seamless; only the title and caption fade in.\nPulses are a there-and-back scale (1.15) rather than Indicate, which would flash the ballots yellow, a colour reserved for the majority line and winner. The ballots travel on an upward arc so they do not slide across Ben's stack. Cal's count turns GREY_B when it reaches 0, to match scene 4's opening picture.\nOne checker finding left on purpose: stroke_text for the grey line through the name \"Cal\" - that strike-out is what the plan asks for.",
+ "lookups": 2,
+ "wall_s": 431.3
+}

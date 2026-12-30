@@ -1,0 +1,2 @@
+scene.py: ok (16.5s wall)
+  Part3: ok, 35.93s of video, 30 plays, 20 keyframes

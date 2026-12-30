@@ -1,0 +1,65 @@
+{
+ "index": 2,
+ "name": "Part2",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 33.53,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part2/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 33.53,
+   "wall_s": 7.17,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Every beat appears in order and the geometry is right: the Moon at the lower left of the orbit becomes half lit on its left side with a vertical dividing line, the teal arc covers its upper-right half (the side towards Earth), the orange arc covers the 45 degrees from the top to the upper left where that half is lit, and the inset is a thin crescent lit on the right, about 15% of the disc. Each caption stays long enough to read, Earth's shadow never appears, and the scene ends holding the hand-off picture with the boxed key caption for about six seconds. One point of polish only.",
+   "issues": [
+    {
+     "image": 10,
+     "severity": "minor",
+     "category": "unreadable",
+     "problem": "The dashed sight line from Earth to the Moon is hair-thin (about one pixel) and only five short dashes long. At this size its teal colour reads as a pale grey-green, close to the grey dashed orbit beside it, so it is easy to miss and the colour link to the much bolder teal arc ('the half that faces us') is weak.",
+     "fix": "Draw the sight line with a heavier stroke, about stroke_width 4 (same TEAL, still dashed, same end points from Earth's rim to 0.52 short of the Moon's centre), so that it reads as clearly teal and clearly different from the stroke-width-2 grey orbit."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part2 (33.5 s, rendered, checker clean) opens on scene 1's final picture with no animation, fades in the title, sends three thin sunlight arrows to the plain Moon at theta = 225 deg, (-3.34, -1.14), and shades it: left half lit, right half dark, dividing line vertical.\nIt then draws the dashed TEAL sight line from Earth's rim and the TEAL arc (Moon-centred -45 deg to 135 deg), then the ORANGE arc (90 deg to 135 deg, 45 deg long), which pulses together with the inset crescent (phi = 45 deg, lit fraction checked in code against (1 - cos 45 deg)/2 = 0.146), and ends holding the boxed caption \"A phase is how much of the sunlit half we can see.\"\nDifferences from the plan: each new caption fades in as its beat's drawing starts, not after it, so there is time to read it. The two pulses are there-and-back transforms scaled about the Moon's centre and the inset's centre instead of a plain Indicate, so the arc and crescent stay concentric; the crescent flashes ORANGE to match the arc.\nThe boxed caption is nudged up by at most a few hundredths of a unit, only if its box would otherwise come within 0.3 of the bottom edge.\nThe dash count of the orbit (48) and the sight line's stroke width (3) are my choices; the style guide does not give them.",
+ "lookups": 2,
+ "wall_s": 413.1
+}

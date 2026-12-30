@@ -1,0 +1,633 @@
+{
+ "jobs": [
+  {
+   "id": "action_potential",
+   "status": "ok",
+   "error": null,
+   "title": "How a Neuron Fires: The Action Potential",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.53,
+     "lookups": 0,
+     "wall_s": 714.5,
+     "planned_s": 34
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 58.0,
+     "lookups": 4,
+     "wall_s": 1216.4,
+     "planned_s": 58
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 35.93,
+     "lookups": 5,
+     "wall_s": 648.3,
+     "planned_s": 36
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 40.8,
+     "lookups": 2,
+     "wall_s": 551.0,
+     "planned_s": 41
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 166.8,
+   "planned_s": 169,
+   "wall_s": 2012.1,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 25,
+     "calls": 25
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 20,
+     "calls": 20
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "four_stroke_engine",
+   "status": "ok",
+   "error": null,
+   "title": "How a car engine turns burning fuel into motion",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 0,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 41.13,
+     "lookups": 2,
+     "wall_s": 844.2,
+     "planned_s": 42
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.13,
+     "lookups": 0,
+     "wall_s": 600.3,
+     "planned_s": 34
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 42.53,
+     "lookups": 6,
+     "wall_s": 676.8,
+     "planned_s": 45
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 45.4,
+     "lookups": 3,
+     "wall_s": 864.4,
+     "planned_s": 47
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 160.73,
+   "planned_s": 168,
+   "wall_s": 2186.2,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 27,
+     "calls": 27
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 21,
+     "calls": 21
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "moon_phases",
+   "status": "ok",
+   "error": null,
+   "title": "Why the Moon has phases (it is not Earth's shadow)",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 2,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 1,
+     "critic_minor": 2,
+     "revised_after_critic": true,
+     "audit_serious": 0,
+     "duration_s": 39.4,
+     "lookups": 1,
+     "wall_s": 767.4,
+     "planned_s": 40
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 1,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 33.53,
+     "lookups": 2,
+     "wall_s": 413.1,
+     "planned_s": 35
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 48.53,
+     "lookups": 0,
+     "wall_s": 511.3,
+     "planned_s": 49
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 44.87,
+     "lookups": 2,
+     "wall_s": 466.8,
+     "planned_s": 45
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 164.87,
+   "planned_s": 169,
+   "wall_s": 1455.9,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 21,
+     "calls": 21
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 15,
+     "calls": 15
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  },
+  {
+   "id": "ranked_choice_count",
+   "status": "ok",
+   "error": null,
+   "title": "Ranked-choice voting: counting a nine-ballot election",
+   "scenes": [
+    {
+     "name": "Part1",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 26.4,
+     "lookups": 1,
+     "wall_s": 269.4,
+     "planned_s": 28
+    },
+    {
+     "name": "Part2",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 0,
+     "findings_before_critic": 0,
+     "findings_final": 0,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 35.0,
+     "lookups": 2,
+     "wall_s": 509.5,
+     "planned_s": 36
+    },
+    {
+     "name": "Part3",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 1,
+     "findings_before_critic": 1,
+     "findings_final": 1,
+     "critic_serious": 0,
+     "critic_minor": 0,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 41.0,
+     "lookups": 2,
+     "wall_s": 431.3,
+     "planned_s": 42
+    },
+    {
+     "name": "Part4",
+     "status": "ok",
+     "error": null,
+     "renders": 1,
+     "render_errors": 0,
+     "prechecks_failed": 0,
+     "first_render_ok": true,
+     "findings_first_ok": 1,
+     "findings_before_critic": 1,
+     "findings_final": 1,
+     "critic_serious": 0,
+     "critic_minor": 2,
+     "revised_after_critic": false,
+     "audit_serious": null,
+     "duration_s": 37.93,
+     "lookups": 0,
+     "wall_s": 353.4,
+     "planned_s": 40
+    }
+   ],
+   "planner_calls": 1,
+   "video_s": 138.87,
+   "planned_s": 146,
+   "wall_s": 974.6,
+   "usage": {
+    "total": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 18,
+     "calls": 18
+    },
+    "author": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 13,
+     "calls": 13
+    },
+    "critic": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 4,
+     "calls": 4
+    },
+    "audit": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 0,
+     "calls": 0
+    },
+    "planner": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cost_usd": 0.0,
+     "unpriced_calls": 1,
+     "calls": 1
+    }
+   },
+   "stop_reasons": [
+    "end_turn",
+    "tool_use"
+   ],
+   "call_errors": 0,
+   "served_by": [
+    "standin"
+   ]
+  }
+ ],
+ "pooled": {
+  "jobs_ok": "4/4",
+  "scenes_ok": "16/16",
+  "first_render_ok": "16/16",
+  "renders_per_scene_median_max": [
+   1.0,
+   2
+  ],
+  "first_ok_render_had_findings": "2/16",
+  "zero_findings_before_critic": "14/16",
+  "zero_findings_final": "14/16",
+  "critic_serious_in_round_1": "2/16",
+  "critic_serious_issues_round_1": 2,
+  "audit_serious_issues": 0,
+  "cost_per_video_usd": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wall_per_video_min": [
+   33.5,
+   36.4,
+   24.3,
+   16.2
+  ],
+  "tokens": {
+   "input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "output_tokens": 0
+  },
+  "cost_by_role_usd": {
+   "planner": 0.0,
+   "author": 0.0,
+   "critic": 0.0,
+   "audit": 0.0
+  },
+  "unpriced_calls": 91,
+  "call_errors": 0
+ }
+}

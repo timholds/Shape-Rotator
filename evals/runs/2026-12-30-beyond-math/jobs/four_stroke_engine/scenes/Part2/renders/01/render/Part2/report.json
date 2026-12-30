@@ -1,0 +1,272 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.8,
+  "check_overhead_s": 1.33,
+  "duration_s": 33.13,
+  "n_plays": 15,
+  "n_keyframes": 8,
+  "n_samples": 52,
+  "max_visible_text": 8,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "1",
+      "seen": [
+        [
+          1.0,
+          17.0
+        ],
+        [
+          27.07,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "pressure",
+      "seen": [
+        [
+          1.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "(atmospheres)",
+      "seen": [
+        [
+          1.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Stroke 1 of 4",
+      "seen": [
+        [
+          1.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "text": "Intake",
+      "seen": [
+        [
+          1.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "text": "The piston drops and draws in air mixed with fuel.",
+      "seen": [
+        [
+          9.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "text": "Stroke 2 of 4",
+      "seen": [
+        [
+          14.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Compression",
+      "seen": [
+        [
+          14.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "8",
+      "seen": [
+        [
+          15.53,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "15",
+      "seen": [
+        [
+          23.0,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Both valves shut. The piston rises and squeezes the mix.",
+      "seen": [
+        [
+          23.0,
+          26.47
+        ]
+      ]
+    },
+    {
+      "text": "One-eighth the space, about 15 times the pressure.",
+      "seen": [
+        [
+          28.07,
+          33.13
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:208",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0009.00.png",
+      "t": 9.0,
+      "play": 3,
+      "at": "construct:246",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0014.00.png",
+      "t": 14.0,
+      "play": 5,
+      "at": "construct:254",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0015.00.png",
+      "t": 15.0,
+      "play": 6,
+      "at": "construct:269",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0015.53.png",
+      "t": 15.53,
+      "play": 7,
+      "at": "construct:271",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0023.00.png",
+      "t": 23.0,
+      "play": 9,
+      "at": "construct:276",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0027.07.png",
+      "t": 27.07,
+      "play": 11,
+      "at": "construct:289",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0028.07.png",
+      "t": 28.07,
+      "play": 12,
+      "at": "construct:290",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

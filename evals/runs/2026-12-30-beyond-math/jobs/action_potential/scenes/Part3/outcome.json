@@ -1,0 +1,57 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 35.93,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 35.93,
+   "wall_s": 16.5,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The graph sits where the plan puts it, the weak bump tops out at -62 mV clearly below the green threshold line, and the two spikes pass through the planned keypoints (peaks at +40 mV at t = 5.0 and 10.3 ms, dips to -80 mV, faster climb for the stronger push) with the three stimulus arrows growing 0.35 / 0.7 / 1.05 and the dashed yellow line joining the equal peaks. The clockwise loop Na+ channels open -> Na+ flows in -> voltage rises reads correctly with the right colours, every caption is on screen long enough to read, and the scene ends holding the hand-off picture with the yellow caption.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 \"All or nothing\" renders at 35.9 s with no checker findings: the voltage graph on the left (0-14 ms, -90 to +50 mV) shows the weak bump to -62 mV, then two identical standard spikes (+40 mV peak, -80 mV dip) set off by growing stimulus arrows (0.35, 0.7, 1.05), joined by a dashed yellow line at +40 mV; then the clockwise Na+ loop on the right with a yellow flash round it twice and the yellow key-insight caption, held 4 s.\nAll trace keypoints are computed from the storyboard's values; between keypoints the trace uses monotone cubic pieces (not cosine easing) with fixed slopes at threshold and at -70 on the way down, so both spikes are exactly the same from the threshold crossing onward and never pass +40 or -80.\nDifferences from the plan: the loop arrow from 'Na+ flows in' to 'voltage rises' curves underneath the two labels (bottom to bottom) instead of running straight between them, because the gap between them is under 1 unit and would leave no room for an arrow with 0.3 clearance at each end.\n'Na+ flows in' is nudged left only if its right edge would come within 0.36 of the frame edge; the final caption appears once the loop is complete, just before the flash, since it refers to \"this loop\".",
+ "lookups": 5,
+ "wall_s": 648.3
+}

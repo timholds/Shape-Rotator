@@ -1,0 +1,65 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 33.53,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 33.53,
+   "wall_s": 18.53,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. All four beats are recognisable and correct: the spike runs left to right along the axon twice, the patch shows 14 orange + 1 blue outside and 14 blue + 2 orange inside, exactly two K+ dots go up through the leak gap, the + marks sit above the band and the - marks below, the voltmeter reads -70 mV in yellow, and both gated channels are shut with the plug hanging free. It ends holding the hands_off picture (band with gap, closed channels and labels, 14 orange + 3 blue outside, 12 blue + 2 orange inside, charge marks, voltmeter, 'outside'/'inside', yellow last caption); the only thing worth changing is that the second caption is on screen rather briefly.",
+   "issues": [
+    {
+     "image": 12,
+     "severity": "minor",
+     "category": "pacing",
+     "problem": "The caption 'Pumps keep Na+ crowded outside and K+ crowded inside.' is fully on screen only from t=13.3s to t=17.2s, about 3.9 s, and the 'Na+' and 'K+' dot labels pop in 0.6 s into that. In that time the viewer has to read two lines and also check them against 31 dots on both sides of the band, which is the main point of the beat. It is the shortest-lived of the four captions, and the beat runs about 7.7 s against the 9 s planned.",
+     "fix": "Lengthen the wait that follows the fade-in of the 'Na+' / 'K+' dot labels (the hold between t=13.9s and t=17.2s) by about 1.5 to 2 s, so the caption stays up for roughly 5.5 to 6 s before the leak-gap beat replaces it."
+    }
+   ]
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (33.5 s, checker clean): title + white neuron with a yellow spike running twice left-to-right down the axon; a square on the axon grows into the membrane band (x -6.6 to 2.2) with 14 orange/1 blue dots outside and 14 blue/2 orange inside, Na+ and K+ dot labels; two K+ dots leak up through the gap at x = 0.9 while + marks appear above and - marks below the band, and the voltmeter reads -70 mV; then the closed Na+ (with hanging plug) and K+ channels fade in with their in-band labels and the yellow final caption. Ends holding 14 orange + 3 blue outside, 12 blue + 2 orange inside.\nDifferences from the plan: the channel \"Indicate\" is a scale-only pulse (1.15x, there and back) so the channels never flash yellow, which the style guide reserves for voltage.\nIon positions are a fixed hand-checked scatter rather than a seeded random draw, so every dot is provably clear of the band, labels, charge marks, channels and the leak path.\nThe leak gap has thin GREY_B side edges so it reads as an opening in the band; the plug's ball is centred on the end of its 0.3 line (bottom at y = -0.52).",
+ "lookups": 0,
+ "wall_s": 714.5
+}

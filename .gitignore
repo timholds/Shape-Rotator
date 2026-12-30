@@ -25,3 +25,5 @@ evals/runs/2026-12-30-text-timeline-tex-size/**/contact_sheet.png
 evals/runs/2026-12-30-glyph-size/**/contact_sheet.png
 # script-kind limits re-check: the contact sheets repeat the original runs' own; the review is the glyph-size run's
 evals/runs/2026-12-30-script-kinds/**/contact_sheet.png
+# beyond-maths stand-in run: the frames each critic stand-in was sent are copies of render keyframes
+evals/runs/2026-12-30-beyond-math/jobs/*/bridge/*/inbox/*.png

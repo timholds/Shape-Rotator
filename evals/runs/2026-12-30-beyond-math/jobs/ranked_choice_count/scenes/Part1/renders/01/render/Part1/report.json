@@ -1,0 +1,397 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 4.66,
+  "check_overhead_s": 1.24,
+  "duration_s": 26.4,
+  "n_plays": 29,
+  "n_keyframes": 16,
+  "n_samples": 35,
+  "max_visible_text": 14,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Ranked-choice voting",
+      "seen": [
+        [
+          1.0,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "A",
+      "seen": [
+        [
+          2.07,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "Ana",
+      "seen": [
+        [
+          2.07,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "B",
+      "seen": [
+        [
+          2.8,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "Ben",
+      "seen": [
+        [
+          2.8,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "C",
+      "seen": [
+        [
+          3.53,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "Cal",
+      "seen": [
+        [
+          3.53,
+          26.4
+        ]
+      ]
+    },
+    {
+      "text": "A small election: 3 candidates, 9 voters.",
+      "seen": [
+        [
+          4.27,
+          9.4
+        ]
+      ]
+    },
+    {
+      "text": "1st",
+      "seen": [
+        [
+          9.4,
+          22.73
+        ]
+      ]
+    },
+    {
+      "text": "2nd",
+      "seen": [
+        [
+          9.4,
+          22.73
+        ]
+      ]
+    },
+    {
+      "text": "3rd",
+      "seen": [
+        [
+          9.4,
+          22.73
+        ]
+      ]
+    },
+    {
+      "text": "Each voter ranks them: 1st, 2nd, 3rd choice.",
+      "seen": [
+        [
+          10.4,
+          17.93
+        ]
+      ]
+    },
+    {
+      "text": "A ballot counts for its 1st choice. The rest are backups.",
+      "seen": [
+        [
+          18.93,
+          26.4
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:69",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.07.png",
+      "t": 2.07,
+      "play": 3,
+      "at": "construct:75",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.80.png",
+      "t": 2.8,
+      "play": 5,
+      "at": "construct:75",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0003.53.png",
+      "t": 3.53,
+      "play": 7,
+      "at": "construct:75",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0004.27.png",
+      "t": 4.27,
+      "play": 9,
+      "at": "construct:83",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0008.47.png",
+      "t": 8.47,
+      "play": 11,
+      "at": "construct:124",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0009.40.png",
+      "t": 9.4,
+      "play": 12,
+      "at": "construct:125",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0009.80.png",
+      "t": 9.8,
+      "play": 13,
+      "at": "construct:134 > swap_caption:62",
+      "n_text": 10,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0010.40.png",
+      "t": 10.4,
+      "play": 14,
+      "at": "construct:134 > swap_caption:63",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0013.60.png",
+      "t": 13.6,
+      "play": 16,
+      "at": "construct:138",
+      "n_text": 12,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0014.60.png",
+      "t": 14.6,
+      "play": 18,
+      "at": "construct:138",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0015.60.png",
+      "t": 15.6,
+      "play": 20,
+      "at": "construct:138",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0017.67.png",
+      "t": 17.67,
+      "play": 23,
+      "at": "construct:154",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0018.33.png",
+      "t": 18.33,
+      "play": 25,
+      "at": "construct:158 > swap_caption:62",
+      "n_text": 13,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0018.93.png",
+      "t": 18.93,
+      "play": 26,
+      "at": "construct:158 > swap_caption:63",
+      "n_text": 14,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0023.93.png",
+      "t": 23.93,
+      "play": 28,
+      "at": "construct:162",
+      "n_text": 11,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

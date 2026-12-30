@@ -1,0 +1,5 @@
+Part1 (39.4 s, checker clean) after the reviewer's notes; the beats and the hand-off picture are unchanged.
+Note 1 (major): Earth's shadow now stops at x = 1.8 instead of the plan's 2.9, leaving about 1.7 units of black before the 'Seen from Earth' crescent, so the band no longer seems to reach that Moon; its label 'Earth's shadow' moved from inside the band to just below it, near (1.4, -0.75), clear of the orbit and the inset.
+Note 2: the closing caption now sits for 2.5 s before the shadow, sight lines and arc fade; the 0.9 s came out of the hold at the end of beat 4.
+Note 3: both sight lines are now stroke width 4 with longer dashes (about 0.18 long, short gaps), still dashed as the plan asks, so the YELLOW and TEAL lines read as a pair bounding the 45° arc and not as orbit dashes.
+Still differing from the plan as before: captions in beats 2 to 4 change at the start of the beat, and the pulses are scale or brightness only, with no yellow tint.

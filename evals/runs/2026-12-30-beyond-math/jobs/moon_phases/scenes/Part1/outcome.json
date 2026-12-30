@@ -1,0 +1,105 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part1/renders/02/render/Part1/Part1.mp4",
+ "final_render": 2,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 39.4,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 39.47,
+   "wall_s": 8.26,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  },
+  {
+   "index": 2,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part1/renders/02",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 39.4,
+   "wall_s": 9.06,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene follows its plan beat by beat and the geometry is right: light from the left, shadow to the right of Earth, the plain grey Moon at 225 degrees on the Sun's side with a 45 degree gap to the Sun line, a thin crescent lit on the right in the inset, and it ends holding exactly the hand-off picture. Its one real weakness is that the shadow band runs right up to the 'Seen from Earth' crescent, so for a while the picture looks like the shadow reaching the Moon, which is the idea the scene is meant to refute. The closing caption also arrives only just before the shadow fades.",
+   "issues": [
+    {
+     "image": 13,
+     "severity": "major",
+     "category": "misleading_visual",
+     "problem": "The shadow band runs to the right at the same height as the inset and stops only about 0.6 units (36 px) short of the 'Seen from Earth' crescent, whose dark part faces the band and is almost the same grey as it. From about 18.7 s to 24.5 s that crescent is the only Moon on screen, so the picture reads as 'Earth's shadow reaches the Moon and darkens it', the very belief the scene sets out to refute. It is still so in image 21, where the caption says 'Nowhere near the shadow' while the biggest Moon on screen sits at the shadow's tip. The label 'Earth's shadow' also fills the band end to end: its last letter stops about 3 px from the band's right edge and its first letter starts just past the orbit's dashes.",
+     "fix": "Keep the shadow clear of the inset: stop the band's right edge at about x = 1.8 instead of 2.9. It still reaches 1.9 units past the orbit and leaves about 1.7 units of black before the inset disc (left edge x = 3.5). The label no longer fits inside the band, so put 'Earth's shadow' (WHITE, 26) just below the band, centred near (1.4, -0.75), where it clears the orbit (the orbit is at x = -0.25 at that height) and the inset. Fade it out with the band as now."
+    },
+    {
+     "image": 22,
+     "severity": "minor",
+     "category": "pacing",
+     "problem": "The closing caption 'Nowhere near the shadow. So what makes the crescent?' is fully in at 34.1 s, and the shadow band, its label, the sight lines and the angle arc start to fade at about 35.7 s and are gone by 37.3 s. The viewer gets about 1.6 s to read a nine-word caption and check it against the shadow before the shadow disappears.",
+     "fix": "After the caption has faded in, wait about 2.5 s before the fade-out play (the one at construct:191). Take that time from the long stretch between 26.7 s and 33.5 s in beat 4 so the scene stays near 40 s."
+    },
+    {
+     "image": 19,
+     "severity": "minor",
+     "category": "other",
+     "problem": "The TEAL sight line from Earth to the Moon is hard to pick out: it is only about 1 unit (60 px) long, thin and pale, a handful of short dashes that look much like the grey orbit dashes next to it. The white 45 degree arc then seems to hang off the yellow line alone, so the 'angle between Sun and Moon' is less clear than it should be.",
+     "fix": "Draw the TEAL sight line with stroke width 4 and longer dashes (dash length about 0.12), or make it solid, and give the YELLOW sight line the same stroke width so the two read as a pair bounding the arc."
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "render": 2,
+  "summary": "The scene does its job: the crescent (lit on the right, about 15%) moves to the 'Seen from Earth' inset, the top-down diagram is built with sunlight from the left, Earth's shadow grows to the right of Earth, and the plain grey Moon appears at the lower left, 45 degrees from the Sun line and well clear of the shadow band. Every caption is on screen for at least four seconds, and the scene ends holding the clean diagram, the inset and the final caption exactly as the hand-off describes, with no shadow band, sight lines or angle arc left over. The shadow band stops at about x = 1.8 instead of 2.9 and its label sits just below the band instead of inside it; both read clearly and keep the band away from the inset, so I do not count them as problems.",
+  "issues": []
+ },
+ "author_note": "Part1 (39.4 s, checker clean) after the reviewer's notes; the beats and the hand-off picture are unchanged.\nNote 1 (major): Earth's shadow now stops at x = 1.8 instead of the plan's 2.9, leaving about 1.7 units of black before the 'Seen from Earth' crescent, so the band no longer seems to reach that Moon; its label 'Earth's shadow' moved from inside the band to just below it, near (1.4, -0.75), clear of the orbit and the inset.\nNote 2: the closing caption now sits for 2.5 s before the shadow, sight lines and arc fade; the 0.9 s came out of the hold at the end of beat 4.\nNote 3: both sight lines are now stroke width 4 with longer dashes (about 0.18 long, short gaps), still dashed as the plan asks, so the YELLOW and TEAL lines read as a pair bounding the 45\u00b0 arc and not as orbit dashes.\nStill differing from the plan as before: captions in beats 2 to 4 change at the start of the beat, and the pulses are scale or brightness only, with no yellow tint.",
+ "lookups": 1,
+ "wall_s": 767.4
+}

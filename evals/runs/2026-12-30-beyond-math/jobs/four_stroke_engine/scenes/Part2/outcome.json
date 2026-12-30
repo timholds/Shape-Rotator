@@ -1,0 +1,57 @@
+{
+ "index": 2,
+ "name": "Part2",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/renders/01/render/Part2/Part2.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 33.13,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 33.13,
+   "wall_s": 10.57,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. Intake is shown correctly (piston down, left blue valve dipped open with a downward blue arrow, exhaust valve shut, gauge at 1, gas growing to 1.6 tall), compression is shown correctly (both valves shut, piston up past a nine-tick ruler, gas shrinking to a dense 0.2 strip, gauge climbing to 15 with a fill of about 1.08), and the crank arm ends pointing straight up after one full turn. It ends holding the hands-off picture: ruler with '8' and '1', gauge at 15, 'Stroke 2 of 4 / Compression' with square 1 dim and square 2 lit, and the caption 'One-eighth the space, about 15 times the pressure.'; captions are each on screen long enough to read and nothing is crowded or broken.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part2 (33.1 s, rendered clean, no checker findings): the style-guide engine, gauge and stroke card fade in at theta = 0; theta runs 0 to 180 (intake valve dips 0.3*sin, BLUE flow arrow, gas grows 0.2 to 1.6, gauge stays 1), the card switches to \"Stroke 2 of 4 / Compression\", the 9-tick ruler and \"8\" appear, then theta runs 180 to 360 (gas opacity 0.45 to 0.95, p = (1.6/h)^1.3 counting 1 to 15), and \"1\", the strip pulse, the 15 pulse and the last caption close the scene on the hands_off picture.\nEvery moving part, the gauge fill and its number are computed from theta with the storyboard's formulas; the gas stays BLUE and unlit at 360.\nSmall differences from the plan: the flow arrow fades in over lift 0.05 to 0.10 instead of popping on at 0.05; \"(atmospheres)\" is nudged down only if it would sit closer than 0.12 to \"pressure\"; the gauge fill at the end is 0.072*14.93 = 1.075 tall (number shows 15), not 1.08.\nUnspecified details I chose: finished squares get a GREY_D outline; the strip \"pulse\" is a brief brightening (no scaling, so it stays inside the walls); the 15 pulse is a 1.5x Indicate in light red.",
+ "lookups": 0,
+ "wall_s": 600.3
+}

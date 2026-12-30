@@ -1,0 +1,258 @@
+{
+ "title": "Ranked-choice voting: counting a nine-ballot election",
+ "audience": "A curious general viewer (teenager or adult) who knows ordinary 'pick one, most votes wins' elections. No maths beyond counting and 'more than half'. No prior knowledge of ranked-choice voting.",
+ "big_idea": "A ranked ballot counts for its highest-ranked candidate still in the race; if nobody has more than half, the last-place candidate is eliminated and those ballots move to their next choices, so a first-round leader without a majority can be overtaken.",
+ "style_guide": "Background BLACK. Frame 14.2 wide x 8 tall, centred on the origin.\n\nCANDIDATES (always letter and colour together): Ana = letter A = BLUE (#58C4DD). Ben = letter B = ORANGE (#FF862F). Cal = letter C = GREEN (#83C167). YELLOW is reserved for the majority line and the winner. WHITE is for neutral text and for the 'counts-for' outline. Eliminated things are grey: fill #444444, text GREY_B.\n\nTHE ELECTION (identical in every scene): 9 ballots. 4 ballots rank A, B, C (1st, 2nd, 3rd). 3 ballots rank B, C, A. 2 ballots rank C, B, A.\n\nBALLOT CARD (compact form, used for all nine ballots): RoundedRectangle 2.4 wide x 0.6 tall, corner_radius 0.08, stroke GREY_B width 2, fill #1E1E1E opacity 1. Inside it, three squares of side 0.42 centred at x-offsets -0.75, 0, +0.75 from the card centre: left square = 1st choice, middle = 2nd choice, right = 3rd choice. Each square is filled with its candidate's colour (opacity 1, no stroke) and carries that candidate's letter centred on it, Text size 22, BLACK, bold. Exactly one square per ballot has a WHITE outline of stroke width 4: the choice the ballot currently counts for (the left square, until that candidate is eliminated). An eliminated candidate's square turns fill #444444 with its letter GREY_B.\n\nLAYOUT: Title: Text size 40, WHITE, centred at y = 3.4. Caption: Text size 30, WHITE, centred at y = -3.3, one line, never wider than 12.5 units (scale down if needed). Only one caption is on screen at a time: each new caption replaces the previous one (FadeOut old, FadeIn new). Three columns at x = -4.2 (Ana), x = 0 (Ben), x = 4.2 (Cal). Column label at y = -2.4, made of three parts: a chip (square of side 0.5 in the candidate's colour with the letter in BLACK, Text size 24) centred at (x_col - 0.95, -2.4); the name as Text size 30 in the candidate's colour centred at (x_col - 0.1, -2.4); the running count as Text size 40 WHITE centred at (x_col + 0.9, -2.4). Ballots stack upward in a column in five slots with centres y = -1.6, -0.85, -0.1, 0.65, 1.4 (slot 1 to slot 5, pitch 0.75). Majority line: DashedLine from (-6.6, 1.02) to (6.6, 1.02), YELLOW, stroke width 3. It lies in the gap between slot 4 and slot 5, so only a stack of 5 rises above it. Its label '5 to win' is Text size 26 YELLOW centred at (5.9, 1.35). Ballot cards are drawn in front of the line.\n\nTEXT: use Text for all words and counts (labels 26, captions 30, titles 40). If MathTex is used, give it size 45 so it matches caption text. Notation: '1st', '2nd', '3rd' choice; 'round 1', 'round 2'; 'majority' means more than half of the 9 ballots, which is 5. MOTION: ballots slide smoothly, about 1 second per move; a count changes at the moment a ballot lands.",
+ "scenes": [
+  {
+   "title": "Rank the candidates",
+   "goal": "The viewer knows the setup (three candidates, nine voters) and what a ranked ballot is: an ordered list of 1st, 2nd and 3rd choice that counts for the 1st choice, with the others held as backups.",
+   "beats": [
+    {
+     "visual": "Empty black frame. The title fades in at y = 3.4. Then the three column labels appear one after another along the bottom at y = -2.4, left to right, WITHOUT counts in this scene: for Ana a BLUE chip with a black 'A' at (-5.15, -2.4) and the name 'Ana' in BLUE at (-4.3, -2.4); for Ben an ORANGE chip with 'B' at (-0.95, -2.4) and 'Ben' in ORANGE at (-0.1, -2.4); for Cal a GREEN chip with 'C' at (3.25, -2.4) and 'Cal' in GREEN at (4.1, -2.4). Each chip pops in with a small scale-up. Then the caption fades in at y = -3.3.",
+     "on_screen_text": [
+      "Ranked-choice voting",
+      "A",
+      "Ana",
+      "B",
+      "Ben",
+      "C",
+      "Cal",
+      "A small election: 3 candidates, 9 voters."
+     ],
+     "seconds": 8
+    },
+    {
+     "visual": "A big blank ballot fades in centred at (0, 0.9): the compact ballot card scaled x2.5, so a rounded rectangle 6.0 wide x 1.5 tall (stroke GREY_B, fill #1E1E1E) holding three empty square slots of side 1.05 (GREY_B outline, no fill) centred at x = -1.875, 0, 1.875. Above the three slots the labels '1st', '2nd', '3rd' appear in GREY_B, Text size 26, at y = 2.0. The caption is replaced. Then one voter fills the ballot in, left to right, about 1 second apart: the 1st slot fills GREEN with a black 'C' (Text size 55), the 2nd slot fills ORANGE with a black 'B', the 3rd slot fills BLUE with a black 'A'. As each slot fills, the matching chip at the bottom pulses once (Indicate).",
+     "on_screen_text": [
+      "1st",
+      "2nd",
+      "3rd",
+      "C",
+      "B",
+      "A",
+      "Each voter ranks them: 1st, 2nd, 3rd choice."
+     ],
+     "seconds": 10
+    },
+    {
+     "visual": "A WHITE outline (stroke width 8 at this large scale) is drawn around the 1st-choice square, the green C. The caption is replaced. After a 3-second pause for reading, the labels '1st', '2nd', '3rd' fade out and the whole ballot, outline included, shrinks by a factor of 0.4 to the compact card size (2.4 x 0.6), staying centred at (0, 0.9). Hold.",
+     "on_screen_text": [
+      "A ballot counts for its 1st choice. The rest are backups."
+     ],
+     "seconds": 10
+    }
+   ],
+   "must_be_correct": [
+    "There are 3 candidates and 9 voters.",
+    "Letter, name and colour always match: A = Ana = BLUE, B = Ben = ORANGE, C = Cal = GREEN.",
+    "The example ballot reads, left to right, C (1st choice), B (2nd choice), A (3rd choice). It is one of the two C, B, A ballots of the election.",
+    "The white outline sits on the 1st-choice square (C, the left one): a ballot counts for exactly one candidate at a time, its 1st choice to begin with.",
+    "No counts are shown beside the names in this scene."
+   ],
+   "hands_off": "Ends on, and holds: the title 'Ranked-choice voting' at the top; one compact ballot C, B, A (white outline on the left square, C) at (0, 0.9); the three chips and names along the bottom at y = -2.4 with no counts; the caption 'A ballot counts for its 1st choice. The rest are backups.' Scene 2 redraws the column labels and this same compact ballot at (0, 0.9), where it becomes the centre of a 3 x 3 grid of nine ballots."
+  },
+  {
+   "title": "Round 1: count first choices",
+   "goal": "The viewer sees the nine ballots sorted by first choice (Ana 4, Ben 3, Cal 2), learns that winning takes more than half (5 of 9), and sees that the leader, Ana, falls short.",
+   "beats": [
+    {
+     "visual": "Start from an empty frame. Fade in together over 1 second: the title at y = 3.4; the three column labels at y = -2.4 exactly as in the style guide, now each with a WHITE count showing 0 (at (-3.3, -2.4), (0.9, -2.4), (5.1, -2.4)); and one compact ballot C, B, A at (0, 0.9). Then eight more compact ballots fade in one after another, 0.2 seconds apart, completing a 3 x 3 grid with columns at x = -2.8, 0, 2.8 and rows at y = 1.8, 0.9, 0.0. Grid contents, each row left to right: top row A,B,C then B,C,A then A,B,C; middle row B,C,A then C,B,A then A,B,C; bottom row A,B,C then C,B,A then B,C,A. Every ballot has its white outline on the left (1st-choice) square. The caption fades in.",
+     "on_screen_text": [
+      "Round 1: count first choices",
+      "A",
+      "Ana",
+      "B",
+      "Ben",
+      "C",
+      "Cal",
+      "0",
+      "0",
+      "0",
+      "Nine voters, nine ranked ballots."
+     ],
+     "seconds": 6
+    },
+    {
+     "visual": "The caption is replaced. The ballots slide out of the grid into their columns by first choice, one group at a time. First the four A,B,C ballots slide, one after another, to Ana's column (x = -4.2) and fill slots 1 to 4 (y = -1.6, -0.85, -0.1, 0.65); Ana's count ticks 0, 1, 2, 3, 4 as each lands. Then the three B,C,A ballots slide to Ben's column (x = 0), slots 1 to 3 (y = -1.6, -0.85, -0.1); Ben's count ticks 1, 2, 3. Then the two C,B,A ballots slide to Cal's column (x = 4.2), slots 1 and 2 (y = -1.6, -0.85); Cal's count ticks 1, 2. The three stacks now look like a bar chart made of ballots.",
+     "on_screen_text": [
+      "Sort the ballots by 1st choice.",
+      "4",
+      "3",
+      "2"
+     ],
+     "seconds": 9
+    },
+    {
+     "visual": "The caption is replaced. Ana's stack of four ballots and her count 4 pulse once together (Indicate, scale factor 1.1).",
+     "on_screen_text": [
+      "Ana has the most first choices: 4 of 9."
+     ],
+     "seconds": 6
+    },
+    {
+     "visual": "The yellow dashed majority line draws from left to right across the frame at y = 1.02, just above the top edge of Ana's fourth ballot (which is at y = 0.95). A formula fades in, in YELLOW, MathTex size 45, centred at (0, 2.4). The caption is replaced. After about 4 seconds of reading time, the formula shrinks and moves to the right end of the line, turning into the line label '5 to win' (Text size 26, YELLOW) at (5.9, 1.35) with a ReplacementTransform.",
+     "on_screen_text": [
+      "\\frac{9}{2} = 4.5",
+      "To win, you need more than half: 5 of 9.",
+      "5 to win"
+     ],
+     "seconds": 9
+    },
+    {
+     "visual": "The caption is replaced. Ana's count 4 flashes RED for half a second and returns to WHITE, while the majority line pulses once (Indicate): her stack stops just below the line and no stack crosses it. Hold.",
+     "on_screen_text": [
+      "Ana has only 4. No winner yet."
+     ],
+     "seconds": 6
+    }
+   ],
+   "must_be_correct": [
+    "The nine ballots are exactly: 4 ballots A,B,C; 3 ballots B,C,A; 2 ballots C,B,A.",
+    "Grid before sorting, rows top to bottom, each left to right: (A,B,C), (B,C,A), (A,B,C) / (B,C,A), (C,B,A), (A,B,C) / (A,B,C), (C,B,A), (B,C,A).",
+    "Round 1 counts: Ana 4, Ben 3, Cal 2. Check: 4 + 3 + 2 = 9.",
+    "Stack heights match the counts: Ana's column holds 4 ballots, Ben's 3, Cal's 2.",
+    "Half of 9 is 9 / 2 = 4.5. More than half means at least 5, so the label reads '5 to win'.",
+    "Ana has the most first choices (4), but 4 is less than 5, so nobody wins round 1.",
+    "The majority line (y = 1.02) lies above all three stacks; Ana's top ballot ends at y = 0.95, just under it.",
+    "Every ballot keeps its white outline on its left square throughout this scene."
+   ],
+   "hands_off": "Ends on, and holds: title 'Round 1: count first choices'; three stacks of compact ballots (Ana 4 in slots 1-4, Ben 3 in slots 1-3, Cal 2 in slots 1-2); column labels with counts 4, 3, 2; the yellow dashed majority line with '5 to win'; caption 'Ana has only 4. No winner yet.' Scene 3 redraws this same picture (stacks, labels, counts, line and line label) under its own title and caption."
+  },
+  {
+   "title": "Round 2: eliminate last place",
+   "goal": "The viewer watches the rule that makes ranked-choice voting different: the last-place candidate is eliminated, that candidate's ballots move to their next choice, and the recount gives Ben 5 to Ana's 4, so Ben wins.",
+   "beats": [
+    {
+     "visual": "Start from an empty frame. Fade in together over 1 second the end picture of scene 2: Ana's stack of four A,B,C ballots in slots 1-4 at x = -4.2; Ben's stack of three B,C,A ballots in slots 1-3 at x = 0; Cal's stack of two C,B,A ballots in slots 1-2 at x = 4.2; every ballot with the white outline on its left square; the three column labels at y = -2.4 with WHITE counts 4, 3, 2; the yellow dashed majority line at y = 1.02 with its label '5 to win' at (5.9, 1.35). The new title fades in at y = 3.4 and the caption at y = -3.3.",
+     "on_screen_text": [
+      "Round 2: eliminate last place",
+      "A",
+      "Ana",
+      "4",
+      "B",
+      "Ben",
+      "3",
+      "C",
+      "Cal",
+      "2",
+      "5 to win",
+      "No majority, so the count goes on."
+     ],
+     "seconds": 6
+    },
+    {
+     "visual": "Cal's stack of two ballots pulses once (Indicate) to show it is the shortest. The caption is replaced. Then Cal's column label is struck out: the chip turns grey (fill #444444, letter GREY_B), the name 'Cal' turns GREY_B, and a GREY_B horizontal line of stroke width 3 is drawn through the name. Cal's count 2 stays WHITE for now.",
+     "on_screen_text": [
+      "Cal is last with 2. Cal is eliminated."
+     ],
+     "seconds": 7
+    },
+    {
+     "visual": "On all nine ballots at once, the C square turns grey (fill #444444, letter GREY_B) over 1 second: the right square on Ana's four ballots, the middle square on Ben's three ballots, the left square on Cal's two ballots. Nothing moves yet. The caption is replaced. The two ballots in Cal's column now carry their white outline on a greyed square.",
+     "on_screen_text": [
+      "Cal's ballots are not thrown away."
+     ],
+     "seconds": 6
+    },
+    {
+     "visual": "The caption is replaced. On each of Cal's two ballots the white outline hops from the greyed left square (C) to the middle square (the orange B), both at once, over 1 second. Then the two ballots slide one at a time to the top of Ben's stack: first the upper one, from (4.2, -0.85) to slot 4 at (0, 0.65); then the lower one, from (4.2, -1.6) to slot 5 at (0, 1.4), which sits above the yellow line. As each ballot lands, Ben's count ticks 3, 4, 5 and Cal's count ticks 2, 1, 0. Cal's column is left empty. Ana's four ballots and Ben's original three do not move.",
+     "on_screen_text": [
+      "Each counts for its next choice: Ben.",
+      "4",
+      "5",
+      "1",
+      "0"
+     ],
+     "seconds": 10
+    },
+    {
+     "visual": "The caption is replaced. The two ballots that just arrived (slots 4 and 5 of Ben's column) pulse once together.",
+     "on_screen_text": [
+      "Ben now has 3 + 2 = 5 ballots."
+     ],
+     "seconds": 5
+    },
+    {
+     "visual": "Ben's count 5 turns YELLOW. A YELLOW rectangle (stroke width 4, no fill) is drawn around Ben's stack of five, spanning x = -1.35 to 1.35 and y = -2.05 to 1.85. The word WINNER fades in above it, Text size 30, YELLOW, centred at (0, 2.3). The caption is replaced. Hold.",
+     "on_screen_text": [
+      "WINNER",
+      "Round 2: Ben 5, Ana 4. Ben wins."
+     ],
+     "seconds": 8
+    }
+   ],
+   "must_be_correct": [
+    "Counts at the start of the scene: Ana 4, Ben 3, Cal 2.",
+    "Cal has the fewest ballots (2), so Cal is the one eliminated.",
+    "Both of Cal's ballots read C, B, A, so the next choice on both is Ben. Both move to Ben; none moves to Ana.",
+    "The C square turns grey on all nine ballots, in the position where C sits on each: right on A,B,C ballots, middle on B,C,A ballots, left on C,B,A ballots.",
+    "After the move: Ben 3 + 2 = 5, Ana still 4, Cal 0. Check: 4 + 5 + 0 = 9, no ballot is lost.",
+    "Ben's column ends with five ballots: three B,C,A in slots 1-3 and two C,B,A in slots 4-5, the white outline on the B square of each (left square on the first three, middle square on the top two).",
+    "Only Ben's fifth ballot is above the majority line; 5 is more than half of 9 (4.5), so Ben wins round 2.",
+    "Ana led round 1 with 4 but ends with 4 and loses 5 to 4."
+   ],
+   "hands_off": "Ends on, and holds: title 'Round 2: eliminate last place'; Ana's stack of 4 (C squares grey); Ben's stack of 5 inside a yellow rectangle with WINNER above it and a YELLOW count 5; Cal's column empty, with a greyed, struck-out label and count 0; the majority line with '5 to win'; caption 'Round 2: Ben 5, Ana 4. Ben wins.' Scene 4 redraws the two stacks, the labels and the line (without the rectangle and the WINNER tag) and uses the ballots to show why Ben beats Ana."
+  },
+  {
+   "title": "Why the leader lost, and the rule in three steps",
+   "goal": "The viewer understands why the result is reasonable (5 of the 9 voters rank Ben above Ana) and leaves with the general three-step counting rule.",
+   "beats": [
+    {
+     "visual": "Start from an empty frame. Fade in together over 1 second the final count: Ana's stack of four A,B,C ballots in slots 1-4 at x = -4.2 (right square, C, grey; white outline on the left A square); Ben's stack of five at x = 0, three B,C,A ballots in slots 1-3 (middle square, C, grey; white outline on the left B square) and two C,B,A ballots in slots 4-5 (left square, C, grey; white outline on the middle B square); Cal's column empty. Column labels at y = -2.4: Ana with WHITE count 4, Ben with YELLOW count 5, Cal greyed and struck out with a GREY_B count 0. The yellow dashed majority line at y = 1.02 with '5 to win' at (5.9, 1.35). The title fades in at y = 3.4 and the caption at y = -3.3.",
+     "on_screen_text": [
+      "Why did the round-1 leader lose?",
+      "A",
+      "Ana",
+      "4",
+      "B",
+      "Ben",
+      "5",
+      "C",
+      "Cal",
+      "0",
+      "5 to win",
+      "Ana led round 1 with only 4 of 9 ballots."
+     ],
+     "seconds": 7
+    },
+    {
+     "visual": "The majority line, its label '5 to win', Cal's whole column label and every grey C square fade out over 1 second, leaving only A and B squares on each ballot, in their original positions. The label 'Ana above Ben' fades in above Ana's stack, Text size 26, BLUE, centred at (-4.2, 1.4), while the A squares of her four ballots pulse once: on each, A is to the left of B. Then the label 'Ben above Ana' fades in above Ben's stack, Text size 26, ORANGE, centred at (0, 2.15), while the B squares of his five ballots pulse once, bottom to top: on each, B is to the left of A. The caption is replaced.",
+     "on_screen_text": [
+      "Ana above Ben",
+      "Ben above Ana",
+      "Head to head, 5 of 9 voters prefer Ben."
+     ],
+     "seconds": 12
+    },
+    {
+     "visual": "Both stacks, both remaining column labels, the two stack labels and the caption fade out over 1 second. The title is replaced by a new title at y = 3.4. Three lines of WHITE Text, size 30, appear one at a time about 3.5 seconds apart, left-aligned with their left edges at x = -5.0, at y = 1.5, y = 0.5 and y = -0.5. Each line fades in with a small shift from the left.",
+     "on_screen_text": [
+      "Ranked-choice voting in three steps",
+      "1. Count each ballot for its top remaining choice.",
+      "2. More than half? That candidate wins.",
+      "3. If not, drop last place and count again."
+     ],
+     "seconds": 15
+    },
+    {
+     "visual": "A final caption fades in at y = -3.3 in YELLOW, Text size 30. Everything holds still.",
+     "on_screen_text": [
+      "Leading round 1 is not enough. You need more than half."
+     ],
+     "seconds": 6
+    }
+   ],
+   "must_be_correct": [
+    "Final count: Ana 4, Ben 5, Cal 0 (eliminated). 4 + 5 = 9.",
+    "Ana's four ballots read A, B, C: each ranks Ana above Ben (A square left of B square).",
+    "Ben's five ballots are three B, C, A and two C, B, A: each ranks Ben above Ana (B square left of A square).",
+    "So 5 of the 9 voters prefer Ben to Ana and 4 prefer Ana to Ben; 5 is more than half of 9.",
+    "Ana's round-1 lead was 4 of 9, which is less than half.",
+    "The rule as stated: each ballot counts for its highest-ranked candidate not yet eliminated; a candidate with more than half of the ballots wins; otherwise the last-place candidate is eliminated and the ballots are counted again.",
+    "When the grey C squares fade out, the A and B squares stay where they were; nothing is rearranged."
+   ],
+   "hands_off": "Final picture of the video, held to the end: the title 'Ranked-choice voting in three steps' at the top, the three numbered steps left-aligned in the middle of the frame, and the yellow caption 'Leading round 1 is not enough. You need more than half.' at the bottom. Nothing follows."
+  }
+ ]
+}

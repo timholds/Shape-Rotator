@@ -1,0 +1,57 @@
+{
+ "index": 1,
+ "name": "Part1",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part1/renders/01/render/Part1/Part1.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 26.4,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part1/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 26.4,
+   "wall_s": 5.61,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The title, the three chip-and-name labels (A = Ana = blue, B = Ben = orange, C = Cal = green, no counts), the blank ballot with 1st/2nd/3rd, the fill-in as C, B, A and the white outline on the 1st-choice C all appear in order, each caption stays up long enough to read (about 5 s, 7.5 s and 7.5 s), and nothing overlaps or looks broken. It ends holding the hands-off picture: title, compact C, B, A ballot at (0, 0.9) with the white outline on C, the three labels along the bottom and the caption 'A ballot counts for its 1st choice. The rest are backups.'",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part1 (26.4s, checker clean): title \"Ranked-choice voting\", then the Ana/Ben/Cal chips and names pop in left to right at y = -2.4 with no counts, and the caption \"A small election: 3 candidates, 9 voters.\"\nA big blank ballot (6.0 x 1.5) fades in at (0, 0.9) with \"1st / 2nd / 3rd\" above it; one voter fills it C (green), B (orange), A (blue), each matching chip pulsing as its slot fills.\nA white outline (width 8) is drawn on the 1st-choice C square, the caption becomes \"A ballot counts for its 1st choice. The rest are backups.\", and after the pause the rank labels fade and the ballot shrinks x0.4 to the compact 2.4 x 0.6 card (card stroke 2, outline 4), held to the end.\nDifferences from the plan: the chip pulse is a plain scale-up-and-back (x1.3) instead of Indicate, because Indicate recolours to YELLOW, which the style guide reserves for the majority line and winner; each caption swap is fade-out then fade-in rather than a crossfade, so two captions never overlap.",
+ "lookups": 1,
+ "wall_s": 269.4
+}

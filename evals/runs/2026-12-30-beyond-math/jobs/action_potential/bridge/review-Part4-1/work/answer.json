@@ -1,0 +1,19 @@
+{
+ "summary": "The scene does its job. The wave runs only left to right, with one YELLOW '+' firing patch (ORANGE arrows in) and the BLUE-tinted '-' recovering patch (BLUE arrows out) always immediately behind it; the blocked arrow points left from patch 4 into patch 3; the yellow is equally bright in patch 7 as in patch 0; and the scene ends holding the hand-off picture (patch 4 firing, patch 3 recovering, six resting, both legend entries, both end labels, the yellow key caption with Na+ orange and K+ blue). The only weak spot is the 'charge spreads sideways' moment in beat 2: the three small '+' marks are faint and gone quickly, so the one picture that explains why the spike moves is easy to miss.",
+ "issues": [
+  {
+   "image": 6,
+   "severity": "minor",
+   "category": "unreadable",
+   "problem": "The three small yellow '+' marks that stand for the charge spreading sideways are drawn in yellow on top of the yellow firing patch for the first part of their trip, so they can barely be seen there: at t=10.0s two of them are faint ghosts inside patch 0 and the third is just a smudge on the patch boundary. The viewer does not see charge leaving the firing patch, only three small marks turning up in patch 1.",
+   "fix": "Keep the marks YELLOW and size 30 but give each a black outline behind it so it reads on the yellow fill and is unchanged on black, e.g. mark.set_stroke(BLACK, width=4, background=True) on the three MathTex('+') marks, and make sure they are added above the patch fill (set_z_index higher than the fill). If they still look thin, thicken the yellow itself with a stroke width of about 1.5."
+  },
+  {
+   "image": 7,
+   "severity": "minor",
+   "category": "pacing",
+   "problem": "The marks' journey is over almost as soon as the caption that explains it has appeared. The two-line caption 'Incoming charge spreads sideways and tips the next patch past threshold.' is on screen from t=8.9s, the marks are already in place in patch 1 at t=11.1s, and by t=12.9s (image 8) patch 1 has fired and the marks are gone. A viewer reading the two lines misses the slide, and the arrived marks are not held before the patch fires. Then nothing changes from t=12.9s to t=16.9s.",
+   "fix": "Move about 2 s of the still stretch at the end of the beat to the front: after the caption fades in, self.wait(1.2) before starting the 1.5 s slide of the three '+' marks, then self.wait(0.8) with the marks resting in patch 1 before the 0.8 s step that fires patch 1 and fades them. Shorten the final wait of the beat by the same 2 s so the beat stays at about 9 s."
+  }
+ ]
+}

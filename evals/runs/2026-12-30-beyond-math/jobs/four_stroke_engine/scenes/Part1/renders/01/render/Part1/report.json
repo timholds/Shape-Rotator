@@ -1,0 +1,487 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 8.92,
+  "check_overhead_s": 1.79,
+  "duration_s": 40.6,
+  "n_plays": 35,
+  "n_keyframes": 22,
+  "n_samples": 75,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Inside one cylinder",
+      "seen": [
+        [
+          1.0,
+          40.6
+        ]
+      ]
+    },
+    {
+      "text": "A car engine has several cylinders. Here is one, cut open.",
+      "seen": [
+        [
+          4.8,
+          10.53
+        ]
+      ]
+    },
+    {
+      "text": "cylinder",
+      "seen": [
+        [
+          8.13,
+          15.53
+        ]
+      ]
+    },
+    {
+      "text": "piston",
+      "seen": [
+        [
+          8.87,
+          15.53
+        ]
+      ]
+    },
+    {
+      "text": "connecting rod",
+      "seen": [
+        [
+          9.6,
+          15.53
+        ]
+      ]
+    },
+    {
+      "text": "crankshaft",
+      "seen": [
+        [
+          10.33,
+          15.53
+        ]
+      ]
+    },
+    {
+      "text": "The piston is a sliding plug that seals the cylinder.",
+      "seen": [
+        [
+          11.53,
+          15.53
+        ]
+      ]
+    },
+    {
+      "text": "The piston goes up and down. The crankshaft goes round.",
+      "seen": [
+        [
+          23.73,
+          24.93
+        ]
+      ]
+    },
+    {
+      "text": "Valves let gas in and out. A spark plug lights the fuel.",
+      "seen": [
+        [
+          25.93,
+          32.93
+        ]
+      ]
+    },
+    {
+      "text": "intake valve",
+      "seen": [
+        [
+          26.93,
+          32.93
+        ]
+      ]
+    },
+    {
+      "text": "spark plug",
+      "seen": [
+        [
+          28.2,
+          32.93
+        ]
+      ]
+    },
+    {
+      "text": "exhaust valve",
+      "seen": [
+        [
+          29.47,
+          32.93
+        ]
+      ]
+    },
+    {
+      "text": "One trip up or down is a stroke. A full cycle has four.",
+      "seen": [
+        [
+          34.2,
+          40.6
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:100",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.53.png",
+      "t": 2.53,
+      "play": 2,
+      "at": "construct:101",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.07.png",
+      "t": 4.07,
+      "play": 3,
+      "at": "construct:102",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0004.80.png",
+      "t": 4.8,
+      "play": 4,
+      "at": "construct:106",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0008.13.png",
+      "t": 8.13,
+      "play": 6,
+      "at": "construct:124",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0008.87.png",
+      "t": 8.87,
+      "play": 8,
+      "at": "construct:124",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0009.60.png",
+      "t": 9.6,
+      "play": 10,
+      "at": "construct:124",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0010.33.png",
+      "t": 10.33,
+      "play": 12,
+      "at": "construct:124",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0010.93.png",
+      "t": 10.93,
+      "play": 14,
+      "at": "construct:128",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0011.53.png",
+      "t": 11.53,
+      "play": 15,
+      "at": "construct:129",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0016.13.png",
+      "t": 16.13,
+      "play": 17,
+      "at": "construct:138",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0016.73.png",
+      "t": 16.73,
+      "play": 18,
+      "at": "construct:139",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0023.73.png",
+      "t": 23.73,
+      "play": 19,
+      "at": "construct:143",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0025.33.png",
+      "t": 25.33,
+      "play": 21,
+      "at": "construct:151",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0025.93.png",
+      "t": 25.93,
+      "play": 22,
+      "at": "construct:152",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0026.93.png",
+      "t": 26.93,
+      "play": 23,
+      "at": "construct:180",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0028.20.png",
+      "t": 28.2,
+      "play": 25,
+      "at": "construct:182",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0029.47.png",
+      "t": 29.47,
+      "play": 27,
+      "at": "construct:185",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0033.47.png",
+      "t": 33.47,
+      "play": 29,
+      "at": "construct:197",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0034.20.png",
+      "t": 34.2,
+      "play": 30,
+      "at": "construct:199",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0036.20.png",
+      "t": 36.2,
+      "play": 32,
+      "at": "construct:201",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0038.13.png",
+      "t": 38.13,
+      "play": 34,
+      "at": "construct:203",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

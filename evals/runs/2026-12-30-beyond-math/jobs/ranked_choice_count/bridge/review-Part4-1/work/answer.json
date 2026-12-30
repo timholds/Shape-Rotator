@@ -1,0 +1,19 @@
+{
+ "summary": "The scene does its job. The final count is correct (Ana 4, Ben 5 in yellow, Cal struck out with 0), the grey C squares fade away without anything moving, the two head-to-head labels sit over the right stacks in the right colours, and the three steps and the yellow closing caption are correct, readable and held to the end as the hand-off picture. Only two small points of polish: the head-to-head caption arrives late and is short-lived, and the frame blinks to full black between the two titles.",
+ "issues": [
+  {
+   "image": 7,
+   "severity": "minor",
+   "category": "pacing",
+   "problem": "The round-1 caption 'Ana led round 1 with only 4 of 9 ballots.' stays on screen through the whole head-to-head comparison (C squares gone at 7.6s, 'Ana above Ben' at 9.2s, 'Ben above Ana' at 12.7s) and only leaves at 13.9s, so for about 6 seconds the caption talks about round 1 while the picture is about something else. The caption that carries this beat's point, 'Head to head, 5 of 9 voters prefer Ben.', is then fully on screen only from 14.9s to 18.7s (3.8s), which is enough to read it but leaves little time to look back up and check the 5 against the 4.",
+   "fix": "Swap the caption earlier: fade out 'Ana led round 1...' in the same play that fades out the majority line and the C squares (about t=6.6s), and fade in 'Head to head, 5 of 9 voters prefer Ben.' as soon as 'Ben above Ana' has landed (about t=12.7s, dropping the 1.2s wait before the swap). Then add about 2 seconds to the wait before the fade-out at construct:171, so the caption holds for 6 seconds or more with both labels and both counts visible."
+  },
+  {
+   "image": 11,
+   "severity": "minor",
+   "category": "pacing",
+   "problem": "At 19.7s the frame is completely black: the old title 'Why did the round-1 leader lose?' has faded out together with the stacks, and the new title has not started to appear. In the middle of the scene this reads as if the video had ended, before 'Ranked-choice voting in three steps' fades in by 20.5s.",
+   "fix": "Keep a title on screen through the change. Leave the old title out of the FadeOut group at construct:171 and instead crossfade it into the new title in that same play, for example FadeOut(old_title) and FadeIn(new_title) together, or ReplacementTransform(old_title, new_title), both at y = 3.4, so the frame is never empty."
+  }
+ ]
+}

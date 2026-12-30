@@ -1,0 +1,445 @@
+{
+  "scene": "Part1",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part1/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part1.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 7.45,
+  "check_overhead_s": 2.05,
+  "duration_s": 39.47,
+  "n_plays": 32,
+  "n_keyframes": 21,
+  "n_samples": 67,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Is it Earth's shadow?",
+      "seen": [
+        [
+          1.0,
+          39.47
+        ]
+      ]
+    },
+    {
+      "text": "A crescent Moon. What hides the rest of it?",
+      "seen": [
+        [
+          2.8,
+          7.0
+        ]
+      ]
+    },
+    {
+      "text": "Seen from Earth",
+      "seen": [
+        [
+          9.07,
+          39.47
+        ]
+      ]
+    },
+    {
+      "text": "Now look down on Earth and the Moon's orbit from above.",
+      "seen": [
+        [
+          9.07,
+          15.67
+        ]
+      ]
+    },
+    {
+      "text": "sunlight",
+      "seen": [
+        [
+          10.27,
+          39.47
+        ]
+      ]
+    },
+    {
+      "text": "Earth",
+      "seen": [
+        [
+          11.07,
+          39.47
+        ]
+      ]
+    },
+    {
+      "text": "Earth's shadow always points straight away from the Sun.",
+      "seen": [
+        [
+          16.67,
+          22.67
+        ]
+      ]
+    },
+    {
+      "text": "Earth's shadow",
+      "seen": [
+        [
+          19.27,
+          35.73
+        ]
+      ]
+    },
+    {
+      "text": "But a crescent Moon always sits near the Sun in our sky.",
+      "seen": [
+        [
+          23.67,
+          33.13
+        ]
+      ]
+    },
+    {
+      "text": "Nowhere near the shadow. So what makes the crescent?",
+      "seen": [
+        [
+          34.13,
+          39.47
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:132",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.00.png",
+      "t": 2.0,
+      "play": 2,
+      "at": "construct:133",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.80.png",
+      "t": 2.8,
+      "play": 3,
+      "at": "construct:134",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0008.33.png",
+      "t": 8.33,
+      "play": 5,
+      "at": "construct:138",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.07.png",
+      "t": 9.07,
+      "play": 6,
+      "at": "construct:143",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0010.27.png",
+      "t": 10.27,
+      "play": 7,
+      "at": "construct:144",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0011.07.png",
+      "t": 11.07,
+      "play": 8,
+      "at": "construct:149",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0012.67.png",
+      "t": 12.67,
+      "play": 9,
+      "at": "construct:150",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0016.07.png",
+      "t": 16.07,
+      "play": 11,
+      "at": "construct:154 > swap_caption:72",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0016.67.png",
+      "t": 16.67,
+      "play": 12,
+      "at": "construct:154 > swap_caption:73",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0018.67.png",
+      "t": 18.67,
+      "play": 13,
+      "at": "construct:156",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0019.27.png",
+      "t": 19.27,
+      "play": 14,
+      "at": "construct:157",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0023.07.png",
+      "t": 23.07,
+      "play": 17,
+      "at": "construct:170 > swap_caption:72",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0023.67.png",
+      "t": 23.67,
+      "play": 18,
+      "at": "construct:170 > swap_caption:73",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0024.47.png",
+      "t": 24.47,
+      "play": 19,
+      "at": "construct:171",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0025.27.png",
+      "t": 25.27,
+      "play": 20,
+      "at": "construct:172",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0026.07.png",
+      "t": 26.07,
+      "play": 21,
+      "at": "construct:173",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0026.67.png",
+      "t": 26.67,
+      "play": 22,
+      "at": "construct:174",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0033.53.png",
+      "t": 33.53,
+      "play": 28,
+      "at": "construct:189 > swap_caption:72",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0034.13.png",
+      "t": 34.13,
+      "play": 29,
+      "at": "construct:189 > swap_caption:73",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0037.27.png",
+      "t": 37.27,
+      "play": 31,
+      "at": "construct:191",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

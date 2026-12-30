@@ -1,0 +1,12 @@
+{
+ "summary": "The scene does its job. Every beat appears in order and the geometry is right: the Moon at the lower left of the orbit becomes half lit on its left side with a vertical dividing line, the teal arc covers its upper-right half (the side towards Earth), the orange arc covers the 45 degrees from the top to the upper left where that half is lit, and the inset is a thin crescent lit on the right, about 15% of the disc. Each caption stays long enough to read, Earth's shadow never appears, and the scene ends holding the hand-off picture with the boxed key caption for about six seconds. One point of polish only.",
+ "issues": [
+  {
+   "image": 10,
+   "severity": "minor",
+   "category": "unreadable",
+   "problem": "The dashed sight line from Earth to the Moon is hair-thin (about one pixel) and only five short dashes long. At this size its teal colour reads as a pale grey-green, close to the grey dashed orbit beside it, so it is easy to miss and the colour link to the much bolder teal arc ('the half that faces us') is weak.",
+   "fix": "Draw the sight line with a heavier stroke, about stroke_width 4 (same TEAL, still dashed, same end points from Earth's rim to 0.52 short of the Moon's centre), so that it reads as clearly teal and clearly different from the stroke-width-2 grey orbit."
+  }
+ ]
+}

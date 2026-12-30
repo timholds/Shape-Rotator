@@ -1,0 +1,4 @@
+Part1: last frame mean brightness 8.3
+Part2: last frame mean brightness 8.4
+Part3: last frame mean brightness 4.9
+Part4: last frame mean brightness 9.1

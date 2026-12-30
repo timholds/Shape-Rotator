@@ -1,0 +1,57 @@
+{
+ "index": 3,
+ "name": "Part3",
+ "status": "ok",
+ "error": null,
+ "video": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part3/renders/01/render/Part3/Part3.mp4",
+ "final_render": 1,
+ "final_findings": 0,
+ "final_ends_empty": false,
+ "final_counts": {
+  "text_offframe": 0,
+  "text_overlap": 0,
+  "text_gap": 0,
+  "stroke_text": 0,
+  "shape_offframe": 0,
+  "plane_gap": 0,
+  "jump": 0,
+  "tiny_text": 0,
+  "unchecked_3d_text": 0
+ },
+ "duration_s": 48.53,
+ "renders": [
+  {
+   "index": 1,
+   "dir": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part3/renders/01",
+   "ok": true,
+   "rendered": true,
+   "n_findings": 0,
+   "ends_empty": false,
+   "duration_s": 48.53,
+   "wall_s": 11.48,
+   "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+   },
+   "error": null
+  }
+ ],
+ "critiques": [
+  {
+   "render": 1,
+   "summary": "The scene does its job. The Moon goes once counterclockwise round Earth with its lit half always on the left, and at every stop the frames match the plan: the TEAL and ORANGE arcs have the right position and length (45, 90, 180, 90, 0, 45 degrees), the inset shows the right phase on the right side (right half at first quarter, full, left half at last quarter, dark with its outline at new Moon), and the phase names and captions appear in the planned order and are readable. It ends holding the starting picture with 'Waxing crescent' and 'The whole cycle takes about 29.5 days.', as hands_off requires; nothing overlaps, is cut off or is left over from an earlier beat.",
+   "issues": []
+  }
+ ],
+ "audit": null,
+ "author_note": "Part3 (48.5 s, checker clean): starts on scene 2's top-down diagram and inset (no sight line), then one ValueTracker theta carries the never-rotating half-lit Moon once counterclockwise round Earth, 225\u00b0 -> 270\u00b0 -> 360\u00b0 -> 90\u00b0 -> 180\u00b0 -> 225\u00b0, redrawing the TEAL arc, the ORANGE arc and the inset phase disc (phi = theta - 180\u00b0) continuously.\nStops, names and captions follow the plan in order: Waxing crescent, First quarter, Waxing gibbous, Full Moon, Waning gibbous, Last quarter, Waning crescent, New Moon, Waxing crescent; the orbit brightens once at the end, then \"The whole cycle takes about 29.5 days.\" is held.\nSmall choices of mine: each leg eases in and out (smoothstep) rather than moving at constant speed; the old phase name fades out with the caption and the travelling name fades in as the Moon starts to move; the lit limb and terminator are sampled evenly in angle (t = sin u), which is the same curve as the plan's formula.\nThe orbit is drawn with 40 dashes; the style guide gives no dash count, so scenes 1 and 2 may differ slightly there.",
+ "lookups": 0,
+ "wall_s": 511.3
+}

@@ -1,0 +1,4 @@
+{
+ "summary": "The scene does its job. The title, the three chip-and-name labels (A = Ana = blue, B = Ben = orange, C = Cal = green, no counts), the blank ballot with 1st/2nd/3rd, the fill-in as C, B, A and the white outline on the 1st-choice C all appear in order, each caption stays up long enough to read (about 5 s, 7.5 s and 7.5 s), and nothing overlaps or looks broken. It ends holding the hands-off picture: title, compact C, B, A ballot at (0, 0.9) with the white outline on C, the three labels along the bottom and the caption 'A ballot counts for its 1st choice. The rest are backups.'",
+ "issues": []
+}

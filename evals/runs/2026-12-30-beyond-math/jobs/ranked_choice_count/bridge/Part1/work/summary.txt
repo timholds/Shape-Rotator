@@ -1,0 +1,4 @@
+Part1 (26.4s, checker clean): title "Ranked-choice voting", then the Ana/Ben/Cal chips and names pop in left to right at y = -2.4 with no counts, and the caption "A small election: 3 candidates, 9 voters."
+A big blank ballot (6.0 x 1.5) fades in at (0, 0.9) with "1st / 2nd / 3rd" above it; one voter fills it C (green), B (orange), A (blue), each matching chip pulsing as its slot fills.
+A white outline (width 8) is drawn on the 1st-choice C square, the caption becomes "A ballot counts for its 1st choice. The rest are backups.", and after the pause the rank labels fade and the ballot shrinks x0.4 to the compact 2.4 x 0.6 card (card stroke 2, outline 4), held to the end.
+Differences from the plan: the chip pulse is a plain scale-up-and-back (x1.3) instead of Indicate, because Indicate recolours to YELLOW, which the style guide reserves for the majority line and winner; each caption swap is fade-out then fade-in rather than a crossfade, so two captions never overlap.

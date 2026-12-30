@@ -1,0 +1,3 @@
+scene.py: ok (8.44s wall)
+  Part4: ok, 37.93s of video, 23 plays, 13 keyframes
+    [stroke_text] t=1.0s, after the play at construct:128: Line (made at make_label:77) is drawn over Text('Cal') (made at make_label:70), crossing its glyphs for 0.58 units around x=3.9, y=-2.4: it comes later in the draw order
