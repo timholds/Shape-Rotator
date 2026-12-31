@@ -378,6 +378,7 @@ class Recorder:
             self.keyframes.append({
                 "file": f"keyframes/{name}", "t": t, "play": self.n_plays, "at": at, "n_text": len(boxes),
                 "bounds": bounds, "findings": kinds,
+                "text_boxes": [_box_json(b)["box"] for b in boxes],  # verify.py measures the drawing outside these
                 "boxes": [_box_json(b) for f in found for b in f.boxes]})
             self._last_frame = frame
         self.overhead_s += time.monotonic() - start
@@ -601,6 +602,7 @@ def _child_main(scene_file: Path, out: Path, only: list[str], quality: str) -> i
         report["check_overhead_s"] = round(rec.overhead_s, 2)
         report["duration_s"] = rec.last_t
         report["n_plays"] = rec.n_plays
+        report["three_d"] = bool(rec._three_d)  # the geometry checks are skipped for a ThreeDScene
         report["n_keyframes"] = len(rec.keyframes)
         report["n_samples"] = rec.n_samples
         report["max_visible_text"] = max((k["n_text"] for k in rec.keyframes), default=0)

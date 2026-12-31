@@ -87,11 +87,11 @@ class Render:
     offscreen: str = ""
 
 
-def llm(msgs: list[dict]):
+def llm(msgs: list[dict], system: str = SYSTEM, model: str = MODEL):
     with client.beta.messages.stream(
-        model=MODEL,
+        model=model,
         max_tokens=64000,
-        system=SYSTEM,
+        system=system,
         messages=msgs,
         **CLAUDE_ONLY,
     ) as stream:
