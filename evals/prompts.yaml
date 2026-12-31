@@ -1,0 +1,778 @@
+# Broad prompt set: math topics crossed with visual types. Loaded by evals/promptset.py.
+#
+# Each prompt sits under area > topic > visual type, and its id is <topic>-<visual>.
+#   prompt   what the user types
+#   rubric   what a good video must show; read by the judge (evals/verify.py --judge)
+#   answers  optional sympy expressions for values the video has to work out and show. The prompt fixes
+#            the problem but never states these, so a scene cannot show them without doing the math.
+#            Prompts without answers are open questions, closer to what a visitor types.
+#
+# Splits come from held_out below, never from hand-picking prompts:
+#   train        seen area, seen visual type
+#   dev          one in six of those, by a hash of the id: same distribution as train
+#   test_area    held-out area, seen visual type
+#   test_visual  seen area, held-out visual type
+#   test_both    held-out area and held-out visual type
+# Whole areas are held out, not single topics, because neighbours leak (determinants teach SVD).
+# Never tune prompts, guardrails or models on a test split. Drafted by Claude 2026-12-31; not yet reviewed by Tim.
+
+visuals:
+  derivation: equations transformed step by step
+  transform: a shape, grid or graph deformed by a map
+  plot: graphs of functions or data on axes
+  construction: a labelled diagram built up piece by piece
+  simulation: random or physical motion played out over time
+  process: an algorithm stepping through a discrete structure
+  space3d: a scene that needs three dimensions
+
+held_out:
+  areas: [number_theory, physics]
+  visuals: [process, space3d]
+
+areas:
+  linear_algebra:
+    determinant:
+      transform:
+        prompt: What does the determinant of a matrix measure? Show it with the matrix [[3, 1], [1, 4]] acting on the unit square.
+        rubric: ["The unit square becomes the parallelogram with edges (3, 1) and (1, 4)", The determinant is identified with the area scale factor]
+        answers: ["Matrix([[3, 1], [1, 4]]).det()"]
+      derivation:
+        prompt: Derive the formula ad - bc for the area of the parallelogram spanned by (a, b) and (c, d), then check it on (5, 2) and (1, 3).
+        rubric: [Every step from the picture to ad - bc is justified, The formula is applied to the given vectors]
+        answers: ["Matrix([[5, 2], [1, 3]]).det()"]
+      space3d:
+        prompt: How does the determinant of a 3x3 matrix measure volume? Use the matrix with columns (2, 0, 0), (1, 3, 0) and (1, 1, 2).
+        rubric: [The unit cube becomes the parallelepiped spanned by the three columns, Its volume is identified with the determinant]
+        answers: ["Matrix([[2, 1, 1], [0, 3, 1], [0, 0, 2]]).det()"]
+    change_of_basis:
+      transform:
+        prompt: The same vector has different coordinates in different bases. Show this for the vector (5, 3) and the basis b1 = (2, 1), b2 = (-1, 1).
+        rubric: [The vector stays fixed while the grid changes, The new coordinates are read off the skewed grid]
+        answers: ["Matrix([[2, -1], [1, 1]]).solve(Matrix([5, 3]))[0]", "Matrix([[2, -1], [1, 1]]).solve(Matrix([5, 3]))[1]"]
+      derivation:
+        prompt: Why does changing basis turn a matrix A into P^-1 A P?
+        rubric: ["Says what P maps from and to, consistently", "Reads the product right to left as translate, apply A, translate back"]
+      construction:
+        prompt: How do you find the coordinates of the point (4, 5) in the skewed basis (3, 1), (1, 2) by drawing parallel lines?
+        rubric: [Lines parallel to each basis vector are drawn through the point, Coordinates are read as multiples of each basis vector]
+        answers: ["Matrix([[3, 1], [1, 2]]).solve(Matrix([4, 5]))[0]", "Matrix([[3, 1], [1, 2]]).solve(Matrix([4, 5]))[1]"]
+    eigenvectors:
+      transform:
+        prompt: What are the eigenvectors of [[2, 1], [1, 3]]? Show which directions survive the transformation and by how much they stretch.
+        rubric: [Most vectors visibly leave their own line, The two eigenvector lines stay put and are labelled with their eigenvalues]
+        answers: ["(5 + sqrt(5))/2", "(5 - sqrt(5))/2"]
+      plot:
+        prompt: Why does applying a matrix over and over reveal its top eigenvector? Start from (1, 0), apply [[2, 1], [1, 3]] repeatedly, and plot the angle of the vector in degrees after each step.
+        rubric: [The angle is plotted against the step and levels off, Convergence is explained by the larger eigenvalue dominating]
+        answers: ["atan((1 + sqrt(5))/2)*180/pi"]
+      space3d:
+        prompt: What is the axis of a 3D rotation in terms of eigenvectors? Use the rotation that sends the x-axis to the y-axis, y to z, and z to x, and find its angle in degrees.
+        rubric: ["The axis is along (1, 1, 1) and does not move", The axis is identified as an eigenvector with eigenvalue 1]
+        answers: ["acos(Rational(-1, 2))*180/pi"]
+    projection:
+      construction:
+        prompt: What is the closest point to (1, 4) on the line through the origin and (3, 1)? Show why the shortest segment meets the line at a right angle.
+        rubric: [The segment to the closest point is drawn perpendicular to the line, Another point on the line is shown to be farther away]
+        answers: ["Rational(7, 10)*3", "Rational(7, 10)*1"]
+      derivation:
+        prompt: Why is the matrix that projects onto the column space of A equal to A (A^T A)^-1 A^T?
+        rubric: [Starts from the residual being orthogonal to every column of A, Reaches the formula through the normal equations]
+      space3d:
+        prompt: Project the vector (1, 2, 6) onto the plane spanned by (1, 0, 1) and (0, 1, 1). How far is it from the plane?
+        rubric: ["The plane, the vector and its projection are shown together", The leftover vector is perpendicular to the plane]
+        answers: ["sqrt(3)"]
+    svd:
+      transform:
+        prompt: What do the singular values of [[3, 0], [4, 5]] mean? Show what the matrix does to the unit circle.
+        rubric: [The circle becomes an ellipse, The singular values are the lengths of the ellipse's semi-axes]
+        answers: ["3*sqrt(5)", "sqrt(5)"]
+      process:
+        prompt: How does a low-rank approximation compress an image? Rebuild an 8x8 pixel picture by adding one singular component at a time.
+        rubric: [The picture gets closer to the original as components are added, The storage needed is compared with the full grid]
+      derivation:
+        prompt: Why are the singular values of A the square roots of the eigenvalues of A^T A?
+        rubric: [Substitutes A = U S V^T and uses that U is orthogonal, Concludes that V holds the eigenvectors and S^2 the eigenvalues]
+    rank_nullity:
+      transform:
+        prompt: What does the matrix [[1, 2], [2, 4]] do to the plane, and which vectors does it send to zero?
+        rubric: ["The plane collapses onto the line through (1, 2)", "The line through (2, -1) is sent to the origin"]
+      derivation:
+        prompt: Find every vector that the matrix [[1, 2, 3], [4, 5, 6]] sends to zero, and explain what its rank and nullity add up to.
+        rubric: ["The null space is the line through (1, -2, 1)", Rank 2 plus nullity 1 equals the 3 input dimensions]
+      space3d:
+        prompt: Show how the map (x, y, z) -> (x + y, y + z) crushes 3D space onto a plane, and which line disappears.
+        rubric: ["The line through (1, -1, 1) goes to zero", The output fills the whole plane]
+
+  calculus:
+    derivative:
+      plot:
+        prompt: How does a secant line turn into a tangent line? Use y = x^3 at x = 1.5.
+        rubric: [The second point slides towards the first and the secant line follows, The secant slope is shown approaching the tangent slope]
+        answers: ["3*Rational(3, 2)**2"]
+      derivation:
+        prompt: Use the limit definition to find the derivative of x^2, then evaluate it at x = 7.5.
+        rubric: [The h in the denominator cancels before the limit is taken, The general formula is applied at the given point]
+        answers: ["2*Rational(15, 2)"]
+      construction:
+        prompt: Why is the derivative of sine equal to cosine? Show it on the unit circle.
+        rubric: [A small arc on the unit circle and its tiny triangle are drawn, Similar triangles give cosine as the ratio of rise to arc]
+    riemann_integral:
+      plot:
+        prompt: Approximate the area under y = x^2 from 0 to 3 with 6 left-endpoint rectangles, then show what happens as the rectangles get thinner.
+        rubric: [Six rectangles have their top-left corners on the curve, The sum approaches the exact area 9 from below]
+        answers: ["Rational(1, 2)*Sum((Symbol('k')/2)**2, (Symbol('k'), 0, 5)).doit()"]
+      simulation:
+        prompt: Estimate the area under sin(x) from 0 to pi by throwing random points at a box of width pi and height 1. What share of points should land under the curve in the long run?
+        rubric: [Points under the curve are coloured differently from points above it, The running share settles near its true value]
+        answers: ["2/pi"]
+      space3d:
+        prompt: Find the volume you get by spinning y = sqrt(x), for x from 0 to 4, around the x-axis.
+        rubric: [The solid is shown sliced into thin discs, Each disc has area pi times x and the discs are added up]
+        answers: ["8*pi"]
+    chain_rule:
+      plot:
+        prompt: Find the slope of sin(x^2) at x = 1.2 using the chain rule, and show it on the graph.
+        rubric: [The inner and outer derivatives are identified separately, The tangent line on the graph matches the computed slope]
+        answers: ["2.4*cos(1.44)"]
+      derivation:
+        prompt: A balloon's radius grows by 0.5 cm every second. How fast is its volume growing when the radius is 6 cm, and why do the two rates multiply?
+        rubric: [dV/dt is written as dV/dr times dr/dt, The answer has units of cubic centimetres per second]
+        answers: ["4*pi*6**2*Rational(1, 2)"]
+      transform:
+        prompt: Why do derivatives multiply in the chain rule? Show it as two stretches of a number line, one after the other.
+        rubric: [A small interval is stretched by the first function and then by the second, The total stretch is the product of the two]
+    taylor_series:
+      plot:
+        prompt: How well do Taylor polynomials of degree 2, 4 and 6 follow cos(x)? Compare the degree 6 polynomial with the true value at x = 2.
+        rubric: [Higher-degree polynomials hug the curve over a wider range, The two values at x = 2 are compared]
+        answers: ["1 - Rational(4, 2) + Rational(16, 24) - Rational(64, 720)", "cos(2)"]
+      derivation:
+        prompt: Derive the Taylor series of e^x around 0 and use the terms up to x^3 to estimate e^0.5.
+        rubric: [Coefficients come from matching derivatives at 0, The estimate uses exactly four terms]
+        answers: ["1 + Rational(1, 2) + Rational(1, 8) + Rational(1, 48)"]
+      process:
+        prompt: Build the Taylor polynomial of ln(1 + x) one derivative at a time, up to the x^4 term, and use it to estimate ln(1.5).
+        rubric: [Each new term fixes one more derivative at 0, The signs of the terms alternate]
+        answers: ["Rational(1, 2) - Rational(1, 8) + Rational(1, 24) - Rational(1, 64)"]
+    fundamental_theorem:
+      plot:
+        prompt: Show that the area under f(t) = t^2/2 + 1, measured from 0 to x, grows at a rate equal to the height of the curve. Stop at x = 2.4 and compare the two.
+        rubric: [The area is swept out as x moves, A thin added strip links the rate of growth to the height]
+        answers: ["integrate(Symbol('t')**2/2 + 1, (Symbol('t'), 0, Rational(12, 5)))", "Rational(12, 5)**2/2 + 1"]
+      derivation:
+        prompt: Why does integration undo differentiation?
+        rubric: [Small changes f'(x) dx are added up, The sum telescopes to f(b) - f(a)]
+      transform:
+        prompt: A car's velocity is v(t) = 3t - t^2 for t from 0 to 3 seconds. Turn its velocity graph into its position graph and find how far it travels.
+        rubric: [Accumulated area under the velocity graph becomes height on the position graph, Position is steepest where velocity peaks]
+        answers: ["integrate(3*Symbol('t') - Symbol('t')**2, (Symbol('t'), 0, 3))"]
+    lagrange_multipliers:
+      plot:
+        prompt: What is the largest value of x + 2y on the unit circle? Explain it with level lines.
+        rubric: [Level lines of x + 2y slide until they only just touch the circle, At the touching point the two gradients are parallel]
+        answers: ["sqrt(5)"]
+      derivation:
+        prompt: Use a Lagrange multiplier to find the area of the largest rectangle, with sides parallel to the axes, that fits inside the ellipse x^2/9 + y^2/4 = 1.
+        rubric: [The gradient equations are set up and solved, The rectangle's area is 4xy rather than xy]
+        answers: ["2*3*2"]
+      space3d:
+        prompt: Find the highest point of the surface z = xy above the circle x^2 + y^2 = 5.
+        rubric: [The constraint curve is lifted onto the surface, The highest points lie above the line x = y]
+        answers: ["Rational(5, 2)"]
+
+  probability:
+    bayes_rule:
+      construction:
+        prompt: A disease affects 1% of people. A test catches 90% of cases and gives a false alarm for 8% of healthy people. If you test positive, how likely are you to be ill? Explain it with areas.
+        rubric: [Areas are split by illness first and then by test result, The answer is the ill share of all positive tests]
+        answers: ["Rational(9, 1000)/(Rational(9, 1000) + Rational(792, 10000))"]
+      derivation:
+        prompt: Box A holds 3 red balls and 1 blue. Box B holds 1 red and 4 blue. You pick a box at random and draw a red ball. Derive Bayes' rule and use it to find the chance you picked box A.
+        rubric: [Bayes' rule is derived from the two ways to write a joint probability, The equal prior on the boxes is stated]
+        answers: ["Rational(3, 4)/(Rational(3, 4) + Rational(1, 5))"]
+      simulation:
+        prompt: Let 1000 people take a medical test that is 95% sensitive and 90% specific, for a condition 2% of them have. What share of the positive results are real?
+        rubric: [People are shown as dots sorted by test result, False positives outnumber true positives]
+        answers: ["Rational(19, 1000)/(Rational(19, 1000) + Rational(98, 1000))"]
+    central_limit_theorem:
+      simulation:
+        prompt: Roll 5 dice, take their average, and repeat many times. What shape does the histogram of averages take, and what is its standard deviation?
+        rubric: [The histogram builds up from individual rolls, It becomes bell shaped and is centred at 3.5]
+        answers: ["sqrt(Rational(35, 12)/5)"]
+      plot:
+        prompt: How does the distribution of the sum of n dice change for n = 1, 2, 3 and 6? Give the mean and standard deviation for 6 dice.
+        rubric: [The exact distributions for the four values of n are shown, A normal curve is overlaid on the last one]
+        answers: ["6*Rational(7, 2)", "sqrt(6*Rational(35, 12))"]
+      process:
+        prompt: Build the distribution of the sum of two dice by sliding one die's distribution past the other. How likely is the most common total?
+        rubric: [Overlapping outcomes are counted at each shift, The result is a triangle peaking at a total of 7]
+        answers: ["Rational(1, 6)"]
+    expected_value:
+      construction:
+        prompt: A game pays -2 with probability 0.5, 1 with probability 0.3 and 10 with probability 0.2. Show its expected value as a balance point.
+        rubric: [Weights sit on a beam at the payoffs, The beam balances at the expected value]
+        answers: ["-1 + Rational(3, 10) + 2"]
+      simulation:
+        prompt: Each cereal box holds one of 6 toys at random. How many boxes do you need on average to collect all of them?
+        rubric: [Boxes are opened until every toy is found, The wait for each new toy gets longer and the waits are added]
+        answers: ["6*harmonic(6)"]
+      derivation:
+        prompt: Why is the expected value of X + Y equal to E[X] + E[Y], even when X and Y depend on each other?
+        rubric: [The sum over the joint distribution is split and regrouped, Independence is never used and the video says so]
+    random_walk:
+      simulation:
+        prompt: Watch many random walkers take 200 steps left or right. How far from the start is a typical walker?
+        rubric: [Many walks are shown spreading out together, The spread grows like the square root of the number of steps]
+        answers: ["sqrt(200)"]
+      derivation:
+        prompt: A gambler starts with 3 dollars and bets 1 dollar at a time, winning each bet with probability 0.45. What is the chance of reaching 10 dollars before going broke?
+        rubric: [A recurrence for the winning chance is set up with both boundary conditions, The answer is compared with the fair-game chance of 0.3]
+        answers: ["(Rational(11, 9)**3 - 1)/(Rational(11, 9)**10 - 1)"]
+      space3d:
+        prompt: A random walker in the plane always finds its way home, but a random walker in 3D space may not. Show the difference and give the chance of returning in 3D.
+        rubric: [2D and 3D walks are shown side by side or one after the other, The extra dimension is given as the reason the walker can escape]
+        answers: ["0.3405"]
+    normal_distribution:
+      plot:
+        prompt: How do the mean and standard deviation change a bell curve? Then find the probability that a standard normal variable falls between -1.5 and 0.5.
+        rubric: [Changing the mean slides the curve and changing the deviation stretches it, The requested area is shaded]
+        answers: ["(erf(0.5/sqrt(2)) + erf(1.5/sqrt(2)))/2"]
+      space3d:
+        prompt: What is the area under the curve e^(-x^2), and why does a circle show up in the answer?
+        rubric: [The curve is spun into a surface over the plane, The volume is computed with circular shells]
+        answers: ["sqrt(pi)"]
+      transform:
+        prompt: Heights are normally distributed with mean 70 and standard deviation 8. Standardise the distribution and find the probability of a height above 84.
+        rubric: [The curve is shifted and then scaled to the standard normal, The shaded tail keeps its area]
+        answers: ["Rational(14, 8)", "(1 - erf(1.75/sqrt(2)))/2"]
+    markov_chain:
+      simulation:
+        prompt: A sunny day is followed by another sunny day with probability 0.8, and a rainy day by another rainy day with probability 0.6. What share of days are sunny in the long run?
+        rubric: [The state moves between sunny and rainy over time, The running share settles down whatever the starting state]
+        answers: ["Rational(2, 3)"]
+      process:
+        prompt: A frog on lily pad A always jumps to B. From B it jumps to A or C with equal chance, and from C it always jumps to A. Starting on A, where could it be after 4 jumps, and how likely is each pad?
+        rubric: [Probability is pushed along the arrows one jump at a time, The probabilities add to 1 after every jump]
+        answers: ["Rational(1, 4)"]
+      derivation:
+        prompt: Find the stationary distribution of the Markov chain with transition matrix [[0.9, 0.1], [0.3, 0.7]].
+        rubric: [The balance equation and the sum-to-one condition are both used, The result is checked by applying the matrix once]
+        answers: ["Rational(3, 4)", "Rational(1, 4)"]
+
+  machine_learning:
+    gradient_descent:
+      plot:
+        prompt: Run gradient descent on f(x) = x^2 - 4x + 5 from x = 0 with learning rate 0.1. Where is it after 4 steps, and what goes wrong with learning rate 1.05?
+        rubric: [Steps shrink as the slope flattens, The large learning rate overshoots further every step]
+        answers: ["2*(1 - Rational(4, 5)**4)"]
+      simulation:
+        prompt: How does stochastic gradient descent differ from full-batch gradient descent? Show both on the same 2D loss bowl.
+        rubric: [The full-batch path is smooth and the stochastic path is noisy, The noise is explained by sampling the data]
+      space3d:
+        prompt: Show gradient descent rolling down the surface f(x, y) = x^2 + 3y^2 from the point (2, 1). How steep is the surface there?
+        rubric: [The path moves against the gradient, Steepness is identified with the length of the gradient]
+        answers: ["sqrt(4**2 + 6**2)"]
+    backpropagation:
+      process:
+        prompt: A neuron computes y = sigmoid(w x + b) with x = 2, w = 0.5, b = -0.4, and its loss is (y - 1)^2. Step through backpropagation to find the derivative of the loss with respect to w.
+        rubric: [The forward pass is finished before the backward pass starts, Each local derivative is shown and multiplied in]
+        answers: ["4*(1/(1 + exp(-0.6)) - 1)*(1/(1 + exp(-0.6)))*(1 - 1/(1 + exp(-0.6)))"]
+      derivation:
+        prompt: Why does backpropagation work from the output back to the input instead of the other way round?
+        rubric: [One backward pass gives every weight's derivative, This is compared with one forward pass per weight]
+      construction:
+        prompt: Draw the computation graph of f = (a + b) c for a = 2.5, b = -1 and c = 4, and label every edge with its gradient.
+        rubric: [The addition node passes its gradient through unchanged, The multiplication node swaps its inputs]
+        answers: ["Rational(5, 2) - 1"]
+    softmax:
+      plot:
+        prompt: How does temperature change a softmax? Use the logits 2, 1 and 0 with temperatures 0.5, 1 and 2.
+        rubric: [Low temperature sharpens the bars and high temperature flattens them, The bars add to 1 at every temperature]
+        answers: ["exp(2)/(exp(2) + exp(1) + 1)", "exp(4)/(exp(4) + exp(2) + 1)"]
+      derivation:
+        prompt: Derive the gradient of the cross-entropy loss with respect to the logits of a softmax.
+        rubric: [The result is predicted probability minus target, The cases i = j and i != j are both handled]
+      transform:
+        prompt: Why does adding the same number to every logit leave a softmax unchanged? Use the logits 3 and 1.
+        rubric: [The shared factor cancels between numerator and denominator, The probabilities are shown unchanged after a shift]
+        answers: ["exp(2)/(exp(2) + 1)"]
+    overfitting:
+      plot:
+        prompt: What does overfitting look like? Fit polynomials of degree 1, 3 and 9 to ten noisy points.
+        rubric: [The degree 9 curve passes through or near every point and swings between them, Error on new points is worse for degree 9 than for degree 3]
+      simulation:
+        prompt: What is the bias-variance trade-off? Refit a simple and a flexible model on many random samples of the same data.
+        rubric: [The simple model's fits agree with each other but miss the curve, The flexible model's fits scatter widely around the curve]
+      derivation:
+        prompt: Fit y = w x to the points (1, 2), (2, 3), (3, 5) by minimising squared error plus 2 w^2. How does the penalty change w compared with ordinary least squares?
+        rubric: [Both minimisers come from setting a derivative to zero, The penalty shrinks w towards zero]
+        answers: ["Rational(23, 14)", "Rational(23, 16)"]
+    attention:
+      process:
+        prompt: Step through scaled dot-product attention for the query (1, 0) and the keys (2, 0), (0, 2) and (1, 1). What weight does each key get?
+        rubric: [Scores are divided by the square root of the key dimension before the softmax, The weights add to 1]
+        answers: ["exp(sqrt(2))/(exp(sqrt(2)) + 1 + exp(sqrt(2)/2))", "exp(sqrt(2)/2)/(exp(sqrt(2)) + 1 + exp(sqrt(2)/2))"]
+      construction:
+        prompt: How does attention let the word "it" find what it refers to in "The cat sat down because it was tired"?
+        rubric: [Links from "it" to the other words are drawn with different strengths, The strongest link goes to "cat"]
+      derivation:
+        prompt: Why does attention divide the dot products by the square root of the key dimension?
+        rubric: [The variance of the dot product is shown to grow with the dimension, Large scores are linked to a saturated softmax with tiny gradients]
+    logistic_regression:
+      plot:
+        prompt: A model predicts p = sigmoid(1.2x - 3). Where is its decision boundary, and what does it predict at x = 4?
+        rubric: [The boundary is where p crosses one half, The prediction is read off the curve]
+        answers: ["Rational(5, 2)", "1/(1 + exp(-1.8))"]
+      derivation:
+        prompt: Why do we train logistic regression with cross-entropy instead of squared error?
+        rubric: [The squared-error gradient vanishes for confident wrong predictions, The cross-entropy gradient does not]
+      space3d:
+        prompt: Show the surface p = sigmoid(x - 2y + 0.5) over the plane. What does the model predict at the point (2, 0)?
+        rubric: [The surface rises from 0 to 1 across a straight boundary line, The boundary line is x - 2y + 0.5 = 0]
+        answers: ["1/(1 + exp(-2.5))"]
+
+  geometry:
+    pythagoras:
+      construction:
+        prompt: Prove the Pythagorean theorem by rearranging triangles inside a square, then use it for a right triangle with legs 5 and 8.
+        rubric: [The same four triangles are arranged in two ways in equal squares, The uncovered areas are compared]
+        answers: ["sqrt(89)"]
+      derivation:
+        prompt: Prove the Pythagorean theorem with similar triangles, and find the altitude to the hypotenuse of a 6-8-10 triangle.
+        rubric: [The altitude splits the triangle into two similar to the original, The two pieces of the hypotenuse are added]
+        answers: ["Rational(48, 10)"]
+      space3d:
+        prompt: What is the longest straight rod that fits in a box measuring 3 by 4 by 12?
+        rubric: [The diagonal of the base is found first, A second right triangle uses that diagonal and the height]
+        answers: ["sqrt(3**2 + 4**2 + 12**2)"]
+    conic_sections:
+      space3d:
+        prompt: How can slicing a cone give a circle, an ellipse, a parabola and a hyperbola?
+        rubric: [The cutting plane tilts and the section changes with it, The parabola appears when the plane is parallel to the cone's side]
+      construction:
+        prompt: Draw an ellipse with two pins 8 cm apart and a taut loop of thread that keeps the two distances adding to 12 cm. How tall is the ellipse from its centre to its top?
+        rubric: [The two distances change but their sum stays fixed, The height comes from a right triangle at the top of the ellipse]
+        answers: ["sqrt(6**2 - 4**2)"]
+      plot:
+        prompt: What does eccentricity do to an orbit-shaped curve? Vary e in r = 1/(1 + e cos(theta)) from 0 to beyond 1.
+        rubric: [The curve is a circle at e = 0 and a stretched ellipse as e nears 1, The curve opens up at e = 1]
+    circle_theorems:
+      construction:
+        prompt: A chord makes an angle of 94 degrees at the centre of a circle. What angle does it make at a point on the major arc, and why?
+        rubric: [The point moves along the arc while the angle stays the same, Isosceles triangles explain the factor of two]
+        answers: ["Rational(94, 2)"]
+      derivation:
+        prompt: Prove that opposite angles of a quadrilateral drawn inside a circle add up to 180 degrees.
+        rubric: [Each angle is half of the arc it faces, The two arcs together make the full circle]
+      transform:
+        prompt: A point lies 13 cm from the centre of a circle of radius 5 cm. Rotate a line through the point and show what stays constant about where it cuts the circle.
+        rubric: [The product of the two distances stays the same as the line turns, The tangent is the limiting case]
+        answers: ["13**2 - 5**2", "sqrt(13**2 - 5**2)"]
+    area_of_circle:
+      transform:
+        prompt: Unroll a disc of radius 3.5 into a triangle to find its area.
+        rubric: [Thin rings straighten into strips of length 2 pi r, "The triangle has height r and base 2 pi r"]
+        answers: ["Rational(7, 2)**2*pi"]
+      derivation:
+        prompt: Find the area of a regular 24-sided polygon inside a circle of radius 1, and show why the area tends to pi as sides are added.
+        rubric: [The polygon is split into 24 equal triangles, The limit uses sin(x)/x tending to 1]
+        answers: ["12*sin(pi/12)"]
+      simulation:
+        prompt: Estimate pi by dropping random points on a square that contains a quarter circle. What share should land inside?
+        rubric: [Points inside and outside the arc are coloured differently, The estimate of pi updates as points are added]
+        answers: ["pi/4"]
+    similarity:
+      construction:
+        prompt: A 1.8 m tall person casts a 2.4 m shadow while a tree casts a 10 m shadow. How tall is the tree?
+        rubric: [The two triangles share the angle of the sun's rays, The ratio of height to shadow is the same for both]
+        answers: ["Rational(18, 24)*10"]
+      transform:
+        prompt: If you enlarge a shape by a factor of 2.5, what happens to its area?
+        rubric: [The shape grows by 2.5 in both directions, The area grows by the square of the factor for any shape]
+        answers: ["Rational(5, 2)**2"]
+      derivation:
+        prompt: A rectangle has a square cut off one end, and the piece left over has the same shape as the original. Find the ratio of its sides.
+        rubric: [The proportion between the two rectangles is set up, The positive root of the quadratic is chosen]
+        answers: ["(1 + sqrt(5))/2"]
+    platonic_solids:
+      space3d:
+        prompt: Show the five Platonic solids and how the cube and the octahedron are duals.
+        rubric: [All five solids appear and are named, Face centres of the cube are joined to make the octahedron]
+      derivation:
+        prompt: Why are there only five Platonic solids?
+        rubric: [The angles meeting at a corner must add to less than 360 degrees, Every combination of polygon and count is checked]
+      process:
+        prompt: A soccer ball is made of 12 pentagons and 20 hexagons. Count its edges and corners and check Euler's formula.
+        rubric: [Each edge is shared by two faces and each corner by three, V - E + F = 2 is checked]
+        answers: ["Rational(12*5 + 20*6, 2)", "Rational(12*5 + 20*6, 3)"]
+
+  algebra:
+    completing_square:
+      construction:
+        prompt: Solve x^2 + 6x = 40 by literally completing a square with areas.
+        rubric: [The 6x rectangle is split into two halves placed on two sides, The missing corner piece is added to both sides]
+        answers: ["40 + 9"]
+      derivation:
+        prompt: Derive the quadratic formula by completing the square, then solve 2x^2 - 7x + 1 = 0.
+        rubric: [Each step is an equation that follows from the last, Both roots are given]
+        answers: ["(7 + sqrt(41))/4", "(7 - sqrt(41))/4"]
+      plot:
+        prompt: Rewrite x^2 - 5x + 3 so that you can read off the lowest point of its graph.
+        rubric: [The basic parabola is shifted into place, The vertex is labelled with both coordinates]
+        answers: ["Rational(5, 2)", "3 - Rational(25, 4)"]
+    complex_multiplication:
+      transform:
+        prompt: What does multiplying by 2 + i do to the complex plane? Give the angle in degrees and the scale factor.
+        rubric: [The whole grid rotates and scales about 0, 1 lands on 2 + i]
+        answers: ["sqrt(5)", "atan(Rational(1, 2))*180/pi"]
+      derivation:
+        prompt: Why does multiplying complex numbers add their angles?
+        rubric: [Both numbers are written in polar form, The angle addition formulas or exponentials justify the step]
+      plot:
+        prompt: Plot the powers of z = 0.9 + 0.3i. How far from the origin is z^10?
+        rubric: [The powers spiral inwards, "The spiral is explained by the size of z being less than 1"]
+        answers: ["Rational(9, 10)**5"]
+    roots_of_unity:
+      construction:
+        prompt: Where are the five solutions of z^5 = 1 in the complex plane? Give the real part of the first one after 1.
+        rubric: [The solutions form a regular pentagon with one corner at 1, Equal angles of 72 degrees are marked]
+        answers: ["cos(2*pi/5)"]
+      derivation:
+        prompt: Why do the n-th roots of unity add up to zero when n is at least 2?
+        rubric: [Multiplying the sum by one root leaves it unchanged, It follows that the sum must be zero]
+      transform:
+        prompt: What does the map z -> z^3 do to the unit circle, and why does z^3 = 1 have three solutions?
+        rubric: [The circle wraps around itself three times, The three points that land on 1 are marked]
+    polynomial_roots:
+      plot:
+        prompt: Find the three real roots of x^3 - 3x + 1 and show how the number of real roots changes as the constant term moves.
+        rubric: [The three crossings are marked, Two roots merge and disappear as the graph shifts]
+        answers: ["2*cos(2*pi/9)", "2*cos(4*pi/9)", "2*cos(8*pi/9)"]
+      derivation:
+        prompt: Without solving x^2 - 9x + 11 = 0, find the sum of the squares of its roots.
+        rubric: [The sum and product of the roots are read off the coefficients, The identity for the sum of squares is derived]
+        answers: ["9**2 - 2*11"]
+      process:
+        prompt: Step through Horner's method to evaluate 2x^4 - 3x^3 + x - 7 at x = 3.
+        rubric: [The missing x^2 term is given coefficient 0, Each step multiplies by 3 and adds the next coefficient]
+        answers: ["2*3**4 - 3*3**3 + 3 - 7"]
+    group_symmetry:
+      transform:
+        prompt: What are the symmetries of an equilateral triangle, and does the order you apply them in matter?
+        rubric: [All six symmetries are shown, A rotation and a flip done in both orders give different results]
+      process:
+        prompt: How many different necklaces can you make from 4 beads in 3 colours, if turning the necklace does not count as a change?
+        rubric: [Each rotation's fixed colourings are counted, The counts are averaged over the rotations]
+        answers: ["Rational(3**4 + 3 + 3**2 + 3, 4)"]
+      space3d:
+        prompt: How many ways can you rotate a cube so that it lands back in its own place?
+        rubric: ["Rotations about face, edge and corner axes are shown", Each kind is counted and the counts are added]
+        answers: ["1 + 9 + 6 + 8"]
+    binomial_theorem:
+      process:
+        prompt: Build Pascal's triangle row by row and use it to find the coefficient of x^4 in (1 + x)^8.
+        rubric: [Each entry is the sum of the two above it, The right entry of the right row is picked out]
+        answers: ["binomial(8, 4)"]
+      construction:
+        prompt: Why is (a + b)^2 equal to a^2 + 2ab + b^2 and not a^2 + b^2? Show it with areas.
+        rubric: [A square of side a + b is cut into four pieces, The two ab rectangles are pointed out]
+      derivation:
+        prompt: What is the coefficient of x^3 in (x + 2)^7, and why do binomial coefficients appear?
+        rubric: [The term counts the ways to choose x from three of the seven brackets, The power of 2 is included]
+        answers: ["binomial(7, 3)*2**4"]
+
+  discrete_math:
+    sorting:
+      process:
+        prompt: Show how merge sort puts the list 38, 27, 43, 3, 9, 82, 10 in order.
+        rubric: [The list is split down to single items and merged back, Every merged piece is in the right order]
+      plot:
+        prompt: Compare n(n-1)/2 with n log2(n) as counts of comparisons for sorting n items. How far apart are they at n = 64?
+        rubric: [Both curves share the same axes, The gap at n = 64 is marked]
+        answers: ["64*63/2 - 64*6"]
+      derivation:
+        prompt: Why can no comparison sort always finish five items with only six comparisons?
+        rubric: [Each comparison has two outcomes so six give at most 64 cases, The number of orderings of five items is larger]
+        answers: ["factorial(5)", "2**6"]
+    shortest_path:
+      process:
+        prompt: Run Dijkstra's algorithm from A to E on a graph with edges A-B 4, A-C 2, C-B 1, B-D 5, C-D 8 and D-E 3. How long is the shortest path?
+        rubric: [The closest unvisited node is settled at each step, The distance to B drops from 4 to 3 when C is settled]
+        answers: ["2 + 1 + 5 + 3"]
+      derivation:
+        prompt: Why does Dijkstra's algorithm fail when an edge has negative length?
+        rubric: [The argument that settled nodes are final is stated, A small example breaks it with a negative edge]
+      simulation:
+        prompt: How does breadth-first search find the way out of a maze?
+        rubric: [The search spreads as a wave one step at a time, The shortest route is traced back from the exit]
+    binary_search:
+      process:
+        prompt: How does binary search find a number in a sorted list of 16 numbers?
+        rubric: [The middle item is compared at each step, Half of the remaining items are ruled out each time]
+      plot:
+        prompt: How many steps does binary search need for a list of n items, compared with checking one by one? Work it out for a million items.
+        rubric: [The two curves are compared on the same axes, The logarithm is explained as repeated halving]
+        answers: ["ceiling(log(1000000, 2))"]
+      construction:
+        prompt: Find the square root of 2 by halving the interval from 1 to 2 five times. Which interval is left?
+        rubric: [The midpoint is tested by squaring it, The half that still contains the root is kept each time]
+        answers: ["Rational(45, 32)", "Rational(46, 32)"]
+    graph_coloring:
+      process:
+        prompt: Colour the vertices of a wheel graph with a hub and 5 rim vertices so that neighbours always differ. How few colours are enough?
+        rubric: [An odd rim is shown to need three colours, The hub needs a fourth]
+      construction:
+        prompt: How do you turn a map-colouring problem into a graph-colouring problem?
+        rubric: [Regions become vertices and shared borders become edges, A valid colouring of the graph is carried back to the map]
+      derivation:
+        prompt: In how many ways can you colour the 5 corners of a pentagon with 4 colours so that neighbouring corners differ?
+        rubric: [Corners are coloured one at a time around the ring, The case where the last matches the first is subtracted]
+        answers: ["3**5 - 3"]
+    counting_paths:
+      process:
+        prompt: How many shortest routes lead from one corner of a street grid to the opposite corner, 4 blocks right and 3 blocks up? Fill in the count at every crossing.
+        rubric: [Each crossing is the sum of the one to its left and the one below, The first row and column are all ones]
+        answers: ["binomial(7, 3)"]
+      derivation:
+        prompt: Count the paths that go 6 steps right and 5 steps up in any order.
+        rubric: [Each path is written as a word of R's and U's, Choosing where the U's go gives a binomial coefficient]
+        answers: ["binomial(11, 5)"]
+      transform:
+        prompt: Among the grid paths with 4 steps right and 4 steps up, count those that never go above the diagonal, using the reflection trick.
+        rubric: [A bad path is reflected after its first illegal step, The bad paths are subtracted from all paths]
+        answers: ["binomial(8, 4) - binomial(8, 3)", "binomial(8, 4)"]
+    recursion:
+      process:
+        prompt: Solve the Tower of Hanoi with 4 disks. How many moves does it take?
+        rubric: [No larger disk ever sits on a smaller one, The smaller tower is moved out of the way first]
+        answers: ["2**4 - 1"]
+      derivation:
+        prompt: The Tower of Hanoi needs T(n) = 2 T(n-1) + 1 moves with T(1) = 1. Solve the recurrence and find T(10).
+        rubric: [The recurrence is explained by the moves, A closed form is derived rather than only stated]
+        answers: ["2**10 - 1"]
+      construction:
+        prompt: Build the Sierpinski triangle by removing middle triangles. What share of the area is left after 5 rounds?
+        rubric: [Every remaining triangle loses its middle quarter in each round, The share left is multiplied by three quarters each round]
+        answers: ["Rational(3, 4)**5"]
+
+  analysis:
+    fourier_series:
+      plot:
+        prompt: Build a square wave that switches between -1 and 1 from its first three nonzero sine terms. How high is the sum at x = pi/2?
+        rubric: [Only odd frequencies are used, The sum gets closer to the square wave as terms are added]
+        answers: ["4/pi*(1 - Rational(1, 3) + Rational(1, 5))"]
+      transform:
+        prompt: How can a chain of rotating circles draw a periodic wave?
+        rubric: [Each circle turns at a whole multiple of the base speed, The tip's height is traced out as the wave]
+      derivation:
+        prompt: Why does multiplying by sin(nx) and integrating pick out one Fourier coefficient? Use it to find the sin(3x) coefficient of f(x) = x on (-pi, pi).
+        rubric: [Different sines are shown to integrate to zero against each other, The integral for the coefficient is worked out by parts]
+        answers: ["Rational(2, 3)"]
+    convolution:
+      process:
+        prompt: Compute the convolution of the lists 1, 2, 3 and 4, 5, 6 by flipping one and sliding it past the other.
+        rubric: [One list is reversed before sliding, Products of overlapping entries are added at each shift]
+        answers: ["1*5 + 2*4", "1*6 + 2*5 + 3*4", "2*6 + 3*5", "3*6"]
+      plot:
+        prompt: What do you get when you convolve a box function with itself?
+        rubric: [The overlap area is tracked as one box slides over the other, The result is a triangle twice as wide as the box]
+      construction:
+        prompt: How does a convolution kernel blur an image?
+        rubric: [A small window of weights moves over a pixel grid, Each output pixel is the weighted average of its neighbours]
+    sampling_aliasing:
+      plot:
+        prompt: A 30 Hz sine wave is sampled 48 times per second. What lower frequency do the samples seem to have?
+        rubric: [The samples sit on both the true wave and the slower wave, The sampling rate is compared with twice the frequency]
+        answers: ["48 - 30"]
+      simulation:
+        prompt: Why do car wheels seem to spin backwards on film? Use a wheel with 8 spokes turning 2.5 times per second, filmed at 24 frames per second.
+        rubric: [The turn between two frames is compared with the angle between spokes, The eye matches each spoke to the nearest one and sees a small backward turn]
+        answers: ["Rational(5, 2)*360/24", "45 - Rational(5, 2)*360/24"]
+      derivation:
+        prompt: Why do you have to sample a signal more than twice per cycle to recover it?
+        rubric: [Two different frequencies are shown to give identical samples, The highest frequency that stays unambiguous is half the sampling rate]
+    epsilon_delta:
+      plot:
+        prompt: Show what the epsilon-delta definition says about the limit of 3x - 1 as x approaches 2. Which delta works for epsilon = 0.1?
+        rubric: [An epsilon band on the y-axis and a delta band on the x-axis are drawn, The graph inside the delta band stays in the epsilon band]
+        answers: ["Rational(1, 30)"]
+      derivation:
+        prompt: Prove with epsilon and delta that x^2 tends to 9 as x tends to 3, keeping |x - 3| below 1. Which delta does your proof give for epsilon = 0.5?
+        rubric: [The factor |x + 3| is bounded by 7, Delta is the smaller of 1 and epsilon over 7]
+        answers: ["Rational(1, 14)"]
+      construction:
+        prompt: What does it look like when a limit does not exist? Play the epsilon-delta game on a step function.
+        rubric: [For a small epsilon no delta band works, The left and right sides approach different heights]
+    geometric_series:
+      construction:
+        prompt: What is 1/4 + 1/16 + 1/64 + ...? Show the answer by cutting up a square.
+        rubric: [The square is divided into quarters again and again, One of three equal shares is coloured at every level]
+        answers: ["Rational(1, 3)"]
+      derivation:
+        prompt: Derive the formula for a finite geometric sum and use it to add the first 5 terms of 1, 0.8, 0.64, ...
+        rubric: [The sum is multiplied by the ratio and subtracted, All the middle terms cancel]
+        answers: ["(1 - Rational(4, 5)**5)*5"]
+      simulation:
+        prompt: A ball dropped from 2 m bounces back to 70% of its height every time. How far does it travel in total?
+        rubric: [The first drop is counted once and every later height twice, The infinite sum is finite]
+        answers: ["2 + 2*Rational(14, 10)/Rational(3, 10)"]
+    newtons_method:
+      plot:
+        prompt: Use Newton's method on x^2 - 2 starting at x = 1. Show the first three steps.
+        rubric: [Each step follows a tangent line down to the axis, The number of correct digits grows quickly]
+        answers: ["Rational(17, 12)", "Rational(577, 408)"]
+      process:
+        prompt: Which root does Newton's method find for z^3 = 1? Colour a grid of starting points in the complex plane.
+        rubric: [Each starting point takes the colour of the root it reaches, The boundary between colours is intricate]
+      derivation:
+        prompt: Derive Newton's method from the tangent line and use one step from x = 2 to estimate the cube root of 10.
+        rubric: [The tangent line is set equal to zero and solved, The function used is x^3 - 10]
+        answers: ["2 + Rational(2, 12)"]
+
+  number_theory:
+    euclidean_algorithm:
+      construction:
+        prompt: What is the largest square tile that exactly covers an 84 by 132 floor? Find it by cutting off squares.
+        rubric: [The largest possible squares are cut off again and again, The last square's side divides both lengths]
+        answers: ["gcd(84, 132)"]
+      process:
+        prompt: Step through the Euclidean algorithm for 1071 and 462.
+        rubric: [Each step replaces the pair by the smaller number and the remainder, The last nonzero remainder is the answer]
+        answers: ["1071 % 462", "gcd(1071, 462)"]
+      derivation:
+        prompt: Find whole numbers x and y with 43x + 12y = 1 by running the Euclidean algorithm backwards. Use the solution with the smallest positive y.
+        rubric: [The forward divisions are written out first, Remainders are substituted back one at a time]
+        answers: ["(1 + 43*5)/12"]
+    modular_inverse:
+      process:
+        prompt: Which number undoes multiplication by 7 on a clock with 26 hours? Find it by stepping around the clock.
+        rubric: [Multiples of 7 are marked around the clock, The step that lands on 1 is picked out]
+        answers: ["mod_inverse(7, 26)"]
+      transform:
+        prompt: Why does multiplying by 3 shuffle the numbers 0 to 9 modulo 10, while multiplying by 4 makes some collide?
+        rubric: [Arrows show where each number goes in both cases, The difference is explained by common factors with 10]
+      derivation:
+        prompt: Solve 17x = 4 modulo 43.
+        rubric: [The inverse of 17 is found or justified, The answer is checked by substituting it back]
+        answers: ["4*mod_inverse(17, 43) % 43"]
+    prime_sieve:
+      process:
+        prompt: Use the sieve of Eratosthenes to find all primes up to 100. How many are there?
+        rubric: ["Multiples of 2, 3, 5 and 7 are crossed out in turn", The video says why 7 is the last prime needed]
+        answers: ["primepi(100)"]
+      plot:
+        prompt: How well does n / ln(n) predict the number of primes up to n? Compare them at n = 1000.
+        rubric: [The step-shaped prime count and the smooth curve share the same axes, The ratio of the two tends to 1]
+        answers: ["primepi(1000)", "1000/log(1000)"]
+      derivation:
+        prompt: Why are there infinitely many primes?
+        rubric: [A product of primes plus one is built, The video avoids claiming that this number is itself prime]
+    chinese_remainder:
+      process:
+        prompt: Find the smallest positive number that leaves remainder 2 when divided by 5 and remainder 3 when divided by 7, by walking diagonally through a 5 by 7 grid.
+        rubric: [Counting up moves diagonally and wraps around the edges, Every cell is visited exactly once in 35 steps]
+        answers: ["17"]
+      derivation:
+        prompt: Find the smallest positive number that leaves remainder 2 on division by 3, remainder 3 on division by 5 and remainder 2 on division by 7.
+        rubric: [The conditions are combined step by step, The answer is said to be unique up to multiples of 105]
+        answers: ["23"]
+      construction:
+        prompt: Two meshed gears have 8 and 9 teeth, with one tooth painted on each. After how many teeth have passed do the painted teeth meet again?
+        rubric: [Both gears are drawn with the painted teeth marked, The answer is linked to the least common multiple]
+        answers: ["lcm(8, 9)"]
+    fermat_little_theorem:
+      process:
+        prompt: Follow the powers of 5 modulo 17 until they repeat, then find 5^100 modulo 17.
+        rubric: [The powers form a cycle of length 16, The exponent is reduced using the cycle length]
+        answers: ["5**100 % 17"]
+      derivation:
+        prompt: Why is a^(p-1) always 1 modulo p, when p is prime and does not divide a?
+        rubric: ["Multiplying 1 to p-1 by a only reorders them modulo p", The common product is cancelled and the video says why that is allowed]
+      construction:
+        prompt: Count the necklaces with 5 beads in 3 colours that use more than one colour, treating rotations as the same. What does this say about 3^5 - 3?
+        rubric: [Colourings are grouped into rings of five rotations, The groups all have the same size because 5 is prime]
+        answers: ["Rational(3**5 - 3, 5)"]
+    irrationality:
+      derivation:
+        prompt: Prove that the square root of 2 is not a fraction.
+        rubric: [The fraction is assumed to be in lowest terms, Both numbers are shown to be even]
+      construction:
+        prompt: Show geometrically why the diagonal and side of a square cannot both be whole numbers of any common unit.
+        rubric: [A smaller square of the same kind is built from the first, The process never ends which is impossible for whole numbers]
+      plot:
+        prompt: Start with 1/1 and keep replacing p/q with (p + 2q)/(p + q). Plot the first five fractions against the square root of 2.
+        rubric: [The fractions alternate below and above the target, The error shrinks at every step]
+        answers: ["Rational(41, 29)"]
+
+  physics:
+    projectile_motion:
+      plot:
+        prompt: A ball is thrown at 20 m/s at 35 degrees above the ground. How far away does it land, with g = 9.8 m/s^2 and no air resistance?
+        rubric: [The path is a parabola starting and ending at ground level, Horizontal and vertical motion are treated separately]
+        answers: ["20**2*sin(70*pi/180)/9.8"]
+      derivation:
+        prompt: Why does a ball go farthest when thrown at 45 degrees? Find the greatest range at 25 m/s with g = 9.8 m/s^2.
+        rubric: [The range is written with sin of twice the angle, The assumption of level ground without air is stated]
+        answers: ["25**2/9.8"]
+      simulation:
+        prompt: You aim straight at a monkey that lets go of its branch the moment you throw. Do you hit it?
+        rubric: [Both objects fall the same distance below the straight line of aim, They meet as long as the ball gets that far]
+    harmonic_oscillator:
+      plot:
+        prompt: A 0.5 kg mass hangs on a spring of stiffness 20 N/m. Plot its motion and find the period.
+        rubric: [The motion is a sine wave with the period marked, The period does not depend on the amplitude]
+        answers: ["2*pi*sqrt(0.5/20)"]
+      transform:
+        prompt: Why is a mass on a spring like the shadow of something moving in a circle?
+        rubric: [The circle and its shadow move in step, The shadow's acceleration points to the centre and grows with distance]
+      derivation:
+        prompt: A 0.4 kg mass on a 50 N/m spring is released from 0.2 m. Use energy to find its speed when it is 0.1 m from the middle.
+        rubric: [Spring energy and motion energy add to a constant, The starting energy is computed at rest]
+        answers: ["sqrt(50*(0.2**2 - 0.1**2)/0.4)"]
+    wave_interference:
+      simulation:
+        prompt: What happens when ripples from two stones dropped in a pond meet?
+        rubric: [Two sets of circular waves overlap, Lines of calm water appear where crests meet troughs]
+      construction:
+        prompt: Light of wavelength 600 nm passes through two slits 0.2 mm apart. How far apart, in millimetres, are the bright bands on a screen 1.5 m away?
+        rubric: [The difference in path length is marked on the diagram, Bright bands appear where it is a whole number of wavelengths]
+        answers: ["Rational(9, 2)"]
+      plot:
+        prompt: Two notes at 440 Hz and 452 Hz are played together. Plot the sum and find how many beats you hear per second.
+        rubric: [The sum swells and fades inside an envelope, The beat rate is the difference of the two frequencies]
+        answers: ["452 - 440"]
+    orbital_motion:
+      plot:
+        prompt: Jupiter is 5.2 times as far from the Sun as Earth. Use Kepler's third law to find its year in Earth years, and show the law as a straight line.
+        rubric: [Both axes are logarithmic, The line has slope 3/2]
+        answers: ["5.2**1.5"]
+      construction:
+        prompt: Why do planets move faster when they are closer to the Sun? Show Kepler's equal areas.
+        rubric: [The Sun is at a focus and not at the centre, Equal times sweep out equal areas]
+      space3d:
+        prompt: What does it mean for an orbit to be tilted, and why does a tilted satellite trace a wave on a map of the Earth?
+        rubric: [The orbit plane is tilted against the equator, The ground track goes north and south by the tilt angle]
+    center_of_mass:
+      construction:
+        prompt: Masses of 2, 3 and 5 kg sit at (0, 0), (4, 0) and (2, 6). Where is their centre of mass?
+        rubric: [Two masses are combined first or a weighted average is shown, The result is pulled towards the heaviest mass]
+        answers: ["Rational(22, 10)"]
+      simulation:
+        prompt: Why does a thrown hammer wobble while one point of it flies smoothly?
+        rubric: [The centre of mass follows a parabola, The other points rotate around it]
+      derivation:
+        prompt: How far above its flat edge is the centre of mass of a half-disc of radius 3?
+        rubric: [The half-disc is cut into thin strips parallel to the edge, The weighted heights are integrated and divided by the area]
+        answers: ["4*3/(3*pi)"]
+    momentum_collisions:
+      simulation:
+        prompt: A 3 kg cart moving at 4 m/s hits a 2 kg cart at rest and bounces off without losing energy. How fast does each cart move afterwards?
+        rubric: [The carts move at the computed speeds before and after, Momentum and energy are both compared before and after]
+        answers: ["Rational(1, 5)*4", "Rational(6, 5)*4"]
+      derivation:
+        prompt: Why do two equal masses swap velocities when they collide head-on without losing energy?
+        rubric: [Momentum and energy conservation are both written down, The solution where nothing happens is ruled out]
+      plot:
+        prompt: A block slides into a block 100 times lighter that bounces between it and a wall. Count all the collisions by drawing the motion as jumps around a circle.
+        rubric: [Each collision is a jump between points on one circle, The equal arcs link the count to digits of pi]
+        answers: ["31"]

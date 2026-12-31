@@ -9,7 +9,8 @@ videos/
 node_modules/
 .env.development
 ssl-certificate.key
-ssl-certificate.crtevals/runs/
+ssl-certificate.crt
+evals/runs/
 
 .env
 data/
