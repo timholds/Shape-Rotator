@@ -36,7 +36,8 @@ def test_false_equations_are_flagged(text):
 
 @pytest.mark.parametrize("text,answer,shown", [
     (r"\lambda_1 \approx 3.62", 3.61803, True), (r"\frac{5 + \sqrt{5}}{2}", (5 + sqrt(5)) / 2, True),
-    ("about 10.2%", 0.10204, True),    ("area = 11 square units", 11, True), ("1,023 moves", 1023, True), (r"-0.42", -0.42222, True),
+    ("about 10.2%", 0.10204, True), ("area = 11 square units", 11, True), ("1,023 moves", 1023, True),
+    (r"-0.42", -0.42222, True),
     ("3 · 4 − 1 · 1", 11, False), ("11.5", 11, False), ("x = 111", 11, False), (r"\lambda \approx 3.7", 3.61803, False),
     ("0.3", 1 / 3, False),
     (r"\frac{41}{29}", 41 / 29, True), ("P = 1/6", 1 / 6, True)])
