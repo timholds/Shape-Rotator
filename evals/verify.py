@@ -87,13 +87,17 @@ def verify(code: str, item: dict, out: Path, judge: bool = False, timeout: int =
             "checks": {k: {"status": s, "detail": d} for k, (s, d) in checks.items()}}
 
 
+def scene_names(tree: ast.Module) -> list[str]:
+    return [n.name for n in tree.body if isinstance(n, ast.ClassDef)
+            and any("Scene" in ast.unparse(b) for b in n.bases)]
+
+
 def check_code(code: str) -> tuple[str, str]:
     try:
         tree = ast.parse(code)
     except (SyntaxError, ValueError) as e:
         return "fail", f"does not parse: {e}"
-    scenes = [n.name for n in tree.body if isinstance(n, ast.ClassDef)
-              and any("Scene" in ast.unparse(b) for b in n.bases)]
+    scenes = scene_names(tree)
     if len(scenes) != 1:
         return "fail", f"expected one Scene class, found {len(scenes)}"
     for n in ast.walk(tree):
@@ -120,10 +124,12 @@ def render(code: str, out: Path, timeout: int) -> tuple[tuple[str, str], dict | 
     p = subprocess.run([sys.executable, "-I", str(HERE / "render_check.py"), str(scene), "--out",
                         str((out / "render").resolve()), "--timeout", str(timeout)],
                        cwd=work, env=env, capture_output=True, text=True, timeout=timeout + 60)
-    reports = [json.loads(f.read_text()) for f in (out / "render").glob("*/report.json")]
-    if p.returncode or len(reports) != 1 or reports[0]["status"] != "ok":
+    # By name, because out may also hold an earlier run's report for a scene that was called something else.
+    path = out / "render" / scene_names(ast.parse(code))[0] / "report.json"
+    report = json.loads(path.read_text()) if p.returncode == 0 and path.exists() else None
+    if report is None or report["status"] != "ok":
         return ("fail", p.stdout[-3000:] or p.stderr[-3000:]), None
-    return ("pass", f"{reports[0]['duration_s']} s of video"), reports[0]
+    return ("pass", f"{report['duration_s']} s of video"), report
 
 
 def check_layout(report: dict, visual: str | None) -> tuple[tuple[str, str], float | None]:
