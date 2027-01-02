@@ -116,9 +116,9 @@ def changed(a: Image.Image, b: Image.Image) -> float:
 
 
 def text_on_screen(report: dict | None) -> str:
-    """render_check's text timeline, one line per text: the times it was on screen, from when it starts to
-    appear until it is gone. The frames are a sample, so a caption can come and go between two of them; this
-    says it was there, and when."""
+    """render_check's text timeline, one line per text: the times it was fully shown, from the end of its fade
+    or write-on to the start of its fade-out. The frames are a sample, so a caption can come and go between two
+    of them; this says it was there, and when."""
     entries = (report or {}).get("text_timeline") or []
     lines = []
     for entry in entries[:MAX_TEXT_LINES]:

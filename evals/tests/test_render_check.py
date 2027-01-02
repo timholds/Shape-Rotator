@@ -119,33 +119,31 @@ def test_tex_scale_is_what_manim_draws(tmp_path):
     assert float(out.stdout.strip().splitlines()[-1]) == pytest.approx(scale, abs=0.02)
 
 
-SAMPLE_S = 0.4  # a time in the text timeline is right to within a sample: a third of a second, and a frame at 15 fps
+SAMPLE_S = 0.4  # text that comes or goes inside a play is timed to within a sample: a third of a second, and a frame
 
 
 def timeline(report: dict) -> dict[str, list[list[float]]]:
     return {e["text"]: e["seen"] for e in report["text_timeline"]}
 
 
-def test_the_text_timeline_says_when_each_text_was_on_screen(layout):
-    # plays end at t = 1 (first in), 2 (wait), 3 (first out), 4 (second in), 5 (wait); each fade takes its whole play
+def test_the_text_timeline_says_when_each_text_was_fully_shown(layout):
+    # plays end at t = 1 (first in), 2 (wait), 3 (first out), 4 (second in), 5 (wait). Each fade fills a play of its
+    # own, and is outside the times: a caption is listed from the end of its fade in to the start of its fade out
     report = layout[2]["Captions"]
-    seen = timeline(report)
-    assert set(seen) == {"first caption", "second caption"}  # not the one below the frame
-    ((first_in, first_out),), ((second_in, second_out),) = seen["first caption"], seen["second caption"]
-    assert 0 < first_in <= SAMPLE_S and 3 - SAMPLE_S <= first_out < 3  # from the first sample that has it, mid-fade
-    assert 3 < second_in <= 3 + SAMPLE_S and second_out == 5.0
+    assert timeline(report) == {"first caption": [[1.0, 2.0]], "second caption": [[4.0, 5.0]]}  # not the one below
     assert report["counts"]["text_offframe"] == 1
 
 
 def test_the_text_timeline_dates_text_from_inside_a_play(layout):
     report = layout[2]["CaptionTimes"]
     seen = timeline(report)
-    # faded in over the first half second of a 4 s play, and out over the first half second of the next
+    # faded in over the first half second of a 4 s play, and out over the first half second of the next: listed
+    # from the first sample that has it whole, not from the end of the play
     ((t_in, t_out),) = seen["in as a long play starts"]
-    assert 0 < t_in <= 0.5 and 4.0 <= t_out <= 4.5
+    assert 0.5 - SAMPLE_S / 4 <= t_in <= 0.5 + SAMPLE_S and 4.0 <= t_out <= 4.0 + SAMPLE_S / 4
     # in at 4 to 4.5 and out at 6 to 6.5, inside a play that ends at 8: on screen at the end of no play
     ((t_in, t_out),) = seen["in and out inside one play"]
-    assert 4.0 < t_in <= 4.5 and 6.0 <= t_out <= 6.5
+    assert 4.5 - SAMPLE_S / 4 <= t_in <= 4.5 + SAMPLE_S and 6.0 - SAMPLE_S <= t_out <= 6.0 + SAMPLE_S / 4
     # a still wait has no frames of its own: what is there at its end was there from its start
     assert seen["added before a still wait"] == [[8.0, 10.0]]
     assert report["checker_errors"] == [] and report["defects"] == []
@@ -177,8 +175,7 @@ def test_a_3d_frame_centre_moved_later_does_not_move_fixed_text(layout):
     report = layout[2]["ThreeDCentreMovedLater"]
     assert report["n_keyframes"] == 2 and report["counts"]["text_offframe"] == 0
     assert report["keyframes"][-1]["bounds"][0] == pytest.approx(-7.111, abs=1e-3)
-    ((t_in, t_out),) = timeline(report)["still on screen"]  # in a ThreeDScene too, from a sample inside the fade
-    assert 0 < t_in <= SAMPLE_S and t_out == 1.53
+    assert timeline(report)["still on screen"] == [[1.0, 1.53]]
 
 
 def test_small_change_in_a_sparse_frame_is_a_new_keyframe(layout):

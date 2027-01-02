@@ -51,8 +51,8 @@ shifts 3D objects but not fixed text. The other geometry checks are skipped in a
 
 Output, per scene, under OUT/<SceneName>/:
   report.json        status, timings, defects, warnings, per-keyframe stats, and the text timeline:
-                     every text on screen (its centre in the frame), with the times it was there,
-                     from the first sample or keyframe that has it to the last
+                     every text on screen (its centre in the frame), with the times it was fully
+                     shown, from the end of its fade or write-on to the start of its fade-out
   keyframes/*.png    the frame after each play / wait (consecutive duplicates dropped)
   contact_sheet.png  keyframes in a grid, timestamped, defect boxes drawn in red
   <SceneName>.mp4    the rendered video
@@ -142,6 +142,7 @@ PLANE_FILLS = 0.005      # a plane leaving at most this share empty at a keyfram
 SAMPLES_PER_S = 3        # samples between keyframes, per second of video
 VISIBLE_OPACITY = 0.05
 TIMELINE_TEXT_CHARS = 120  # a text in the timeline is cut to this length
+STRENGTH_TOL = 0.02      # a text whose strength changes by less than this share between two samples is holding
 V2_KINDS = ("text_gap", "stroke_text", "shape_offframe", "plane_gap", "jump")
 
 
@@ -279,8 +280,9 @@ class Recorder:
     checker_errors: list[dict] = field(default_factory=list)
     text_timeline: dict[str, list[list[float]]] = field(default_factory=dict)  # text -> [[first t, last t], ...]
     _last_frame: object = None
-    _text_on_screen: set[str] = field(default_factory=set)  # texts whose last run in the timeline is still open
-    _text_pending: dict[str, float] = field(default_factory=dict)  # text first seen at the last sample -> that time
+    _text_on_screen: dict[str, float] = field(default_factory=dict)  # text with a run still open -> its strength
+    # text that the last sample had and that has no run yet -> (when it reached its strength, that strength)
+    _text_pending: dict[str, tuple[float, float]] = field(default_factory=dict)
     _play_t0: float = 0.0
     _frames_in_play: int = 0
     _scores: dict[tuple, float] = field(default_factory=dict)
@@ -394,18 +396,21 @@ class Recorder:
 
     def _note_text(self, scene, texts: list, bounds: list[float], t: float, *, since: float | None = None,
                    sample: bool = False) -> None:
-        """The text timeline: when each text was on screen. The critic sees only some frames, so a caption can
-        come and go between two of them; this says whether it was there, and when. A text counts if the centre
-        of its box is in the frame (about half of it shows): text drawn below the frame is not on screen,
-        whatever it says. Text in 3D space counts wherever it is: its place on screen is unknown.
+        """The text timeline: when each text was on screen, fully shown. The critic sees only some frames, so a
+        caption can come and go between two of them; this says whether it was there, and when. A text counts if
+        the centre of its box is in the frame (about half of it shows): text drawn below the frame is not on
+        screen, whatever it says. Text in 3D space counts wherever it is: its place on screen is unknown.
 
-        Called with the visible TEXTS at the end of each play and, with SAMPLE, at each sample during one, so a
-        caption that fades in as a long play starts is listed from then and not from that play's end. A run of
-        times starts at the first of these that has the text, a fade still under way included, and ends at the
-        last. A text first seen at the end of a play has been on screen since SINCE: the start of that play if
-        it was a still wait. A sample starts a run only for a text that the next sample or keyframe also has,
-        which leaves out each passing value of a number that an updater is changing; and not for a bare part of
-        a formula (_formula_part)."""
+        Called with the visible TEXTS at the end of each play and, with SAMPLE, at each sample during one. A run
+        of times starts when the text has come in: at the end of a play, or at the first sample that the next
+        one finds it no stronger than (_strength), so a caption that fades in as a long play starts is listed
+        from the end of its fade, not of the play. Text first seen at the end of a play has been there since
+        SINCE: the start of that play, if it was a still wait. A run ends when the text starts to go: at the last
+        sample or play end that found it no weaker than the one before. So a fade that fills a play of its own
+        gives the times of the plays on either side of it.
+
+        A sample starts no run for a text that the next sample does not have, which leaves out each passing
+        value of a number that an updater is changing; nor for a bare part of a formula (_formula_part)."""
         fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
         is_3d, (x0, y0, x1, y1) = self._is_3d(scene), bounds
 
@@ -415,23 +420,31 @@ class Recorder:
             cx, cy = mob.get_center()[:2]
             return x0 <= cx <= x1 and y0 <= cy <= y1
 
-        shown: dict[str, bool] = {}  # text -> whether what shows it can start a run now
+        shown: dict[str, tuple[float, bool]] = {}  # text -> (its strength, whether what shows it can start a run)
         for mob in texts:
             if on_screen(mob):
                 text = _shown_text(mob)
-                shown[text] = shown.get(text, False) or not (sample and _formula_part(mob))
-        still_open, pending = set(), {}
-        for text, can_start in shown.items():
+                strength, can_start = shown.get(text, (0.0, False))
+                shown[text] = (max(strength, _strength(mob)), can_start or not (sample and _formula_part(mob)))
+        still_open, pending = {}, {}
+        for text, (strength, can_start) in shown.items():
             if text in self._text_on_screen:
-                self.text_timeline[text][-1][1] = t
-            elif text in self._text_pending or not sample:
-                first = self._text_pending.get(text, t if since is None else since)
-                self.text_timeline.setdefault(text, []).append([first, t])
+                if strength >= self._text_on_screen[text] * (1 - STRENGTH_TOL):  # not on its way out
+                    self.text_timeline[text][-1][1] = t
+                still_open[text] = strength
+                continue
+            reached, before = self._text_pending.get(text, (None, 0.0))
+            coming_in = strength > before * (1 + STRENGTH_TOL)
+            if reached is not None and not coming_in and strength > 0:  # it has held since the last sample
+                first = reached
+            elif not sample:
+                first = t if since is None else since
             else:
                 if can_start:
-                    pending[text] = t
+                    pending[text] = (t, strength) if coming_in or reached is None else (reached, before)
                 continue
-            still_open.add(text)
+            self.text_timeline.setdefault(text, []).append([first, t])
+            still_open[text] = strength
         self._text_on_screen, self._text_pending = still_open, pending
 
     def _text_boxes(self, scene, texts: list) -> list[TextBox]:
@@ -837,6 +850,16 @@ def _lone_number(mob) -> bool:
 def _is_number_text(text: str) -> bool:
     """Whether TEXT, as written in Text or TeX, is only a number: 3, -0.5, 1,000, 90^{\\circ}, 50\\%, $12$."""
     return bool(_NUMBER.fullmatch(re.sub(r"[\s${}]|\\[,;:!]|\\(?=%)", "", text)))
+
+
+def _strength(mob) -> float:
+    """How much of text MOB is drawn in: the fill opacity of its glyphs, added up. It grows while the text fades
+    in, is written (Write draws each glyph in outline first, which counts nothing, then fills it) or is added
+    letter by letter, holds while the text is on screen, and shrinks while it fades out."""
+    from manim import ValueTracker, VMobject
+
+    return sum(m.get_fill_opacity() if isinstance(m, VMobject) else 1.0
+               for m in mob.family_members_with_points() if not isinstance(m, ValueTracker))
 
 
 def _formula_part(mob) -> bool:
