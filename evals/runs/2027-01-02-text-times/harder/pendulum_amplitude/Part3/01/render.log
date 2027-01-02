@@ -1,0 +1,5 @@
+scene.py: ok (33.18s wall)
+  Part3: ok, 58.27s of video, 40 plays, 28 keyframes
+    [tiny_text] t=1.0s, after the play at construct:101: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('0^\\circ'), MathTex('30^\\circ'), MathTex('60^\\circ'), ... (as at t=23.6s)
+    [tiny_text] t=1.0s, after the play at construct:101: 5 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\theta'), MathTex('\\theta'), MathTex('\\sin\\theta'), ... (as at t=10.0s)
+    [tiny_text] t=23.6s, after the play at construct:192: 2 MathTex mobjects have font size 26.0; their glyphs that TeX set at 7 pt of 10 (script size) draw like Text at 12.4 (< 14, for a sub- or superscript): MathTex('\\theta_0'), MathTex('T / T_0')

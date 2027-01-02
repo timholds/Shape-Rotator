@@ -1,0 +1,58 @@
+renders in jobs.txt: 113; report pairs: 113; jobs without a full pair: 0
+
+== 1. renders that succeed, and checker errors ==
+status ok: new 112, reference 112
+checker errors: new 0, reference 0
+
+== 2. findings equal to the reference ==
+renders whose defects, warnings, counts, keyframes and other fields all equal the reference's: 113 of 113
+renders whose sample count changed: 7 (all with a reference count of 0, a ThreeDScene: True)
+  v2set/reference_2025/learning_rate_warmup: 0 -> 40
+  harder/gradient_steepest_3d/Part1/01: 0 -> 74
+  harder/gradient_steepest_3d/Part2/01: 0 -> 75
+  harder/gradient_steepest_3d/Part2/02: 0 -> 75
+  harder/gradient_steepest_3d/Part2/03: 0 -> 75
+  harder/gradient_steepest_3d/Part4/01: 0 -> 54
+  harder/gradient_steepest_3d/Part4/03: 0 -> 54
+
+== 3. the text list, old against new ==
+old listings (a text and one run of times): 2394
+texts of the old list missing from the new one: 0
+old listings not inside a new one: 5 (0.21%)
+  v2set/hilbert_projection_theorem/baseline: 'x' old [5.0, 34.93] new [[5.0, 31.27], [32.6, 34.93], [36.93, 44.93]]
+  v2set/hilbert_projection_theorem/A: 'x' old [5.0, 34.93] new [[5.0, 31.27], [32.6, 34.93], [36.93, 44.93]]
+  v2set/hilbert_projection_theorem/B: 'x' old [5.0, 34.93] new [[5.0, 31.27], [32.6, 34.93], [36.93, 44.93]]
+  harder/gradient_steepest_3d/Part1/01: '0.90' old [14.67, 27.13] new [[14.67, 17.93], [25.93, 27.13]]
+  harder/svd_unit_circle/Part2/01: '3.00' old [32.6, 43.53] new [[32.6, 34.07], [42.07, 43.53]]
+old listings whose two times are both within 0.4 s of the new listing's: 2070 of 2394 (86.5%)
+start moved earlier by more than 1 s: 78 of 2389 (3.3%); by more than 2 s: 14; not moved: 1700; median 0.0; max 7.2
+  long texts only (24 characters or more): more than 1 s: 10 of 1057 (0.9%); median 0.0
+end moved later: 177 of 2389; by more than 1 s: 51; median 0.0; max 2.67
+lines added per render: median 0; renders with none 110; with 5 or fewer 113 of 113 (100.0%); max 1; total 3
+    1 e2e/determinant_area/Part4/01
+        '0.2' [[18.73, 19.07]]
+    1 e2e/determinant_area/Part2/01
+        '12 - 1.5 - 1.5 - 1 - 1 - 1 - 1 = 5' [[31.0, 31.33]]
+    1 beyond/four_stroke_engine/Part3/01
+        '4' [[21.33, 21.67]]
+renders whose list passes 120 lines and did not before: 0
+
+== 4. captions against the video (the 19 beyond-maths renders) ==
+  beyond/action_potential/Part2/01: old list   2.73 (1.13 s after the band is inked); band inked from   1.60, fully from   1.73; new list   2.07 (+0.34 s against fully inked) [caption] 'At rest both channels are shut\\\\and the volt'
+  beyond/action_potential/Part2/02: old list   2.73 (1.13 s after the band is inked); band inked from   1.60, fully from   1.73; new list   2.07 (+0.34 s against fully inked) [caption] 'At rest both channels are shut\\\\and the volt'
+  beyond/four_stroke_engine/Part1/01: old list  23.73 (6.60 s after the band is inked); band inked from  17.13, fully from  17.27; new list  17.60 (+0.33 s against fully inked) [caption] 'The piston goes up and down. The crankshaft '
+  beyond/four_stroke_engine/Part2/01: old list   9.00 (5.60 s after the band is inked); band inked from   3.40, fully from   3.53; new list   4.00 (+0.47 s against fully inked) [caption] 'The piston drops and draws in air mixed with'
+  beyond/four_stroke_engine/Part2/01: old list  23.00 (5.60 s after the band is inked); band inked from  17.40, fully from  17.53; new list  18.00 (+0.47 s against fully inked) [caption] 'Both valves shut. The piston rises and squee'
+  beyond/four_stroke_engine/Part3/01: old list  13.93 (2.33 s after the band is inked); band inked from  11.60, fully from  11.67; new list  12.13 (+0.46 s against fully inked) [caption] 'Hot gas expands and shoves the piston down.'
+  beyond/four_stroke_engine/Part3/01: old list  34.60 (5.67 s after the band is inked); band inked from  28.93, fully from  29.00; new list  29.27 (+0.27 s against fully inked) [caption] 'The piston rises and pushes the burnt gas ou'
+  beyond/four_stroke_engine/Part4/01: old list  13.00 (7.60 s after the band is inked); band inked from   5.40, fully from   5.53; new list   5.80 (+0.27 s against fully inked) [caption] 'Only one stroke in four pushes the piston.'
+  beyond/ranked_choice_count/Part1/01: old list   4.27 (2.40 s after the band is inked); band inked from   1.87, fully from   3.33; new list   4.27 (+0.94 s against fully inked) [not a caption] 'A small election: 3 candidates, 9 voters.'
+new list: long texts listed more than 1 s after the band is fully inked: 0
+
+== 5. check overhead ==
+total check overhead: new 772.6 s, reference 515.8 s (+49.8%); median ratio per render 1.537
+total render wall time: new 3493 s, reference 2534 s; overhead as a share of wall time: new 22.1%, reference 20.4%
+
+== 6. text that is redrawn, in the source of the scenes ==
+plain Transform calls: 71 in 33 of 113 scene files
+always_redraw or become that makes a text within three lines: 56 in 16 scene files

@@ -1,0 +1,4 @@
+scene.py: ok (53.99s wall)
+  Part4: ok, 56.47s of video, 32 plays, 29 keyframes
+    [stroke_text] t=19.07s, after the play at construct:244: VMobject (made at make_segment:147) is drawn over Text('backward') (made at construct:186), crossing its glyphs for 0.15 units around x=-3.7, y=-1.4: it comes later in the draw order
+    [tiny_text] t=2.53s, after the play at construct:230: 10 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 17, for a number on its own): MathTex('0^\\circ'), MathTex('36^\\circ'), MathTex('72^\\circ'), ... (as at t=38.13s)

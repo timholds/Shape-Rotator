@@ -1,0 +1,370 @@
+{
+  "scene": "Part4",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part4/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part4.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 20.23,
+  "check_overhead_s": 3.13,
+  "duration_s": 45.4,
+  "n_plays": 20,
+  "n_keyframes": 13,
+  "n_samples": 83,
+  "max_visible_text": 8,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "One push in four",
+      "seen": [
+        [
+          1.0,
+          45.4
+        ]
+      ]
+    },
+    {
+      "text": "Intake",
+      "seen": [
+        [
+          2.07,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "Compression",
+      "seen": [
+        [
+          2.4,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "Power",
+      "seen": [
+        [
+          2.73,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "Exhaust",
+      "seen": [
+        [
+          3.0,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "Only one stroke in four pushes the piston.",
+      "seen": [
+        [
+          5.8,
+          17.0
+        ]
+      ]
+    },
+    {
+      "text": "4 strokes = 2 turns of the crankshaft",
+      "seen": [
+        [
+          18.6,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "A heavy flywheel and the other cylinders",
+      "seen": [
+        [
+          21.73,
+          25.8
+        ]
+      ]
+    },
+    {
+      "text": "carry it through the rest.",
+      "seen": [
+        [
+          21.73,
+          25.8
+        ]
+      ]
+    },
+    {
+      "text": "At 3000 rpm, each cylinder fires 25 times a second.",
+      "seen": [
+        [
+          27.13,
+          34.6
+        ]
+      ]
+    },
+    {
+      "text": "fuel burns",
+      "seen": [
+        [
+          36.6,
+          45.4
+        ]
+      ]
+    },
+    {
+      "text": "pressure jumps",
+      "seen": [
+        [
+          37.6,
+          45.4
+        ]
+      ]
+    },
+    {
+      "text": "piston is pushed down",
+      "seen": [
+        [
+          38.6,
+          45.4
+        ]
+      ]
+    },
+    {
+      "text": "crankshaft turns",
+      "seen": [
+        [
+          39.6,
+          45.4
+        ]
+      ]
+    },
+    {
+      "text": "That spin is what goes on to turn the wheels.",
+      "seen": [
+        [
+          40.4,
+          45.4
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:223",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0003.00.png",
+      "t": 3.0,
+      "play": 2,
+      "at": "construct:224",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0003.53.png",
+      "t": 3.53,
+      "play": 3,
+      "at": "construct:226",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0013.00.png",
+      "t": 13.0,
+      "play": 5,
+      "at": "construct:238",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0017.60.png",
+      "t": 17.6,
+      "play": 8,
+      "at": "construct:249",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0018.60.png",
+      "t": 18.6,
+      "play": 9,
+      "at": "construct:257",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0021.07.png",
+      "t": 21.07,
+      "play": 11,
+      "at": "construct:259",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0021.80.png",
+      "t": 21.8,
+      "play": 12,
+      "at": "construct:266",
+      "n_text": 8,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0026.20.png",
+      "t": 26.2,
+      "play": 14,
+      "at": "construct:271",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0032.20.png",
+      "t": 32.2,
+      "play": 15,
+      "at": "construct:274",
+      "n_text": 7,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0035.60.png",
+      "t": 35.6,
+      "play": 17,
+      "at": "construct:282",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0039.60.png",
+      "t": 39.6,
+      "play": 18,
+      "at": "construct:305",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0040.40.png",
+      "t": 40.4,
+      "play": 19,
+      "at": "construct:311",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

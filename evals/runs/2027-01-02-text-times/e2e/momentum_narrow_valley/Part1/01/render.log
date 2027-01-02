@@ -1,0 +1,5 @@
+scene.py: ok (32.34s wall)
+  Part1: ok, 50.33s of video, 65 plays, 50 keyframes
+    [stroke_text] t=14.07s, after the play at construct:116: the background box of MathTex('-\\eta\\nabla f') (made at construct:114) hides 0.25 units of Ellipse (made at construct:77) around x=-4.9, y=-0.0
+    [stroke_text] t=16.2s, after the play at construct:131: the background box of Text('across: 1.9') (made at construct:129) hides 0.81 units of Ellipse (made at construct:77) around x=-3.4, y=0.2
+    [tiny_text] t=14.07s, after the play at construct:116: MathTex('-\\eta\\nabla f') has font size 26.0, which draws like Text at 17.7 (< 18)

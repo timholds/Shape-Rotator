@@ -1,0 +1,14 @@
+Check overhead before and after the change, in one session.
+
+The checker before the change (render_check.py at 26bd2ef) and the changed checker (at 00c6833) on the 19
+beyond-maths scenes of jobs.txt, four at a time, in the order: before, after, before, after. Sums over the 19
+renders of each report's check_overhead_s and render_wall_s.
+
+round 1  before: overhead  88.3 s, wall 374.7 s, overhead 23.6% of wall
+round 1  after:  overhead  96.1 s, wall 379.2 s, overhead 25.4% of wall   (overhead +8.9%, wall +1.2%)
+round 2  before: overhead  88.7 s, wall 370.8 s, overhead 23.9% of wall
+round 2  after:  overhead  83.4 s, wall 334.4 s, overhead 25.0% of wall   (overhead -6.0%, wall -9.8%)
+
+The machine's speed changed by about 10% between batches, which is more than the effect, so the seconds do not
+settle it. The overhead's share of render time does not depend on the machine's speed: it rose by 1.8 and 1.1
+points. The defects and warnings of all four runs are equal.

@@ -1,0 +1,6 @@
+scene.py: ok (92.43s wall)
+  Part1: ok, 41.2s of video, 25 plays, 19 keyframes
+    [tiny_text] t=12.93s, after the play at construct:191: 2 MathTex mobjects have font size 24.0, which draw like Text at 16.3 (< 18): MathTex('x'), MathTex('y')
+    [tiny_text] t=14.13s, after the play at construct:192: 2 MathTex mobjects have font size 26.0, which draw like Text at 17.7 (< 18): MathTex('\\mathbf u'), MathTex('\\nabla f') (as at t=35.2s)
+    [tiny_text] t=36.4s, after the play at construct:249: MathTex('\\nabla f = \\big( -\\tfrac{x}{2} ,\\ -y \\bi') has font size 31.3; its glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 14.9 (< 18)
+    (4 text mobjects in 3D space were not checked)

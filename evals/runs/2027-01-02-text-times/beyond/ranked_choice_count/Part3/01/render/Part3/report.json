@@ -1,0 +1,858 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/ranked_choice_count/scenes/Part3/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 17.72,
+  "check_overhead_s": 6.35,
+  "duration_s": 41.0,
+  "n_plays": 35,
+  "n_keyframes": 22,
+  "n_samples": 49,
+  "max_visible_text": 40,
+  "defects": [
+    {
+      "kind": "stroke_text",
+      "detail": "Line (made at construct:164) is drawn over Text('Cal') (made at __init__:81), crossing its glyphs for 0.58 units around x=3.9, y=-2.4: it comes later in the draw order",
+      "first_t": 9.73,
+      "first_at": "construct:170",
+      "last_t": 41.0,
+      "worst_t": 9.73,
+      "n_keyframes": 28
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 1,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "5 to win",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "A",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "B",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "C",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "Ana",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "4",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "Ben",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "3",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "Cal",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "2",
+      "seen": [
+        [
+          0.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "Round 2: eliminate last place",
+      "seen": [
+        [
+          1.0,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "No majority, so the count goes on.",
+      "seen": [
+        [
+          1.0,
+          6.47
+        ]
+      ]
+    },
+    {
+      "text": "Cal is last with 2. Cal is eliminated.",
+      "seen": [
+        [
+          7.4,
+          13.53
+        ]
+      ]
+    },
+    {
+      "text": "Cal's ballots are not thrown away.",
+      "seen": [
+        [
+          14.47,
+          18.47
+        ]
+      ]
+    },
+    {
+      "text": "Each counts for its next choice: Ben.",
+      "seen": [
+        [
+          19.4,
+          27.93
+        ]
+      ]
+    },
+    {
+      "text": "Ben now has 3 + 2 = 5 ballots.",
+      "seen": [
+        [
+          28.87,
+          35.07
+        ]
+      ]
+    },
+    {
+      "text": "WINNER",
+      "seen": [
+        [
+          35.07,
+          41.0
+        ]
+      ]
+    },
+    {
+      "text": "Round 2: Ben 5, Ana 4. Ben wins.",
+      "seen": [
+        [
+          35.93,
+          41.0
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:140",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0006.87.png",
+      "t": 6.87,
+      "play": 4,
+      "at": "construct:152 > swap_caption:103",
+      "n_text": 38,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0007.40.png",
+      "t": 7.4,
+      "play": 5,
+      "at": "construct:152 > swap_caption:104",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0009.20.png",
+      "t": 9.2,
+      "play": 7,
+      "at": "construct:158",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0009.73.png",
+      "t": 9.73,
+      "play": 8,
+      "at": "construct:170",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/006_t0013.53.png",
+      "t": 13.53,
+      "play": 10,
+      "at": "construct:181",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/007_t0013.93.png",
+      "t": 13.93,
+      "play": 11,
+      "at": "construct:182 > swap_caption:103",
+      "n_text": 38,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/008_t0014.47.png",
+      "t": 14.47,
+      "play": 12,
+      "at": "construct:182 > swap_caption:104",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/009_t0018.87.png",
+      "t": 18.87,
+      "play": 14,
+      "at": "construct:188 > swap_caption:103",
+      "n_text": 38,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/010_t0019.40.png",
+      "t": 19.4,
+      "play": 15,
+      "at": "construct:188 > swap_caption:104",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/011_t0021.67.png",
+      "t": 21.67,
+      "play": 17,
+      "at": "construct:199",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/012_t0023.40.png",
+      "t": 23.4,
+      "play": 19,
+      "at": "construct:212",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/013_t0023.67.png",
+      "t": 23.67,
+      "play": 20,
+      "at": "construct:220",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/014_t0025.27.png",
+      "t": 25.27,
+      "play": 22,
+      "at": "construct:212",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/015_t0025.53.png",
+      "t": 25.53,
+      "play": 23,
+      "at": "construct:220",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/016_t0028.33.png",
+      "t": 28.33,
+      "play": 25,
+      "at": "construct:236 > swap_caption:103",
+      "n_text": 38,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/017_t0028.87.png",
+      "t": 28.87,
+      "play": 26,
+      "at": "construct:236 > swap_caption:104",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text",
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/018_t0033.47.png",
+      "t": 33.47,
+      "play": 30,
+      "at": "construct:250",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/019_t0034.47.png",
+      "t": 34.47,
+      "play": 31,
+      "at": "construct:254",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/020_t0035.07.png",
+      "t": 35.07,
+      "play": 32,
+      "at": "construct:256",
+      "n_text": 40,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/021_t0035.47.png",
+      "t": 35.47,
+      "play": 33,
+      "at": "construct:257 > swap_caption:103",
+      "n_text": 39,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    },
+    {
+      "file": "keyframes/022_t0036.00.png",
+      "t": 36.0,
+      "play": 34,
+      "at": "construct:257 > swap_caption:104",
+      "n_text": 40,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [
+        "stroke_text",
+        "stroke_text"
+      ],
+      "boxes": [
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        },
+        {
+          "desc": "Text('Cal')",
+          "box": [
+            3.768,
+            -2.561,
+            4.432,
+            -2.239
+          ]
+        }
+      ]
+    }
+  ]
+}

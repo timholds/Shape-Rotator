@@ -1,0 +1,337 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part2/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 9.74,
+  "check_overhead_s": 2.45,
+  "duration_s": 33.53,
+  "n_plays": 20,
+  "n_keyframes": 15,
+  "n_samples": 35,
+  "max_visible_text": 5,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "sunlight",
+      "seen": [
+        [
+          0.0,
+          33.53
+        ]
+      ]
+    },
+    {
+      "text": "Earth",
+      "seen": [
+        [
+          0.0,
+          33.53
+        ]
+      ]
+    },
+    {
+      "text": "Seen from Earth",
+      "seen": [
+        [
+          0.0,
+          33.53
+        ]
+      ]
+    },
+    {
+      "text": "The Moon is always half lit",
+      "seen": [
+        [
+          1.27,
+          33.53
+        ]
+      ]
+    },
+    {
+      "text": "The Sun always lights the half of the Moon that faces it.",
+      "seen": [
+        [
+          5.27,
+          9.73
+        ]
+      ]
+    },
+    {
+      "text": "From Earth, we see only the half that faces us.",
+      "seen": [
+        [
+          11.13,
+          17.47
+        ]
+      ]
+    },
+    {
+      "text": "Only a sliver of the sunlit half faces us: a crescent.",
+      "seen": [
+        [
+          18.8,
+          25.07
+        ]
+      ]
+    },
+    {
+      "text": "A phase is how much of the sunlit half we can see.",
+      "seen": [
+        [
+          26.27,
+          33.53
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0000.27.png",
+      "t": 0.27,
+      "play": 1,
+      "at": "construct:133",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0001.27.png",
+      "t": 1.27,
+      "play": 2,
+      "at": "construct:134",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.47.png",
+      "t": 2.47,
+      "play": 3,
+      "at": "construct:145",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0003.27.png",
+      "t": 3.27,
+      "play": 4,
+      "at": "construct:148",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0003.73.png",
+      "t": 3.73,
+      "play": 5,
+      "at": "construct:150",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0004.47.png",
+      "t": 4.47,
+      "play": 6,
+      "at": "construct:151",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0005.27.png",
+      "t": 5.27,
+      "play": 7,
+      "at": "construct:154",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0010.13.png",
+      "t": 10.13,
+      "play": 9,
+      "at": "construct:172",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0011.13.png",
+      "t": 11.13,
+      "play": 10,
+      "at": "construct:173",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0012.47.png",
+      "t": 12.47,
+      "play": 11,
+      "at": "construct:174",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0017.87.png",
+      "t": 17.87,
+      "play": 13,
+      "at": "construct:187",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0018.87.png",
+      "t": 18.87,
+      "play": 14,
+      "at": "construct:188",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0025.47.png",
+      "t": 25.47,
+      "play": 17,
+      "at": "construct:210",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0026.27.png",
+      "t": 26.27,
+      "play": 18,
+      "at": "construct:211",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0027.07.png",
+      "t": 27.07,
+      "play": 19,
+      "at": "construct:212",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

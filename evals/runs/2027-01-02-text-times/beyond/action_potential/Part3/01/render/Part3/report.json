@@ -1,0 +1,430 @@
+{
+  "scene": "Part3",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part3/renders/01/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part3.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 15.85,
+  "check_overhead_s": 4.11,
+  "duration_s": 35.93,
+  "n_plays": 30,
+  "n_keyframes": 20,
+  "n_samples": 69,
+  "max_visible_text": 5,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "$-70$ mV",
+      "seen": [
+        [
+          1.07,
+          23.73
+        ]
+      ]
+    },
+    {
+      "text": "$+40$ mV",
+      "seen": [
+        [
+          1.07,
+          23.73
+        ]
+      ]
+    },
+    {
+      "text": "threshold",
+      "seen": [
+        [
+          1.07,
+          35.93
+        ]
+      ]
+    },
+    {
+      "text": "A weak push fades away. No spike.",
+      "seen": [
+        [
+          1.73,
+          7.2
+        ]
+      ]
+    },
+    {
+      "text": "A push that reaches threshold\\\\sets off a full spike.",
+      "seen": [
+        [
+          8.13,
+          14.93
+        ]
+      ]
+    },
+    {
+      "text": "A stronger push? The spike is\\\\exactly the same size.",
+      "seen": [
+        [
+          15.87,
+          23.73
+        ]
+      ]
+    },
+    {
+      "text": "Na$^+$ channels open",
+      "seen": [
+        [
+          24.73,
+          35.93
+        ]
+      ]
+    },
+    {
+      "text": "Na$^+$ flows in",
+      "seen": [
+        [
+          26.2,
+          35.93
+        ]
+      ]
+    },
+    {
+      "text": "voltage rises",
+      "seen": [
+        [
+          27.67,
+          35.93
+        ]
+      ]
+    },
+    {
+      "text": "Past threshold this loop feeds itself:\\\\the spike is all-or-nothing.",
+      "seen": [
+        [
+          29.13,
+          35.93
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.20.png",
+      "t": 1.2,
+      "play": 1,
+      "at": "construct:166",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0001.80.png",
+      "t": 1.8,
+      "play": 2,
+      "at": "construct:180",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0004.20.png",
+      "t": 4.2,
+      "play": 3,
+      "at": "construct:182 > run_trace:130",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0007.53.png",
+      "t": 7.53,
+      "play": 5,
+      "at": "construct:190",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0008.13.png",
+      "t": 8.13,
+      "play": 6,
+      "at": "construct:191",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0009.33.png",
+      "t": 9.33,
+      "play": 7,
+      "at": "construct:192 > run_trace:130",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0012.13.png",
+      "t": 12.13,
+      "play": 8,
+      "at": "construct:194 > run_trace:130",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0015.27.png",
+      "t": 15.27,
+      "play": 10,
+      "at": "construct:207",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0015.87.png",
+      "t": 15.87,
+      "play": 11,
+      "at": "construct:208",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0017.33.png",
+      "t": 17.33,
+      "play": 12,
+      "at": "construct:209 > run_trace:130",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0020.73.png",
+      "t": 20.73,
+      "play": 13,
+      "at": "construct:210 > run_trace:130",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0021.53.png",
+      "t": 21.53,
+      "play": 14,
+      "at": "construct:215",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0024.27.png",
+      "t": 24.27,
+      "play": 16,
+      "at": "construct:221",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0024.80.png",
+      "t": 24.8,
+      "play": 17,
+      "at": "construct:270",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0025.73.png",
+      "t": 25.73,
+      "play": 19,
+      "at": "construct:272",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0026.27.png",
+      "t": 26.27,
+      "play": 20,
+      "at": "construct:270",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0027.20.png",
+      "t": 27.2,
+      "play": 22,
+      "at": "construct:272",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0027.73.png",
+      "t": 27.73,
+      "play": 23,
+      "at": "construct:270",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0028.67.png",
+      "t": 28.67,
+      "play": 25,
+      "at": "construct:272",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0029.20.png",
+      "t": 29.2,
+      "play": 26,
+      "at": "construct:278",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}

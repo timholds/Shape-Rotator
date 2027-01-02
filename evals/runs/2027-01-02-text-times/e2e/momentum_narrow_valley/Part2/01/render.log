@@ -1,0 +1,4 @@
+scene.py: ok (30.93s wall)
+  Part2: ok, 53.27s of video, 80 plays, 46 keyframes
+    [tiny_text] t=23.8s, after the play at construct:207 > run_pushes:96: 4 SingleStringMathTex mobjects have font size 36.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 17.1 (< 18): SingleStringMathTex('\\tfrac{1}{2}'), SingleStringMathTex('\\tfrac{1}{4}'), SingleStringMathTex('\\tfrac{1}{8}'), ... (as at t=39.87s)
+    [tiny_text] t=28.0s, after the play at construct:215: 2 MathTex mobjects have font size 36.0; their glyphs that TeX set at 7 pt of 10 (a fraction or root at script size, such as a \tfrac) draw like Text at 17.1 (< 18): MathTex('1 + \\tfrac{1}{2} + \\tfrac{1}{4} + \\tfrac'), MathTex('1 - \\tfrac{1}{2} + \\tfrac{1}{4} - \\tfrac') (as at t=40.07s)

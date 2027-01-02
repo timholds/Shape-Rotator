@@ -1,0 +1,910 @@
+{
+  "scene": "Part2",
+  "order": 0,
+  "file": "/home/user/Shape-Rotator/evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part2/renders/02/scene.py",
+  "quality": "low",
+  "status": "ok",
+  "error": null,
+  "video": "Part2.mp4",
+  "resolution": [
+    854,
+    480
+  ],
+  "fps": 15,
+  "render_wall_s": 31.97,
+  "check_overhead_s": 6.63,
+  "duration_s": 55.53,
+  "n_plays": 55,
+  "n_keyframes": 40,
+  "n_samples": 65,
+  "max_visible_text": 6,
+  "defects": [],
+  "warnings": [],
+  "counts": {
+    "text_offframe": 0,
+    "text_overlap": 0,
+    "text_gap": 0,
+    "stroke_text": 0,
+    "shape_offframe": 0,
+    "plane_gap": 0,
+    "jump": 0,
+    "tiny_text": 0,
+    "unchecked_3d_text": 0
+  },
+  "checker_errors": [],
+  "tex_unread": 0,
+  "text_timeline": [
+    {
+      "text": "Between the frames",
+      "seen": [
+        [
+          1.0,
+          55.53
+        ]
+      ]
+    },
+    {
+      "text": "frame 0",
+      "seen": [
+        [
+          2.0,
+          13.13
+        ],
+        [
+          32.0,
+          33.73
+        ],
+        [
+          40.07,
+          41.67
+        ]
+      ]
+    },
+    {
+      "text": "A video is a series of snapshots: 30 every second.",
+      "seen": [
+        [
+          2.93,
+          7.53
+        ]
+      ]
+    },
+    {
+      "text": "1\\ \\text{frame every}\\ \\frac{1}{30}\\ \\text{s}",
+      "seen": [
+        [
+          4.27,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "Track one spoke (yellow): between frames it turns 60\u00b0 clockwise.",
+      "seen": [
+        [
+          8.47,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "60\u00b0",
+      "seen": [
+        [
+          12.13,
+          16.13
+        ]
+      ]
+    },
+    {
+      "text": "frame 1",
+      "seen": [
+        [
+          13.13,
+          32.0
+        ],
+        [
+          33.73,
+          34.33
+        ],
+        [
+          41.67,
+          42.27
+        ]
+      ]
+    },
+    {
+      "text": "previous frame",
+      "seen": [
+        [
+          17.8,
+          31.2
+        ]
+      ]
+    },
+    {
+      "text": "this frame",
+      "seen": [
+        [
+          17.8,
+          31.2
+        ]
+      ]
+    },
+    {
+      "text": "But real spokes all look alike, so which is which?",
+      "seen": [
+        [
+          18.93,
+          23.13
+        ]
+      ]
+    },
+    {
+      "text": "12\u00b0",
+      "seen": [
+        [
+          25.6,
+          31.2
+        ]
+      ]
+    },
+    {
+      "text": "The eye matches each spoke to the nearest one: 12\u00b0 backwards.",
+      "seen": [
+        [
+          26.13,
+          31.2
+        ]
+      ]
+    },
+    {
+      "text": "Frame after frame, the wheel seems to creep backwards.",
+      "seen": [
+        [
+          32.93,
+          39.4
+        ]
+      ]
+    },
+    {
+      "text": "frame 2",
+      "seen": [
+        [
+          34.33,
+          34.93
+        ],
+        [
+          42.27,
+          42.87
+        ]
+      ]
+    },
+    {
+      "text": "frame 3",
+      "seen": [
+        [
+          34.93,
+          35.53
+        ],
+        [
+          42.87,
+          43.47
+        ]
+      ]
+    },
+    {
+      "text": "frame 4",
+      "seen": [
+        [
+          35.53,
+          36.13
+        ],
+        [
+          43.47,
+          44.07
+        ]
+      ]
+    },
+    {
+      "text": "frame 5",
+      "seen": [
+        [
+          36.13,
+          36.73
+        ],
+        [
+          44.07,
+          44.67
+        ]
+      ]
+    },
+    {
+      "text": "frame 6",
+      "seen": [
+        [
+          36.73,
+          39.8
+        ],
+        [
+          44.67,
+          47.47
+        ]
+      ]
+    },
+    {
+      "text": "Seen: 12\u00b0 backward per frame",
+      "seen": [
+        [
+          37.93,
+          49.47
+        ]
+      ]
+    },
+    {
+      "text": "Really, every spoke leaps 60\u00b0 forward each frame.",
+      "seen": [
+        [
+          40.87,
+          47.47
+        ]
+      ]
+    },
+    {
+      "text": "Real: 60\u00b0 forward per frame",
+      "seen": [
+        [
+          45.87,
+          49.47
+        ]
+      ]
+    },
+    {
+      "text": "\\text{Seen: } 12^\\circ \\times 30 = 360^\\circ\\text{/s}",
+      "seen": [
+        [
+          49.53,
+          55.53
+        ]
+      ]
+    },
+    {
+      "text": "= 1\\ \\text{turn/s backward}",
+      "seen": [
+        [
+          49.53,
+          55.53
+        ]
+      ]
+    },
+    {
+      "text": "\\text{Real: } 60^\\circ \\times 30 = 1800^\\circ\\text{/s}",
+      "seen": [
+        [
+          49.53,
+          55.53
+        ]
+      ]
+    },
+    {
+      "text": "= 5\\ \\text{turns/s forward}",
+      "seen": [
+        [
+          49.53,
+          55.53
+        ]
+      ]
+    },
+    {
+      "text": "For a typical tyre, 5 turns a second is about 36 km/h.",
+      "seen": [
+        [
+          50.53,
+          55.53
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "file": "keyframes/001_t0001.00.png",
+      "t": 1.0,
+      "play": 1,
+      "at": "construct:116",
+      "n_text": 1,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/002_t0002.00.png",
+      "t": 2.0,
+      "play": 2,
+      "at": "construct:124",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/003_t0002.93.png",
+      "t": 2.93,
+      "play": 4,
+      "at": "construct:130 > new_caption:92",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/004_t0004.33.png",
+      "t": 4.33,
+      "play": 6,
+      "at": "construct:135",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/005_t0007.53.png",
+      "t": 7.53,
+      "play": 8,
+      "at": "construct:139",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/006_t0007.93.png",
+      "t": 7.93,
+      "play": 9,
+      "at": "construct:140 > new_caption:90",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/007_t0008.47.png",
+      "t": 8.47,
+      "play": 10,
+      "at": "construct:140 > new_caption:92",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/008_t0011.60.png",
+      "t": 11.6,
+      "play": 12,
+      "at": "construct:146",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/009_t0012.13.png",
+      "t": 12.13,
+      "play": 13,
+      "at": "construct:152",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/010_t0013.53.png",
+      "t": 13.53,
+      "play": 15,
+      "at": "construct:155 > flash:111",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/011_t0016.93.png",
+      "t": 16.93,
+      "play": 17,
+      "at": "construct:159",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/012_t0017.93.png",
+      "t": 17.93,
+      "play": 18,
+      "at": "construct:177",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/013_t0018.93.png",
+      "t": 18.93,
+      "play": 20,
+      "at": "construct:179 > new_caption:92",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/014_t0023.53.png",
+      "t": 23.53,
+      "play": 22,
+      "at": "construct:183",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/015_t0025.07.png",
+      "t": 25.07,
+      "play": 23,
+      "at": "construct:189",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/016_t0025.60.png",
+      "t": 25.6,
+      "play": 24,
+      "at": "construct:193",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/017_t0026.13.png",
+      "t": 26.13,
+      "play": 25,
+      "at": "construct:194 > new_caption:92",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/018_t0032.00.png",
+      "t": 32.0,
+      "play": 27,
+      "at": "construct:198",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/019_t0032.40.png",
+      "t": 32.4,
+      "play": 28,
+      "at": "construct:203",
+      "n_text": 2,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/020_t0032.93.png",
+      "t": 32.93,
+      "play": 29,
+      "at": "construct:204 > new_caption:92",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/021_t0034.33.png",
+      "t": 34.33,
+      "play": 31,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/022_t0034.93.png",
+      "t": 34.93,
+      "play": 32,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/023_t0035.53.png",
+      "t": 35.53,
+      "play": 33,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/024_t0036.13.png",
+      "t": 36.13,
+      "play": 34,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/025_t0036.73.png",
+      "t": 36.73,
+      "play": 35,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/026_t0037.33.png",
+      "t": 37.33,
+      "play": 36,
+      "at": "construct:209",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/027_t0037.93.png",
+      "t": 37.93,
+      "play": 37,
+      "at": "construct:212",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/028_t0039.80.png",
+      "t": 39.8,
+      "play": 39,
+      "at": "construct:216",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/029_t0040.33.png",
+      "t": 40.33,
+      "play": 40,
+      "at": "construct:220",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/030_t0040.87.png",
+      "t": 40.87,
+      "play": 41,
+      "at": "construct:221 > new_caption:92",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/031_t0042.27.png",
+      "t": 42.27,
+      "play": 43,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/032_t0042.87.png",
+      "t": 42.87,
+      "play": 44,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/033_t0043.47.png",
+      "t": 43.47,
+      "play": 45,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/034_t0044.07.png",
+      "t": 44.07,
+      "play": 46,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/035_t0044.67.png",
+      "t": 44.67,
+      "play": 47,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/036_t0045.27.png",
+      "t": 45.27,
+      "play": 48,
+      "at": "construct:226",
+      "n_text": 4,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/037_t0045.87.png",
+      "t": 45.87,
+      "play": 49,
+      "at": "construct:229",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/038_t0048.00.png",
+      "t": 48.0,
+      "play": 51,
+      "at": "construct:233",
+      "n_text": 3,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/039_t0049.53.png",
+      "t": 49.53,
+      "play": 52,
+      "at": "construct:254",
+      "n_text": 5,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    },
+    {
+      "file": "keyframes/040_t0050.53.png",
+      "t": 50.53,
+      "play": 54,
+      "at": "construct:258 > new_caption:92",
+      "n_text": 6,
+      "bounds": [
+        -7.111111111111111,
+        -4.0,
+        7.111111111111111,
+        4.0
+      ],
+      "findings": [],
+      "boxes": []
+    }
+  ]
+}
