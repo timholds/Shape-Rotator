@@ -1,0 +1,282 @@
+[
+ {
+  "id": "v01",
+  "prompt": "How does PageRank decide which web page is most important? Show it on a tiny web of a few pages.",
+  "rubric": [
+   "A small directed graph (3 to 6 pages) with its links drawn as arrows, all readable - no arrow runs through a label or another page, and no two arrows hide each other",
+   "States the rule - each page splits its rank equally among its outgoing links, and a page's new rank is the sum of what flows in - with the damping factor and its value, if one is used",
+   "Iterates from an equal start and shows the ranks changing, with the right numbers at each step shown",
+   "Reaches the steady ranks, which are right for the graph (and damping) used and add up to 1",
+   "Explains why the top page is on top, in terms of who links to it and how highly they are ranked, pointing at the graph (not only how many links it gets)",
+   "Connects the ranks to the random surfer - the share of time someone clicking links at random spends on each page (and damping as the chance of jumping to a random page)"
+  ]
+ },
+ {
+  "id": "v02",
+  "prompt": "How does a neuron actually fire? What is happening during an action potential?",
+  "rubric": [
+   "Depolarisation - voltage-gated sodium channels open and Na+ flows into the cell, taking the voltage up to about +30 to +40 mV",
+   "Repolarisation - the sodium channels close (inactivate) and voltage-gated potassium channels open, K+ flows out of the cell, and the voltage comes back down",
+   "Shows the undershoot below the resting level and the return to rest, on a trace of voltage against time whose values and time scale (a few milliseconds) are right"
+  ]
+ },
+ {
+  "id": "v03",
+  "prompt": "Why does the Moon go through phases? I always thought it was the Earth's shadow.",
+  "rubric": [
+   "Shows that half of the Moon is lit all the time, the half facing the Sun, at every position drawn",
+   "For at least four positions around the orbit, shows what the Moon looks like from Earth, and each view matches its position - new when the Moon is between Earth and Sun, full when it is on the far side, half lit at the two quarters",
+   "The phases come in the right order for the way the Moon is drawn moving (waxing crescent, first quarter, waxing gibbous, full, then waning), and in each view from Earth the lit side is the side towards the Sun",
+   "Gives the length of the cycle, about 29.5 days (a number from 29 to 30)"
+  ]
+ },
+ {
+  "id": "v04",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v05",
+  "prompt": "write some manim code to visually display what the sharpness of a neural network gradient is. I saw a paper that refers to sharpess as the top eigenvalue of the Hessian of the loss.",
+  "rubric": [
+   "Shows a loss surface (contours or 3D) and identifies curvature with the Hessian",
+   "Identifies sharpness as the curvature along the top eigenvector, contrasted with a flat direction",
+   "Contrasts a sharp minimum with a flat one",
+   "Shows why it matters for gradient descent, e.g. oscillation / divergence once lr > 2 / lambda_max",
+   "Gently corrects the premise - sharpness belongs to the loss landscape (Hessian), not to the gradient"
+  ]
+ },
+ {
+  "id": "v06",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v07",
+  "prompt": "What does the singular value decomposition of a matrix actually do, geometrically? Show me on a specific 2x2 matrix.",
+  "rubric": [
+   "Uses one specific 2x2 matrix that is not symmetric, so the two rotations differ, and shows its singular values with the right numbers",
+   "Shows the map as three steps in order - a rotation (or reflection) taking v1, v2 to the axes, a stretch along the axes by sigma1 and sigma2, then a rotation to u1, u2",
+   "The three steps end exactly where applying the matrix directly ends (the same ellipse, and the marked vectors in the same places)"
+  ]
+ },
+ {
+  "id": "v08",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v09",
+  "prompt": "What does the determinant of a matrix measure? Show it with the matrix [[3, 1], [1, 4]] acting on the unit square.",
+  "rubric": [
+   "The unit square becomes the parallelogram with edges (3, 1) and (1, 4)",
+   "The determinant is identified with the area scale factor"
+  ]
+ },
+ {
+  "id": "v10",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v11",
+  "prompt": "Why does the sum of many dice rolls end up looking like a bell curve?",
+  "rubric": [
+   "Shows the exact distribution of the sum of two dice (triangular, 7 most likely at 6/36)",
+   "Explains why - there are many more ways to make middle sums than extreme ones (counting combinations, or convolution)"
+  ]
+ },
+ {
+  "id": "v12",
+  "prompt": "Is a pendulum's period really independent of how far you swing it? Physics class said so, but it seems too good to be true.",
+  "rubric": [
+   "Shows how good sin(theta) ~ theta is as the angle grows (a plot or values), so that it visibly fails at large angles",
+   "Gives periods for large swings correctly - T/T0 = 1.017 at 30 degrees, 1.073 at 60, 1.180 at 90 (any value shown must be within 1%)",
+   "A plot of T/T0 against amplitude, flat near 0 and rising steeply towards 180 degrees"
+  ]
+ },
+ {
+  "id": "v13",
+  "prompt": "What does the determinant of a matrix measure? Show it with the matrix [[3, 1], [1, 4]] acting on the unit square.",
+  "rubric": [
+   "The unit square becomes the parallelogram with edges (3, 1) and (1, 4)",
+   "The determinant is identified with the area scale factor"
+  ]
+ },
+ {
+  "id": "v14",
+  "prompt": "write python code using the 3blue1brown open source manim library. it should visualize a typical MSE problem in two dimensions, like the price of housing against the square footage. The code should start with the L1 norm and evolve to visualize the L2 and L infinity norms, illustrating the intuition for why the l infinity norm converges to the largest element and why the L2 norm is perpendicular",
+  "rubric": [
+   "Shows a 2D regression (price against square footage) with residuals drawn",
+   "Ties MAE / MSE / max error to the L1 / L2 / L-infinity norm of the residual vector",
+   "Shows the unit ball morphing as p goes 1 -> 2 -> infinity (diamond -> circle -> square)",
+   "Shows ||r||_p approaching max_i |r_i| numerically as p grows",
+   "Makes \"L2 is perpendicular\" precise (the least-squares residual is orthogonal to the model's column space) or flags that the phrase is ambiguous"
+  ]
+ },
+ {
+  "id": "v15",
+  "prompt": "What does the determinant of a matrix measure? Show it with the matrix [[3, 1], [1, 4]] acting on the unit square.",
+  "rubric": [
+   "The unit square becomes the parallelogram with edges (3, 1) and (1, 4)",
+   "The determinant is identified with the area scale factor"
+  ]
+ },
+ {
+  "id": "v16",
+  "prompt": "Think of a matrix as representing a linear map and consider what equations like D = BAB-1\nhave to do with change-of-basis; i.e. with representing the same linear transformation\nwith respect to different bases.\n\nShow how diagonalizable matrices represent transformations that are just stretching/shrinking \nof some basis. Triangularizable matrices represent transformations for which there is a \nsequence of subspaces of dimensions 1, 2, ..., n, such that the underlying transformation maps each subspace to itself.\n\n---\nA linear transformation T: Rn -> Rn takes n-dimensional shapes and stretches, rotates, shears, \nand reflects them in various ways to create new n-dimensional shapes.\n\nIn particular, take an n-dimensional parallelepiped, let's call it A, formed from edges \nstarting from the origin (these are the vectors that characterize the parallelepiped). \nThen T(A) is a new n-dimensional parallelepiped. If T has a null space, then T(A) will be\nflat along dim(nul(T)) of its edges.\n\nT is diagonalizable over R if there's some n-dimensional parallelepiped B such that \nT(B) merely scales the edges of B. The scale factors for each edge are the eigenvalues.\n---\n\ndiagonalizable matrices basically mean your transformation can be thought of as \n‘just scaling’ when viewed in an appropriate basis.",
+  "rubric": [
+   "Shows a 2D linear transformation acting on a grid, with a non-trivial matrix A",
+   "Shows the eigenvectors as the directions that are only scaled, with the eigenvalues as scale factors",
+   "Shows change of basis - in the eigenbasis the same map is diagonal - with one consistent convention for which way B maps (the prompt writes D = B A B^-1)",
+   "Contrasts with a non-diagonalisable map (a shear) that has only one eigendirection"
+  ]
+ },
+ {
+  "id": "v17",
+  "prompt": "A disease affects 1% of people. A test for it catches 90% of real cases, but it also comes back positive for 9% of healthy people. If I test positive, how likely is it that I actually have the disease, and why is that number so low?",
+  "rubric": [
+   "Gives P(disease | positive) of about 9% (9 / 98.1 = 9.2%), as a ratio of the positives",
+   "Explains the low value - the healthy group is so large that its false positives outnumber the true positives"
+  ]
+ },
+ {
+  "id": "v18",
+  "prompt": "Write a manim python script to illustrate the core intuition behind the hilbert projection theorem. you should carefully select the numerical values used in the video so they the maximally illustrate the concept and the concept only\nit would be great if we could do this from the main method of the file so that i dont need to add any arguments when running it. ideally there would be a few arguments for the quality and render resolution\nlets make a small adjustment so that it shows the preview by default and we can pass an arg no_preview to prevent the preview from showing\nexcellent start, this works to create a video wonderfully! now, lets update our animation to help make the intuition even clearer. as a reminder, what is the golden nugget of visual intuition the phrase hilbert projection invokes? it might help to recall that we will end up using this as part of a machine learning math videos series, though it does not need to be explicitly connected to neural networks in the video",
+  "rubric": [
+   "Shows a closed convex set C (ideally a 2D region, not only a segment) and a point x outside it",
+   "Shows the unique closest point p and that other points of C are farther away",
+   "Shows the characterisation - the angle between x - p and c - p is >= 90 degrees for every c in C, reducing to x - p orthogonal to C when C is a subspace",
+   "Shows why convexity matters (a non-convex set can have several closest points)",
+   "Numbers chosen so p is not at a degenerate or ambiguous spot (e.g. the axes' origin or an endpoint)"
+  ]
+ },
+ {
+  "id": "v19",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v20",
+  "prompt": "How can adding up smooth sine waves produce a square wave with sharp corners?",
+  "rubric": [
+   "Shows the square wave target and the first term, (4/pi) sin(x)",
+   "Adds only odd harmonics, with amplitudes 4/(pi n); the formula shown is right",
+   "Shows at least three partial sums visibly approaching the square wave",
+   "Explains how the added terms flatten the top and steepen the jump"
+  ]
+ },
+ {
+  "id": "v21",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v22",
+  "prompt": "What does the temperature parameter in softmax do, for example when a language model samples its next word?",
+  "rubric": [
+   "Shows the softmax with temperature, p_i = exp(z_i / T) / sum_j exp(z_j / T)",
+   "Shows low T sharpening toward the largest logit and high T flattening toward uniform, with correct values for at least two other temperatures"
+  ]
+ },
+ {
+  "id": "v23",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v24",
+  "prompt": "Write a manim python script to illustrate the core intuition behind the hilbert projection theorem. you should carefully select the numerical values used in the video so they the maximally illustrate the concept and the concept only\nit would be great if we could do this from the main method of the file so that i dont need to add any arguments when running it. ideally there would be a few arguments for the quality and render resolution\nlets make a small adjustment so that it shows the preview by default and we can pass an arg no_preview to prevent the preview from showing\nexcellent start, this works to create a video wonderfully! now, lets update our animation to help make the intuition even clearer. as a reminder, what is the golden nugget of visual intuition the phrase hilbert projection invokes? it might help to recall that we will end up using this as part of a machine learning math videos series, though it does not need to be explicitly connected to neural networks in the video",
+  "rubric": [
+   "Shows a closed convex set C (ideally a 2D region, not only a segment) and a point x outside it",
+   "Shows the unique closest point p and that other points of C are farther away",
+   "Shows the characterisation - the angle between x - p and c - p is >= 90 degrees for every c in C, reducing to x - p orthogonal to C when C is a subspace",
+   "Shows why convexity matters (a non-convex set can have several closest points)",
+   "Numbers chosen so p is not at a degenerate or ambiguous spot (e.g. the axes' origin or an endpoint)"
+  ]
+ },
+ {
+  "id": "v25",
+  "prompt": "What does the determinant of a 2x2 matrix mean geometrically?",
+  "rubric": [
+   "Shows a specific matrix acting on the plane, taking the unit square (spanned by i-hat, j-hat) to a parallelogram spanned by the matrix's columns",
+   "The parallelogram's area equals |ad - bc| for that matrix, and the numbers shown are right"
+  ]
+ },
+ {
+  "id": "v26",
+  "prompt": "How does a car engine turn burning fuel into motion? Walk me through what happens inside one cylinder.",
+  "rubric": [
+   "Draws one cylinder with a piston, a connecting rod and a crank, an intake valve, an exhaust valve and a spark plug, each labelled",
+   "Shows the four strokes in order and names them - intake (piston moves down), compression (up), power (down), exhaust (up)",
+   "The valves are right in every stroke - the intake valve is open only during intake, the exhaust valve only during exhaust, and both are closed during compression and power",
+   "The spark fires near the top of the compression stroke and the burning mixture pushes the piston down; this is the only stroke that delivers work",
+   "The piston's motion is tied to the crank - the rod stays attached to both as the crank turns, the piston is at the top when the crank pin is at the top, and one cycle takes two turns of the crank",
+   "Says what goes in and what comes out (air and fuel in on intake, burnt gases out on exhaust), and how the engine keeps turning through the three strokes that deliver no work (a flywheel, or the other cylinders)"
+  ]
+ },
+ {
+  "id": "v27",
+  "prompt": "Why can a positive definite matrix be uniquely factored as A = R^T R, where R is an upper triangular matrix with positive diagonal (Cholesky decomposition)?",
+  "rubric": [
+   "Shows A as a quadratic form / ellipse (or ellipsoid) and why x^T A x > 0 matters",
+   "Builds R column by column (or via Gaussian elimination) and shows where sqrt of a pivot appears",
+   "Makes the uniqueness argument visible (positive diagonal fixes the sign choice)",
+   "Contrasts with a PSD-but-singular matrix, where a zero pivot breaks uniqueness"
+  ]
+ },
+ {
+  "id": "v28",
+  "prompt": "write some manim code to visually display what the sharpness of a neural network gradient is. I saw a paper that refers to sharpess as the top eigenvalue of the Hessian of the loss.",
+  "rubric": [
+   "Shows a loss surface (contours or 3D) and identifies curvature with the Hessian",
+   "Identifies sharpness as the curvature along the top eigenvector, contrasted with a flat direction",
+   "Contrasts a sharp minimum with a flat one",
+   "Shows why it matters for gradient descent, e.g. oscillation / divergence once lr > 2 / lambda_max",
+   "Gently corrects the premise - sharpness belongs to the loss landscape (Hessian), not to the gradient"
+  ]
+ },
+ {
+  "id": "v29",
+  "prompt": "Why do car wheels in videos sometimes look like they're slowly spinning backwards? What's actually going on?",
+  "rubric": [
+   "Gives the apparent rotation correctly for the numbers used - the pattern frequency minus the nearest multiple of the frame rate",
+   "Explains the role of the spokes - a wheel with n identical spokes looks the same after 1/n of a turn, so the frequency that matters is n times the rotation rate"
+  ]
+ }
+]

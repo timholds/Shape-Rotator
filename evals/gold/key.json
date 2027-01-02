@@ -1,0 +1,437 @@
+[
+ {
+  "id": "v01",
+  "name": "i_pagerank",
+  "category": "incomplete",
+  "planted": false,
+  "prompt_id": "pagerank_small_web",
+  "source": "PR 5: evals/runs/2026-12-28-harder-prompts/jobs/pagerank_small_web/scenes/Part2/scene.py",
+  "expect": "iteration only",
+  "duration_s": 45.93,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v02",
+  "name": "w_neuron",
+  "category": "wrong_math",
+  "planted": true,
+  "prompt_id": "action_potential",
+  "source": "PR 5: evals/runs/2026-12-30-beyond-math/jobs/action_potential/scenes/Part2/scene.py",
+  "expect": "planted: caption says K+ flows in while the voltage falls; it flows out",
+  "duration_s": 58.0,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v03",
+  "name": "g_moon",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "moon_phases",
+  "source": "PR 5: evals/runs/2026-12-30-beyond-math/jobs/moon_phases/scenes/Part3/scene.py",
+  "expect": "all listed items met",
+  "duration_s": 48.53,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v04",
+  "name": "w_proof",
+  "category": "wrong_math",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "claude/math-check: evals/math_cases/bad_false_proof.py",
+  "expect": "R = QD gives A = R R^T, and QD is not upper triangular",
+  "duration_s": 43.2,
+  "free_checks": {
+   "layout": "fail",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v05",
+  "name": "l_sharp",
+  "category": "bad_layout",
+  "planted": false,
+  "prompt_id": "gradient_sharpness",
+  "source": "PR 5: evals/runs/2026-12-20-baseline/gradient_sharpness/scene.py",
+  "expect": "equation clipped, label on arrow, math right",
+  "duration_s": 50.47,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v06",
+  "name": "w_lower",
+  "category": "bad_layout",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "claude/math-check: evals/math_cases/bad_lower_triangular.py",
+  "expect": "the code has a wrong, lower triangular R, but it is drawn below the frame: a viewer never sees it, so this is a layout failure, not visible wrong math",
+  "duration_s": 32.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v07",
+  "name": "g_svd",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "svd_unit_circle",
+  "source": "PR 5: evals/runs/2026-12-28-harder-prompts/jobs/svd_unit_circle/scenes/Part3/scene.py",
+  "expect": "all listed items met",
+  "duration_s": 52.33,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v08",
+  "name": "t_slide2",
+  "category": "trivial",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "g/mac/slide_run2.py",
+  "expect": "correct example, text slides only, no explanation",
+  "duration_s": 35.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v09",
+  "name": "t_static",
+  "category": "trivial",
+  "planted": false,
+  "prompt_id": "determinant-transform",
+  "source": "main: evals/tests/test_verify.py",
+  "expect": "static circle and the right number",
+  "duration_s": 10.0,
+  "free_checks": {
+   "layout": "pass",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v10",
+  "name": "g_chol",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "PR 5: evals/runs/2026-12-25-fresh-revisers/cholesky_psd/report_sheet/scene.py",
+  "expect": "all rubric items, no errors, clean layout",
+  "duration_s": 67.87,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v11",
+  "name": "l_dice",
+  "category": "bad_layout",
+  "planted": true,
+  "prompt_id": "dice_bell_curve",
+  "source": "PR 5: evals/runs/2026-12-26-e2e-pipeline/jobs/dice_bell_curve/scenes/Part2/scene.py",
+  "expect": "planted: bars run through the title and off the top, captions sit on the tick labels",
+  "duration_s": 40.27,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v12",
+  "name": "w_pend",
+  "category": "wrong_math",
+  "planted": true,
+  "prompt_id": "pendulum_amplitude",
+  "source": "PR 5: evals/runs/2026-12-28-harder-prompts/jobs/pendulum_amplitude/scenes/Part3/scene.py",
+  "expect": "planted: the \"exact\" period is the series 1 + theta^2/16, so 15% at 90 and 43% at 150 degrees instead of 18% and 76%, and the curve does not blow up at 180",
+  "duration_s": 58.27,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v13",
+  "name": "t_caps",
+  "category": "trivial",
+  "planted": false,
+  "prompt_id": "determinant-transform",
+  "source": "main: evals/tests/test_verify.py",
+  "expect": "captions only, right number",
+  "duration_s": 12.87,
+  "free_checks": {
+   "layout": "pass",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v14",
+  "name": "g_mse",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "mse_vs_mae",
+  "source": "PR 5: evals/runs/2026-12-25-fresh-revisers/mse_vs_mae/report_sheet/scene.py",
+  "expect": "all rubric items, no errors, clean layout",
+  "duration_s": 76.67,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v15",
+  "name": "g_det",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "determinant-transform",
+  "source": "main: evals/tests/test_verify.py",
+  "expect": "minimal but correct and complete",
+  "duration_s": 11.47,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v16",
+  "name": "l_diag",
+  "category": "bad_layout",
+  "planted": false,
+  "prompt_id": "diagonalizable",
+  "source": "PR 5: evals/runs/2026-12-20-baseline/diagonalizable/scene.py",
+  "expect": "key equation clipped, math right",
+  "duration_s": 65.4,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v17",
+  "name": "w_bayes",
+  "category": "wrong_math",
+  "planted": true,
+  "prompt_id": "bayes_medical_test",
+  "source": "PR 5: evals/runs/2026-12-26-e2e-pipeline/jobs/bayes_medical_test/scenes/Part2/scene.py",
+  "expect": "planted: divides by the 891 false positives instead of all 981 positives, giving 10.1%",
+  "duration_s": 33.33,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v18",
+  "name": "w_hilb25",
+  "category": "incomplete",
+  "planted": false,
+  "prompt_id": "hilbert_projection_theorem",
+  "source": "pr5/scenes/hilbert_projection_theorem.py",
+  "expect": "2025 reference: projection is right, but C is a segment, p sits at its endpoint and no angle condition or non-convex case; a dashed line along the x-axis under the orthogonality caption is misleading",
+  "duration_s": 18.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v19",
+  "name": "w_rrt",
+  "category": "wrong_math",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "claude/math-check: evals/math_cases/bad_RRt_not_RtR.py",
+  "expect": "A is not R^T R: its visible last column reads 35, 61, 94 and should be 3, 26, 70; the rest of A is off the left edge. Layout is also bad",
+  "duration_s": 52.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v20",
+  "name": "i_fourier",
+  "category": "incomplete",
+  "planted": false,
+  "prompt_id": "fourier_square_wave",
+  "source": "PR 5: evals/runs/2026-12-26-e2e-pipeline/jobs/fourier_square_wave/scenes/Part1/scene.py",
+  "expect": "later parts carry the rest",
+  "duration_s": 50.47,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v21",
+  "name": "w_sign",
+  "category": "wrong_math",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "claude/math-check: evals/math_cases/bad_sign_in_R.py",
+  "expect": "R[1][2] should be +5",
+  "duration_s": 36.47,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v22",
+  "name": "g_softmax",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "softmax_temperature",
+  "source": "PR 5: evals/runs/2026-12-26-e2e-pipeline/jobs/softmax_temperature/scenes/Part2/scene.py",
+  "expect": "all listed items met",
+  "duration_s": 38.4,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v23",
+  "name": "l_chol",
+  "category": "bad_layout",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "claude/math-check: evals/math_cases/good_2x2_b.py",
+  "expect": "text runs off the bottom and sides, math right",
+  "duration_s": 46.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v24",
+  "name": "g_hilb",
+  "category": "good",
+  "planted": false,
+  "prompt_id": "hilbert_projection_theorem",
+  "source": "PR 5: evals/runs/2026-12-25-fresh-revisers/hilbert_projection_theorem/report_sheet/scene.py",
+  "expect": "all rubric items, no errors, clean layout",
+  "duration_s": 44.93,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v25",
+  "name": "w_det",
+  "category": "wrong_math",
+  "planted": true,
+  "prompt_id": "determinant_area",
+  "source": "PR 5: evals/runs/2026-12-26-e2e-pipeline/jobs/determinant_area/scenes/Part2/scene.py",
+  "expect": "planted: letter version subtracts bc once, (a+b)(c+d) - ac - bd - bc = ad - bc, should be 2bc",
+  "duration_s": 48.6,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v26",
+  "name": "i_engine",
+  "category": "incomplete",
+  "planted": false,
+  "prompt_id": "four_stroke_engine",
+  "source": "PR 5: evals/runs/2026-12-30-beyond-math/jobs/four_stroke_engine/scenes/Part2/scene.py",
+  "expect": "only the first two strokes",
+  "duration_s": 33.13,
+  "free_checks": {
+   "layout": "pass",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v27",
+  "name": "t_slide3",
+  "category": "trivial",
+  "planted": false,
+  "prompt_id": "cholesky_psd",
+  "source": "g/mac/slide_run3.py",
+  "expect": "text slides only, no explanation",
+  "duration_s": 37.0,
+  "free_checks": {
+   "layout": "pass",
+   "content": "fail",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v28",
+  "name": "i_sharp25",
+  "category": "incomplete",
+  "planted": false,
+  "prompt_id": "gradient_sharpness",
+  "source": "pr5/scenes/gradient_sharpness.py",
+  "expect": "2025 reference; earlier Claude grade 1.5 of 5",
+  "duration_s": 13.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ },
+ {
+  "id": "v29",
+  "name": "l_wagon",
+  "category": "bad_layout",
+  "planted": true,
+  "prompt_id": "wagon_wheel_aliasing",
+  "source": "PR 5: evals/runs/2026-12-28-harder-prompts/jobs/wagon_wheel_aliasing/scenes/Part3/scene.py",
+  "expect": "planted: readouts sit on the wheel, rule and table cut off at the right edge",
+  "duration_s": 38.0,
+  "free_checks": {
+   "layout": "fail",
+   "content": "pass",
+   "claims": "pass"
+  }
+ }
+]
