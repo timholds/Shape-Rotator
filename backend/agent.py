@@ -103,6 +103,7 @@ Scene.wait = _wrap(Scene.wait, _check_frame)
 Scene.tear_down = _wrap(Scene.tear_down, _report_unseen)
 
 def _slide(self, title, *items, wait=2):
+    items = [s for m in items for s in (m.submobjects if type(m) is VGroup else [m])]  # a bare VGroup is not laid out
     if self.mobjects:
         self.play(*[FadeOut(m) for m in self.mobjects])
     head = Text(title, font_size=40).to_edge(UP, buff=0.4)
