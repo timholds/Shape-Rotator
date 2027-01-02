@@ -149,7 +149,7 @@ class Render:
     video: Path | None = None
     frames: list[bytes] = field(default_factory=list)
     offscreen: str = ""
-    math: str = ""
+    checks: str = ""
 
 
 def llm(msgs: list[dict], system: str = SYSTEM, model: str = MODEL):
@@ -235,7 +235,10 @@ def math_check(code: str, workdir: Path) -> str:
     if not script:
         return ""
     r = render(MATH_RUNNER.format(script=script), workdir)
-    return "" if r.ok or "MATH CHECK FAILED" not in r.log else r.log[r.log.rindex("MATH CHECK FAILED") + 18:].strip()
+    if r.ok or "MATH CHECK FAILED" not in r.log:
+        return ""
+    found = r.log[r.log.rindex("MATH CHECK FAILED") + 18:].strip()
+    return f"A sympy check of the scene's math found these claims false:\n{found}\nFix the math."
 
 
 def image_block(png: bytes) -> dict:
@@ -248,14 +251,15 @@ def problems(r: Render) -> str:
     if r.offscreen:
         out.append(f"Render checks found:\n{r.offscreen}\nIf content runs off-screen, clear or replace earlier "
                    "content before adding more (slide() does this), rather than nudging positions.")
-    if r.math:
-        out.append(f"A sympy check of the scene's math found these claims false:\n{r.math}\n"
-                   "Fix the math.")
+    if r.checks:
+        out.append(r.checks)
     return "\n\n".join(out)
 
 
-def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render | None, list[dict]]:
-    """Returns the last successful render (or None) and the full conversation."""
+def make_video(request: str, workdir: Path, max_turns: int = 5,
+               check=math_check) -> tuple[Render | None, list[dict]]:
+    """Returns the last successful render (or None) and the full conversation.
+    check(code, dir) runs after each successful render and returns problems to send back, or "" if none."""
     msgs = [{"role": "user", "content": request}]
     best = None
     for turn in range(max_turns):
@@ -263,7 +267,7 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
         msgs.append({"role": "assistant", "content": resp.content})  # keep thinking blocks intact
         code = extract_code("".join(b.text for b in resp.content if b.type == "text"))
         if code is None:  # LGTM (or no code at all on the first turn -> best stays None)
-            if not (best and (best.offscreen or best.math)):
+            if not (best and (best.offscreen or best.checks)):
                 break
             msgs.append({"role": "user", "content": f"Not accepted, the checks still find:\n{problems(best)}\n"
                                                     "Return the full revised file."})
@@ -272,9 +276,9 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
             code = f"from manim import *\n{SLIDE}\n{code}"
         r = render(code, workdir / f"turn{turn}")
         if r.ok:
-            r.math = math_check(code, workdir / f"turn{turn}" / "math_check")
+            r.checks = check(code, workdir / f"turn{turn}" / "check")
             best = r
-            review = f"{problems(r)}\n\n{REVIEW}" if r.offscreen or r.math else REVIEW
+            review = f"{problems(r)}\n\n{REVIEW}" if r.offscreen or r.checks else REVIEW
             frames = [*map(image_block, r.frames)] if VISION else []
             msgs.append({"role": "user", "content": [*frames, {"type": "text", "text": review}]})
         else:

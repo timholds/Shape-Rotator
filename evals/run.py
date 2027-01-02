@@ -24,6 +24,15 @@ import promptset  # noqa: E402
 from verify import verify  # noqa: E402
 
 
+def verifier_check(item: dict):
+    """The verifier's free checks as feedback for the generation loop."""
+    def check(code: str, out: Path) -> str:
+        found = [f"{name}: {c['detail'][:1500]}" for name, c in verify(code, item, out)["checks"].items()
+                 if c["status"] == "fail" and name != "answers"]  # naming the expected answer would give it away
+        return "The automatic checks found:\n" + "\n".join(found) if found else ""
+    return check
+
+
 def main(ids: list[str], split: str | None, judge: bool) -> None:
     bench = promptset.load(split) if split else yaml.safe_load((ROOT / "evals/benchmark.yaml").read_text())["prompts"]
     results = []
@@ -35,7 +44,7 @@ def main(ids: list[str], split: str | None, judge: bool) -> None:
         start, error, best, msgs, check = time.time(), None, None, [], None
         USAGE.clear()
         try:
-            best, msgs = make_video(prompt, out / item["id"])
+            best, msgs = make_video(prompt, out / item["id"], check=verifier_check({**item, "prompt": prompt}))
         except Exception as e:  # one failing prompt shouldn't stop the run
             error = repr(e)
         seconds, usage = round(time.time() - start, 1), list(USAGE)  # before the judge adds its own
