@@ -2,7 +2,7 @@
 
 AnimationGroup(tracker.animate..., ReplacementTransform(a, b)) puts Group(tracker, b) into scene.mobjects
 for the length of the play. A FadeIn in its place would not: introducers are added on their own.
-Found in the e2e run (evals/runs/2026-12-26-e2e-pipeline, bayes_medical_test Part4, render 1).
+Found in the e2e run (evals/reports/2026-12-26-e2e-pipeline, bayes_medical_test Part4, render 1).
 """
 
 from manim import (

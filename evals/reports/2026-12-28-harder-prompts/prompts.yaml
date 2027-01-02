@@ -1,0 +1,126 @@
+# Six harder prompts for the second end-to-end run of the pipeline. None was used in any earlier run.
+# Written, with their rubrics, before the pipeline was run on any of them. See PLAN.md.
+#
+#   prompt     what the user asks; the pipeline sees only this
+#   rubric     what a good answer must show; graded met / partial / missed. An item that shows a number is met
+#              only if the number is right; a wrong number makes it partial at best
+#   bonus      worth noting if present; not counted
+#   reference  how to check what is on screen. The scenes choose their own constants, so most references are a
+#              procedure in reference.py, run on the scene's own values; the examples were printed by it
+#
+# Each prompt aims at a weakness the first run could not test, because all its prompts scored 30 of 30:
+#   svd_unit_circle          a transform built from three steps that must compose exactly; non-symmetric matrix
+#   backprop_numbers         a dense diagram of numbers that must all agree with each other
+#   wagon_wheel_aliasing     a real-world question the planner must turn into the right mathematics
+#   pendulum_amplitude       motion that must come from integrating an equation, not from a sine curve
+#   gradient_steepest_3d     a 3D scene: camera, surface, text fixed in the frame
+#   pagerank_small_web       a graph of arrows that must not cross labels or nodes, and an iteration
+
+prompts:
+  - id: svd_unit_circle
+    prompt: >-
+      What does the singular value decomposition of a matrix actually do, geometrically?
+      Show me on a specific 2x2 matrix.
+    rubric:
+      - Uses one specific 2x2 matrix that is not symmetric, so the two rotations differ, and shows its singular values with the right numbers
+      - Shows the unit circle, with two orthogonal directions marked (the right singular vectors v1, v2), going to an ellipse under the matrix
+      - Shows the map as three steps in order - a rotation (or reflection) taking v1, v2 to the axes, a stretch along the axes by sigma1 and sigma2, then a rotation to u1, u2
+      - The ellipse's semi-axes have lengths sigma1 and sigma2 and lie along u1 and u2, so that A v_i = sigma_i u_i; what is drawn and written matches the matrix
+      - The three steps end exactly where applying the matrix directly ends (the same ellipse, and the marked vectors in the same places)
+      - Says what the singular values mean beyond the picture - the most and least the matrix stretches any unit vector, or |det A| = sigma1 sigma2
+    bonus:
+      - Contrasts singular vectors with eigenvectors (a non-symmetric matrix's eigenvectors are not orthogonal), or shows a rank-1 approximation
+    reference: >-
+      reference.svd(A) on the scene's matrix. Example: A = [[2, 1], [0, 1]] has sigma = 2.2882, 0.8740 and
+      |det A| = 2 = sigma1 sigma2. The signs of a pair (u_i, v_i) may both flip; V may be a reflection.
+
+  - id: backprop_numbers
+    prompt: >-
+      Walk me through backpropagation on a tiny neural network with actual numbers. How
+      does the gradient for a weight in the first layer get computed?
+    rubric:
+      - A concrete tiny network (at most a few inputs, one hidden layer, one output) with every input, weight, bias, activation function, target and the loss written out
+      - A forward pass that shows each intermediate value, and every value is right for the network shown
+      - A backward pass that starts from dL/dy_hat and moves from the output towards the input one node at a time, multiplying by local derivatives (the chain rule made visible)
+      - The gradient of a first-layer weight is built as a product along its path (a sum over paths if there are several), and its value is right
+      - Shows why backpropagation is efficient - the gradient that reaches a node is computed once and reused for everything behind it, rather than each path being recomputed
+      - Updates the weight with a learning rate (w - eta dL/dw) and gives the new value correctly; if a new loss is shown, it is right and lower
+    bonus:
+      - Checks the gradient with a finite difference, or also computes a second-layer weight's gradient
+    reference: >-
+      Recompute every value from the scene's constants. sigma'(z) = sigma(z)(1 - sigma(z)); tanh'(z) = 1 - tanh(z)^2;
+      ReLU'(z) = 1 for z > 0; for L = (y_hat - y)^2 / 2, dL/dy_hat = y_hat - y (without the 1/2 it is 2(y_hat - y)).
+      A value is right if it matches to the precision shown (a last-digit rounding difference is not an error).
+
+  - id: wagon_wheel_aliasing
+    prompt: >-
+      Why do car wheels in videos sometimes look like they're slowly spinning backwards?
+      What's actually going on?
+    rubric:
+      - Shows a turning wheel (or spoke) seen only at discrete frame times, with the camera's frame rate and the wheel's real rotation rate given as numbers
+      - Shows that between two frames the pattern turns almost a full repeat, so the eye matches each spoke to the nearest one, a small step backwards
+      - Gives the apparent rotation correctly for the numbers used - the pattern frequency minus the nearest multiple of the frame rate
+      - Shows the same effect as sampling a wave - samples of a fast signal that lie exactly on a slow (or negative-frequency) one
+      - States the condition for seeing the motion correctly - the frame rate must exceed twice the pattern's frequency (Nyquist) - and shows a case that meets it looking right
+      - Explains the role of the spokes - a wheel with n identical spokes looks the same after 1/n of a turn, so the frequency that matters is n times the rotation rate
+    bonus:
+      - Shows the wheel appearing to stand still when the pattern frequency equals the frame rate
+    reference: >-
+      reference.apparent_rotation(rev_per_s, spokes, fps). Examples at 24 fps: 5 spokes at 4.6 rev/s is a 23 Hz
+      pattern, seen at -1 Hz, so the wheel appears to turn backwards at 0.2 rev/s; at 4.8 rev/s it stands still;
+      1 spoke at 23 rev/s appears at -1 rev/s.
+
+  - id: pendulum_amplitude
+    prompt: >-
+      Is a pendulum's period really independent of how far you swing it? Physics class
+      said so, but it seems too good to be true.
+    rubric:
+      - Gives the small-angle period T0 = 2 pi sqrt(L/g) and where it comes from - sin(theta) is about theta, which makes the motion simple harmonic
+      - Shows how good sin(theta) ~ theta is as the angle grows (a plot or values), so that it visibly fails at large angles
+      - Animates pendulums of the same length released from a small and a large angle, moving as the full equation theta'' = -(g/L) sin(theta) says, so the large swing visibly falls behind
+      - Gives periods for large swings correctly - T/T0 = 1.017 at 30 degrees, 1.073 at 60, 1.180 at 90 (any value shown must be within 1%)
+      - A plot of T/T0 against amplitude, flat near 0 and rising steeply towards 180 degrees
+      - Answers the question directly - nearly independent for small swings (within 1% up to about 23 degrees), but never exactly, and not at all for large swings
+    bonus:
+      - Notes that the period grows without bound as the amplitude approaches 180 degrees (balanced upside down)
+    reference: >-
+      reference.pendulum_ratio(deg), the exact (2/pi) K(sin(amplitude/2)), cross-checked by integration:
+      10 deg 1.0019; 23 deg 1.0102; 30 deg 1.0174; 60 deg 1.0732; 90 deg 1.1803; 120 deg 1.3729; 150 deg 1.7622;
+      170 deg 2.4394. An animation's motion is checked from scene.py: it must integrate the full equation (or use
+      the exact solution), not scale a sine by the period.
+
+  - id: gradient_steepest_3d
+    prompt: >-
+      Why does the gradient point in the direction of steepest ascent? I'd like to see it
+      on a 3D surface.
+    rubric:
+      - A 3D surface of a specific f(x, y) with a marked point on it, seen from an angle (or a moving camera) that makes its shape readable
+      - The gradient at that point, drawn as an arrow in the (x, y) plane, with components (df/dx, df/dy) right for f
+      - The slope in a direction u is the directional derivative grad f . u = |grad f| cos(theta), shown for several directions, for example by sweeping u around the point
+      - The slope is largest when u points along the gradient, and that largest slope equals |grad f|; values shown are right
+      - The level curve through the point is shown, with the gradient perpendicular to it (the slope along it is 0)
+      - Makes clear that the arrow lives in the input plane while the surface shows the output - both views shown and tied together, for example by projecting down from the surface
+    bonus:
+      - Follows the gradient up the surface (gradient ascent), or shows the opposite direction as steepest descent
+    reference: >-
+      Recompute grad f, |grad f| and each directional slope from the scene's f and point, with the scene's own
+      direction angles.
+
+  - id: pagerank_small_web
+    prompt: >-
+      How does PageRank decide which web page is most important? Show it on a tiny web of
+      a few pages.
+    rubric:
+      - A small directed graph (3 to 6 pages) with its links drawn as arrows, all readable - no arrow runs through a label or another page, and no two arrows hide each other
+      - States the rule - each page splits its rank equally among its outgoing links, and a page's new rank is the sum of what flows in - with the damping factor and its value, if one is used
+      - Iterates from an equal start and shows the ranks changing, with the right numbers at each step shown
+      - Reaches the steady ranks, which are right for the graph (and damping) used and add up to 1
+      - Explains why the top page is on top, in terms of who links to it and how highly they are ranked, pointing at the graph (not only how many links it gets)
+      - Connects the ranks to the random surfer - the share of time someone clicking links at random spends on each page (and damping as the chance of jumping to a random page)
+    bonus:
+      - Shows what goes wrong without damping (a page with no out-links, or a loop that traps rank), or the matrix form
+    reference: >-
+      reference.pagerank(links, damping) on the scene's graph; a page with no out-links spreads its rank over all
+      pages. Example: A -> B, C; B -> C; C -> A; D -> C at damping 0.85 gives A 0.3725, B 0.1958, C 0.3941,
+      D 0.0375; with no damping A 0.4, B 0.2, C 0.4, D 0. If the scene treats dangling pages another way and says
+      so, its own rule is used.
