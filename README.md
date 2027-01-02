@@ -144,6 +144,23 @@ for a local Ollama). Storage is optional: without `STORAGE_BUCKET`, videos stay 
   `cd frontend && npm run dev`. Without `RENDER_JOBS_DIR`, manim runs as a plain subprocess with no
   isolation, so only use this with code you are willing to run on your machine.
 
+# Evals
+`evals/prompts.yaml` holds 180 prompts: 10 areas of math crossed with 7 visual types. Two areas (number theory,
+physics) and two visual types (process, 3D) are held out whole, so a gain on `dev` that does not carry to the
+`test_*` splits is overfitting. `evals/benchmark.yaml` is the older hand-written list.
+
+`evals/verify.py` checks a scene without a model: it renders, nothing is cut off or overlapping, it is not empty,
+the values the prompt asks for appear, and numeric equations on screen are true. `--judge` adds a vision model for
+the rubric, using the configured model, so it costs money on a hosted one. Without it a scene is at best "unknown".
+
+```
+pip install -r backend/requirements_backend.txt pyyaml sympy
+python evals/promptset.py                 # what is in each split
+python evals/run.py --split dev           # generate and verify; needs a model
+python evals/verify.py scene.py --id determinant-transform --out /tmp/check
+python -m pytest evals/tests
+```
+
 # Deploying to one server
 Any small x86 Linux server with Docker (2–4 vCPU, 4–8 GB RAM, ~20 GB free disk):
 

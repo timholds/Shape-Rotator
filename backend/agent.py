@@ -18,7 +18,7 @@ VISION = os.getenv("SHAPE_VISION", "1") != "0"  # 0 for text-only models: review
 
 SYSTEM = """You write Manim Community v0.19 code (`from manim import *`), not manimgl / 3b1b manimlib.
 Exactly one Scene subclass per file. Return the complete file in a single ```python block.
-Build the video as a sequence of steps with `self.slide("step title", *mobjects)`: it clears the screen, shows
+Build the video as a sequence of steps with `slide(self, "step title", *mobjects)`: it clears the screen, shows
 the title, stacks the mobjects below it and scales them to fit the frame. Keep each slide to 1-4 items.
 Use MathTex for anything with math symbols and Text only for plain words; never put $, ^, _ or \\ in Text.
 After each render you will see either the error or frames from the video. Fix errors, then fix anything
@@ -59,6 +59,26 @@ class MathCheckDone(Scene):
     def construct(self):
         self.wait(0.1)
 """
+
+# Put in front of scene code that calls slide() without defining it, so the scene file stands alone.
+SLIDE = '''
+def slide(scene, title, *items, wait=2):
+    items = [s for m in items for s in (m.submobjects if type(m) is VGroup else [m])]
+    if scene.mobjects:
+        scene.play(*[FadeOut(m) for m in scene.mobjects])
+    head = Text(title, font_size=40).to_edge(UP, buff=0.4)
+    head.scale(min(1, (config.frame_width - 1) / head.width))
+    body = VGroup(*items).arrange(DOWN, buff=0.4)
+    if items:
+        body.scale(min(1, (config.frame_width - 1) / body.width,
+                       (config.frame_height - head.height - 1.4) / body.height))
+        body.next_to(head, DOWN, buff=0.5)
+    scene.play(Write(head))
+    for m in items:
+        scene.play(FadeIn(m))
+    scene.wait(wait)
+    return body
+'''
 
 # Appended to scene.py at render time. After each play/wait it notes objects cut off by the frame edge,
 # and at the end objects that were never on screen. Objects parked off-screen that later come into view
@@ -102,24 +122,6 @@ Scene.play = _wrap(Scene.play, _check_frame)
 Scene.wait = _wrap(Scene.wait, _check_frame)
 Scene.tear_down = _wrap(Scene.tear_down, _report_unseen)
 
-def _slide(self, title, *items, wait=2):
-    items = [s for m in items for s in (m.submobjects if type(m) is VGroup else [m])]  # a bare VGroup is not laid out
-    if self.mobjects:
-        self.play(*[FadeOut(m) for m in self.mobjects])
-    head = Text(title, font_size=40).to_edge(UP, buff=0.4)
-    head.scale(min(1, (config.frame_width - 1) / head.width))
-    body = VGroup(*items).arrange(DOWN, buff=0.4)
-    if items:
-        body.scale(min(1, (config.frame_width - 1) / body.width,
-                       (config.frame_height - head.height - 1.4) / body.height))
-        body.next_to(head, DOWN, buff=0.5)
-    self.play(Write(head))
-    for m in items:
-        self.play(FadeIn(m))
-    self.wait(wait)
-    return body
-
-Scene.slide = _slide
 
 _text_init = Text.__init__
 def _checked_text_init(self, text, *a, **k):
@@ -150,9 +152,9 @@ class Render:
     math: str = ""
 
 
-def llm(msgs: list[dict], system: str = SYSTEM):
+def llm(msgs: list[dict], system: str = SYSTEM, model: str = MODEL):
     with client.beta.messages.stream(
-        model=MODEL,
+        model=model,
         max_tokens=64000,
         system=system,
         messages=msgs,
@@ -245,7 +247,7 @@ def problems(r: Render) -> str:
     out = []
     if r.offscreen:
         out.append(f"Render checks found:\n{r.offscreen}\nIf content runs off-screen, clear or replace earlier "
-                   "content before adding more (self.slide does this), rather than nudging positions.")
+                   "content before adding more (slide() does this), rather than nudging positions.")
     if r.math:
         out.append(f"A sympy check of the scene's math found these claims false:\n{r.math}\n"
                    "Fix the math.")
@@ -266,6 +268,8 @@ def make_video(request: str, workdir: Path, max_turns: int = 5) -> tuple[Render 
             msgs.append({"role": "user", "content": f"Not accepted, the checks still find:\n{problems(best)}\n"
                                                     "Return the full revised file."})
             continue
+        if "slide(" in code and "def slide(" not in code:
+            code = f"from manim import *\n{SLIDE}\n{code}"
         r = render(code, workdir / f"turn{turn}")
         if r.ok:
             r.math = math_check(code, workdir / f"turn{turn}" / "math_check")

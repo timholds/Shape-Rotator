@@ -6,6 +6,7 @@
 #   prompt_file  path to a longer prompt under prompts/
 #   reference  optional hand-written scene to compare against (scenes/)
 #   rubric     what a good video must show; used by the human / VLM judge
+#   rubric_status  "proposed" until Tim has reviewed it; omitted once accepted
 #   notes      anything else (math caveats, provenance)
 #   skip       true if the entry can't run yet (evals/run.py skips it)
 #
@@ -33,16 +34,60 @@ prompts:
   - id: gradient_sharpness
     prompt_file: prompts/gradient_sharpness.txt
     reference: scenes/gradient_sharpness.py
+    rubric_status: proposed
+    rubric:
+      - Shows a loss surface (contours or 3D) and identifies curvature with the Hessian
+      - Identifies sharpness as the curvature along the top eigenvector, contrasted with a flat direction
+      - Contrasts a sharp minimum with a flat one
+      - Shows why it matters for gradient descent, e.g. oscillation / divergence once lr > 2 / lambda_max
+      - Gently corrects the premise - sharpness belongs to the loss landscape (Hessian), not to the gradient
+    notes: >-
+      Rubric proposed by Claude 2026-12-20, written before any baseline scene was generated.
 
   - id: hilbert_projection_theorem
     prompt_file: prompts/hilbert_projection_theorem.txt
     reference: scenes/hilbert_projection_theorem.py
+    rubric_status: proposed
+    rubric:
+      - Shows a closed convex set C (ideally a 2D region, not only a segment) and a point x outside it
+      - Shows the unique closest point p and that other points of C are farther away
+      - Shows the characterisation - the angle between x - p and c - p is >= 90 degrees for every c in C,
+        reducing to x - p orthogonal to C when C is a subspace
+      - Shows why convexity matters (a non-convex set can have several closest points)
+      - Numbers chosen so p is not at a degenerate or ambiguous spot (e.g. the axes' origin or an endpoint)
+    notes: >-
+      Rubric proposed by Claude 2026-12-20, written before any baseline scene was generated.
+      The prompt file is a multi-turn chat; the later turns about a __main__ block and CLI
+      flags do not apply when the harness renders through manim directly.
 
   - id: diagonalizable
     prompt_file: prompts/diagonizable.txt
+    rubric_status: proposed
+    rubric:
+      - Shows a 2D linear transformation acting on a grid, with a non-trivial matrix A
+      - Shows the eigenvectors as the directions that are only scaled, with the eigenvalues as scale factors
+      - Shows change of basis - in the eigenbasis the same map is diagonal - with one consistent
+        convention for which way B maps (the prompt writes D = B A B^-1)
+      - Contrasts with a non-diagonalisable map (a shear) that has only one eigendirection
+    notes: >-
+      Rubric proposed by Claude 2026-12-20, written before any baseline scene was generated.
+      A bonus, not graded because the judge fails a scene for any unmet item: triangularisability
+      as an invariant flag (in 2D, one invariant line).
 
   - id: mse_vs_mae
     prompt_file: prompts/mse_vs_mae.txt
+    rubric_status: proposed
+    rubric:
+      - Shows a 2D regression (price against square footage) with residuals drawn
+      - Ties MAE / MSE / max error to the L1 / L2 / L-infinity norm of the residual vector
+      - Shows the unit ball morphing as p goes 1 -> 2 -> infinity (diamond -> circle -> square)
+      - Shows ||r||_p approaching max_i |r_i| numerically as p grows
+      - Makes "L2 is perpendicular" precise (the least-squares residual is orthogonal to the
+        model's column space) or flags that the phrase is ambiguous
+    notes: >-
+      Rubric proposed by Claude 2026-12-20, written before any baseline scene was generated.
+      The prompt says "the 3blue1brown open source manim library", which is ambiguous between
+      manimgl and ManimCE; the baseline targets ManimCE.
 
   - id: learning_rate_warmup
     prompt_file: prompts/learning_rate_warmup.txt
@@ -51,3 +96,54 @@ prompts:
     notes: >-
       The prompt file only says a PDF was pasted into context; the paper text is not
       in the repo, so this entry is not runnable until that context is added.
+
+  # Four framings of one question, "do all matrices have eigenvalues?", from least
+  # to most guided, so results can be compared across how much the prompt gives away.
+  # Asked by Tim 2026-12-30; prompt wordings and rubrics proposed by Claude.
+  - id: eigenvalues_open_question
+    prompt: Do all matrices have eigenvalues?
+    rubric:
+      - Answers no, only square matrices do, without the prompt having said so
+      - Gives the reason (Av and v must live in the same space), not just the rule
+      - Does not claim or imply that every square matrix has real eigenvalues
+    notes: >-
+      Deliberately bare: it tests whether the model finds the
+      right answer and a visual for it unaided.
+
+  - id: eigenvalues_why_square
+    prompt: >-
+      Do all matrices have eigenvalues? No, only square matrices do. Explain why:
+      what does the equation Av = λv require of the input and output spaces of A,
+      and what goes wrong when A is not square?
+    rubric:
+      - Shows an m x n matrix taking vectors in R^n to vectors in R^m
+      - Shows that λv stays in R^n, so Av = λv can only hold when m = n
+      - Connects this to the algebra, where A - λI and det(A - λI) are undefined for non-square A
+      - Does not claim or imply that every square matrix has real eigenvalues
+
+  - id: eigenvalues_nonsquare_example
+    prompt: >-
+      Use the 3x2 matrix A = [[1, 0], [1, 1], [0, 1]] to show why a non-square matrix
+      has no eigenvalues. Animate A sending vectors from the 2D plane to 3D space, and
+      try to find a vector v where Av is a scaled copy of v. Then contrast it with the
+      square matrix [[2, 1], [1, 2]], where such vectors exist.
+    rubric:
+      - Shows the input plane and the 3D output space as two separate spaces
+      - Maps v = (x, y) correctly to Av = (x, x + y, y)
+      - Makes clear that Av and λv cannot be compared, rather than that the search was unlucky
+      - Shows the square matrix's eigenvectors (1, 1) and (1, -1) staying on their lines, scaled by 3 and 1
+    notes: >-
+      Drawing the input plane inside R^3 is a choice of embedding, not part of A. A video
+      that does this and then compares directions is making a weaker, misleading argument.
+
+  - id: eigenvalues_square_but_not_real
+    prompt: >-
+      Only square matrices can have eigenvalues, but does every square matrix have
+      them? Explain why non-square matrices are ruled out, then use a 90 degree
+      rotation of the plane to show that a real square matrix can have no real
+      eigenvalues even though it always has complex ones.
+    rubric:
+      - Rules out non-square matrices because Av and v live in different spaces
+      - Shows the rotation turning every nonzero real vector off its own line
+      - Derives λ^2 + 1 = 0 and the complex eigenvalues i and -i
+      - States that every (nonempty) square matrix has at least one complex eigenvalue
