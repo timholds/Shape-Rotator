@@ -103,12 +103,12 @@ MIN_FONT_SIZE = 18  # as Text draws it: below this a digit is under about 11 px 
 TEX_SCALE = 0.68
 # A number on its own reads at a smaller size than words or formulas: a DecimalNumber, or a text that is only a
 # number (a tick label, a value), but not a number inside a formula. Set from the tiny_text review in
-# evals/runs/2026-12-30-text-timeline-tex-size, where such numbers drawn as Text at 17.7 read easily.
+# evals/reports/2026-12-30-text-timeline-tex-size, where such numbers drawn as Text at 17.7 read easily.
 MIN_NUMBER_SIZE = 17
 # A plain sub- or superscript reads at a smaller size than the line it sits on: an index or a mark beside a
 # full-size base. That does not hold for the digits of a fraction set at script size (a \tfrac, or a \frac in
 # running text or a matrix), or for a script on a script: those are held to MIN_FONT_SIZE. Set from the review in
-# evals/runs/2026-12-30-glyph-size: plain scripts drawn like Text at 14.3 and above all read, and at 13.3 some
+# evals/reports/2026-12-30-glyph-size: plain scripts drawn like Text at 14.3 and above all read, and at 13.3 some
 # did not; script-size fractions and scripts on scripts read small at every size seen, up to 17.1.
 MIN_SCRIPT_SIZE = 14
 TEX_NORMAL_PT = 10  # the TeX template's normal size: a glyph TeX set at 7 pt draws at 0.7 of the font_size

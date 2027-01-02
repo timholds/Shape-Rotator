@@ -161,6 +161,11 @@ python evals/verify.py scene.py --id determinant-transform --out /tmp/check
 python -m pytest evals/tests
 ```
 
+# Two ways to make a video
+The website uses `backend/agent.py`: one conversation that writes, renders and reviews a single scene. `pipeline/` is a
+separate command-line tool for longer videos: a planner, one author per scene and a vision critic. Nothing in the
+website calls it. See `pipeline/README.md`; what was learned building it is in `evals/reports/`.
+
 # Deploying to one server
 Any small x86 Linux server with Docker (2–4 vCPU, 4–8 GB RAM, ~20 GB free disk):
 

@@ -1,0 +1,99 @@
+# Six new prompts for the first end-to-end run of the pipeline. None was used in any earlier run.
+# Written, with their rubrics, before the pipeline was run on any of them. See PLAN.md.
+#
+#   prompt     what the user asks; the pipeline sees only this
+#   rubric     what a good answer must show; graded met / partial / missed
+#   bonus      worth noting if present; not counted
+#   reference  values for checking what is on screen (computed in PLAN.md's commit)
+
+prompts:
+  - id: bayes_medical_test
+    prompt: >-
+      A disease affects 1% of people. A test for it catches 90% of real cases, but it
+      also comes back positive for 9% of healthy people. If I test positive, how likely
+      is it that I actually have the disease, and why is that number so low?
+    rubric:
+      - Splits a concrete population by prevalence (e.g. 1000 people into 10 sick and 990 healthy)
+      - Shows true positives as 90% of the sick and false positives as 9% of the healthy, with correct counts
+      - Gives P(disease | positive) of about 9% (9 / 98.1 = 9.2%), as a ratio of the positives
+      - Explains the low value - the healthy group is so large that its false positives outnumber the true positives
+      - Ties the picture to Bayes' rule (the formula, or the same ratio written as P(+|D)P(D) / P(+))
+    bonus:
+      - Shows how the answer changes with prevalence, or after a second positive test
+    reference: >-
+      Per 1000: 10 sick, 9 true positives; 990 healthy, 89.1 false positives (89 if rounded).
+      P(D|+) = 0.009 / (0.009 + 0.0891) = 0.0917.
+
+  - id: determinant_area
+    prompt: >-
+      What does the determinant of a 2x2 matrix mean geometrically?
+    rubric:
+      - Shows a specific matrix acting on the plane, taking the unit square (spanned by i-hat, j-hat) to a parallelogram spanned by the matrix's columns
+      - The parallelogram's area equals |ad - bc| for that matrix, and the numbers shown are right
+      - Shows that every area scales by the same factor (a grid, or another shape, scaling with the square)
+      - A negative determinant flips orientation, shown with an example
+      - A zero determinant collapses the plane onto a line (or a point), shown with an example
+    bonus:
+      - Connects det = 0 to the matrix having no inverse
+    reference: >-
+      det [[a, b], [c, d]] = ad - bc; the image of the unit square has columns (a, c) and (b, d).
+
+  - id: fourier_square_wave
+    prompt: >-
+      How can adding up smooth sine waves produce a square wave with sharp corners?
+    rubric:
+      - Shows the square wave target and the first term, (4/pi) sin(x)
+      - Adds only odd harmonics, with amplitudes 4/(pi n); the formula shown is right
+      - Shows at least three partial sums visibly approaching the square wave
+      - Explains how the added terms flatten the top and steepen the jump
+      - The plotted curves match the formula (checked against the reference values)
+    bonus:
+      - Shows or mentions the overshoot at the jump that does not shrink (Gibbs phenomenon, about 9% of the jump)
+    reference: >-
+      For the square wave sign(sin x): f(x) = (4/pi) * sum over odd n of sin(n x) / n. Peak of the
+      partial sum on (0, pi): 1 term 1.273, 2 terms 1.200, 3 terms 1.188, 10 terms 1.180, limit 1.179.
+
+  - id: momentum_narrow_valley
+    prompt: >-
+      Why does gradient descent with momentum get down a long, narrow valley faster
+      than plain gradient descent?
+    rubric:
+      - Shows the contours of an elongated (ill-conditioned) quadratic bowl
+      - Shows plain gradient descent zig-zagging across the valley, with steps computed from the gradient
+      - Shows momentum building speed along the valley while the side-to-side oscillation cancels
+      - Shows both update rules correctly (e.g. v <- beta v + grad f, x <- x - lr v)
+      - Compares the two after the same number of steps, with momentum closer to the minimum, and that is true for the parameters used
+    bonus:
+      - Relates the slow direction to the small-curvature eigenvalue (condition number)
+    reference: >-
+      Any choice of f, lr and beta; checked by recomputing the paths from the scene's own values.
+
+  - id: dice_bell_curve
+    prompt: >-
+      Why does the sum of many dice rolls end up looking like a bell curve?
+    rubric:
+      - Shows the distribution of one die (uniform, 1/6 each)
+      - Shows the exact distribution of the sum of two dice (triangular, 7 most likely at 6/36)
+      - Shows sums of more dice (at least one n >= 5) becoming bell-shaped, with exact probabilities
+      - Explains why - there are many more ways to make middle sums than extreme ones (counting combinations, or convolution)
+      - Names the central limit theorem, or overlays a normal curve with mean 3.5n and variance 35n/12
+    bonus:
+      - Notes that the shape of the starting distribution does not matter (e.g. a loaded die also tends to a bell)
+    reference: >-
+      2 dice: P(7) = 6/36, P(2) = 1/36. 3 dice: P(10) = P(11) = 27/216 = 0.125.
+      10 dice: mean 35, sd 5.40, P(35) = 0.0727.
+
+  - id: softmax_temperature
+    prompt: >-
+      What does the temperature parameter in softmax do, for example when a language
+      model samples its next word?
+    rubric:
+      - Shows the softmax with temperature, p_i = exp(z_i / T) / sum_j exp(z_j / T)
+      - Shows a fixed set of logits and the probabilities at T = 1, computed correctly
+      - Shows low T sharpening toward the largest logit and high T flattening toward uniform, with correct values for at least two other temperatures
+      - Shows or states that the order of the probabilities never changes (for T > 0)
+      - Connects to sampling - low T gives near-deterministic choices, high T more varied ones
+    bonus:
+      - Shows the limits T -> 0 (argmax, one-hot) and T -> infinity (uniform)
+    reference: >-
+      Checked by recomputing the probabilities from the scene's own logits and temperatures.
