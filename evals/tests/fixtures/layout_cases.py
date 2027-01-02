@@ -1,8 +1,9 @@
 """Scenes with known layout properties, used to test evals/render_check.py."""
 
 from manim import (
-    DOWN, LEFT, ORIGIN, RIGHT, UP, Axes, Create, DecimalNumber, FadeIn, FadeOut, Matrix, MathTex,
-    MovingCameraScene, Scene, Tex, Text, ThreeDAxes, ThreeDScene, Transform, VGroup, Write,
+    DOWN, LEFT, ORIGIN, RIGHT, UP, Axes, Create, DecimalNumber, Dot, FadeIn, FadeOut, Matrix, MathTex,
+    MovingCameraScene, Scene, Succession, Tex, Text, ThreeDAxes, ThreeDScene, Transform, TransformMatchingTex,
+    VGroup, Wait, Write, linear,
 )
 
 
@@ -110,6 +111,28 @@ class Captions(Scene):
         second = Text("second caption", font_size=30).to_edge(DOWN)
         self.play(FadeIn(second), FadeIn(Text("below the frame", font_size=30).move_to(4.5 * DOWN)))
         self.wait(1)
+
+
+class CaptionTimes(Scene):
+    """Text that comes or goes inside a play, or with no play at all. The plays end at t = 4, 8, 10, 13 and 15."""
+
+    def construct(self):
+        dot = Dot(3 * LEFT)
+        early = Text("in as a long play starts", font_size=30).to_edge(DOWN)
+        self.play(dot.animate(run_time=4).shift(6 * RIGHT), FadeIn(early, run_time=0.5))
+        passing = Text("in and out inside one play", font_size=30).to_edge(UP)
+        self.play(dot.animate(run_time=4).shift(6 * LEFT), FadeOut(early, run_time=0.5),
+                  Succession(FadeIn(passing, run_time=0.5), Wait(1.5), FadeOut(passing, run_time=0.5)))
+        added, before = Text("added before a still wait", font_size=30), MathTex("x", "=", "1").shift(2 * DOWN)
+        self.add(added, before)
+        self.wait(2)
+        self.remove(added)
+        readout = DecimalNumber(0, num_decimal_places=2, font_size=36).to_edge(UP)
+        readout.add_updater(lambda m: m.set_value(dot.get_x()))
+        self.add(readout)
+        self.play(dot.animate.shift(6 * RIGHT), run_time=3, rate_func=linear)
+        self.remove(readout)
+        self.play(TransformMatchingTex(before, MathTex("x", "=", "2").shift(2 * DOWN)), run_time=2)
 
 
 class ZoomedOut(MovingCameraScene):

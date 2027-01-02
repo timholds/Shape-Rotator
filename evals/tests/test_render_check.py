@@ -36,7 +36,7 @@ def test_every_scene_renders_in_source_order(layout):
     _, _, reports = layout
     assert [r["scene"] for r in sorted(reports.values(), key=lambda r: r["order"])] == [
         "Clean", "Overlap", "OffFrame", "Tiny", "TinyTex", "TinyNumbers", "TinyBehindBackground", "TinyScripts",
-        "TinyAfterTransform", "LoneNumbers", "Captions", "ZoomedOut", "ThreeD", "ThreeDMovedCentre",
+        "TinyAfterTransform", "LoneNumbers", "Captions", "CaptionTimes", "ZoomedOut", "ThreeD", "ThreeDMovedCentre",
         "ThreeDCentreMovedLater"]
     for r in reports.values():
         assert r["checker_errors"] == [] and r["tex_unread"] == 0
@@ -119,12 +119,46 @@ def test_tex_scale_is_what_manim_draws(tmp_path):
     assert float(out.stdout.strip().splitlines()[-1]) == pytest.approx(scale, abs=0.02)
 
 
+SAMPLE_S = 0.4  # a time in the text timeline is right to within a sample: a third of a second, and a frame at 15 fps
+
+
+def timeline(report: dict) -> dict[str, list[list[float]]]:
+    return {e["text"]: e["seen"] for e in report["text_timeline"]}
+
+
 def test_the_text_timeline_says_when_each_text_was_on_screen(layout):
-    # plays end at t = 1 (first in), 2 (wait), 3 (first out), 4 (second in), 5 (wait)
+    # plays end at t = 1 (first in), 2 (wait), 3 (first out), 4 (second in), 5 (wait); each fade takes its whole play
     report = layout[2]["Captions"]
-    seen = {e["text"]: e["seen"] for e in report["text_timeline"]}
-    assert seen == {"first caption": [[1.0, 2.0]], "second caption": [[4.0, 5.0]]}  # not the one below the frame
+    seen = timeline(report)
+    assert set(seen) == {"first caption", "second caption"}  # not the one below the frame
+    ((first_in, first_out),), ((second_in, second_out),) = seen["first caption"], seen["second caption"]
+    assert 0 < first_in <= SAMPLE_S and 3 - SAMPLE_S <= first_out < 3  # from the first sample that has it, mid-fade
+    assert 3 < second_in <= 3 + SAMPLE_S and second_out == 5.0
     assert report["counts"]["text_offframe"] == 1
+
+
+def test_the_text_timeline_dates_text_from_inside_a_play(layout):
+    report = layout[2]["CaptionTimes"]
+    seen = timeline(report)
+    # faded in over the first half second of a 4 s play, and out over the first half second of the next
+    ((t_in, t_out),) = seen["in as a long play starts"]
+    assert 0 < t_in <= 0.5 and 4.0 <= t_out <= 4.5
+    # in at 4 to 4.5 and out at 6 to 6.5, inside a play that ends at 8: on screen at the end of no play
+    ((t_in, t_out),) = seen["in and out inside one play"]
+    assert 4.0 < t_in <= 4.5 and 6.0 <= t_out <= 6.5
+    # a still wait has no frames of its own: what is there at its end was there from its start
+    assert seen["added before a still wait"] == [[8.0, 10.0]]
+    assert report["checker_errors"] == [] and report["defects"] == []
+
+
+def test_the_text_timeline_leaves_out_what_only_passes(layout):
+    seen = timeline(layout[2]["CaptionTimes"])
+    # a readout that changes with every frame of a 3 s play: only the value it ends on, not one per sample
+    numbers = {text: runs for text, runs in seen.items() if text.replace(".", "").lstrip("-").isdigit()}
+    assert numbers == {"3.00": [[13.0, 13.0]]}
+    # TransformMatchingTex takes both formulas apart while it plays (13 to 15): their parts are not texts of their own
+    assert seen["x = 1"] == [[8.0, 13.0]] and seen["x = 2"] == [[15.0, 15.0]]
+    assert not {"x", "=", "1", "2"} & set(seen)
 
 
 def test_frame_bounds_follow_a_moving_camera(layout):
@@ -143,7 +177,8 @@ def test_a_3d_frame_centre_moved_later_does_not_move_fixed_text(layout):
     report = layout[2]["ThreeDCentreMovedLater"]
     assert report["n_keyframes"] == 2 and report["counts"]["text_offframe"] == 0
     assert report["keyframes"][-1]["bounds"][0] == pytest.approx(-7.111, abs=1e-3)
-    assert [e["seen"] for e in report["text_timeline"] if e["text"] == "still on screen"] == [[[1.0, 1.53]]]
+    ((t_in, t_out),) = timeline(report)["still on screen"]  # in a ThreeDScene too, from a sample inside the fade
+    assert 0 < t_in <= SAMPLE_S and t_out == 1.53
 
 
 def test_small_change_in_a_sparse_frame_is_a_new_keyframe(layout):

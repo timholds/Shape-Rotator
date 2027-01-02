@@ -34,8 +34,8 @@ redraws the mobjects a play moves on top of a still image of the rest, but what 
 suffix of that same order, so the order does not change during a play.) Each finding names the
 scene-file line that made the mobject ("made at construct:41").
 
-Between keyframes the scene is also sampled SAMPLES_PER_S times per second of video, for two
-checks. A shape or text that is inside the frame when a play starts and when it ends, but past the
+Between keyframes the scene is also sampled SAMPLES_PER_S times per second of video, for the text
+timeline and for two checks. A shape or text that is inside the frame when a play starts and when it ends, but past the
 frame in a sample, left the frame and came back: shape_offframe or text_offframe, whether an
 animation or an updater moved it. A caption that slides in from off-screen is not flagged, since it
 was not in the frame at the start. And plane_gap, except for a plane that Create or Uncreate is
@@ -51,8 +51,8 @@ shifts 3D objects but not fixed text. The other geometry checks are skipped in a
 
 Output, per scene, under OUT/<SceneName>/:
   report.json        status, timings, defects, warnings, per-keyframe stats, and the text timeline:
-                     every text on screen (its centre in the frame) at the end of a play, with the
-                     times it was seen
+                     every text on screen (its centre in the frame), with the times it was there,
+                     from the first sample or keyframe that has it to the last
   keyframes/*.png    the frame after each play / wait (consecutive duplicates dropped)
   contact_sheet.png  keyframes in a grid, timestamped, defect boxes drawn in red
   <SceneName>.mp4    the rendered video
@@ -279,7 +279,10 @@ class Recorder:
     checker_errors: list[dict] = field(default_factory=list)
     text_timeline: dict[str, list[list[float]]] = field(default_factory=dict)  # text -> [[first t, last t], ...]
     _last_frame: object = None
-    _text_on_screen: set[str] = field(default_factory=set)
+    _text_on_screen: set[str] = field(default_factory=set)  # texts whose last run in the timeline is still open
+    _text_pending: dict[str, float] = field(default_factory=dict)  # text first seen at the last sample -> that time
+    _play_t0: float = 0.0
+    _frames_in_play: int = 0
     _scores: dict[tuple, float] = field(default_factory=dict)
     _three_d: bool | None = None
     _play_at: str = ""
@@ -300,6 +303,8 @@ class Recorder:
         start = time.monotonic()
         try:
             self._play_at = at
+            self._play_t0 = round(float(scene.renderer.time), 2)
+            self._frames_in_play = 0
             self._excursions = {}
             self._in_frame_at_start = set()
             now = _positions(scene)
@@ -323,22 +328,26 @@ class Recorder:
         """After each frame's update inside a play: first-frame jumps, and samples between keyframes."""
         start = time.monotonic()
         try:
-            if not self._is_3d(scene):
-                t = float(scene.renderer.time)
-                if self._first_frame_pending:
-                    self._first_frame_pending = False
-                    animated, _ = _animated_ids(scene)
-                    moved = _jumps(self._before_play, _positions(scene), exclude=animated)
-                    if moved:
-                        self._record([_jump_finding(moved, "during", self._play_at)], round(t, 2), self._play_at,
-                                     when="during")
-                        self._play_kinds.append("jump")
-                if t >= self._next_sample_t:
-                    self._next_sample_t = t + 1.0 / SAMPLES_PER_S
-                    self.n_samples += 1
+            self._frames_in_play += 1
+            flat = not self._is_3d(scene)
+            t = float(scene.renderer.time)
+            if flat and self._first_frame_pending:
+                self._first_frame_pending = False
+                animated, _ = _animated_ids(scene)
+                moved = _jumps(self._before_play, _positions(scene), exclude=animated)
+                if moved:
+                    self._record([_jump_finding(moved, "during", self._play_at)], round(t, 2), self._play_at,
+                                 when="during")
+                    self._play_kinds.append("jump")
+            if t >= self._next_sample_t:
+                self._next_sample_t = t + 1.0 / SAMPLES_PER_S
+                self.n_samples += 1
+                if flat:
                     found = self._sample(scene, round(t, 2))
                     self._record(found, round(t, 2), self._play_at, when="during")
                     self._play_kinds.extend(f.kind for f in found)
+                # last, so that a failure here cannot cost a finding
+                self._note_text(scene, list(_text_mobjects(scene)), _frame_bounds(scene), round(t, 2), sample=True)
         except Exception as exc:  # noqa: BLE001 - see the note above
             self._checker_error(exc)
         self.overhead_s += time.monotonic() - start
@@ -354,7 +363,8 @@ class Recorder:
         boxes = self._text_boxes(scene, texts)
         found = _check_layout(boxes, bounds)
         try:
-            self._note_text(scene, texts, bounds, t)
+            # a play without a frame of its own is a still wait: the picture at its end was up from its start
+            self._note_text(scene, texts, bounds, t, since=t if self._frames_in_play else self._play_t0)
             if not self._is_3d(scene):
                 found += self._keyframe_geometry(scene, boxes, bounds)
                 self._confirm_excursions(scene, bounds)
@@ -382,11 +392,20 @@ class Recorder:
             self._last_frame = frame
         self.overhead_s += time.monotonic() - start
 
-    def _note_text(self, scene, texts: list, bounds: list[float], t: float) -> None:
-        """The text timeline: when each text was on screen, as seen at the end of each play. The critic sees only
-        some frames, so a caption can come and go between two of them; this says whether it was there. A text
-        counts if the centre of its box is in the frame (about half of it shows): text drawn below the frame is
-        not on screen, whatever it says. Text in 3D space counts wherever it is: its place on screen is unknown."""
+    def _note_text(self, scene, texts: list, bounds: list[float], t: float, *, since: float | None = None,
+                   sample: bool = False) -> None:
+        """The text timeline: when each text was on screen. The critic sees only some frames, so a caption can
+        come and go between two of them; this says whether it was there, and when. A text counts if the centre
+        of its box is in the frame (about half of it shows): text drawn below the frame is not on screen,
+        whatever it says. Text in 3D space counts wherever it is: its place on screen is unknown.
+
+        Called with the visible TEXTS at the end of each play and, with SAMPLE, at each sample during one, so a
+        caption that fades in as a long play starts is listed from then and not from that play's end. A run of
+        times starts at the first of these that has the text, a fade still under way included, and ends at the
+        last. A text first seen at the end of a play has been on screen since SINCE: the start of that play if
+        it was a still wait. A sample starts a run only for a text that the next sample or keyframe also has,
+        which leaves out each passing value of a number that an updater is changing; and not for a bare part of
+        a formula (_formula_part)."""
         fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
         is_3d, (x0, y0, x1, y1) = self._is_3d(scene), bounds
 
@@ -396,14 +415,24 @@ class Recorder:
             cx, cy = mob.get_center()[:2]
             return x0 <= cx <= x1 and y0 <= cy <= y1
 
-        shown = list(dict.fromkeys(_shown_text(m) for m in texts if on_screen(m)))
-        for text in shown:
-            runs = self.text_timeline.setdefault(text, [])
+        shown: dict[str, bool] = {}  # text -> whether what shows it can start a run now
+        for mob in texts:
+            if on_screen(mob):
+                text = _shown_text(mob)
+                shown[text] = shown.get(text, False) or not (sample and _formula_part(mob))
+        still_open, pending = set(), {}
+        for text, can_start in shown.items():
             if text in self._text_on_screen:
-                runs[-1][1] = t
+                self.text_timeline[text][-1][1] = t
+            elif text in self._text_pending or not sample:
+                first = self._text_pending.get(text, t if since is None else since)
+                self.text_timeline.setdefault(text, []).append([first, t])
             else:
-                runs.append([t, t])
-        self._text_on_screen = set(shown)
+                if can_start:
+                    pending[text] = t
+                continue
+            still_open.add(text)
+        self._text_on_screen, self._text_pending = still_open, pending
 
     def _text_boxes(self, scene, texts: list) -> list[TextBox]:
         fixed = getattr(scene.renderer.camera, "fixed_in_frame_mobjects", set())
@@ -808,6 +837,15 @@ def _lone_number(mob) -> bool:
 def _is_number_text(text: str) -> bool:
     """Whether TEXT, as written in Text or TeX, is only a number: 3, -0.5, 1,000, 90^{\\circ}, 50\\%, $12$."""
     return bool(_NUMBER.fullmatch(re.sub(r"[\s${}]|\\[,;:!]|\\(?=%)", "", text)))
+
+
+def _formula_part(mob) -> bool:
+    """A part of a formula on its own in the scene: a SingleStringMathTex that a MathTex or Tex was split into.
+    A matching transform (TransformMatchingTex) takes both its formulas apart for as long as it plays, so a sample
+    during one finds their parts, each with its own TeX, where a viewer sees a formula changing."""
+    from manim import SingleStringMathTex
+
+    return type(mob) is SingleStringMathTex
 
 
 def _shown_text(mob) -> str:
