@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import onscreen  # noqa: E402
 import promptset  # noqa: E402
 import verify  # noqa: E402
 
@@ -34,3 +35,6 @@ def test_item(item):
         assert abs(v) not in given, "the prompt gives the answer away"
     # A small whole number turns up on any axis, so an answer that is one proves nothing.
     assert not values or any(v != int(v) or abs(v) > 10 for v in values)
+    # Written out to three significant digits, every answer is recognised on screen.
+    for v in values:
+        assert onscreen.shows(f"x = {float(f'{v:.3g}') if abs(v) < 100 else round(v):g}", v), v

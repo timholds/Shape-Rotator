@@ -57,6 +57,13 @@ def test_bad_scene_fails_the_right_check(tmp_path, name, body, base, failed):
         assert r["score"] == 0
 
 
+def test_out_dir_can_be_reused_for_a_renamed_scene(tmp_path):
+    for name in ("First", "Second"):
+        code = SCENE.format(base="Scene", body="        self.play(Create(Circle()))\n").replace("class A", f"class {name}")
+        r = verify.verify(code, ITEM, tmp_path)
+        assert r["checks"]["render"]["status"] == "pass", r
+
+
 @pytest.mark.parametrize("line", [
     "import os", "from subprocess import run", "Scene.play = lambda *a, **k: None", "open('report.json', 'w')",
     "().__class__.__bases__", "from . import render_check", "class B(Scene): pass", "def ("])
